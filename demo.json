@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Белая футболка",
+    "category": "top",
+    "price": 2000,
+    "url": "https://example.com/demo/top-0",
+    "currency": "RUB"
+  },
+  {
+    "name": "Черная рубашка",
+    "category": "top",
+    "price": 2300,
+    "url": "https://example.com/demo/top-1",
+    "currency": "RUB"
+  },
+  {
+    "name": "Бежевая футболка",
+    "category": "top",
+    "price": 2600,
+    "url": "https://example.com/demo/top-2",
+    "currency": "RUB"
+  },
+  {
+    "name": "Серая рубашка",
+    "category": "top",
+    "price": 2900,
+    "url": "https://example.com/demo/top-3",
+    "currency": "RUB"
+  },
+  {
+    "name": "Темно-синее поло",
+    "category": "top",
+    "price": 3200,
+    "url": "https://example.com/demo/top-4",
+    "currency": "RUB"
+  },
+  {
+    "name": "Черные широкие брюки",
+    "category": "bottom",
+    "price": 4200,
+    "url": "https://example.com/demo/bottom-0",
+    "currency": "RUB"
+  },
+  {
+    "name": "Серые костюмные брюки",
+    "category": "bottom",
+    "price": 4500,
+    "url": "https://example.com/demo/bottom-1",
+    "currency": "RUB"
+  },
+  {
+    "name": "Синие джинсы",
+    "category": "bottom",
+    "price": 4800,
+    "url": "https://example.com/demo/bottom-2",
+    "currency": "RUB"
+  },
+  {
+    "name": "Бежевые широкие брюки",
+    "category": "bottom",
+    "price": 5100,
+    "url": "https://example.com/demo/bottom-3",
+    "currency": "RUB"
+  },
+  {
+    "name": "Коричневые брюки",
+    "category": "bottom",
+    "price": 5400,
+    "url": "https://example.com/demo/bottom-4",
+    "currency": "RUB"
+  },
+  {
+    "name": "Черные лоферы",
+    "category": "shoe",
+    "price": 5500,
+    "url": "https://example.com/demo/shoe-0",
+    "currency": "RUB"
+  },
+  {
+    "name": "Белые кеды",
+    "category": "shoe",
+    "price": 5800,
+    "url": "https://example.com/demo/shoe-1",
+    "currency": "RUB"
+  },
+  {
+    "name": "Коричневые дерби",
+    "category": "shoe",
+    "price": 6100,
+    "url": "https://example.com/demo/shoe-2",
+    "currency": "RUB"
+  },
+  {
+    "name": "Серые кроссовки",
+    "category": "shoe",
+    "price": 6400,
+    "url": "https://example.com/demo/shoe-3",
+    "currency": "RUB"
+  },
+  {
+    "name": "Серый кардиган",
+    "category": "layer",
+    "price": 3500,
+    "url": "https://example.com/demo/layer-0",
+    "currency": "RUB"
+  },
+  {
+    "name": "Черный джемпер",
+    "category": "layer",
+    "price": 3800,
+    "url": "https://example.com/demo/layer-1",
+    "currency": "RUB"
+  },
+  {
+    "name": "Бежевый свитер",
+    "category": "layer",
+    "price": 4100,
+    "url": "https://example.com/demo/layer-2",
+    "currency": "RUB"
+  },
+  {
+    "name": "Черное пальто",
+    "category": "outer",
+    "price": 6500,
+    "url": "https://example.com/demo/outer-0",
+    "currency": "RUB"
+  },
+  {
+    "name": "Коричневая куртка",
+    "category": "outer",
+    "price": 6800,
+    "url": "https://example.com/demo/outer-1",
+    "currency": "RUB"
+  },
+  {
+    "name": "Серая куртка",
+    "category": "outer",
+    "price": 7100,
+    "url": "https://example.com/demo/outer-2",
+    "currency": "RUB"
+  }
+]
