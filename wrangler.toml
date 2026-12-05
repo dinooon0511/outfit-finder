@@ -1,4 +1,4 @@
-name = "outfit-finder-api"
+name = "outfit-finder"
 main = "worker/index.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = true
