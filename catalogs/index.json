@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "host": "limestore.com",
+    "file": "lime.json",
+    "updated": "2026-12-05",
+    "name": "LIMÉ",
+    "coverage": "pilot",
+    "count": 21
+  }
+]
