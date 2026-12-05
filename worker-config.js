@@ -1,2 +1,1 @@
-// Set the deployed HTTPS Worker origin here after verifying /health.
-window.OUTFIT_API = '';
+window.OUTFIT_API = 'https://outfit-finder.pleskunindimooon.workers.dev';
