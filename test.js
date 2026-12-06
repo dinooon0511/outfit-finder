@@ -1,4 +1,11 @@
 const assert=require('node:assert/strict'),{generate,classify}=require('./engine.js'),p=require('./demo.json');
-for(const [season,min,max] of [['winter',5,5],['mid',3,4],['summer',3,3],['any',3,3]]){const a=generate(p,'minimal',30000,season);assert.equal(a.length,5);assert(a.every(o=>o.complete&&o.items.length>=min&&o.items.length<=max&&o.total<=30000));}
+for(const [season,min,max] of [['winter',5,5],['mid',3,5],['summer',3,3],['any',3,3]]){const a=generate(p,'minimal',30000,season);assert.equal(a.length,5);assert(a.every(o=>o.complete&&o.items.length>=min&&o.items.length<=max&&o.total<=30000));}
 const sparse=generate(p.filter(x=>['top','bottom'].includes(x.category)),'minimal',10000,'winter');assert.equal(sparse.length,5);assert(sparse.every(o=>!o.complete&&o.items.length===2&&o.notes.length));
-assert.equal(generate(p,'minimal',1).length,0);assert.equal(generate(p.filter(x=>x.category!=='bottom'),'minimal',30000).length,0);assert.equal(classify({name:'Черные штаны',price:1000,url:'https://example.com/p'}).category,'bottom');assert.equal(classify({name:'Черные ботинки',price:1000,url:'https://example.com/b'}).category,'shoe');console.log('PASS');
+assert.equal(generate(p,'minimal',1).length,0);assert.equal(generate(p.filter(x=>x.category!=='bottom'),'minimal',30000).length,0);assert.equal(classify({name:'Черные штаны',price:1000,url:'https://example.com/p'}).category,'bottom');assert.equal(classify({name:'Черные ботинки',price:1000,url:'https://example.com/b'}).category,'shoe');const mk=(name,category,price,i)=>({name,category,price,url:'https://example.com/'+i,currency:'RUB'});
+const boots=mk('Черные ботинки','shoe',5000,'boots'),fixture=[mk('Белая футболка','top',2000,1),mk('Черный свитер','layer',4000,2),mk('Черные брюки','bottom',4000,3),mk('Черная куртка','outer',5000,4),mk('Черные кеды','shoe',5000,5),boots];
+const tight=generate(fixture,'minimal',13000,'winter')[0];assert(tight.items.some(x=>x.category==='outer'));assert(!tight.items.some(x=>x.category==='shoe'));
+assert(generate(fixture,'minimal',8000,'winter')[0].items.some(x=>x.category==='layer'));
+assert(generate(fixture.filter(x=>x!==boots),'minimal',25000,'winter')[0].items.some(x=>x.subtype==='sneaker'));
+assert(generate([...p,boots],'minimal',30000,'winter').every(o=>o.items.every(x=>x.subtype!=='shirt')));
+assert(generate([...p,boots],'minimal',30000,'summer').every(o=>o.items.every(x=>x.subtype!=='boot')));
+console.log('PASS');
