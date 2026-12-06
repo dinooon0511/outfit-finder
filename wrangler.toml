@@ -7,3 +7,6 @@ compatibility_flags = ["global_fetch_strictly_public"]
 [vars]
 BETA_HOSTS = "limestore.com,chingate.store"
 UNIVERSAL_BETA = "1"
+
+[browser]
+binding = "BROWSER"
