@@ -119,13 +119,17 @@ def fetch_image(url,robots,blocked):
 def main():
     with open("catalog-research.json",encoding="utf-8") as f:catalog=json.load(f)
     robots={};blocked=set();cache={};reports=[]
+    cv2.setNumThreads(2)
+    cv2.setRNGSeed(42)
+    deadline=time.monotonic()+1000
     for shop in catalog:
         report={"shop":shop["shop"],"products":[]}
         if shop.get("stop"):
             report["stop"]=shop["stop"];reports.append(report);continue
-        for p in (shop["products"]+shop.get("unknownAudience",[]))[:24]:
+        for p in (shop["products"]+shop.get("unknownAudience",[]))[:100]:
             url=p.get("image")
-            if not url:prediction=abstain("missing_image")
+            if time.monotonic()>deadline:prediction=abstain("analysis_time_limit")
+            elif not url:prediction=abstain("missing_image")
             elif url in cache:
                 image,error=cache[url];prediction=abstain(error) if error else consensus(image,p["name"])
             else:
