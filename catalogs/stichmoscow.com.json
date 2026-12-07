@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "stichmoscow.com",
-  "generatedAt": "2026-12-07T11:06:33.765392+00:00",
+  "generatedAt": "2026-12-07T11:30:18.102510+00:00",
   "blocked": false,
   "products": [
     {
@@ -38,7 +38,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": "черный",
-      "colorConfidence": 0.842
+      "colorConfidence": 0.844
     },
     {
       "name": "Брюки из трикотажа",
@@ -74,7 +74,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.638
+      "colorConfidence": 0.639
     },
     {
       "name": "Пиджак двубортный",
@@ -128,7 +128,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.494
+      "colorConfidence": 0.497
     },
     {
       "name": "Пальто-пиджак",
@@ -146,7 +146,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": "черный",
-      "colorConfidence": 0.768
+      "colorConfidence": 0.849
     },
     {
       "name": "Пиджак двубортный",
@@ -236,7 +236,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.458
+      "colorConfidence": 0.457
     },
     {
       "name": "Рубашка с кулиской",
@@ -254,7 +254,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.372
+      "colorConfidence": 0.371
     },
     {
       "name": "Широкие брюки с двойными складками",
@@ -272,7 +272,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": "черный",
-      "colorConfidence": 0.819
+      "colorConfidence": 0.82
     },
     {
       "name": "Утепленная длинная парка с капюшоном",
@@ -290,7 +290,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.32
+      "colorConfidence": 0.392
     },
     {
       "name": "Тренч утепленный",
@@ -326,7 +326,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.372
+      "colorConfidence": 0.376
     },
     {
       "name": "Брюки широкие прямые",
@@ -380,7 +380,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.604
+      "colorConfidence": 0.622
     },
     {
       "name": "Рубашка с кулиской",
@@ -398,7 +398,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.258
+      "colorConfidence": 0.255
     },
     {
       "name": "Укороченные брюки с двойными складками",
@@ -416,7 +416,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.246
+      "colorConfidence": 0.244
     },
     {
       "name": "Парка с отлетной кокеткой",
@@ -434,7 +434,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.454
+      "colorConfidence": 0.447
     },
     {
       "name": "Кардиган",
@@ -452,7 +452,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.377
     },
     {
       "name": "Рубашка на кнопках",
@@ -470,7 +470,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.347
     },
     {
       "name": "парка зимняя",
@@ -487,8 +487,8 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorCandidate": null,
-      "colorConfidence": null
+      "colorCandidate": "черный",
+      "colorConfidence": 0.811
     },
     {
       "name": "Свитшот",
@@ -505,8 +505,8 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorCandidate": null,
-      "colorConfidence": null
+      "colorCandidate": "черный",
+      "colorConfidence": 0.888
     },
     {
       "name": "Рубашка свободного кроя",
@@ -524,7 +524,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.487
     },
     {
       "name": "Шарф-труба на кнопках",
@@ -542,7 +542,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.345
     },
     {
       "name": "Футболка с разрезами",
@@ -560,7 +560,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.755
     },
     {
       "name": "Пиджак с врезными карманами",
@@ -578,7 +578,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.324
     },
     {
       "name": "Рубашка свободного кроя",
@@ -596,7 +596,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.332
     },
     {
       "name": "Лонгслив",
@@ -614,7 +614,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.284
     },
     {
       "name": "Базовая футболка",
@@ -632,7 +632,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.473
     },
     {
       "name": "Утепленный двубортный пиджак",
@@ -650,7 +650,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.437
     },
     {
       "name": "Базовая футболка",
@@ -668,7 +668,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.387
     },
     {
       "name": "Лонгслив",
@@ -686,7 +686,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.385
     },
     {
       "name": "Пиджак со спущенным плечом",
@@ -704,7 +704,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.426
     }
   ],
   "discovered": 43,

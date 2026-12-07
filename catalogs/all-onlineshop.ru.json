@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "all-onlineshop.ru",
-  "generatedAt": "2026-12-07T11:06:33.765392+00:00",
+  "generatedAt": "2026-12-07T11:30:18.102510+00:00",
   "blocked": false,
   "products": [
     {
@@ -209,7 +209,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.282
+      "colorConfidence": 0.279
     },
     {
       "name": "Кепка с разрывами в цвете milk",
@@ -308,7 +308,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": "черный",
-      "colorConfidence": 0.914
+      "colorConfidence": 0.917
     },
     {
       "name": "Брюки багги в цвете black",
@@ -368,7 +368,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": 0.423
+      "colorConfidence": 0.426
     },
     {
       "name": "Оверсайз пиджак All. в цвете black",
@@ -506,7 +506,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.364
     },
     {
       "name": "Оверсайз худи crop на молнии в цвете washed black",
@@ -545,7 +545,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.525
     },
     {
       "name": "Брюки оверсайз из вельвета в цвете black",
@@ -605,7 +605,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.504
     },
     {
       "name": "Вязаный оверсайз кардиган в цвете black",
@@ -686,7 +686,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.776
     },
     {
       "name": "Оверсайз худи crop в цвете ivory",
@@ -704,7 +704,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.618
     },
     {
       "name": "Джоггеры прямого кроя с регулируемыми резинками в цвете washed milk",
@@ -722,7 +722,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.651
     },
     {
       "name": "Утепленная оверсайз куртка в спортивном стиле в цвете black",
@@ -761,7 +761,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.348
     },
     {
       "name": "Лонгслив из лёгкого вязаного трикотажа в цвете black",
@@ -800,7 +800,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.596
     },
     {
       "name": "Утепленная оверсайз куртка в спортивном стиле в цвете brown",
@@ -965,7 +965,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.88
     },
     {
       "name": "Лонгслив из лёгкого вязаного трикотажа в цвете white",
@@ -1004,7 +1004,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.602
     },
     {
       "name": "Оверсайз худи crop на молнии в цвете brown",
@@ -1064,7 +1064,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.327
     },
     {
       "name": "Футболка базовая crop из 100% хлопка в цвете milk",
@@ -1082,7 +1082,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.811
     },
     {
       "name": "Шорты багги в цвете white",
@@ -1183,8 +1183,8 @@
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorCandidate": null,
-      "colorConfidence": null
+      "colorCandidate": "черный",
+      "colorConfidence": 0.741
     },
     {
       "name": "Лонгслив с необработанными краями в цвете black",
@@ -1223,7 +1223,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.469
     },
     {
       "name": "Брюки прямого кроя в цвете black в тонкую полоску",
@@ -1240,8 +1240,8 @@
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorCandidate": null,
-      "colorConfidence": null
+      "colorCandidate": "черный",
+      "colorConfidence": 0.879
     },
     {
       "name": "Футболка relax в цвете white",
@@ -1280,7 +1280,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.324
     },
     {
       "name": "Джоггеры relax в цвете red с фактурными вставками и регулируемыми резинками",
@@ -1298,7 +1298,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.544
     },
     {
       "name": "Удлиненная оверсайз футболка в цвете black",
@@ -1358,7 +1358,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.374
     },
     {
       "name": "Майка из вязаного трикотажа в цвете black",
@@ -1418,7 +1418,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.707
     },
     {
       "name": "Оверсайз футболка relax в коричневом цвете",
@@ -1436,7 +1436,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.59
     },
     {
       "name": "Оверсайз бомбер-худи в цвете washed milk",
@@ -1454,7 +1454,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.555
     },
     {
       "name": "Брюки sweatpants в цвете beige",
@@ -1493,7 +1493,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.294
     },
     {
       "name": "Оверсайз puffer khaki с защипами на рукавах",
@@ -1511,7 +1511,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.468
     },
     {
       "name": "Пижамные брюки в цвете blue",
@@ -1592,7 +1592,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.386
     },
     {
       "name": "Майка с необработанными краями в цвете milk",
@@ -1610,7 +1610,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.672
     },
     {
       "name": "Оверсайз puffer graphite с защипами на рукавах",
@@ -1627,8 +1627,8 @@
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorCandidate": null,
-      "colorConfidence": null
+      "colorCandidate": "черный",
+      "colorConfidence": 0.804
     },
     {
       "name": "Джоггеры relax в цвете dark blue",
@@ -1709,7 +1709,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.467
     },
     {
       "name": "Оверсайз puffer dark blue с защипами на рукавах",
@@ -1727,7 +1727,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.485
     },
     {
       "name": "Футболка базовая long из 100% хлопка в цвете white",
@@ -1766,7 +1766,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.352
     },
     {
       "name": "Футболка оверсайз из эко-кожи в цвете black",
@@ -1847,7 +1847,7 @@
       "available": null,
       "source": "Python public metadata",
       "colorCandidate": null,
-      "colorConfidence": null
+      "colorConfidence": 0.324
     },
     {
       "name": "Футболка с необработанным краем в цвете black",
