@@ -10,6 +10,9 @@ on:
       - 'catalog-color-reviews.json'
       - '.github/workflows/catalog-research.yml'
   workflow_dispatch:
+concurrency:
+  group: catalog-research-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -27,22 +30,50 @@ jobs:
       - run: python scripts/build_catalog.py
       - run: python scripts/analyze_colors.py
       - run: python scripts/publish_catalogs.py
-      - name: Publish validated snapshots
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add catalogs/
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Update validated partial catalog snapshots'
-          git pull --rebase origin main
-          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-research
           path: |
             catalog-research.json
             color-research.json
+      - name: Publish validated snapshots
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          SNAPSHOTS=$(mktemp -d)
+          cp catalogs/*.json "$SNAPSHOTS/"
+          git restore --source=HEAD --staged --worktree -- catalogs/ || true
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            SNAPSHOTS="$SNAPSHOTS" python - <<'PY'
+          import os, json, pathlib, datetime
+          def stamp(d):
+              return datetime.datetime.fromisoformat(d["generatedAt"].replace("Z","+00:00"))
+          target=pathlib.Path("catalogs")
+          target.mkdir(exist_ok=True)
+          for source in pathlib.Path(os.environ["SNAPSHOTS"]).glob("*.json"):
+              fresh=json.loads(source.read_text(encoding="utf-8"))
+              dest=target/source.name
+              if dest.exists():
+                  current=json.loads(dest.read_text(encoding="utf-8"))
+                  if stamp(current)>=stamp(fresh):
+                      print("Preserve newer snapshot:",source.name)
+                      continue
+              dest.write_bytes(source.read_bytes())
+              print("Publish:",source.name)
+          PY
+            git add catalogs/
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Update validated partial catalog snapshots'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 3))"
+          done
+          echo "Publication failed after three non-force attempts"
+          exit 1
   segmentation:
     needs: catalog
     runs-on: ubuntu-24.04
