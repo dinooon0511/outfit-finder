@@ -1,0 +1,22 @@
+name: Scanner regression tests
+on:
+  push:
+    paths:
+      - 'worker/**'
+      - 'tests/**'
+      - '.github/workflows/scanner-tests.yml'
+  pull_request:
+    paths:
+      - 'worker/**'
+      - 'tests/**'
+      - '.github/workflows/scanner-tests.yml'
+permissions:
+  contents: read
+jobs:
+  platform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check worker/index.mjs
+      - run: node tests/platform.test.mjs
