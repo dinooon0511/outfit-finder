@@ -5,6 +5,9 @@ on:
       - 'scripts/build_catalog.py'
       - 'scripts/analyze_colors.py'
       - 'scripts/analyze_sam.py'
+      - 'scripts/product_colors.py'
+      - 'scripts/research_dynamic.py'
+      - 'scripts/combine_colors.py'
       - 'scripts/test_colors.py'
       - 'scripts/publish_catalogs.py'
       - 'catalog-color-reviews.json'
@@ -18,14 +21,14 @@ permissions:
 jobs:
   catalog:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install beautifulsoup4==4.13.4 playwright==1.51.0 opencv-python-headless==4.11.0.86 numpy==2.2.6
-      - run: python -m py_compile scripts/build_catalog.py
+      - run: python -m py_compile scripts/build_catalog.py scripts/product_colors.py
       - run: python scripts/test_colors.py
       - run: python scripts/build_catalog.py
       - run: python scripts/analyze_colors.py
@@ -113,4 +116,55 @@ jobs:
         with:
           name: segmentation-research
           path: sam-research.json
+          retention-days: 7
+  dynamic:
+    needs: catalog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog-research
+      - run: pip install beautifulsoup4==4.13.4 playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m py_compile scripts/research_dynamic.py
+      - run: python scripts/research_dynamic.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dynamic-research
+          path: dynamic-research.json
+          retention-days: 7
+  combined:
+    needs: [catalog, segmentation, dynamic]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: segmentation-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: dynamic-research
+      - run: pip install beautifulsoup4==4.13.4
+      - run: python -m py_compile scripts/product_colors.py scripts/combine_colors.py
+      - run: python scripts/combine_colors.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: combined-colors
+          path: combined-colors.json
           retention-days: 7
