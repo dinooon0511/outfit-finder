@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'scripts/build_catalog.py'
+      - 'scripts/analyze_colors.py'
+      - 'scripts/test_colors.py'
       - '.github/workflows/catalog-research.yml'
   workflow_dispatch:
 permissions:
@@ -10,17 +12,21 @@ permissions:
 jobs:
   catalog:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install beautifulsoup4==4.13.4 playwright==1.51.0
+      - run: pip install beautifulsoup4==4.13.4 playwright==1.51.0 opencv-python-headless==4.11.0.86 numpy==2.2.6
       - run: python -m py_compile scripts/build_catalog.py
+      - run: python scripts/test_colors.py
       - run: python scripts/build_catalog.py
+      - run: python scripts/analyze_colors.py
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-research
-          path: catalog-research.json
+          path: |
+            catalog-research.json
+            color-research.json
           retention-days: 7
