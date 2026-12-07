@@ -56,6 +56,17 @@ def evidence(html,uid,name,description):
                     if isinstance(c,dict) and str(c.get("title") or c.get("name")).lower() in {"цвет","color","colour"}:add(c.get("value"),"product-json-characteristic")
             stack.extend(v for v in node.values() if isinstance(v,(dict,list)))
     for m in re.finditer(r"(?:^|[\n;])\s*(?:цвет|color|colour)\s*:\s*([^\n;]+)",description or "",re.I):add(m[1],"description-characteristic")
+    # Restore a single unambiguous color in the full product title or description.
+    # Do not use prose that refers to a print, logo, contrast or another garment.
+    if not explicit and not title_color(name):
+        text=(name+" "+(description or "")).lower().replace("ё","е")
+        if not re.search(r"принт|логотип|контраст|вышивк|print|logo|contrast|embroidery|сочетай|сочетать|pair with",text):
+            hits=set()
+            for term in sorted(ALIASES,key=len,reverse=True):
+                pattern=r"(?<![\w-])"+re.escape(term)+r"(?![\w-])"
+                if re.search(pattern,text):
+                    hits.add(ALIASES[term]);text=re.sub(pattern," ",text)
+            if len(hits)==1:explicit.append({"color":next(iter(hits)),"source":"single-text-color"})
     colors={e["color"] for e in explicit}
     title=title_color(name)
     if title:explicit.append({"color":title,"source":"title"})
