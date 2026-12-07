@@ -8,6 +8,8 @@ on:
       - 'scripts/product_colors.py'
       - 'scripts/research_dynamic.py'
       - 'scripts/combine_colors.py'
+      - 'tests/catalog-outfits.cjs'
+      - 'engine.js'
       - 'scripts/test_colors.py'
       - 'scripts/publish_catalogs.py'
       - 'catalog-color-reviews.json'
@@ -32,13 +34,93 @@ jobs:
       - run: python scripts/test_colors.py
       - run: python scripts/build_catalog.py
       - run: python scripts/analyze_colors.py
-      - run: python scripts/publish_catalogs.py
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-research
           path: |
             catalog-research.json
             color-research.json
+  segmentation:
+    needs: catalog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog-research
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.51.3 pillow==11.2.1 safetensors==0.5.3 beautifulsoup4==4.13.4 playwright==1.51.0 opencv-python-headless==4.11.0.86 numpy==2.2.6
+      - run: python -m py_compile scripts/analyze_sam.py
+      - run: python scripts/analyze_sam.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segmentation-research
+          path: sam-research.json
+          retention-days: 7
+  dynamic:
+    needs: catalog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog-research
+      - run: pip install beautifulsoup4==4.13.4 playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m py_compile scripts/research_dynamic.py
+      - run: python scripts/research_dynamic.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dynamic-research
+          path: dynamic-research.json
+          retention-days: 7
+  combined:
+    needs: [catalog, segmentation, dynamic]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: segmentation-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: dynamic-research
+      - run: pip install beautifulsoup4==4.13.4
+      - run: python -m py_compile scripts/product_colors.py scripts/combine_colors.py
+      - run: python scripts/combine_colors.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: combined-colors
+          path: combined-colors.json
+          retention-days: 7
+      - run: python scripts/publish_catalogs.py
+      - run: node tests/catalog-outfits.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: outfit-e2e
+          path: outfit-e2e.json
+          retention-days: 7
       - name: Publish validated snapshots
         if: github.ref == 'refs/heads/main'
         shell: bash
@@ -94,77 +176,3 @@ jobs:
           done
           echo "Publication failed after three non-force attempts"
           exit 1
-  segmentation:
-    needs: catalog
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          name: catalog-research
-      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install transformers==4.51.3 pillow==11.2.1 safetensors==0.5.3 beautifulsoup4==4.13.4 playwright==1.51.0 opencv-python-headless==4.11.0.86 numpy==2.2.6
-      - run: python -m py_compile scripts/analyze_sam.py
-      - run: python scripts/analyze_sam.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: segmentation-research
-          path: sam-research.json
-          retention-days: 7
-  dynamic:
-    needs: catalog
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          name: catalog-research
-      - run: pip install beautifulsoup4==4.13.4 playwright==1.51.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python -m py_compile scripts/research_dynamic.py
-      - run: python scripts/research_dynamic.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dynamic-research
-          path: dynamic-research.json
-          retention-days: 7
-  combined:
-    needs: [catalog, segmentation, dynamic]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          name: catalog-research
-      - uses: actions/download-artifact@v4
-        with:
-          name: segmentation-research
-      - uses: actions/download-artifact@v4
-        with:
-          name: dynamic-research
-      - run: pip install beautifulsoup4==4.13.4
-      - run: python -m py_compile scripts/product_colors.py scripts/combine_colors.py
-      - run: python scripts/combine_colors.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: combined-colors
-          path: combined-colors.json
-          retention-days: 7
