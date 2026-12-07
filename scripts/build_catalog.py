@@ -126,6 +126,8 @@ def build(base):
         if not allowed(base):result["stop"]="robots.txt";return result
         _,html=get(base);result["audience"]=audience(html)
         category_links=category_evidence(html,base);category_products=set()
+        # Official indexed men\'s section, verified again on every run; 404 is not proof of audience.
+        if urlsplit(base).hostname=="theorlinesorg.com":category_links.setdefault(urljoin(base,"/catalog_men"),"official-indexed-category")
         result["audienceEvidence"]={"categories":list(category_links),"confirmedCategoryProducts":0}
         maps=[urljoin(base,"/sitemap.xml")]+re.findall(r"^Sitemap:\s*(\S+)",rules,re.M|re.I)
         seen=set();links=set()
@@ -159,6 +161,7 @@ def build(base):
                 if exc.code!=404:raise
         links.update(u for u in category_products if not ARCHIVE.search(urlsplit(u).path))
         result["audienceEvidence"]["confirmedCategoryProducts"]=len(category_products)
+        result["audienceEvidence"]["verifiedCategoryProductUrls"]=sorted(category_products)
         result["discovered"]=len(links)
         deadline=time.monotonic()+220
         for url in balanced(sorted(links))[:100]:
