@@ -10,3 +10,10 @@ UNIVERSAL_BETA = "1"
 
 [browser]
 binding = "BROWSER"
+
+[[ratelimits]]
+name = "SCAN_LIMITER"
+namespace_id = "9182001"
+[ratelimits.simple]
+limit = 120
+period = 60
