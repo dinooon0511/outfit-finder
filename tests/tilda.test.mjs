@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {extractTilda,mergeTildaRows} from "../worker/tilda.mjs";
+import {extractTilda,mergeTildaRows,tildaMetadataCard,archivedProduct} from "../worker/tilda.mjs";
 const base="https://shop.example.com/men";
 const url="https://shop.example.com/tproduct/123-456789-black-pants";
 const block='<div data-product-uid="456789" data-product-name="Брюки" data-product-price="5 990" data-product-currency="₽" data-product-color="Чёрный" data-product-url="'+url+'" data-product-img="https://static.example.com/pants.jpg"></div>';
@@ -13,3 +13,21 @@ const multi='<script type="application/json">'+JSON.stringify({uid:"456789",titl
 assert.equal(extractTilda(multi,base).length,0);
 assert.equal(mergeTildaRows([{url,name:"Брюки",price:5990}],rows)[0].color,"Чёрный");
 console.log("Tilda fixtures passed");
+
+const metaCard=(uid,price="",low="5990.00",high="5990.00")=>'<meta property="og:title" content="THE ORLINES T-SHIRT"><meta property="og:image" content="https://static.example.com/product.png"><meta itemprop="lowPrice" content="'+low+'"><meta itemprop="highPrice" content="'+high+'"><meta itemprop="priceCurrency" content="RUB"><meta itemprop="price" content="'+price+'"><div data-product-uid="'+uid+'" data-product-lid="'+uid+'"></div>';
+const numericUrl="https://shop.example.com/catalog/588246610321-the-orlines-t-shirt";
+const twoIdUrl="https://shop.example.com/menswear/tproduct/281113416-963744047161-bazovaya-futbolka";
+assert.equal(tildaMetadataCard(metaCard("588246610321"),numericUrl)[0].price,5990);
+assert.equal(tildaMetadataCard(metaCard("963744047161","3200"),twoIdUrl)[0].price,3200);
+assert.equal(tildaMetadataCard(metaCard("963744047161","3200"),twoIdUrl)[0].image,"https://static.example.com/product.png");
+assert.equal(tildaMetadataCard(metaCard("281113416","3200"),twoIdUrl).length,0);
+assert.equal(tildaMetadataCard(metaCard("588246610321","","5990","7490"),numericUrl).length,0);
+assert.equal(tildaMetadataCard(metaCard("588246610321"),base).length,0);
+const sold=twoIdUrl.replace("/menswear/","/soldout/");
+assert.equal(archivedProduct(sold),true);
+assert.equal(archivedProduct(twoIdUrl),false);
+assert.equal(tildaMetadataCard(metaCard("963744047161","3200"),sold).length,0);
+assert.equal(mergeTildaRows([{url:sold}],[]).length,0);
+assert.equal(extractTilda(metaCard("588246610321"),numericUrl,{card:true})[0].price,5990);
+assert.equal(mergeTildaRows([{url:numericUrl,image:"https://static.example.com/logo.png"}],tildaMetadataCard(metaCard("588246610321"),numericUrl))[0].image,"https://static.example.com/product.png");
+console.log("Audit-derived metadata and archive fixtures passed");
