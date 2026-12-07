@@ -17,7 +17,7 @@ const row={url,name,price,currency:cur,description:clean(raw.description).slice(
 const prev=rows.get(url);if(!prev)rows.set(url,row);else rows.set(url,{...prev,color:prev.color||row.color,image:prev.image||row.image,description:prev.description||row.description,attributes:prev.attributes||row.attributes});
 }
 let count=0;
-for(const match of html.matchAll(/<[^<>]{0,8000}\bdata-product-(?:uid|lid|name|price)\s*=[^<>]{0,8000}>/gi)){
+for(const match of html.matchAll(/<[a-z][^<>]{0,8000}\bdata-product-(?:uid|lid|name|price)\s*=[^<>]{0,8000}>/gi)){
 if(++count>350)break;const a=attrs(match[0]);const uid=a["data-product-uid"]||a["data-product-lid"];if(!uid)continue;
 const segment=html.slice(match.index+match[0].length,match.index+match[0].length+6000).split(/<[^<>]*\bdata-product-(?:uid|lid)\s*=/i)[0];
 let url=safeUrl(a["data-product-url"]||a["data-product-link"],base);
