@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {extractTilda,mergeTildaRows} from "../worker/tilda.mjs";
+const base="https://shop.example.com/men";
+const url="https://shop.example.com/tproduct/123-456789-black-pants";
+const block='<div data-product-uid="456789" data-product-name="Брюки" data-product-price="5 990" data-product-currency="₽" data-product-color="Чёрный" data-product-url="'+url+'" data-product-img="https://static.example.com/pants.jpg"></div>';
+const rows=extractTilda(block,base);
+assert.equal(rows.length,1);assert.equal(rows[0].price,5990);assert.equal(rows[0].color,"Чёрный");
+assert.equal(extractTilda(block.replace('data-product-currency="₽"',''),base).length,0);
+assert.equal(extractTilda(block.replace(url,"https://other.example.com/tproduct/123-456789-black-pants"),base).length,0);
+const json='<script type="application/json">'+JSON.stringify({products:[{uid:"456789",title:"Брюки",url,price:"5990",currency:"RUB",color:"Чёрный",image:"https://static.example.com/pants.jpg"}]})+'</script>';
+assert.equal(extractTilda(json,base)[0].color,"Чёрный");
+const multi='<script type="application/json">'+JSON.stringify({uid:"456789",title:"Брюки",url,offers:[{price:5990},{price:6990}],currency:"RUB"})+'</script>';
+assert.equal(extractTilda(multi,base).length,0);
+assert.equal(mergeTildaRows([{url,name:"Брюки",price:5990}],rows)[0].color,"Чёрный");
+console.log("Tilda fixtures passed");
