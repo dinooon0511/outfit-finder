@@ -10,7 +10,7 @@ function explicitColor(text){return clean(text).match(/(?:^|[;\n])\s*(?:цвет
 export function archivedProduct(raw){try{return /(?:^|\/)(?:soldout|sold-out|archive|archived)(?:\/|$)/i.test(new URL(raw).pathname)}catch{return false}}
 export function tildaMetadataCard(html,base){
 if(!productUrl(base)||archivedProduct(base))return [];
-const meta={};let matched=false;const uid=new URL(base).pathname.match(/(?:\/|-)(\d{6,})-[^/]+\/?$/)?.[1];
+const meta={};let matched=false;const path=new URL(base).pathname;const uid=(path.match(/\/tproduct\/\d+-(\d{6,})-/i)||path.match(/\/catalog\/(\d{6,})-/i))?.[1];
 for(const m of html.matchAll(/<meta\b[^>]*>/gi)){const a=attrs(m[0]);const k=(a.property||a.name||a.itemprop||"").toLowerCase();if(k&&a.content)meta[k]=a.content}
 if(uid){for(const m of html.matchAll(/<[a-z][^<>]{0,8000}\bdata-product-(?:uid|lid)\s*=[^<>]{0,8000}>/gi)){const a=attrs(m[0]);if([a["data-product-uid"],a["data-product-lid"]].includes(uid)){matched=true;break}}}
 if(!matched)return [];
