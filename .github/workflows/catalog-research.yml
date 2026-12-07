@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/build_catalog.py'
       - 'scripts/analyze_colors.py'
+      - 'scripts/analyze_sam.py'
       - 'scripts/test_colors.py'
       - 'scripts/publish_catalogs.py'
       - 'catalog-color-reviews.json'
@@ -14,7 +15,7 @@ permissions:
 jobs:
   catalog:
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,4 +43,26 @@ jobs:
           path: |
             catalog-research.json
             color-research.json
+  segmentation:
+    needs: catalog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog-research
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.51.3 pillow==11.2.1 safetensors==0.5.3 beautifulsoup4==4.13.4 playwright==1.51.0 opencv-python-headless==4.11.0.86 numpy==2.2.6
+      - run: python -m py_compile scripts/analyze_sam.py
+      - run: python scripts/analyze_sam.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segmentation-research
+          path: sam-research.json
           retention-days: 7
