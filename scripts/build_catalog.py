@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 from audit_storefronts import SHOPS, UA, get, canonical, PRODUCT, DENIAL, FEMALE, MALE
 from decimal import Decimal, InvalidOperation
 from collections import Counter
+from product_colors import evidence
 
 ARCHIVE=re.compile(r"/(?:soldout|sold-out|archive|archived)(?:/|$)",re.I)
 MEN=re.compile(r"мужск[а-яё]*|для мужчин|men['’]s|menswear|for men",re.I)
@@ -93,16 +94,12 @@ def extract(html,url,shop_audience,category_confirmed=False):
         elif MEN.search(e) or UNISEX.search(e) or re.search(r"\b(?:male|men|man)\b",e,re.I):gender="confirmed"
         else:gender="unknown"
     if ARCHIVE.search(path) or re.search(r"outofstock|soldout|discontinued",m.get("product:availability",m.get("availability","")),re.I):return None,"archived_or_unavailable"
-    color=m.get("product:color") or m.get("color")
-    if not color:
-        tokens=set(re.findall(r"[a-zа-яё]+",(name+" "+description).lower().replace("ё","е")))
-        found={v for k,v in COLORS.items() if k in tokens}
-        if len(found)==1:color=found.pop()
+    color_data=evidence(html,uid,name,description)
     image=m.get("og:image")
     if image:
         image=urljoin(url,image)
         if urlsplit(image).scheme!="https" or urlsplit(image).username or urlsplit(image).password:image=None
-    return {"name":name[:300],"description":description[:4000],"url":url,"price":price,"currency":"RUB","image":image,"color":color,"audienceStatus":gender,"available":None,"source":"Python public metadata"},"ok"
+    return {"name":name[:300],"description":description[:4000],"url":url,"price":price,"currency":"RUB","image":image,**color_data,"audienceStatus":gender,"available":None,"source":"Python public metadata"},"ok"
 def group(url):
     p=url.lower()
     for k,pat in [("bottom","pants|jeans|trouser|bryuk|dzhins"),("top","shirt|tee|futbol|rubash"),("layer","hoodie|sweater|cardigan|sviter"),("outer","coat|jacket|anorak|parka|palto|kurtk"),("shoe","shoe|boot|sneaker")]:
