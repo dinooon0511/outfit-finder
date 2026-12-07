@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "stichmoscow.com",
-  "generatedAt": "2026-12-07T11:57:48.949420+00:00",
+  "generatedAt": "2026-12-07T12:30:55.876657+00:00",
   "blocked": false,
   "products": [
     {
@@ -19,6 +19,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
       "colorConfidence": 0.296
     },
@@ -37,8 +43,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": "черный",
+        "sam": "черный"
+      },
       "colorCandidate": "черный",
-      "colorConfidence": 0.825
+      "colorConfidence": 0.843
     },
     {
       "name": "Брюки из трикотажа",
@@ -55,8 +67,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": "черный"
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.526
+      "colorConfidence": 0.695
     },
     {
       "name": "Пальто двубортное",
@@ -73,8 +91,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": "черный"
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.64
+      "colorConfidence": 0.637
     },
     {
       "name": "Пиджак двубортный",
@@ -91,8 +115,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.412
+      "colorConfidence": 0.392
     },
     {
       "name": "Прямая рубашка",
@@ -109,8 +139,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.293
+      "colorConfidence": 0.283
     },
     {
       "name": "Брюки",
@@ -127,8 +163,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.499
+      "colorConfidence": 0.496
     },
     {
       "name": "Пальто-пиджак",
@@ -145,8 +187,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": "черный",
+        "sam": "черный"
+      },
       "colorCandidate": "черный",
-      "colorConfidence": 0.853
+      "colorConfidence": 0.852
     },
     {
       "name": "Пиджак двубортный",
@@ -163,8 +211,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": "черный",
+        "sam": null
+      },
       "colorCandidate": "черный",
-      "colorConfidence": 0.812
+      "colorConfidence": 0.811
     },
     {
       "name": "Асимметричная рубашка со складками",
@@ -181,8 +235,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.351
+      "colorConfidence": 0.333
     },
     {
       "name": "Брюки со стрелками",
@@ -199,6 +259,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": "черный",
+        "sam": null
+      },
       "colorCandidate": "черный",
       "colorConfidence": 0.742
     },
@@ -217,6 +283,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
       "colorConfidence": 0.487
     },
@@ -235,8 +307,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.457
+      "colorConfidence": 0.458
     },
     {
       "name": "Рубашка с кулиской",
@@ -253,6 +331,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
       "colorConfidence": 0.372
     },
@@ -271,8 +355,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": "черный",
+        "sam": null
+      },
       "colorCandidate": "черный",
-      "colorConfidence": 0.819
+      "colorConfidence": 0.818
     },
     {
       "name": "Утепленная длинная парка с капюшоном",
@@ -289,8 +379,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.392
+      "colorConfidence": 0.316
     },
     {
       "name": "Тренч утепленный",
@@ -307,8 +403,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.325
+      "colorConfidence": 0.323
     },
     {
       "name": "Рубашка с отлетной деталью",
@@ -325,6 +427,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
       "colorConfidence": 0.373
     },
@@ -343,8 +451,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.48
+      "colorConfidence": 0.477
     },
     {
       "name": "Короткое утепленное мужское пальто с накладными карманами",
@@ -361,8 +475,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": "черный",
+        "sam": null
+      },
       "colorCandidate": "черный",
-      "colorConfidence": 0.733
+      "colorConfidence": 0.728
     },
     {
       "name": "Мужской комбинезон",
@@ -379,8 +499,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.604
+      "colorConfidence": 0.607
     },
     {
       "name": "Рубашка с кулиской",
@@ -397,8 +523,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.256
+      "colorConfidence": 0.276
     },
     {
       "name": "Укороченные брюки с двойными складками",
@@ -415,6 +547,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
       "colorConfidence": 0.237
     },
@@ -433,8 +571,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.452
+      "colorConfidence": 0.45
     },
     {
       "name": "Кардиган",
@@ -451,8 +595,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.339
+      "colorConfidence": 0.378
     },
     {
       "name": "Рубашка на кнопках",
@@ -469,8 +619,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.347
+      "colorConfidence": 0.255
     },
     {
       "name": "парка зимняя",
@@ -487,8 +643,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": "черный",
+        "sam": null
+      },
       "colorCandidate": "черный",
-      "colorConfidence": 0.811
+      "colorConfidence": 0.815
     },
     {
       "name": "Свитшот",
@@ -505,8 +667,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorCandidate": null,
-      "colorConfidence": 0.505
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": "черный",
+        "sam": null
+      },
+      "colorCandidate": "черный",
+      "colorConfidence": 0.887
     },
     {
       "name": "Рубашка свободного кроя",
@@ -523,8 +691,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.486
+      "colorConfidence": 0.487
     },
     {
       "name": "Шарф-труба на кнопках",
@@ -541,8 +715,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.348
+      "colorConfidence": 0.346
     },
     {
       "name": "Футболка с разрезами",
@@ -559,8 +739,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.755
+      "colorConfidence": 0.756
     },
     {
       "name": "Пиджак с врезными карманами",
@@ -577,8 +763,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.321
+      "colorConfidence": 0.324
     },
     {
       "name": "Рубашка свободного кроя",
@@ -595,6 +787,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
       "colorConfidence": 0.332
     },
@@ -613,8 +811,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.374
+      "colorConfidence": 0.285
     },
     {
       "name": "Базовая футболка",
@@ -631,6 +835,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
       "colorConfidence": 0.473
     },
@@ -649,6 +859,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
       "colorConfidence": 0.437
     },
@@ -667,8 +883,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.387
+      "colorConfidence": 0.378
     },
     {
       "name": "Лонгслив",
@@ -685,6 +907,12 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
       "colorConfidence": 0.382
     },
@@ -703,8 +931,14 @@
       "audienceStatus": "confirmed",
       "available": null,
       "source": "Python public metadata",
+      "colorEvidenceCombined": {
+        "text": null,
+        "rendered": null,
+        "opencv": null,
+        "sam": null
+      },
       "colorCandidate": null,
-      "colorConfidence": 0.427
+      "colorConfidence": 0.426
     }
   ],
   "discovered": 43,
