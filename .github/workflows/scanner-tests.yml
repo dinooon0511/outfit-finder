@@ -20,3 +20,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: node --check worker/index.mjs
       - run: node tests/platform.test.mjs
+
+      - run: node tests/tilda.test.mjs
