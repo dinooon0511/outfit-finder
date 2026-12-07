@@ -75,6 +75,20 @@ def analyze(image, name=""):
     # Abstain for ambiguous hues and low separation.
     accepted=dominance>=.72 and margin>=.45 and fit<=24 and score>=.72 and not (warm and method=="grabcut")
     return {"color":candidate if accepted else None,"candidate":candidate,"confidence":round(score,3),"reason":"research_candidate" if accepted else "ambiguous_image","method":method,"dominance":round(dominance,3),"margin":round(margin,3),"medianDistance":round(fit,2),"palette":[{"color":NAMES[i],"share":round(float(shares[i]),3)} for i in order[:3]],"requiresReview":True}
+def consensus(image,name):
+    first=analyze(image,name)
+    if image is None or image.ndim!=3:return first
+    # Independent crop perturbations reduce sensitivity to framing.
+    h,w=image.shape[:2]
+    variants=[first,analyze(image[int(h*.04):int(h*.96),int(w*.05):int(w*.95)],name),
+              analyze(image[int(h*.08):int(h*.94),int(w*.08):int(w*.92)],name)]
+    votes=[v.get("color") for v in variants]
+    candidate=first.get("candidate")
+    if votes[0] and votes.count(votes[0])>=2:
+        first["consensus"]=votes.count(votes[0])
+        first["confidence"]=round(min(v["confidence"] for v in variants if v.get("color")==votes[0]),3)
+        return first
+    return {**first,"color":None,"candidate":candidate,"reason":"crop_disagreement","consensus":0}
 def fetch_image(url,robots,blocked):
     u=urlsplit(url)
     if u.scheme!="https" or u.hostname not in IMAGE_HOSTS or u.username or u.password or u.port or u.hostname in blocked:return None,"image_host_not_allowed"
@@ -109,11 +123,11 @@ def main():
         report={"shop":shop["shop"],"products":[]}
         if shop.get("stop"):
             report["stop"]=shop["stop"];reports.append(report);continue
-        for p in shop["products"][:24]:
+        for p in (shop["products"]+shop.get("unknownAudience",[]))[:24]:
             url=p.get("image")
             if not url:prediction=abstain("missing_image")
             elif url in cache:
-                image,error=cache[url];prediction=abstain(error) if error else analyze(image,p["name"])
+                image,error=cache[url];prediction=abstain(error) if error else consensus(image,p["name"])
             else:
                 image,error=fetch_image(url,robots,blocked)
                 # Retain only resized pixels to bound memory.
@@ -121,9 +135,9 @@ def main():
                     h,w=image.shape[:2];ratio=min(1,320/max(h,w));image=cv2.resize(image,(max(1,int(w*ratio)),max(1,int(h*ratio))),interpolation=cv2.INTER_AREA)
                 elif image is None:error=error or "decode_failed"
                 cache[url]=(image,error)
-                prediction=abstain(error) if error else analyze(image,p["name"])
+                prediction=abstain(error) if error else consensus(image,p["name"])
                 time.sleep(.25)
-            report["products"].append({"name":p["name"],"url":p["url"],"image":url,"referenceColor":p.get("color"),"prediction":prediction})
+            report["products"].append({"name":p["name"],"url":p["url"],"image":url,"referenceColor":p.get("color"),"audienceStatus":p.get("audienceStatus"),"prediction":prediction})
         rows=report["products"];known=[x for x in rows if x["referenceColor"] in PALETTE];answered=[x for x in known if x["prediction"]["color"]];correct=sum(x["referenceColor"]==x["prediction"]["color"] for x in answered)
         report["metrics"]={"total":len(rows),"knownReference":len(known),"answeredKnown":len(answered),"correctKnown":correct,"accuracyOnAnswered":round(correct/len(answered),3) if answered else None,"coverageKnown":round(len(answered)/len(known),3) if known else None,"missingColor":sum(not x["referenceColor"] for x in rows),"proposedMissing":sum(not x["referenceColor"] and bool(x["prediction"]["color"]) for x in rows)}
         reports.append(report)
