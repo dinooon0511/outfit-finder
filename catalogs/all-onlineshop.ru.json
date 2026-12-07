@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "all-onlineshop.ru",
-  "generatedAt": "2026-12-07T10:35:53.706385+00:00",
+  "generatedAt": "2026-12-07T11:06:33.765392+00:00",
   "blocked": false,
   "products": [
     {
@@ -12,10 +12,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6261-3363-4638-b233-613031393136/33151302.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Кепка с разрывами и пирсингом черного цвета из плотного хлопка с эффектом peach.\nРазмер регулируется с помощью металлической застежки.",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Брюки All. прямого кроя в цвете black",
@@ -25,10 +33,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6632-3664-4336-a465-326333643934/4d1a64cbf3a994872e25d1fee48ab645.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Прямые брюки свободного кроя с защипами в черном цвете\nПояс на резинке, выполнен в спортивном стиле\nЗащипы для создания стрелок и придания объема\nДва боковых кармана",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Вязаный оверсайз свитер crop в цвете grey",
@@ -38,10 +54,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3534-3062-4665-b137-393537346530/4dc8cfc08472f22dec59da225278c1ca.jpg",
       "color": "серый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "серый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Вязаный оверсайз свитер укороченного кроя в сером цвете\nТяжелый, теплый, объёмный свитер крупной вязки\nУкороченный крой\nО-образный силуэт\nУдлинённые широкие рукава",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз анорак в цвете black",
@@ -51,10 +75,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6235-6430-4030-b361-323132633163/4a4afdd2103ae75b6b76d0ad7e3ea5f3.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз анорак укороченного кроя в черном цвете\nОбъемный, укороченный крой\nО-образный силуэт\nКонтрастная металлическая молния\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Кимоно в цвете beige",
@@ -64,10 +96,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3136-3863-4263-b733-386237303435/87209926.jpg",
       "color": "бежевый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "бежевый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз кимоно из денима в бежевом цвете\nОбъёмный крой О-образного силуэта\nШирокие рукава\nКимоно фиксируется по объему на пуговицу и удлиненный тонкий пояс",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Шапка вязаная с отворотом в цвете yellow",
@@ -76,12 +116,19 @@
       "price": 3500.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3635-6232-4636-b332-666161663964/36888105.jpg",
-      "color": null,
+      "color": "желтый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "желтый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Вязаная шапка в рубчик с отворотом в желтом цвете",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorCandidate": null,
-      "colorConfidence": 0.365
+      "source": "Python public metadata"
     },
     {
       "name": "Брюки оверсайз из вельвета в цвете brown",
@@ -91,10 +138,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3761-6331-4339-b231-353835323061/ef89ef5eb9876f61d0b8a873b2556d15.jpg",
       "color": "коричневый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "коричневый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз джоггеры с защипами в классическом стиле в коричневом цвете\nДжоггеры выполнены из хлопкового вельвета в крупный рубчик\nСвободная расслабленная посадка\nПояс на широкой спортивной резинке",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Вязаный оверсайз свитер crop в цвете black",
@@ -104,10 +159,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6637-6337-4835-b366-396132653634/ecd77a382639db309d80c4b2c1a7aec7.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Вязаный оверсайз свитер укороченного кроя в черном цвете\nТяжелый, теплый, объёмный свитер крупной вязки\nУкороченный крой\nО-образный силуэт\nУдлинённые широкие рукава",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз анорак в цвете red",
@@ -117,10 +180,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6266-6234-4564-b165-383666323939/73f0bafb15091df70e31fb1b036f7206.jpg",
       "color": "красный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "красный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз анорак укороченного кроя в красном цвете\nОбъемный, укороченный крой\nО-образный силуэт\nКонтрастная металлическая молния\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Рубашка оверсайз в пижамном стиле в цвете white в тонкую полоску",
@@ -129,11 +200,16 @@
       "price": 12000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3332-6536-4366-a131-356134393565/b25732dc9d69ef17d733758480940877.jpg",
-      "color": "белый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Рубашка оверсайз в пижамном стиле белого цвета в тонкую полоску\nПриятный к телу легкий хлопковый материал с эффектом варки\nОверсайз крой и расслабленная посадка",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": 0.282
     },
     {
       "name": "Кепка с разрывами в цвете milk",
@@ -143,6 +219,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3065-3332-4832-a435-616536343238/17935791.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Кепка с разрывами и пирсингом молочного цвета из плотного хлопка с эффектом peach.\nРазмер регулируется с помощью металлической застежки.",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -157,10 +237,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3137-6533-4834-b363-353730323933/15666c069b03e66ef20ac87a36fda8e3.jpg",
       "color": "коричневый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "коричневый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Брюки багги в коричневом цвете\nОбъёмный крой\nХлопковая ткань с peach эффектом\nДвойной пояс с контрастным хлопковым шнуром на талии\nРегулируемая резинка по низу брюк\nЗащипы в области колен\nНизкий шаговый шов\nСкрытые карманы в боковых швах",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз анорак в цвете dark blue",
@@ -169,11 +257,19 @@
       "price": 12000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3463-6131-4130-b637-306363303730/7c13ecd16232c5b8910787c04189527b.png",
-      "color": "синий",
+      "color": "темно-синий",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "темно-синий",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз анорак укороченного кроя в темно синем цвете с peach эффектом\nПриятный хлопковый материал с peach эффектом\nОбъемный, укороченный крой\nО-образный силуэт\nКонтрастная металлическая молния\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Рубашка оверсайз в пижамном стиле в цвете blue",
@@ -183,10 +279,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6265-6531-4334-a639-333334653236/b2e9299e81ce4eac45a4fc43aef7525a.jpg",
       "color": "синий",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "синий",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Рубашка оверсайз в пижамном стиле в голубом цвете\nПриятный к телу легкий хлопковый материал с эффектом варки\nОверсайз крой и расслабленная посадка",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Кепка с разрывами в цвете camel",
@@ -196,6 +300,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3335-3834-4163-b331-633265303734/40541578.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Кепка с разрывами и пирсингом из плотного хлопка с эффектом peach.\nРазмер регулируется с помощью металлической застежки.",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -210,10 +318,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3538-6332-4937-a664-623663366534/a3ce498e72bcbb33558e7fb2da1e8400.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Брюки багги в черном цвете\nОбъёмный крой\nПлотная хлопковая ткань с peach эффектом\nДвойной пояс с контрастным хлопковым шнуром на талии\nРегулируемая резинка по низу брюк\nЗащипы в области колен\nНизкий шаговый шов\nСкрытые карманы в боковых швах",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз trench coat удлинённого кроя в цвете black",
@@ -223,10 +339,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6430-6237-4536-b363-353331663861/7473ce597ff78bc77a0c3c6b051b06fc.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз trench coat удлинённого кроя в матово-черном цвете.\nМатериал с матовым эффектом и водооталкивающей пропиткой\nВысокий воротник стойка⠀\nДва наружных кармана на магнитах⠀\nВнутренний карман на молнии⠀\nТренч выполнен с использованием легкого и теплого утеплителя и рассчитана на температуру до -20°С",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Рубашка с отложным воротником в цвете safari",
@@ -236,6 +360,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3864-3238-4137-b931-623065393061/90556697.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Рубашка с отложным воротником в цвете safari\nСвободный, прямой крой\nКороткие рукава\nОтложной воротник\nЛегкая, приятная к телу ткань с волнистым эффектом\nРубашка застегивается на пуговицы",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -250,10 +378,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3737-6562-4163-a639-323463656465/839ff74d9fb20cdb5de883235c6e26b9.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз пиджак в черном цвете\nРасслабленный силуэт\nОверсайз крой\nОбъемные плечи\nФирменный логотип на спине\n2 кармана с клапанами, нагрудный карман",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Брюки оверсайз из экокожи в цвете black",
@@ -263,10 +399,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3764-6130-4164-b137-353934646437/454c17b53d65c5054650efdf0029a18f.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Брюки прямого кроя из экокожи в черном цвете\nБрюки выполнены из матовой экокожи с приятной к телу изнанкой\nПрямой широкий крой\nСпортивный пояс\nCкрытые боковые карманы",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз trench coat из экокожи в цвете white",
@@ -276,10 +420,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3766-6466-4034-b235-636566663433/11874865.jpg",
       "color": "белый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "белый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз trench coat из экокожи в белом цвете\nФактурная экокожа с матовым эффектом\nУдлиненный крой\nРасслабленный силуэт с объёмным рукавами и увеличенной проймой\nДва наружных кармана\nПояс для регулировки объёма",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз худи crop на молнии в цвете black",
@@ -289,10 +441,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3633-3736-4631-a135-633630663235/89753041.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз худи укороченного кроя в чёрном цвете на молнии\nОбъемный, укороченный крой\nО-образный силуэт\nКонтрастная металлическая молния\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Пиджак оверсайз в цвете black в тонкую полоску",
@@ -301,11 +461,16 @@
       "price": 32000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6635-6465-4366-b236-616338613539/ede28dbdec1b9fb7f4f901a0d15246f3.jpg",
-      "color": "черный",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз пиджак в черном цвете в тонкую акцентную полоску\nРасслабленный силуэт\nОверсайз крой\nОбъемные плечи\n2 наружных кармана, нагрудный карман",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": "черный",
+      "colorConfidence": 0.812
     },
     {
       "name": "Брюки оверсайз из вельвета в цвете milk",
@@ -315,6 +480,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6431-6131-4563-b664-396334306535/5a269ba025196e00a2830fb8dbf55814.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз джоггеры с защипами в классическом стиле в молочном цвете\nДжоггеры выполнены из хлопкового вельвета в крупный рубчик\nСвободная расслабленная посадка\nПояс на широкой спортивной резинке",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -329,6 +498,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3238-3431-4965-b831-366332343531/51ca7ef82ec13b6b878800cbea41628a.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Утепленная оверсайз куртка из денима в светло-бежевом цвете\nОбъемный укороченный крой\nРукава с увеличенной проймой\nПлотный хлопковый деним\nКонтрастный хлопковый подклад\nОбъемный капюшон\nДва боковых кармана\nНагрудный карман на молнии\nКонтрастная металлическая молния\nКуртка выполнена с использованием легкого и теплого утеплителя и рассчитана на температуру до -7°С",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -343,10 +516,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3730-6162-4261-b135-663961333735/29108892.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз худи укороченного кроя на молнии в черном цвете с эффектом варки\nОбъемный, укороченный крой\nО-образный силуэт\nКонтрастная металлическая молния\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Пиджак оверсайз в цвете grey в тонкую полоску",
@@ -355,11 +536,16 @@
       "price": 32000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6264-3762-4637-b031-336464383130/29ae4338235a21c4ecee532246d96038.jpg",
-      "color": "серый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз пиджак в сером цвете в тонкую акцентную полоску\nРасслабленный силуэт\nОверсайз крой\nОбъемные плечи\n2 наружных кармана, нагрудный карман",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Брюки оверсайз из вельвета в цвете black",
@@ -369,10 +555,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3230-3366-4363-b666-313633646262/7e2f59ece0adb75062a24ed600afaaf5.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз джоггеры с защипами в классическом стиле в черном цвете\nДжоггеры выполнены из хлопкового вельвета в крупный рубчик\nСвободная расслабленная посадка\nПояс на широкой спортивной резинке",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Утепленная оверсайз куртка из денима в цвете black",
@@ -382,10 +576,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3038-3438-4365-a139-653635373561/93055d4e04a9c3d6ac5f1fc8770abeb5.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Утепленная оверсайз куртка из денима в черном цвете\nОбъемный укороченный крой\nРукава с увеличенной проймой\nПлотный хлопковый деним\nКонтрастный хлопковый подклад\nОбъемный капюшон\nДва боковых кармана\nНагрудный карман на молнии\nКонтрастная металлическая молния\nКуртка выполнена с использованием легкого и теплого утеплителя и рассчитана на температуру до -7°С",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Свитшот оверсайз в цвете grey melange",
@@ -394,11 +596,16 @@
       "price": 11000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6335-3935-4430-a532-396465626163/40785992.jpg",
-      "color": "серый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз свитшот укороченного кроя в цвете серый-меланж\nОбъемный, укороченный крой\nО-образный силуэт\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Вязаный оверсайз кардиган в цвете black",
@@ -408,10 +615,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3561-6632-4934-b030-653865376237/500e55f732ff12f8f4a9b0ed2be59d8a.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Вязаный оверсайз свитер укороченного кроя в черном цвете\nТяжелый, теплый, объёмный свитер крупной вязки\nУкороченный крой\nО-образный силуэт\nУдлинённые широкие рукава",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Брюки багги в цвете khaki",
@@ -421,10 +636,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3035-3762-4538-a638-646162653935/0437541afa49b19506e86a2346225dc1.jpg",
       "color": "хаки",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "хаки",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Брюки багги в цвете хаки\nОбъёмный крой\nХлопковая ткань с peach эффектом\nДвойной пояс с контрастным хлопковым шнуром на талии\nРегулируемая резинка по низу брюк\nЗащипы в области колен\nНизкий шаговый шов\nСкрытые карманы в боковых швах",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Утепленная оверсайз куртка в спортивном стиле в цвете beige",
@@ -434,10 +657,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3162-3536-4363-a532-646364383634/73b5bb0438f7af67a17ca24534ba021b.jpg",
       "color": "бежевый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "бежевый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Утепленная оверсайз куртка в спортивном стиле в светло-бежевом цвете\nМатериал с водоотталкивающей обработкой\nОбъёмный крой O-образного силуэта с широкими рукавами\nРегулировка объема куртки по низу изделия и на рукавах\nСкрытые карманы в боковых швах\nЗащитная планка\nКуртка выполнена с использованием легкого и теплого утеплителя и рассчитана на температуру до -7°С",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Свитшот оверсайз в цвете washed milk",
@@ -447,6 +678,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3266-3462-4630-b739-626139626266/50348755.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз свитшот укороченного кроя в молочном цвете с эффектом варки\nОбъемный, укороченный крой\nО-образный силуэт\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -461,6 +696,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3762-3761-4561-a432-316139363134/c079bfacbf1642824b9a041e713e824a.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз худи укороченного кроя в светло-бежевом цвете\nОбъемный, укороченный крой\nО-образный силуэт\nКарман кенгуру\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -475,6 +714,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3963-3330-4137-a533-616635656538/35917804.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Джоггеры прямого кроя с регулируемыми резинками в молочном цвете с эффектом варки\nПрямой силуэт и расслабленная посадка\nСкрытые боковые карманы\nФиксаторы на резинках позволяют регулировать посадку и ширину штанины\nМожно носить не затягивая резинки, полностью прямой моделью\nПриятный к телу хлопковый материал высокой плотности",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -489,10 +732,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6532-3464-4231-b465-383333336238/1c96a6ab95a3929470c07b900b0537a9.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Утепленная оверсайз куртка в спортивном стиле в черном цвете\nМатериал с водоотталкивающей обработкой\nОбъёмный крой O-образного силуэта с широкими рукавами\nРегулировка объема куртки по низу изделия и на рукавах\nСкрытые карманы в боковых швах\nЗащитная планка\nКуртка выполнена с использованием легкого и теплого утеплителя и рассчитана на температуру до -7°С",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз худи crop на молнии в цвете grey melange",
@@ -501,11 +752,16 @@
       "price": 12000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3235-6439-4432-b439-653033643737/42652198.jpg",
-      "color": "серый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз худи укороченного кроя в цвете серый-меланж на молнии\nОбъемный, укороченный крой\nО-образный силуэт\nКонтрастная металлическая молния\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Лонгслив из лёгкого вязаного трикотажа в цвете black",
@@ -515,10 +771,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6131-3636-4530-b439-303266353631/66cf2f990ea6e3c8fc7e96e3e514fef6.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Лонгслив из легкого вязанного трикотажа в черном цвете\nПрямой свободный крой\nЛёгкая, нежная, приятная к телу ткань",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Брюки прямого кроя в цвете grey в тонкую полоску",
@@ -527,11 +791,16 @@
       "price": 17000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3565-3830-4836-a233-316232356135/1a88f3cc6c50510da11caa9197c32b16.jpg",
-      "color": "серый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Прямые брюки свободного кроя с защипами в сером цвете с тонкой акцентной полоской\nПрямой расслабленый крой\nПояс на резинке, выполнен в спортивном стиле\nЗащипы для создания стрелок и придания объема\nДва боковых кармана",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Утепленная оверсайз куртка в спортивном стиле в цвете brown",
@@ -541,10 +810,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3238-3436-4865-b262-323966356431/9a06cf26f806100e2308fd80c61baf3d.jpg",
       "color": "коричневый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "коричневый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Утепленная оверсайз куртка в спортивном стиле в коричневом цвете\nМатериал с водоотталкивающей обработкой\nОбъёмный крой O-образного силуэта с широкими рукавами\nРегулировка объема куртки по низу изделия и на рукавах\nСкрытые карманы в боковых швах\nЗащитная планка\nКуртка выполнена с использованием легкого и теплого утеплителя и рассчитана на температуру до -7",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз анорак в цвете brown",
@@ -554,10 +831,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3533-3932-4166-a461-633230633161/56691079.jpg",
       "color": "коричневый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "коричневый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз анорак укороченного кроя в шоколадном цвете\nОбъемный, укороченный крой\nО-образный силуэт\nКонтрастная металлическая молния\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз худи crop в цвете black",
@@ -567,10 +852,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6630-3166-4366-b166-373164393164/caf79588b228226c2be8eecf852f4bc3.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз худи укороченного кроя в черном цвете\nОбъемный, укороченный крой\nО-образный силуэт\nКарман кенгуру\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Джоггеры relax в цвете khaki",
@@ -580,10 +873,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3430-6238-4363-a137-363364623338/81460763.jpg",
       "color": "хаки",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "хаки",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Джоггеры relax в цвете khaki\nПрямой силуэт и расслабленная посадка\nСкрытые боковые карманы\nРезинка по низу джоггеров",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Свитшот оверсайз в цвете washed black",
@@ -593,10 +894,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3461-3965-4165-a536-666435663136/b832a6af770bdbc59a617273ffb8bc05.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз свитшот укороченного кроя в черном цвете с эффектом варки\nОбъемный, укороченный крой\nО-образный силуэт\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз худи crop в цвете pink",
@@ -605,12 +914,19 @@
       "price": 12000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3639-6335-4261-a131-313234353734/76ca294c490c7b23451078931673321a.jpg",
-      "color": null,
+      "color": "розовый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "розовый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз худи укороченного кроя в розовом цвете\nОбъемный, укороченный крой\nО-образный силуэт\nКарман кенгуру\nШирокие удлинённые рукава с увеличенной проймой\nЦветопередача на разных устройствах может отличаться",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorCandidate": null,
-      "colorConfidence": null
+      "source": "Python public metadata"
     },
     {
       "name": "Джоггеры прямого кроя с регулируемыми резинками в цвете washed black",
@@ -620,10 +936,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3633-3662-4662-a230-326239653431/88208825.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Джоггеры прямого кроя с регулируемыми резинками в черном цвете с эффектом варки\nПрямой силуэт и расслабленная посадка\nСкрытые боковые карманы\nФиксаторы на резинках позволяют регулировать посадку и ширину штанины\nМожно носить не затягивая резинки, полностью прямой моделью\nПриятный к телу хлопковый материал высокой плотности",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз худи crop на молнии в цвете washed milk",
@@ -633,6 +957,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3664-3533-4261-a465-346262333261/55404674.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз худи укороченного кроя на молнии в молочном цвете с эффектом варки\nОбъемный, укороченный крой\nО-образный силуэт\nКонтрастная металлическая молния\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -647,10 +975,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6263-6161-4661-b064-396365626334/8f14ce28e91d820f0a1a32e38dc502ec.jpg",
       "color": "белый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "белый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Лонгслив из легкого вязанного трикотажа в белом цвете\nПрямой свободный крой\nЛёгкая, нежная, приятная к телу ткань",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Пижамные брюки в цвете white в тонкую полоску",
@@ -659,11 +995,16 @@
       "price": 9000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6364-3739-4462-a631-636633363661/460fc34e1005254ee74eaf7cf2cf5339.jpg",
-      "color": "белый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Пижамные брюки в белом цвете в контрастную тонкую полоску\nПриятный к телу легкий хлопковый материал\nПрямой силуэт и расслабленная посадка\nСкрытые боковые карманы",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Оверсайз худи crop на молнии в цвете brown",
@@ -673,10 +1014,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3863-3361-4738-a532-663039656333/21596827.jpg",
       "color": "коричневый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "коричневый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз худи укороченного кроя в шоколадном цвете на молнии\nОбъемный, укороченный крой\nО-образный силуэт\nКонтрастная металлическая молния\nШирокие удлинённые рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Шорты удлиненные с жатым эффектом и имитацией подклада в цвете khaki",
@@ -686,10 +1035,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3333-6236-4562-b863-346233666139/27324214.jpg",
       "color": "хаки",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "хаки",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Удлиненные объёмные шорты с жатым эффектом и имитацией подклада в цвете хаки\nЛегкий материал с жатым эффектом\nСвободный крой с дополнительными защипами\nПояс на широкой резинке\nИмитация хлопкового контрастного подклада\nСкрытые боковые карманы",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Брюки cargo black с двойным поясом",
@@ -698,11 +1055,16 @@
       "price": 18000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6265-3331-4437-b832-623466333234/96031562.jpg",
-      "color": "черный",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Брюки карго в черном цвете\nОбъёмные брюки с двойным хлопковым поясом под имитацию нижнего белья\nЗащипы в области колен\nРегулируемая резинка по низу брюк\nНизкий шаговый шов для регулировки посадки на талии\nСкрытые карманы в боковых швах\nОбъёмные накладные карманы",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Футболка базовая crop из 100% хлопка в цвете milk",
@@ -712,6 +1074,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3230-3234-4232-b431-336430653132/6d566e18d52718e270e89f5f1f38ecca.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Укороченная базовая оверсайз футболка в молочном цвете\nУкороченный крой\nШирокие рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -726,10 +1092,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6138-3937-4535-a233-306539303862/f13394e629ec41a15b4e68158becb49f.jpg",
       "color": "белый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "белый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Трикотажные оверсайз шорты багги в белом цвете\nОбновленная модель трикотажных шорт с увеличенным шаговым швом и дополнительным объемом\nПояс на спортивной резинке с фиксирующим шнурком\nНеобработанный низ изделия\nСкрытые карманы в боковых швах",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Джоггеры прямого кроя с необработанными деталями в цвете black",
@@ -739,10 +1113,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3334-6639-4232-a233-336163316561/aca4f6f76832559928aecc2b0a8969c3.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Джоггеры прямого кроя с необработанными деталями в черном цвете\nПрямой силуэт и расслабленная посадка\nСкрытые боковые карманы\nНеобработанный низ изделия\nНеобработанные детали пояса и имитация стрелок для создания деконструктивизма\nПриятный к телу хлопковый материал высокой плотности",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Футболка relax logo в цвете white",
@@ -752,10 +1134,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6265-6535-4030-b164-656463616165/70921803.jpg",
       "color": "белый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "белый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз футболка relax с логотипом all. в белом цвете\nВыполнена из плотного хлопка с peach эффектом\nОбъёмный удлиненный крой\nШирокие рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Шорты багги в классическом стиле в цвете black",
@@ -765,10 +1155,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3139-6635-4061-b331-366237626534/630d161302fe9ba7bb8bab823dc7cd05.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Шорты багги в классическом стиле в черном цвете\nОбновленная модель классических шорт с увеличенным шаговым швом и дополнительным объемом\nСвободный крой с дополнительными защипами\nПлотная костюмная ткань\nПояс на широкой спортивной резинке⠀",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Джоггеры расслабленного кроя в черном цвете",
@@ -777,11 +1175,16 @@
       "price": 10000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3562-3561-4539-a161-623934613236/1d228f6496e0340f570dced21663e0c7.png",
-      "color": "черный",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Джоггеры расслабленного кроя в черном цвете\nПлотный хлопковый материал\nПрямой силуэт и расслабленная посадка\nСкрытые боковые карманы\nРезинка по низу джоггеров",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Лонгслив с необработанными краями в цвете black",
@@ -791,10 +1194,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3133-3237-4432-a636-333463313131/76420127.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз лонгслив с необработанными краями в черном цвете\nОбъёмный О-образный крой\nШирокие рукава с увеличенной проймой\nНеобработанные края рукавов и низа лонгслива\nРесток лонгсливов ожидаем после 10 июня",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Шорты трикотажные с необработанным краем со шнурком в цвете granite",
@@ -804,6 +1215,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3533-3137-4963-a566-346636653931/87467869.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Трикотажные шорты объёмного кроя с фиксирующим наружным шнурком\nПояс на спортивной резинке\nНеобработанные края\nСкрытые карманы в боковых швах",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -817,11 +1232,16 @@
       "price": 17000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3836-3232-4265-a539-666530353762/3eafb946a5a342381c2b395bdc3bad08.jpg",
-      "color": "черный",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Прямые брюки свободного кроя с защипами в черном цвете с тонкой акцентной полоской\nПрямой расслабленый крой\nПояс на резинке, выполнен в спортивном стиле\nЗащипы для создания стрелок и придания объема\nДва боковых кармана",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Футболка relax в цвете white",
@@ -831,10 +1251,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3636-3533-4262-b131-656563323239/adba4a4ea013033664404be11c79d51b.jpg",
       "color": "белый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "белый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Футболка relax в белом цвете\nСвободный расслабленный крой\nСредняя длинна\nШирокие рукава\nЛёгкая хлопковая ткань приятная к телу",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Шорты багги в цвете grey melange",
@@ -843,11 +1271,16 @@
       "price": 9500.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3531-3562-4134-a532-363565363236/3d55309dc68d307fcf1c0d2d80ef9ebd.jpg",
-      "color": "серый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Трикотажные оверсайз шорты багги в цвете серый-меланж\nОбновленная модель трикотажных шорт с увеличенным шаровым швом и дополнительным объемом\nПояс на спортивной резинке с фиксирующим шнурком\nНеобработанный низ изделия\nСкрытые карманы в боковых швах",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Джоггеры relax в цвете red с фактурными вставками и регулируемыми резинками",
@@ -856,11 +1289,16 @@
       "price": 11000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3266-6438-4263-a565-613636313662/4dc1af815184e781d6fabb64909589d4.jpg",
-      "color": "красный",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Джоггеры с фактурными вставками и регулируемыми резинками в красном цвете\nПрямой силуэт и расслабленная посадка\nБоковые вставки из фактурной ткани\nСкрытые боковые карманы\nРегулируемая резинка по низу джоггеров\nПриятный к телу хлопковый материал",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Удлиненная оверсайз футболка в цвете black",
@@ -870,10 +1308,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6462-6166-4335-b861-663138366532/35973012.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Удлиненная базовая оверсайз футболка в черном цвете\nУдлинённый крой\nШирокие рукава с увеличенной проймой\nТакже доступна\nв цвете\nwhite",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Шорты карго в цвете khaki",
@@ -883,10 +1329,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3964-3332-4362-b732-323164666434/79216355.jpg",
       "color": "хаки",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "хаки",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Шорты карго в цвете хаки\nОбъёмные накладные карманы\nПрямой свободный крой\nРегулировка объёма талии\nКлапаны на боковых карманах\nШорты выполнены из хлопкового материала с водоотталкивающей пропиткой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Джоггеры crop в цвете grey melange",
@@ -895,11 +1349,16 @@
       "price": 10000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6364-3736-4637-b461-363764613663/46258230.jpg",
-      "color": "серый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Укороченные джоггеры в цвете серый-меланж\nОверсайз силуэт и расслабленная посадка\nСкрытые боковые карманы\nСпортивная резинка по низу джоггеров\nХлопок высокой плотности",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Майка из вязаного трикотажа в цвете black",
@@ -909,10 +1368,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3930-3732-4362-b565-303438316435/72599545.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Майка из вязанного трикотажа в черном цвете\nОверсайз крой\nВязаный трикотаж с фактурной текстурой, приятный к телу\nМожно носить как отдельно на голое тело, так и поверх футболки",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Шорты багги в цвете black",
@@ -922,10 +1389,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3735-3036-4865-a238-363931383834/6281b3b0568ed19dc16009aff14ad39d.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Трикотажные оверсайз шорты багги в черном цвете\nОбновленная модель трикотажных шорт с увеличенным шаровым швом и дополнительным объемом\nПояс на спортивной резинке с фиксирующим шнурком\nНеобработанный низ изделия\nСкрытые карманы в боковых швах",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Брюки cargo white с двойным поясом",
@@ -934,11 +1409,16 @@
       "price": 18000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6135-3831-4433-a532-316135326436/44799890.jpg",
-      "color": "белый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Брюки карго в белом цвете\nОбъёмные брюки с двойным контрастными хлопковым поясом под имитацию нижнего белья\nЗащипы в области колен\nРегулируемая резинка по низу брюк\nНизкий шаговый шов для регулировки посадки на талии\nСкрытые карманы в боковых швах\nОбъёмные накладные карманы",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Оверсайз футболка relax в коричневом цвете",
@@ -948,6 +1428,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6330-6466-4831-b432-353430616633/384688f1a5d7feb19c5cb342797dca0c.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Футболка relax в коричневом цвете\nСвободный расслабленный крой\nСредняя длинна\nШирокие рукава\nЛёгкая хлопковая ткань приятная к телу",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -962,6 +1446,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3565-3936-4231-a437-633838656235/60150191.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз бомбер-худи в молочном цвете с эффектом варки\nОверсайз крой\nБомбер можно носить как в классическом варианте, так и в варианте оверсайз худи\nМатовая наружная ткань высокой плотности с жатым эффектом и водоотталкивающей пропиткой\nИзнанка из плотного хлопкового футера с эффектом варки\nКонтрастная металическая молния с перекидным бегунком\nБомбер выполнен с использованием легкого и теплого утеплителя и рассчитана на температуру до -10°С",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -976,10 +1464,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3732-6665-4335-a666-653632393437/eb76253be54693f0ac7f91a73e447d7f.jpg",
       "color": "бежевый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "бежевый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Объёмные тренировочные брюки прямого кроя из легкого плащевого материала в бежевом цвете\nПояс на спортивной резинке с регулируемым шнурком\nНизкий шаговый шов для регулировки посадки на талии\nКарманы на молнии\nЛёгкая ткань с водоотталкивающей пропиткой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Майка из вязаного трикотажа в цвете milk",
@@ -989,6 +1485,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3535-3063-4565-a161-333737306435/0763941997c138bbbf4cf0c1cdfa1e47.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Майка из вязанного трикотажа в молочном цвете\nОверсайз крой\nВязаный трикотаж с фактурной текстурой, приятный к телу\nМожно носить как отдельно на голое тело, так и поверх футболки",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -1002,11 +1502,16 @@
       "price": 28000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3661-3236-4131-a434-633762353965/41bf0d0023a8f9d33111691b4574294a.jpg",
-      "color": "хаки",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз puffer с защипами на рукавах в цвете хаки\nМатериал с водоотталкивающей обработкой\nОбъёмный крой O-образного силуэта с широкими рукавами\nЗащипы на рукавах и спине для большего объема и многослойности\n2 наружных кармана\nРассчитан на температуру до -30°С",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Пижамные брюки в цвете blue",
@@ -1016,10 +1521,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6161-3634-4135-b938-363461623164/4f259575def812958eed87a5ac555fa5.jpg",
       "color": "синий",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "синий",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Пижамные брюки в голубом цвете\nПриятный к телу легкий хлопковый материал\nПрямой силуэт и расслабленная посадка\nСкрытые боковые карманы",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Футболка relax logo в цвете black",
@@ -1029,10 +1542,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3638-6663-4534-b636-313332646433/59253181.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз футболка relax с логотипом all. в черном цвете\nВыполнена из плотного хлопка с peach эффектом\nОбъёмный удлиненный крой\nШирокие рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Бомбер из замши в цвете brown",
@@ -1042,10 +1563,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3563-3935-4436-b164-326661306565/2790e7e9faccf328c24b4af770df3da7.jpg",
       "color": "коричневый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "коричневый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Матовая фактурная экозамша с peach эффектом\nОбъемный крой средней длины\nРукава реглан с увеличенной проймой\nВоротник в классическом стиле\nКонтрастная металлическая молния\nБомбер выполнен с использованием легкого и теплого утеплителя и рассчитана на температуру до -10°С",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Джоггеры relax в цвете grey melange",
@@ -1054,11 +1583,16 @@
       "price": 10000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3636-3364-4030-a536-623434373163/27819dcbeca3e2ca9c8db15af081db91.jpg",
-      "color": "серый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Джоггеры расслабленного кроя в цвете серый-меланж\nПлотный хлопковый материал\nОверсайз силуэт и расслабленная посадка\nСкрытые боковые карманы\nСпортивная резинка по низу джоггеров",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Майка с необработанными краями в цвете milk",
@@ -1068,6 +1602,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3065-3136-4131-b161-363637396361/d39fe2eb49094ab6be2c497ac3ffdb3f.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Майка из хлопкового футера в молочном цвете с необработанными краями\nОбъёмный крой\nНеобработанные края и горловина изделия",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -1081,11 +1619,16 @@
       "price": 28000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3636-6137-4437-b234-643630623565/83845069.jpg",
-      "color": "графитовый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз puffer с защипами на рукавах в цвете графит\nМембранный материал с peach эффектом\nОбъёмный крой O-образного силуэта с широкими рукавами\nЗащипы на рукавах и спине для большего объема и многослойности\nКонтрастная металлическая молния\n2 наружных кармана\nРассчитан на температуру до -30°С",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Джоггеры relax в цвете dark blue",
@@ -1094,11 +1637,19 @@
       "price": 10000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3965-6164-4333-a636-313762356364/d961dc1a905361a0b29a973410af9da4.png",
-      "color": "синий",
+      "color": "темно-синий",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "темно-синий",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Джоггеры расслабленного кроя в темно-синем цвете с peach эффектом\nПриятный хлопковый материал с peach эффектом\nОверсайз силуэт и расслабленная посадка\nСкрытые боковые карманы\nСпортивная резинка по низу джоггеров",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Лонгслив All. с необработанными краями в цвете white",
@@ -1108,10 +1659,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6366-3966-4135-a561-643561353631/48608421.jpg",
       "color": "белый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "белый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз лонгслив с необработанными краями в белом цвете\nОбъёмный О-образный крой\nШирокие рукава с увеличенной проймой\nНеобработанные края рукавов и низа лонгслива",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз ветровка с воротником стойкой в цвете beige",
@@ -1121,10 +1680,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6263-6132-4631-a466-353439343365/e4d16b506e806b78aa45878fc40c3e95.jpg",
       "color": "бежевый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "бежевый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз ветровка с воротником стойкой в бежевом цвете\nЛегкая оверсайз куртка на молнии с высоким воротником\nО-образный силуэт с рукавами реглан и увеличенной проймой\nСкрытые боковые карманы на молнии",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Лонгслив из лёгкого вязаного трикотажа в цвете grey melange",
@@ -1133,11 +1700,16 @@
       "price": 10000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3731-3432-4833-b961-386430666166/e3881a02bc44369a8dc9d036fdc9a5ac.jpg",
-      "color": "серый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Лонгслив из легкого вязанного трикотажа в цвете серый-меланж\nПрямой свободный крой\nЛёгкая, нежная, приятная к телу ткань",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Оверсайз puffer dark blue с защипами на рукавах",
@@ -1146,11 +1718,16 @@
       "price": 28000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3538-3362-4639-a639-363664376133/7e149b473b01783c580103c490a5cd67.jpg",
-      "color": "синий",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз puffer с защипами на рукавах в темно-синем цвете\nМатериал с водоотталкивающей обработкой\nОбъёмный крой O-образного силуэта с широкими рукавами\nЗащипы на рукавах и спине для большего объема и многослойности\n2 наружных кармана\nРассчитан на температуру до -30°С",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Футболка базовая long из 100% хлопка в цвете white",
@@ -1160,10 +1737,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3636-3865-4531-b165-613235653837/72933133.jpg",
       "color": "белый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "белый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Удлиненная базовая оверсайз футболка в белом цвете\nУдлинённый крой\nШирокие рукава с увеличенной проймой\nТакже доступна в цве\nте\nblack",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз puffer vanilla с защипами на рукавах",
@@ -1173,6 +1758,10 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3366-3738-4065-a665-383464653361/22769223.jpg",
       "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз puffer с защипами на рукавах ванильного цвета\nМембранный материал с peach эффектом\nОбъёмный крой O-образного силуэта с широкими рукавами\nЗащипы на рукавах и спине для большего объема и многослойности\nКонтрастная металлическая молния\n2 наружных кармана\nРассчитан на температуру до -30°С",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
@@ -1187,10 +1776,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6634-3239-4463-b630-316139386539/6c5651c1ed5fe8a0e1926df36d9a8b60.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз футболка из экокожи с логотипом all. в черном цвете\nВыполнена из фактурной эко кожи\nОбъёмный удлиненный крой\nШирокие рукава с увеличенной проймой\nКонтрастная металическая молния на спине",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Бомбер оверсайз в цвете black",
@@ -1200,10 +1797,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6436-6335-4465-a230-653534336537/e9d5d708d13a4302599d5203b42fb479.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз бомбер в черном цвете\nОбъёмный крой с широкими рукавами\n2 наружных кармана с клапанами на кнопках\nКонтрастная металлическая молния\nБомбер выполнен с использованием легкого и теплого утеплителя и рассчитана на температуру до -10°С",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Майка с необработанными краями в цвете black",
@@ -1213,10 +1818,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6632-3433-4634-a438-646531613239/94671130.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Майка из хлопкового футера в черном цвете с необработанными краями\nОбъёмный крой\nНеобработанные края и горловина изделия",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз puffer brown с защипами на рукавах",
@@ -1225,11 +1838,16 @@
       "price": 28000.0,
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3761-3635-4435-a530-353134386535/fb31f3487f5cfdf0fe7c398a3fc14174.jpg",
-      "color": "коричневый",
+      "color": null,
+      "colorSource": "unknown",
+      "colorEvidence": [],
+      "colorVariants": [],
+      "attributes": "Оверсайз puffer с защипами на рукавах в шоколадном цвете\nМатериал с водоотталкивающей обработкой\nОбъёмный крой O-образного силуэта с широкими рукавами\nЗащипы на рукавах и спине для большего объема и многослойности\n2 наружных кармана\nРассчитан на температуру до -30°С",
       "audienceStatus": "store-confirmed",
       "available": null,
       "source": "Python public metadata",
-      "colorSource": "product-text"
+      "colorCandidate": null,
+      "colorConfidence": null
     },
     {
       "name": "Футболка с необработанным краем в цвете black",
@@ -1239,10 +1857,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3630-3864-4265-b034-313465653734/83863215.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз футболка с необработанным краем в черном цвете\nОверсайз крой\nНеобработанные рукава и низ футболки\nВыполнена из плотного хлопкового футера",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Оверсайз бомбер-худи long в цвете black",
@@ -1252,10 +1878,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor3737-3831-4964-b931-313166333566/9cae59a4591e84d4453cb3f6e7cc40d7.jpg",
       "color": "черный",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "черный",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Оверсайз бомбер-худи удлиненного кроя в черном цвете\nОверсайз крой\nБомбер можно носить как в классическом варианте, так и в варианте оверсайз худи\nМатовая наружная ткань с жатым эффектом и водоотталкивающей пропиткой\nИзнанка из мягкого хлопкового футера\nКонтрастная металическая молния с перекидным бегунком\nБомбер выполнен с использованием легкого и теплого утеплителя и рассчитана на температуру до -10°С",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     },
     {
       "name": "Футболка джерси в цвете white",
@@ -1265,10 +1899,18 @@
       "currency": "RUB",
       "image": "https://static.tildacdn.com/stor6538-3037-4864-b962-353531336134/57626506.jpg",
       "color": "белый",
+      "colorSource": "product-text",
+      "colorEvidence": [
+        {
+          "color": "белый",
+          "source": "title"
+        }
+      ],
+      "colorVariants": [],
+      "attributes": "Удлиненная оверсайз футболка модели джерси в белом цвете\nЖатый плотный материал\nV-образный вырез\nРазрезы по бокам\nУдлинённый крой\nШирокие рукава с увеличенной проймой",
       "audienceStatus": "store-confirmed",
       "available": null,
-      "source": "Python public metadata",
-      "colorSource": "product-text"
+      "source": "Python public metadata"
     }
   ],
   "discovered": 96,
