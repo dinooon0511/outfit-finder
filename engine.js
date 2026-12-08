@@ -127,6 +127,12 @@ function layeringAllowed(items){
  return true;
 }
 // Soft stylistic ranking, not blanket prohibitions. Missing evidence is neutral.
+function trustedVisual(p){
+ const v=p.visual_profile;if(!v||!['alpha','packshot'].includes(v.method)||!['high','medium'].includes(v.confidence)||v.category!==p.category||!Array.isArray(v.rgb)||v.rgb.length!==3||!v.rgb.every(x=>Number.isFinite(x)&&x>=0&&x<=255)||!['lightness','saturation','contrast','texture_signal'].every(k=>Number.isFinite(v[k])&&v[k]>=0&&v[k]<=1))return null;
+ const images=[p.image,...(Array.isArray(p.imageAlternatives)?p.imageAlternatives:[])];if(!images.includes(v.image))return null;
+ if(v.declared_color!==p.color_family)return null;
+ return v
+}
 function styleHarmony(items,style){
  const bottom=items.find(p=>p.category==='bottom'),base=items.find(p=>p.category==='top'),layer=items.find(p=>p.category==='layer'),outer=items.find(p=>p.category==='outer'),shoe=items.find(p=>p.category==='shoe'),upper=outer||layer||base;
  let score=0,rules=[];const add=(ok,n,r)=>{if(ok){score+=n;rules.push(r)}};
@@ -167,6 +173,12 @@ function styleHarmony(items,style){
  add(vivid.length&&muted.length&&new Set([...vivid,...muted].map(p=>p.color_family)).size>1,-4,'S-tone-contrast');
  const warm=items.filter(p=>p.color_temperature==='warm'),cool=items.filter(p=>p.color_temperature==='cool');
  add(warm.length>=2&&!cool.length,4,'S-tone-warm');add(cool.length>=2&&!warm.length,4,'S-tone-cool');
+ // Photo signals only refine rankings; never override catalog color or mandatory rules.
+ const visual=items.map(p=>({p,v:trustedVisual(p)})).filter(x=>x.v);
+ const strongVisual=visual.filter(({v})=>v.saturation>.52&&v.contrast>.24);
+ add(strongVisual.length>1,-5,'V-accent');
+ add(visual.length>=2&&visual.every(({v})=>v.saturation<.28)&&visual.some(({v})=>v.lightness>.55)&&visual.some(({v})=>v.lightness<.35),3,'V-tonal-contrast');
+ add(visual.some(({v})=>v.texture_signal>.075)&&visual.some(({v})=>v.texture_signal<.025),3,'V-texture-contrast');
  return {score,rules}
 }
 function evaluate(items,style,season,budget){if(items.some(narrowJeans))return null;const cats=new Set(items.map(p=>p.category)),subs=new Set(items.map(p=>p.subtype)),colors=new Set(items.flatMap(p=>p.colors?.length?p.colors:p.color_family==='unknown'?[]:[p.color_family])),total=items.reduce((s,p)=>s+Math.round(p.price*100),0)/100,has=(...x)=>x.every(v=>subs.has(v)),any=(...x)=>x.some(v=>subs.has(v)),subset=(x,y)=>[...x].every(v=>y.has(v));if(total>budget||colors.size>3||cats.size!==items.length||items.length<2||!cats.has('bottom')||!['top','layer'].some(v=>cats.has(v))||has('shorts'))return null;if(!layeringAllowed(items))return null;const paletteCheck=paletteTraits(items,colors);if(!paletteCheck.ok)return null;if(has('jogger')&&any('leather_shoe','tailored','blazer','coat','shirt'))return null;if(has('shirt')&&(has('turtleneck')||items.some(p=>p.category==='layer'&&(p.neckline==='high'||p.subtype==='sweater'&&p.neckline==='unknown'))))return null;if(season==='winter'&&has('shirt'))return null;if(season==='summer'&&(cats.has('outer')||any('hoodie','coat','turtleneck','boot')))return null;if(season==='winter'&&items.some(p=>p.category==='shoe'&&!['boot','sneaker'].includes(p.subtype)))return null;if(season==='mid'&&any('sandal'))return null;if(style==='classic'&&any('jogger','hoodie'))return null;if(season==='summer'&&items.some(p=>p.weight==='heavy'||p.warmth==='warm'))return null;if(style==='dark_minimal'&&(items.some(p=>p.color_family==='unknown')||!subset(colors,new Set(['black','gray','navy','white']))))return null;const matches=items.filter(p=>p.style_tags.includes(style)).length/items.length;
