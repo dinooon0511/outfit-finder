@@ -3,17 +3,23 @@ on:
   schedule:
     - cron: '17 */12 * * *'
   workflow_dispatch:
+    inputs:
+      source_run:
+        description: Existing catalog collection run ID
+        required: false
+        type: string
   push:
     paths:
-      - '.github/workflows/refresh-outfit-catalogs.yml'
       - 'scripts/refresh-outfit-catalog.mjs'
 permissions:
+  actions: read
   contents: write
 concurrency:
   group: outfit-catalog-refresh
   cancel-in-progress: false
 jobs:
   collect:
+    if: inputs.source_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -46,32 +52,49 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/download-artifact@v4
         with:
           pattern: catalog-group-*
           path: refreshed
+          run-id: ${{ inputs.source_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Publish only newer successful snapshots
         run: |
-          python - <<'PY'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python - <<'PY'
           import json, pathlib, shutil
+          from datetime import datetime
+
+          def date(value):
+              return datetime.fromisoformat(value.replace('Z','+00:00')).timestamp() if value else 0
+
           target=pathlib.Path('catalogs')
           target.mkdir(exist_ok=True)
           for source in pathlib.Path('refreshed').rglob('*.json'):
               try:
                   new=json.loads(source.read_text())
-                  if new.get('schema')!=1 or new.get('blocked') or not new.get('products'): continue
+                  if not isinstance(new,dict) or new.get('schema')!=1 or new.get('blocked') or not new.get('products'): continue
+                  if source.name!=new.get('host','')+'.json': continue
                   dest=target/source.name
                   old=json.loads(dest.read_text()) if dest.exists() else {}
-                  from datetime import datetime
-                  def date(x): return datetime.fromisoformat(x.replace('Z','+00:00')).timestamp() if x else 0
-                  if date(new.get('generatedAt'))>date(old.get('generatedAt')): shutil.copyfile(source,dest)
-              except Exception as e: print(source,e)
+                  if date(new.get('generatedAt'))<=date(old.get('generatedAt')): continue
+                  old_coverage=old.get('coverage',{}) if not old.get('blocked') else {}
+                  new_coverage=new.get('coverage',{})
+                  if old_coverage and any(new_coverage.get(key,0)<count*.65 for key,count in old_coverage.items()): continue
+                  if not old.get('blocked') and len(new['products'])<len(old.get('products',[]))*.8: continue
+                  if old.get('products') and not old.get('partial') and new.get('partial'): continue
+                  shutil.copyfile(source,dest)
+              except (OSError,ValueError,TypeError) as error: print(source,error)
           PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalogs
-          if ! git diff --cached --quiet; then
+            git add catalogs
+            if git diff --cached --quiet; then exit 0; fi
             git commit -m "Refresh verified store catalogs"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
