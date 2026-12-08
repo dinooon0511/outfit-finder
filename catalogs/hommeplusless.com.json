@@ -1,1 +1,9 @@
-{"schema": 1, "host": "hommeplusless.com", "generatedAt": "2026-12-08T12:53:04.757444+00:00", "blocked": true, "products": []}
+{
+  "schema": 1,
+  "host": "hommeplusless.com",
+  "generatedAt": "2026-12-08T13:19:16.842770+00:00",
+  "blocked": false,
+  "products": [],
+  "discovered": 117,
+  "partial": true
+}

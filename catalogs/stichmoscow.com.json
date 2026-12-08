@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "stichmoscow.com",
-  "generatedAt": "2026-12-08T12:53:04.757444+00:00",
+  "generatedAt": "2026-12-08T13:19:16.842770+00:00",
   "blocked": false,
   "products": [
     {
@@ -50,7 +50,7 @@
         "sam": "черный"
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.83
+      "colorConfidence": 0.825
     },
     {
       "name": "Брюки из трикотажа",
@@ -74,7 +74,7 @@
         "sam": "черный"
       },
       "colorCandidate": null,
-      "colorConfidence": 0.694
+      "colorConfidence": 0.526
     },
     {
       "name": "Пальто двубортное",
@@ -98,7 +98,7 @@
         "sam": "черный"
       },
       "colorCandidate": null,
-      "colorConfidence": 0.639
+      "colorConfidence": 0.64
     },
     {
       "name": "Пиджак двубортный",
@@ -122,7 +122,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.411
+      "colorConfidence": 0.412
     },
     {
       "name": "Прямая рубашка",
@@ -146,7 +146,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.278
+      "colorConfidence": 0.293
     },
     {
       "name": "Брюки",
@@ -170,7 +170,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.497
+      "colorConfidence": 0.499
     },
     {
       "name": "Пальто-пиджак",
@@ -194,7 +194,7 @@
         "sam": "черный"
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.846
+      "colorConfidence": 0.853
     },
     {
       "name": "Пиджак двубортный",
@@ -290,7 +290,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.486
+      "colorConfidence": 0.487
     },
     {
       "name": "Пиджак льняной",
@@ -314,7 +314,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.458
+      "colorConfidence": 0.457
     },
     {
       "name": "Рубашка с кулиской",
@@ -338,7 +338,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.373
+      "colorConfidence": 0.372
     },
     {
       "name": "Широкие брюки с двойными складками",
@@ -362,7 +362,7 @@
         "sam": null
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.818
+      "colorConfidence": 0.819
     },
     {
       "name": "Утепленная длинная парка с капюшоном",
@@ -434,7 +434,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.374
+      "colorConfidence": 0.373
     },
     {
       "name": "Брюки широкие прямые",
@@ -458,7 +458,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.477
+      "colorConfidence": 0.48
     },
     {
       "name": "Короткое утепленное мужское пальто с накладными карманами",
@@ -482,7 +482,7 @@
         "sam": null
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.723
+      "colorConfidence": 0.733
     },
     {
       "name": "Мужской комбинезон",
@@ -506,7 +506,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.624
+      "colorConfidence": 0.604
     },
     {
       "name": "Рубашка с кулиской",
@@ -530,7 +530,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.255
+      "colorConfidence": 0.256
     },
     {
       "name": "Укороченные брюки с двойными складками",
@@ -554,7 +554,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.236
+      "colorConfidence": 0.237
     },
     {
       "name": "Парка с отлетной кокеткой",
@@ -578,7 +578,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.457
+      "colorConfidence": 0.452
     },
     {
       "name": "Кардиган",
@@ -602,7 +602,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.34
+      "colorConfidence": 0.339
     },
     {
       "name": "Рубашка на кнопках",
@@ -650,7 +650,7 @@
         "sam": null
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.817
+      "colorConfidence": 0.811
     },
     {
       "name": "Свитшот",
@@ -722,7 +722,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.364
+      "colorConfidence": 0.348
     },
     {
       "name": "Футболка с разрезами",
@@ -746,7 +746,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.754
+      "colorConfidence": 0.755
     },
     {
       "name": "Пиджак с врезными карманами",
@@ -770,7 +770,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.324
+      "colorConfidence": 0.321
     },
     {
       "name": "Рубашка свободного кроя",
@@ -794,7 +794,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.326
+      "colorConfidence": 0.332
     },
     {
       "name": "Лонгслив",
@@ -818,7 +818,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.285
+      "colorConfidence": 0.374
     },
     {
       "name": "Базовая футболка",
@@ -890,7 +890,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.386
+      "colorConfidence": 0.387
     },
     {
       "name": "Лонгслив",
@@ -914,7 +914,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.385
+      "colorConfidence": 0.382
     },
     {
       "name": "Пиджак со спущенным плечом",
@@ -938,7 +938,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.426
+      "colorConfidence": 0.427
     }
   ],
   "discovered": 43,
