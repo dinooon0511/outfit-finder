@@ -1,2 +1,2 @@
-importScripts('./engine.js?v=smart142','./capsule-engine.js?v=smart142');
-self.onmessage=event=>{try{const {rows,opts}=event.data;self.postMessage({result:CapsuleEngine.generateCapsules(rows,opts)})}catch(err){self.postMessage({error:String(err?.message||err)})}};
+importScripts('./engine.js?v=smart143','./capsule-engine.js?v=smart143');
+self.onmessage=event=>{try{const {rows,opts,operation,capsule,itemUrl}=event.data;const result=operation==='replace'?CapsuleEngine.capsuleReplacements(rows,capsule,itemUrl,opts):operation==='rebuild'?CapsuleEngine.rebuildCapsule(rows,capsule,opts):CapsuleEngine.generateCapsules(rows,opts);self.postMessage({result})}catch(err){self.postMessage({error:String(err?.message||err)})}};
