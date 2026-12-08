@@ -62,4 +62,16 @@ const boldTop=garment('Белая футболка','Крупный графич
 assert(quality([boldTop,plainBottom])>quality([boldTop,boldBottom]));
 assert.equal(garment('Черная футболка','Сочетайте с широкими брюками').fit_profile,'unknown');
 assert.equal(garment('Черная футболка').hem_length,'unknown');
+const prefPants=garment('Черные широкие брюки'),prefWhite=garment('Белая футболка','Стандартный прямой крой'),prefBeige=garment('Бежевая футболка оверсайз'),prefRed=garment('Красная футболка'),prefShoe=garment('Черные кеды'),prefUnknown=garment('Футболка');
+const prefs={fit:'oversize',preferred:['beige'],excluded:['red']};
+const pool=[prefPants,prefWhite,prefBeige,prefRed,prefShoe,prefUnknown];
+const prefLooks=generate(pool,'auto',20000,'summer',[],[],0,prefs);
+assert(prefLooks.length>0);assert(prefLooks[0].items.some(p=>p.url===prefBeige.url));
+assert(prefLooks.every(o=>o.items.every(p=>p.color_family!=='red'&&p.color_family!=='unknown')));
+assert(!evaluate([prefPants,prefRed],'auto','summer',20000,prefs));
+assert(evaluate([prefPants,prefRed],'auto','summer',20000));
+const {replacements:prefReplacements,rebuildWithLocks:prefRebuild}=require('./engine.js');
+const original=prefLooks[0],topIndex=original.items.findIndex(p=>p.category==='top');
+assert(prefReplacements(pool,original,topIndex,'auto',20000,'summer',0,prefs).every(x=>x.product.color_family!=='red'&&x.product.color_family!=='unknown'));
+assert(prefRebuild(pool,original,[prefPants.url],'auto',20000,'summer',[],0,prefs).every(o=>o.items.some(p=>p.url===prefPants.url)&&o.items.every(p=>p.color_family!=='red'&&p.color_family!=='unknown')));
 console.log('PASS');
