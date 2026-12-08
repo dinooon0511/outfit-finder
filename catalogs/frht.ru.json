@@ -1,11 +1,45 @@
 {
   "schema": 1,
   "host": "frht.ru",
-  "generatedAt": "2026-12-08T08:16:19.298Z",
+  "generatedAt": "2026-12-08T09:01:14.404Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 76,
+  "discovered": 87,
+  "scanned": 87,
+  "failed": 0,
+  "partial": false,
+  "coverage": {
+    "top": 7,
+    "bottom": 14,
+    "layer": 19,
+    "outer": 10,
+    "shoe": 0
+  },
   "products": [
+    {
+      "name": "Джинсы FRHT FAT (Rust)",
+      "description": "Джинсы FRHT FAT (Rust) | Купить в официальном магазине с доставкой по России.",
+      "price": 13190,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/jeans/bryuki_frht_fat_jeans_rust/",
+      "image": "https://frht.ru/upload/iblock/87d/wdqifsejo582pu5x3o845p956zynba4d/Dzhinsy_FRHT_FAT_Rust_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Худи FRHT Candy (Melange ll)",
+      "description": "Худи FRHT Candy (Melange ll) | Купить в официальном магазине с доставкой по России.",
+      "price": 17990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/khudi_frht_candy_melange_ii/",
+      "image": "https://frht.ru/upload/iblock/dd7/kwwzvlem0n0x6qz209m4yu98ffcn45q3/Dizayn-bez-nazvaniya-%2823%29.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
     {
       "name": "Анорак FRHT No Mercy (Black)",
       "description": "Анорак FRHT No Mercy (Black) | Купить в официальном магазине с доставкой по России.",
@@ -15,6 +49,55 @@
       "image": "https://frht.ru/upload/iblock/8a8/sk82axs4pazgllywho2tufsr53t0r55d/FRHT_29_04_41800-2.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Джинсы FRHT Baggy (Rusty)",
+      "description": "Джинсы FRHT Baggy (Rusty) | Купить в официальном магазине с доставкой по России.",
+      "price": 17990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/jeans/dzhinsy_frht_baggy_rusty/",
+      "image": "https://frht.ru/upload/iblock/f6b/rk998lzoe1am7o5bdmp4qnuicnp6g1mw/Dzhinsy_FRHT_Baggy_Rusty_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лонгслив FRHT Doggery (Arctic)",
+      "description": "Лонгслив FRHT Doggery (Arctic) | Купить в официальном магазине с доставкой по России.",
+      "price": 9990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/longsleeves/longsliv_frht_doggery_arctic/",
+      "image": "https://frht.ru/upload/iblock/a5b/lmhlr38sfigcac2hdicfvltbyw0hv619/Longsliv_FRHT_Doggery_Arctic_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Худи FRHT Candy (Torf)",
+      "description": "Худи FRHT Candy (Torf) | Купить в официальном магазине с доставкой по России.",
+      "price": 17990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/khudi_frht_candy_torf/",
+      "image": "https://frht.ru/upload/iblock/1f8/8k0quh03f2ajcf15ybptl01011tg0xo2/Dizayn-bez-nazvaniya-%2822%29.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Анорак FRHT No Mercy (Camo)",
+      "description": "Анорак FRHT No Mercy (Camo) | Купить в официальном магазине с доставкой по России.",
+      "price": 14390,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/outerwear/jackets/anorak_frht_no_mercy_camo/",
+      "image": "https://frht.ru/upload/iblock/326/940h26jbg874x71bozqsq39agrma07sn/FRHT_29_04_41806-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -26,17 +109,7 @@
       "image": "https://frht.ru/upload/iblock/025/xc4evg7xjg364ygk6hormwhetfk3gfeu/Dzhinsy_FRHT_Baggy_Washed_Blue_-1.png",
       "available": null,
       "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Лонгслив FRHT Doggery (Black)",
-      "description": "Лонгслив FRHT Doggery (Black) | Купить в официальном магазине с доставкой по России.",
-      "price": 9990,
-      "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/clothing/longsleeves/longsliv_frht_doggery_black/",
-      "image": "https://frht.ru/upload/iblock/643/e34k9t8s9ae4muemj9sfd1blumogu0ja/Longsliv_FRHT_Doggery_Black_-1.png",
-      "available": null,
-      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -48,17 +121,19 @@
       "image": "https://frht.ru/upload/iblock/b5a/9i7wwfafjsc3hfopozizcukjiym5r02j/Bomber_FRHT_Loyalty_Black_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Джинсы FRHT Baggy (Washed Grey)",
-      "description": "Джинсы FRHT Baggy (Washed Grey) | Купить в официальном магазине с доставкой по России.",
-      "price": 17990,
+      "name": "Лонгслив FRHT Extra Tag (Milk)",
+      "description": "Лонгслив FRHT Extra Tag (Milk) | Купить в официальном магазине с доставкой по России.",
+      "price": 8990,
       "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/clothing/jeans/dzhinsy_frht_baggy_washed_grey/",
-      "image": "https://frht.ru/upload/iblock/ce4/papt15ykkh1dv3u5ux46cr132di7qed3/Dzhinsy_FRHT_Baggy_Washed_Grey_-1.png",
+      "url": "https://frht.ru/catalog/men/clothing/longsleeves/longsliv_frht_extra_tag_milk/",
+      "image": "https://frht.ru/upload/iblock/dd6/5vv9itsrveju499013hg0r0w27mx2emh/Dizayn-bez-nazvaniya-_49_.jpg",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -70,6 +145,7 @@
       "image": "https://frht.ru/upload/iblock/e6e/h1ivan3coi1yfysv8o76g2o9pe43ljer/KHudi_FRHT_Livin_Large_Black_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -81,6 +157,19 @@
       "image": "https://frht.ru/upload/iblock/023/q68f6a7pg4s0pwoj9colopgby6y6er0r/Dizayn-bez-nazvaniya-_26_.jpg",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Джинсы FRHT Damage (Camo)",
+      "description": "Джинсы FRHT Damage (Camo) | Купить в официальном магазине с доставкой по России.",
+      "price": 21990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/jeans/dzhinsy_frht_damage_camo/",
+      "image": "https://frht.ru/upload/iblock/a98/s4skc2mr27p460lj7azzq7ub12ndr7q8/Dizayn-bez-nazvaniya-_29_.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -92,6 +181,19 @@
       "image": "https://frht.ru/upload/iblock/c39/i9kv9eb3hwfz8j7r6fac2w744umtzbus/Longsliv_FRHT_Heavy_Weight_Black_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Худи FRHT Livin' Large (Melange)",
+      "description": "Худи FRHT Livin' Large (Melange) | Купить в официальном магазине с доставкой по России.",
+      "price": 16990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/khudi_frht_livin_large_melange/",
+      "image": "https://frht.ru/upload/iblock/13e/53hpvz2rdfyely07n0640e0tvuda6yic/Dizayn_bez_nazvaniya_9_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -103,17 +205,7 @@
       "image": "https://frht.ru/upload/iblock/117/48iwm5t7av8p74vmdd2b65j5ih9qlato/Kurtka-FRHT-NY100-_Black_.png",
       "available": null,
       "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Пуховик FRHT Base (Black)",
-      "description": "Пуховик FRHT Base (Black) | Купить в официальном магазине с доставкой по России.",
-      "price": 24490,
-      "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/outerwear/puffers/pukhovik_frht_base_black/",
-      "image": "https://frht.ru/upload/iblock/214/0e69f2jyo20iskjj0bg6vlfrjou30s3s/Pukhovik_FRHT_Base_Black_-1.png",
-      "available": null,
-      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -125,6 +217,19 @@
       "image": "https://frht.ru/upload/iblock/a5c/uz4vqpbcjrgt5efg1bfquugs3bmftv81/Dzhinsy_FRHT_FAT_Woo_Black_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лонгслив FRHT Heavy Weight (Milk)",
+      "description": "Лонгслив FRHT Heavy Weight (Milk) | Купить в официальном магазине с доставкой по России.",
+      "price": 12490,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/longsleeves/longsliv_frht_heavy_weight_milk/",
+      "image": "https://frht.ru/upload/iblock/b22/6ei20cdza8wjziw1fy3a4rk73isjype5/Longsliv_FRHT_Heavy_Weight_Milk_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -136,39 +241,43 @@
       "image": "https://frht.ru/upload/iblock/d4a/t2dvfm9z281b7ehy1lczj1ixn2ssnb1v/Dizayn-bez-nazvaniya-_49_.jpg",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Пуховик FRHT Humble (Black)",
-      "description": "Пуховик FRHT Humble (Black) | Купить в официальном магазине с доставкой по России.",
-      "price": 24490,
+      "name": "Куртка FRHT NY100 (Silver)",
+      "description": "Куртка FRHT NY100 (Silver) | Купить в официальном магазине с доставкой по России.",
+      "price": 19990,
       "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/outerwear/puffers/pukhovik_frht_humble_black/",
-      "image": "https://frht.ru/upload/iblock/a3c/e3kznz210337l4topm2hghka2g9rpqcw/Pukhovik_FRHT_Humble_Black_-1.png",
+      "url": "https://frht.ru/catalog/men/outerwear/jackets/kurtka_frht_ny100_silver/",
+      "image": "https://frht.ru/upload/iblock/76a/6r7g56lp3bulavi2vlbmoiidpnhc5vaj/Kurtka-FRHT-NY100-_Silver_.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Олимпийка FRHT NY100 (Black)",
-      "description": "Олимпийка FRHT NY100 (Black) | Купить в официальном магазине с доставкой по России.",
-      "price": 15990,
+      "name": "Джинсы FRHT P-STAR (Distressed)",
+      "description": "Джинсы FRHT P-STAR (Distressed) | Купить в официальном магазине с доставкой по России.",
+      "price": 12590,
       "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/outerwear/jackets/olimpiyka_frht_ny100_black/",
-      "image": "https://frht.ru/upload/iblock/225/l6ebcozp3xv3kqs8a723tpnvlab7uomd/FRHT_29_04_41810-1.jpg",
+      "url": "https://frht.ru/catalog/men/clothing/jeans/dzhinsy_frht_p_star_distressed/",
+      "image": "https://frht.ru/upload/iblock/2e8/1ayy10bat4vre0zwl8l6it1yjml6vqxg/Dzhinsy_FRHT_P_STAR_Distressed_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Пуховик FRHT Shades (Black)",
-      "description": "Пуховик FRHT Shades (Black) | Купить в официальном магазине с доставкой по России.",
-      "price": 27990,
+      "name": "Худи FRHT Shabby (Melange V)",
+      "description": "Худи FRHT Shabby (Melange V) | Купить в официальном магазине с доставкой по России.",
+      "price": 16990,
       "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/outerwear/puffers/pukhovik_frht_shades_black/",
-      "image": "https://frht.ru/upload/iblock/0c6/i2lfynehpx4hddfio99zwzv0ej42wn5m/Pukhovik_FRHT_Shades_Black_-_1_-1.png",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/khudi_frht_shabby_melange_v/",
+      "image": "https://frht.ru/upload/iblock/ce1/fz6qszq3jibgwleciqcs73e4jeu3lql5/KHudi_FRHT_Shabby_Melange_V_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -180,28 +289,19 @@
       "image": "https://frht.ru/upload/iblock/970/hfp20dqeqrzwryoxz8uh9ezll90gsvm7/Bryuki_FRHT_Base_Mono_Black_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Худи FRHT ZIP Base Mono (Black)",
-      "description": "Худи FRHT ZIP Base Mono (Black) | Купить в официальном магазине с доставкой по России.",
+      "name": "Худи FRHT ZIP Base Mono (Melange V)",
+      "description": "Худи FRHT ZIP Base Mono (Melange V) | Купить в официальном магазине с доставкой по России.",
       "price": 16990,
       "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/khudi_frht_zip_base_mono_black/",
-      "image": "https://frht.ru/upload/iblock/674/ypc2bavfrpocusapi6cfpsrtu1sidjdx/Dizayn-bez-nazvaniya-_23_.jpg",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/khudi_frht_zip_base_mono_melange_v/",
+      "image": "https://frht.ru/upload/iblock/869/vqqx4v2errqaoppy859lfpvlgmi3gnrl/Dizayn-bez-nazvaniya-_49_.jpg",
       "available": null,
       "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Пуховик FRHT Shades (Olive)",
-      "description": "Пуховик FRHT Shades (Olive) | Купить в официальном магазине с доставкой по России.",
-      "price": 20990,
-      "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/outerwear/puffers/pukhovik_frht_shades_olive/",
-      "image": "https://frht.ru/upload/iblock/5fe/98hngo9pinxr1027qgsr21xfx8guprny/Pukhovik_FRHT_Shades_Olive_-1.png",
-      "available": null,
-      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -213,28 +313,31 @@
       "image": "https://frht.ru/upload/iblock/275/4a9r5g5adfxycj07dtrnfezwwefnzbzp/Dizayn-bez-nazvaniya.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Пуховик FRHT Staple (Black)",
-      "description": "Пуховик FRHT Staple (Black) | Купить в официальном магазине с доставкой по России.",
-      "price": 30390,
+      "name": "Брюки FRHT Base Mono (Melange)",
+      "description": "Брюки FRHT Base Mono (Melange) | Купить в официальном магазине с доставкой по России.",
+      "price": 12990,
       "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/outerwear/puffers/pukhovik_frht_staple_black/",
-      "image": "https://frht.ru/upload/iblock/b56/ym87eci1loo5rh6pj5yvb27imaf2ug09/FRHT-STAPLE.jpg",
+      "url": "https://frht.ru/catalog/men/clothing/pants/bryuki_frht_base_mono_melange/",
+      "image": "https://frht.ru/upload/iblock/b0f/libs939hcpg0jfmvdk9rnyv0sgkj3vne/Bryuki_FRHT_Base_Mono_Melange_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Рубашка FRHT Flame (Black)",
-      "description": "Рубашка FRHT Flame (Black) | Купить в официальном магазине с доставкой по России.",
-      "price": 19990,
+      "name": "Худи FRHT ZIP Champions (Mulch)",
+      "description": "Худи FRHT ZIP Champions (Mulch) | Купить в официальном магазине с доставкой по России.",
+      "price": 17990,
       "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/clothing/shirts/rubashka_frht_flame_black/",
-      "image": "https://frht.ru/upload/iblock/ea6/djztznorwiyy0aoard1hdygyw4vjjrz0/Dizayn-bez-nazvaniya-_27_.jpg",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/khudi_frht_zip_champion_mulch/",
+      "image": "https://frht.ru/upload/iblock/118/vtggg0p4iny1pi228bhgtxgl36hlgbct/Bez-nazvaniya-_500-x-500-piks._.jpg",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -246,17 +349,19 @@
       "image": "https://frht.ru/upload/iblock/f78/i989v1oz1paqfw2u2o93ywljtoa446wr/Pukhovik_FRHT_Tidy_Black_2_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Рубашка FRHT Nash (Black)",
-      "description": "Рубашка FRHT Nash (Black) | Купить в официальном магазине с доставкой по России.",
-      "price": 12240,
+      "name": "Брюки FRHT Base Mono (Melange V)",
+      "description": "Брюки FRHT Base Mono (Melange V) | Купить в официальном магазине с доставкой по России.",
+      "price": 12990,
       "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/clothing/shirts/rubashka_frht_nash_black/",
-      "image": "https://frht.ru/upload/iblock/bef/zo2f4pksx2v7g2yxyoflon8vah89h6pu/Rubashka_FRHT_Nash_Black_-1.png",
+      "url": "https://frht.ru/catalog/men/clothing/pants/bryuki_frht_base_mono_melange_v/",
+      "image": "https://frht.ru/upload/iblock/7c6/0ls297o7g15myo488s8idb9sdm8gkwqr/Bryuki_FRHT_Base_Mono_Melange_V_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -268,17 +373,67 @@
       "image": "https://frht.ru/upload/iblock/a36/24lyjlwg60qf1bds6dgtpd2vk2l2v8vb/FRHT_29_04_41759-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Рубашка FRHT Nash (Olive)",
-      "description": "Рубашка FRHT Nash (Olive) | Купить в официальном магазине с доставкой по России.",
-      "price": 12240,
+      "name": "Пуховик FRHT Tidy (Mulch)",
+      "description": "Пуховик FRHT Tidy (Mulch) | Купить в официальном магазине с доставкой по России.",
+      "price": 20990,
       "currency": "RUB",
-      "url": "https://frht.ru/catalog/men/clothing/shirts/rubashka_frht_nash_olive/",
-      "image": "https://frht.ru/upload/iblock/343/lom3y9i9r1pcel1sy546jabakty2b59g/Longsliv_OUT_OF_REACH_No_logo_Silver_Melange_-1.png",
+      "url": "https://frht.ru/catalog/men/outerwear/puffers/bomber_frht_tidy_mulch/",
+      "image": "https://frht.ru/upload/iblock/41a/5t4zx806ammm0jh1m723wr17yu3ouqoq/Pukhovik_FRHT_Tidy_Mulch_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Брюки FRHT Base Mono (Mulch)",
+      "description": "Брюки FRHT Base Mono (Mulch) | Купить в официальном магазине с доставкой по России.",
+      "price": 12990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/pants/bryuki_frht_base_mono_mulch/",
+      "image": "https://frht.ru/upload/iblock/181/ogyuuxmugbn4lphw489mif9ijdgots02/FRHT_29_04_41768-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Худи FRHT ZIP Shades (Melange)",
+      "description": "Худи FRHT ZIP Shades (Melange) | Купить в официальном магазине с доставкой по России.",
+      "price": 17990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/khudi_frht_zip_shades_melange/",
+      "image": "https://frht.ru/upload/iblock/aa4/tvhet5wfdvwpq1mkclscscaivcv5xryd/KHudi_FRHT_ZIP_Shades_Melange_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Брюки FRHT Hardy (Torf)",
+      "description": "Брюки FRHT Hardy (Torf) | Купить в официальном магазине с доставкой по России.",
+      "price": 13990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/pants/bryuki_frht_hardy_torf/",
+      "image": "https://frht.ru/upload/iblock/31e/6eqwqjfhiupthypfubke7o3hnb613tj3/Dizayn-bez-nazvaniya-%2870%29-%281%29.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Рубашка FRHT Wow (Camo)",
+      "description": "Рубашка FRHT Wow (Camo) | Купить в официальном магазине с доставкой по России.",
+      "price": 19990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/shirts/rubashka_frht_wow_camo/",
+      "image": "https://frht.ru/upload/iblock/f17/u2mt2nqe0awwcdi7a2yw476xlh9no8vc/Dizayn-bez-nazvaniya-_28_.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -290,6 +445,31 @@
       "image": "https://frht.ru/upload/iblock/f79/12suxji4gvhbgq7b0kfoixhwub2gttfg/FRHT_29_04_41830-1-_1_.jpg",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Брюки FRHT NY100 (Silver)",
+      "description": "Брюки FRHT NY100 (Silver) | Купить в официальном магазине с доставкой по России.",
+      "price": 15990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/pants/bryuki_frht_ny100_silver/",
+      "image": "https://frht.ru/upload/iblock/5df/q1s8bv74svlvr8edotv4ifj2p60o8nt6/FRHT_29_04_41825-1.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка FRHT Original Tag (Melange)",
+      "description": "Футболка FRHT Original Tag (Melange) | Купить в официальном магазине с доставкой по России.",
+      "price": 6990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/t-shirts/futbolka_frht_original_tag_silver_melange/",
+      "image": "https://frht.ru/upload/iblock/4ac/vfmpzo45737pahcp69c2h02npz85eizy/Dizayn-bez-nazvaniya-_50_.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -301,6 +481,7 @@
       "image": "https://frht.ru/upload/iblock/bf9/o99h2u0115shad7li206yu8w47yjlk09/Dizayn-bez-nazvaniya-%2863%29.jpg",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -312,6 +493,31 @@
       "image": "https://frht.ru/upload/iblock/436/kosfotac197zsnclruj5uxai7uk9pc5y/Dizayn_bez_nazvaniya_15_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка FRHT Extra Tag (Melange)",
+      "description": "Футболка FRHT Extra Tag (Melange) | Купить в официальном магазине с доставкой по России.",
+      "price": 6990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/t-shirts/futbolka_frht_original_tag_silver_melange_1/",
+      "image": "https://frht.ru/upload/iblock/7c3/ptdmez4ff8luko2grviciyq1rf3plceo/Dizayn-bez-nazvaniya-%2869%29.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Худи ZIP FRHT Tour (Melange)",
+      "description": "Худи ZIP FRHT Tour (Melange) | Купить в официальном магазине с доставкой по России.",
+      "price": 17990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/khudi_zip_frht_tour_melange/",
+      "image": "https://frht.ru/upload/iblock/ae4/n63ldukixq426h0q0d95k2hzk1w22x9q/Dizayn-bez-nazvaniya-%2821%29.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -323,6 +529,67 @@
       "image": "https://frht.ru/upload/iblock/636/2q84mvc1z5vel2v1r8i39w7uh0s97dxy/KHudi_FRHT_Zip_MH_Insane_Black_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свитер FRHT Shades (Lava Smoke)",
+      "description": "Свитер FRHT Shades (Lava Smoke) | Купить в официальном магазине с доставкой по России.",
+      "price": 19990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/sviter_frht_shades_lava_smoke/",
+      "image": "https://frht.ru/upload/iblock/895/if7bnqi9ajtwmcteuqezz5z492c18css/Sviter_FRHT_Shades_Lava_Smoke_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Пуховик FRHT Shades (Olive)",
+      "description": "Пуховик FRHT Shades (Olive) | Купить в официальном магазине с доставкой по России.",
+      "price": 20990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/outerwear/puffers/pukhovik_frht_shades_olive/",
+      "image": "https://frht.ru/upload/iblock/5fe/98hngo9pinxr1027qgsr21xfx8guprny/Pukhovik_FRHT_Shades_Olive_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свитер FRHT Shades (Tannin)",
+      "description": "Свитер FRHT Shades (Tannin) | Купить в официальном магазине с доставкой по России.",
+      "price": 19990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/sviter_frht_shades_tannin/",
+      "image": "https://frht.ru/upload/iblock/7a8/ku58xts6p9q1x4ohy57hbytblvq272cy/Sviter_FRHT_Shades_Tannin_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Пуховик FRHT Staple (Black)",
+      "description": "Пуховик FRHT Staple (Black) | Купить в официальном магазине с доставкой по России.",
+      "price": 30390,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/outerwear/puffers/pukhovik_frht_staple_black/",
+      "image": "https://frht.ru/upload/iblock/b56/ym87eci1loo5rh6pj5yvb27imaf2ug09/FRHT-STAPLE.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свитшот FRHT Half-Zip Champions (Mulch)",
+      "description": "Свитшот FRHT Half-Zip Champions (Mulch) | Купить в официальном магазине с доставкой по России.",
+      "price": 16990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/svitshot_frht_champions_half_zip_mulch/",
+      "image": "https://frht.ru/upload/iblock/e42/f6gjj1o3083yktvlqs7r58bj6jgt4wp6/Dizayn_bez_nazvaniya_14_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     },
     {
@@ -334,6 +601,19 @@
       "image": "https://frht.ru/upload/iblock/825/mqiguybyej9manfluvgy0vm6lkb1c8hs/Svitshot_FRHT_Half_Zip_Black_-1.png",
       "available": null,
       "source": "HTML metadata",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свитшот FRHT Half-Zip (Melange)",
+      "description": "Свитшот FRHT Half-Zip (Melange) | Купить в официальном магазине с доставкой по России.",
+      "price": 16990,
+      "currency": "RUB",
+      "url": "https://frht.ru/catalog/men/clothing/sweatshirts/svitshot_frht_half_zip_melange/",
+      "image": "https://frht.ru/upload/iblock/8dd/0elynswryv29c02dhs58ps86ydg6zjka/Svitshot_FRHT_Half_Zip_Melange_-1.png",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [],
       "audienceStatus": "store-confirmed"
     }
   ]

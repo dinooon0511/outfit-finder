@@ -1,0 +1,2052 @@
+{
+  "schema": 1,
+  "host": "shuclothes.com",
+  "generatedAt": "2026-12-08T09:05:06.826Z",
+  "blocked": false,
+  "source": "scheduled-worker",
+  "discovered": 178,
+  "scanned": 178,
+  "failed": 0,
+  "partial": false,
+  "coverage": {
+    "top": 50,
+    "bottom": 19,
+    "layer": 20,
+    "outer": 36,
+    "shoe": 2
+  },
+  "products": [
+    {
+      "name": "Плотный оверсайз лонгслив",
+      "price": 5590,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/62423/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015788-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-oversize-longsleeve-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив оверсайз из плотного хлопка, который хорошо держит форму и создаёт лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62423/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015788-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на кнопке чёрная",
+      "price": 5590,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/44113/shu_31.03.2452671.jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-one-button-hoodie-black-25",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного 100% хлопка с капюшоном. Ширина горловины регулируется кнопкой. Низ и манжеты оформлены широкими окантовками из мягкого трикотажа.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/44113/shu_31.03.2452671.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Городская куртка на кнопках чёрная",
+      "price": 8990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/59884/shu_5.4.265669_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-butoned-jacket-black",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя из лёгкого нейлона рипстоп. Куртка застёгивается на молнию и кнопки, а также дополнена двумя боковыми карманами под клапанами на кнопках. Капюшон на затяжках удобно убирается в воротник.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59884/shu_5.4.265669_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Утеплённые ботинки чёрные",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/35018/shu_22.8.2475741_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-shoes/man-warm-winter-boots-black-24",
+      "audience": "male",
+      "available": null,
+      "description": "Высокие ботинки из нейлона во влагозащитной пропитке с утеплителем. Фирменная подошва обеспечивает амортизацию и надежное сцепление на различных поверхностях.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/35018/shu_22.8.2475741_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Широкие джинсы серые",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/42159/shu_19.2.2536283.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-loose-and-relaxed-jeans-grey-2025",
+      "audience": "male",
+      "available": null,
+      "description": "Укороченные джинсы на высокой посадке свободного прямого кроя выполнены из плотного и фактурного денима, который сохраняет форму даже после многократных стирок. Застёжка на скрытую молнию.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/42159/shu_19.2.2536283.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотный оверсайз лонгслив",
+      "price": 5590,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/62445/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015793-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-oversize-longsleeve-black",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив оверсайз из плотного хлопка, который хорошо держит форму и создаёт лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62445/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015793-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на кнопке коричневая",
+      "price": 5590,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/44059/shu_31.03.2452679.jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-one-button-hoodie-brown-25",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного 100% хлопка с капюшоном. Ширина горловины регулируется кнопкой. Низ и манжеты оформлены широкими окантовками из мягкого трикотажа.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/44059/shu_31.03.2452679.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Городская куртка на кнопках",
+      "price": 8990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/59871/shu_5.4.265625_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-butoned-jacket-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя из лёгкого нейлона рипстоп. Куртка застёгивается на молнию и кнопки, а также дополнена двумя боковыми карманами под клапанами на кнопках. Капюшон на затяжках удобно убирается в воротник.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59871/shu_5.4.265625_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Утеплённые ботинки тёмно-серые",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/35049/shu_22.8.2475736_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-shoes/man-warm-winter-boots-dark-grey-24",
+      "audience": "male",
+      "available": null,
+      "description": "Высокие ботинки из нейлона во влагозащитной пропитке с утеплителем. Фирменная подошва обеспечивает амортизацию и надежное сцепление на различных поверхностях.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/35049/shu_22.8.2475736_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Зауженные джинсы чёрные",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/24008/___________________3447.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-black",
+      "audience": "male",
+      "available": null,
+      "description": "Зауженные джинсы на средней посадке — классический вариант, который много лет остается актуальным. Для этих джинсов мы выбрали плотный деним и прочную фурнитуру для того, чтобы они служили вам не один сезон.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/24008/___________________3447.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотный оверсайз лонгслив",
+      "price": 5590,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/62437/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015803-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-oversize-longsleeve-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив оверсайз из плотного хлопка, который хорошо держит форму и создаёт лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62437/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015803-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на кнопке тёмно-серая",
+      "price": 5590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/44073/shu_31.03.2452702.jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-one-button-hoodie-dark-grey-25",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного 100% хлопка с капюшоном. Ширина горловины регулируется кнопкой. Низ и манжеты оформлены широкими окантовками из мягкого трикотажа.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/44073/shu_31.03.2452702.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Городская куртка на кнопках светло-серая",
+      "price": 8990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/59877/shu_5.4.265607_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-butoned-jacket-light-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя из лёгкого нейлона рипстоп. Куртка застёгивается на молнию и кнопки, а также дополнена двумя боковыми карманами под клапанами на кнопках. Капюшон на затяжках удобно убирается в воротник.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59877/shu_5.4.265607_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Зауженные джинсы чёрные",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/24185/1%D1%851-1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-black-2023",
+      "audience": "male",
+      "available": null,
+      "description": "Джинсы на удобной высокой посадке с зауженным низом выполнены из плотного денима с прочной японской фурнитурой.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/24185/1%D1%851-1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотный оверсайз лонгслив",
+      "price": 5590,
+      "currency": "RUB",
+      "color": "белый",
+      "image": "https://shuclothes.com/storage/62430/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015874-(2).jpg",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-oversize-longsleeve-milky-white",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив оверсайз из плотного хлопка, который хорошо держит форму и создаёт лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62430/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015874-(2).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Городской овершот чёрный",
+      "price": 2590,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/26990/032A7756_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-casual-jacket-black-24",
+      "audience": "male",
+      "available": null,
+      "description": "Городской овершот с высоким воротом. Модель с контрастной строчкой и двумя боковыми карманами подходит для активного отдыха или прогулок по городу.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/26990/032A7756_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Зауженные джинсы голубые",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "синий",
+      "image": "https://shuclothes.com/storage/24171/1%D1%851-2.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-blue",
+      "audience": "male",
+      "available": null,
+      "description": "Джинсы на удобной высокой посадке с зауженным низом выполнены из плотного денима с прочной японской фурнитурой.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/24171/1%D1%851-2.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободный лонгслив",
+      "price": 3590,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/62383/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015861-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив свободного кроя из мягкого хлопка средней плотности дополнен эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62383/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015861-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на кнопке светло-серая",
+      "price": 5590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/44789/Frame-22.jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-one-button-hoodie-light-grey-25",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного 100% хлопка с капюшоном. Ширина горловины регулируется кнопкой. Низ и манжеты оформлены широкими окантовками из мягкого трикотажа.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/44789/Frame-22.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Зауженные джинсы тёмно-синие",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "темно-синий",
+      "image": "https://shuclothes.com/storage/24005/___________________3375.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-dark-blue",
+      "audience": "male",
+      "available": null,
+      "description": "Зауженные джинсы на средней посадке — классический вариант, который много лет остается актуальным. Для этих джинсов мы выбрали плотный деним и прочную фурнитуру для того, чтобы они служили вам не один сезон.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/24005/___________________3375.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободный лонгслив",
+      "price": 3590,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/62395/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015881-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-black",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив свободного кроя из мягкого хлопка средней плотности дополнен эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62395/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015881-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Городской овершот тёмно-серый",
+      "price": 2590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/26940/032A7774_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-casual-jacket-dark-grey-24",
+      "audience": "male",
+      "available": null,
+      "description": "Городской овершот с высоким воротом. Модель с контрастной строчкой и двумя боковыми карманами подходит для активного отдыха или прогулок по городу.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/26940/032A7774_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободный лонгслив",
+      "price": 3590,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/62402/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015868-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив свободного кроя из мягкого хлопка средней плотности дополнен эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62402/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015868-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная толстовка",
+      "price": 6990,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/61971/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015712-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка с капюшоном и классическим карманом-кенгуру. Эластичные манжеты и пояс обеспечивают комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61971/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015712-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Пуховик серый",
+      "price": 18990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/50367/shu_20.8.2595013_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-down-jacket-grey-25",
+      "audience": "male",
+      "available": null,
+      "description": "Зимний пуховик из непромокаемой ткани с утеплителем Dupont™ Sorona®. Классическая модель прямого силуэта с высоким воротником, капюшоном на кулисках и мягкими трикотажными манжетами. Два прорезных кармана с флисовым подкладом и одно внутреннее отделение на молнии.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/50367/shu_20.8.2595013_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Зауженные джинсы серо-голубые",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/11490/%D0%A1%D0%B5%D1%81%D1%81%D0%B8%D1%8F-%D0%B1%D0%B5%D0%B7-%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F7063.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-grey-blue",
+      "audience": "male",
+      "available": null,
+      "description": "Зауженные джинсы на средней посадке — классический вариант, который много лет остается актуальным. Для этих джинсов мы выбрали плотный деним и прочную фурнитуру для того, чтобы они служили вам не один сезон.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/11490/%D0%A1%D0%B5%D1%81%D1%81%D0%B8%D1%8F-%D0%B1%D0%B5%D0%B7-%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F7063.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободный лонгслив",
+      "price": 3590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/62416/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015855-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-dark-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив свободного кроя из мягкого хлопка средней плотности дополнен эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62416/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015855-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная толстовка",
+      "price": 6990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/61962/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015701-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-black",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка с капюшоном и классическим карманом-кенгуру. Эластичные манжеты и пояс обеспечивают комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61962/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015701-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лёгкая парка чёрная",
+      "price": 5990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/27167/032A7609_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-light-parka-black-24",
+      "audience": "male",
+      "available": null,
+      "description": "Легкая парка из мембранной ткани с капюшоном застегивается на молнию. Модель средней длины дополнена планкой для защиты шеи от дождя, двумя карманами на молнии и эластичными резинками на рукавах.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/27167/032A7609_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Прямые джинсы чёрные",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/42210/shu_19.2.2536267.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-straight-jeans-black-2025",
+      "audience": "male",
+      "available": null,
+      "description": "Джинсы классического прямого кроя выполнены из плотного и фактурного денима, который сохраняет форму даже после многократных стирок. Застёжка на скрытую молнию. Эффект потертости достигается стиркой с энзимами.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/42210/shu_19.2.2536267.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободный лонгслив",
+      "price": 3590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/62409/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015852_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-light-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив свободного кроя из мягкого хлопка средней плотности дополнен эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62409/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015852_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная толстовка",
+      "price": 6990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/61980/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015721-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка с капюшоном и классическим карманом-кенгуру. Эластичные манжеты и пояс обеспечивают комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61980/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015721-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лёгкая короткая куртка чёрная",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/27104/032A7866_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-lightweight-short-jacket-black-24",
+      "audience": "male",
+      "available": null,
+      "description": "Легкая короткая куртка из мембранной ткани с капюшоном застегивается на молнию. Модель дополнена планкой для защиты шеи от дождя, двумя карманами на молнии и эластичными резинками на рукавах.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/27104/032A7866_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Ветровка чёрная",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/26919/032A7595_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-windbreaker-black-24",
+      "audience": "male",
+      "available": null,
+      "description": "Легкая ветровка c капюшоном из приятной на ощупь ткани застегивается на молнию и дополнена двумя боковыми карманами.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/26919/032A7595_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободный лонгслив",
+      "price": 3590,
+      "currency": "RUB",
+      "color": "белый",
+      "image": "https://cdn.shuclothes.com/sig/size:1200/q:100/aHR0cHM6Ly9zaHVjbG90aGVzLmNvbS9zdG9yYWdlLzc0MTgxL3NodV8xOC44LjI2NDM0NDEuanBn",
+      "url": "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-white",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив свободного кроя из мягкого хлопка средней плотности дополнен эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://cdn.shuclothes.com/sig/size:1200/q:100/aHR0cHM6Ly9zaHVjbG90aGVzLmNvbS9zdG9yYWdlLzc0MTgxL3NodV8xOC44LjI2NDM0NDEuanBn"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная толстовка",
+      "price": 6990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/61944/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015684-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-dark-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка с капюшоном и классическим карманом-кенгуру. Эластичные манжеты и пояс обеспечивают комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61944/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015684-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Ветровка светло-серая",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/26892/032A7591_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-windbreaker-light-grey-24",
+      "audience": "male",
+      "available": null,
+      "description": "Легкая ветровка c капюшоном из приятной на ощупь ткани застегивается на молнию и дополнена двумя боковыми карманами.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/26892/032A7591_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Прямые джинсы серые",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/42208/shu_19.2.2536266.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-straight-jeans-grey-2025",
+      "audience": "male",
+      "available": null,
+      "description": "Джинсы классического прямого кроя выполнены из плотного и фактурного денима, который сохраняет форму даже после многократных стирок. Застёжка на скрытую молнию.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/42208/shu_19.2.2536266.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Укороченная рубашка на молнии чёрная",
+      "price": 10990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/61450/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015624_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-cropped-warm-shirt-black",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя DuPont™ Sorona®. Куртка-рубашка выполнена из переработанного нейлона, имеет внутреннюю кулису с фиксатором для защиты от ветра. Дополнена двумя боковыми карманами, одним внутренним и отложенным воротником для комфортной носки.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61450/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015624_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная толстовка",
+      "price": 6990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/61953/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015693-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-violet-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка с капюшоном и классическим карманом-кенгуру. Эластичные манжеты и пояс обеспечивают комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61953/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015693-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка с капюшоном чёрная",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/42172/shu_19.2.2536139.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-packable-jacket-black",
+      "audience": "male",
+      "available": null,
+      "description": "Модель из мягкого на ощупь материала с утеплителем DuPont™ Sorona®. Куртка помещается в компактную сумку-мешок, поэтому её легко взять с собой. Мешок крепится к внутренней стороне куртки застёжкой фастекс.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/42172/shu_19.2.2536139.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободные джинсы чёрные",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/6823/%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE-%D0%9C%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B4%D0%B6%D0%B8%D0%BD%D1%81%D1%8B-%D1%87%D1%91%D1%80%D0%BD%D1%8B%D0%B5.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-wide-long-regular-waist-jeans-black",
+      "audience": "male",
+      "available": null,
+      "description": "Удлиненные джинсы свободного кроя на высокой посадке выполнены из плотного и фактурного денима, который сохраняет форму даже после многократных стирок. Застежка на скрытую молнию.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/6823/%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE-%D0%9C%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B4%D0%B6%D0%B8%D0%BD%D1%81%D1%8B-%D1%87%D1%91%D1%80%D0%BD%D1%8B%D0%B5.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Укороченная рубашка на молнии коричневая",
+      "price": 10990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/61414/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015603_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-cropped-warm-shirt-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя DuPont™ Sorona®. Куртка-рубашка выполнена из переработанного нейлона, имеет внутреннюю кулису с фиксатором для защиты от ветра. Дополнена двумя боковыми карманами, одним внутренним и отложенным воротником для комфортной носки.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61414/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015603_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на молнии",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/74597/shu_18.8.2643219.jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка на молнии дополнена капюшоном на шнурке и боковыми карманами. Низ изделия и манжеты оформлены широкими эластичными вставками из трикотажа в рубчик, обеспечивающими комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/74597/shu_18.8.2643219.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка с капюшоном серая",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/42173/shu_19.2.2536133.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-packable-jacket-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Модель из мягкого на ощупь материала с утеплителем DuPont™ Sorona®. Куртка помещается в компактную сумку-мешок, поэтому её легко взять с собой. Мешок крепится к внутренней стороне куртки застёжкой фастекс.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/42173/shu_19.2.2536133.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободные джинсы светло-серые",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/6819/%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B4%D0%B6%D0%B8%D0%BD%D1%81%D1%8B-%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D0%BE-%D1%81%D0%B5%D1%80%D1%8B%D0%B5-%D0%9C.jpg",
+      "url": "https://shuclothes.com/ru/man/man-jeans/man-wide-long-regular-waist-jeans-light-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Удлиненные джинсы свободного кроя на высокой посадке выполнены из плотного и фактурного денима, который сохраняет форму даже после многократных стирок. Застежка на скрытую молнию.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/6819/%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B4%D0%B6%D0%B8%D0%BD%D1%81%D1%8B-%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D0%BE-%D1%81%D0%B5%D1%80%D1%8B%D0%B5-%D0%9C.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Укороченная рубашка на молнии",
+      "price": 10990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/61432/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015615_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-cropped-warm-shirt-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя DuPont™ Sorona®. Куртка-рубашка выполнена из переработанного нейлона, имеет внутреннюю кулису с фиксатором для защиты от ветра. Дополнена двумя боковыми карманами, одним внутренним и отложенным воротником для комфортной носки.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61432/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015615_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на молнии",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/61935/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015678-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-black",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка на молнии дополнена капюшоном на шнурке и боковыми карманами. Низ изделия и манжеты оформлены широкими эластичными вставками из трикотажа в рубчик, обеспечивающими комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61935/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015678-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка с капюшоном голубая",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "синий",
+      "image": "https://shuclothes.com/storage/42218/shu_19.2.2536125.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-packable-jacket-grey-blue",
+      "audience": "male",
+      "available": null,
+      "description": "Модель из мягкого на ощупь материала с утеплителем DuPont™ Sorona®. Куртка помещается в компактную сумку-мешок, поэтому её легко взять с собой. Мешок крепится к внутренней стороне куртки застёжкой фастекс.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/42218/shu_19.2.2536125.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Штаны из фактурного нейлона",
+      "price": 4590,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/61790/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015954-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-pants/man-creased-nylon-pants-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Брюки из лёгкого фактурного материала идеально подходят для тёплой погоды. Эластичная вставка на поясе, застёжка на молнию и кнопки обеспечивают комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61790/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015954-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Проклеенная рубашка голубая",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "синий",
+      "image": "https://shuclothes.com/storage/6635/shu_1.6.211529-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-sealed-fabrics-shirt-blue",
+      "audience": "male",
+      "available": null,
+      "description": "Проклеенная рубашка из трехслойной мембранной ткани сделана с помощью термической проклейки швов, за счет чего модель защищает от небольшого дождя и ветра. Плотный материал этой модели создает строгий силуэт в минималистичном стиле.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/6635/shu_1.6.211529-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на молнии чёрная",
+      "price": 4590,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/43973/shu_31.03.2452649.jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-black-25",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка на молнии с капюшоном на шнурке. Низ и манжеты оформлены широкими окантовками из мягкого трикотажа в рубчик.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/43973/shu_31.03.2452649.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Штаны из фактурного нейлона",
+      "price": 4590,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/61814/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015932-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-pants/man-creased-nylon-pants-black",
+      "audience": "male",
+      "available": null,
+      "description": "Брюки из лёгкого фактурного материала идеально подходят для тёплой погоды. Эластичная вставка на поясе, застёжка на молнию и кнопки обеспечивают комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61814/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015932-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Утеплённая рубашка светло-серая",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/27319/032A7577_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-warm-shirt-light-grey-24",
+      "audience": "male",
+      "available": null,
+      "description": "Демисезонная верхняя рубашка из непромокаемой мембранной ткани с тонким слоем утеплителя DuPont™ Sorona®. Классический прямой силуэт с закругленными разрезами дополнен боковыми карманами и скрытой застежкой на молнию.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/27319/032A7577_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на молнии",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/61911/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015653-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка на молнии дополнена капюшоном на шнурке и боковыми карманами. Низ изделия и манжеты оформлены широкими эластичными вставками из трикотажа в рубчик, обеспечивающими комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61911/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015653-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка",
+      "price": 8990,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/59889/shu_5.4.265520_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-packablle-jacket-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Модель из мягкого на ощупь материала с утеплителем Dupont™ Sorona®. Куртка помещается в компактную сумку-мешок, которую легко взять с собой. Мешок крепится к внутренней стороне куртки застёжкой фастекс. Модель может выступать как вторым, так и финальным слоем.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59889/shu_5.4.265520_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Штаны из фактурного нейлона",
+      "price": 4590,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/61806/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015939-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-pants/man-creased-nylon-pants-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Брюки из лёгкого фактурного материала идеально подходят для тёплой погоды. Эластичная вставка на поясе, застёжка на молнию и кнопки обеспечивают комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61806/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015939-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Утеплённая рубашка на молнии чёрная",
+      "price": 6990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/50295/shu_20.8.2594829_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-warm-zipped-overshirt-black-25",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя. Выполнена из мягкой мембранной ткани и утеплена DuPont™ Sorona® для защиты от холода и ветра. Отложной воротник и боковые карманы на молнии. Лёгкая альтернатива куртке для прохладной погоды.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/50295/shu_20.8.2594829_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на молнии коричневая",
+      "price": 4590,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/43991/shu_31.03.2452655.jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-brown-25",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка на молнии с капюшоном на шнурке. Низ и манжеты оформлены широкими окантовками из мягкого трикотажа в рубчик.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/43991/shu_31.03.2452655.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка",
+      "price": 8990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/59904/shu_5.4.265572_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-packablle-jacket-black",
+      "audience": "male",
+      "available": null,
+      "description": "Модель из мягкого на ощупь материала с утеплителем Dupont™ Sorona®. Куртка помещается в компактную сумку-мешок, которую легко взять с собой. Мешок крепится к внутренней стороне куртки застёжкой фастекс. Модель может выступать как вторым, так и финальным слоем.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59904/shu_5.4.265572_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Штаны из фактурного нейлона",
+      "price": 4590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/61800/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015950_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-pants/man-creased-nylon-pants-dark-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Брюки из лёгкого фактурного материала идеально подходят для тёплой погоды. Эластичная вставка на поясе, застёжка на молнию и кнопки обеспечивают комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61800/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015950_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Утеплённая рубашка на молнии тёмно-серая",
+      "price": 6990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/50289/shu_20.8.2594813_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-warm-zipped-overshirt-dark-grey-25",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя. Выполнена из мягкой мембранной ткани и утеплена DuPont™ Sorona® для защиты от холода и ветра. Отложной воротник и боковые карманы на молнии. Лёгкая альтернатива куртке для прохладной погоды.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/50289/shu_20.8.2594813_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на молнии",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/61920/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015661-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-dark-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка на молнии дополнена капюшоном на шнурке и боковыми карманами. Низ изделия и манжеты оформлены широкими эластичными вставками из трикотажа в рубчик, обеспечивающими комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61920/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015661-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка",
+      "price": 8990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/59894/shu_5.4.265552_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-packablle-jacket-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Модель из мягкого на ощупь материала с утеплителем Dupont™ Sorona®. Куртка помещается в компактную сумку-мешок, которую легко взять с собой. Мешок крепится к внутренней стороне куртки застёжкой фастекс. Модель может выступать как вторым, так и финальным слоем.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59894/shu_5.4.265552_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободные штаны",
+      "price": 5990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/62088/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015740-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-pants/man-loose-track-pants-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Штаны прямого кроя из плотного мягкого хлопка, который хорошо сохраняет форму. Эластичный пояс и карманы обеспечивают комфорт для повседневной носки.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62088/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015740-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на молнии тёмно-серая",
+      "price": 4590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/44027/shu_31.03.2452735.jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-dark-grey-25",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка на молнии с капюшоном на шнурке. Низ и манжеты оформлены широкими окантовками из мягкого трикотажа в рубчик.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/44027/shu_31.03.2452735.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка",
+      "price": 8990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/59899/shu_5.4.265539_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-packablle-jacket-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Модель из мягкого на ощупь материала с утеплителем Dupont™ Sorona®. Куртка помещается в компактную сумку-мешок, которую легко взять с собой. Мешок крепится к внутренней стороне куртки застёжкой фастекс. Модель может выступать как вторым, так и финальным слоем.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59899/shu_5.4.265539_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободные штаны тёмно-фиолетовые",
+      "price": 5990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/62104/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015744-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-pants/man-loose-track-pants-violet-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Штаны прямого кроя из плотного мягкого хлопка, который хорошо сохраняет форму. Эластичный пояс и карманы обеспечивают комфорт для повседневной носки.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62104/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015744-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Утеплённая рубашка на молнии светло-зелёная",
+      "price": 6990,
+      "currency": "RUB",
+      "color": "светло-зеленый",
+      "image": "https://shuclothes.com/storage/50283/shu_20.8.2594845_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-warm-zipped-overshirt-light-green-25",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя. Выполнена из мягкой мембранной ткани и утеплена DuPont™ Sorona® для защиты от холода и ветра. Отложной воротник и боковые карманы на молнии. Лёгкая альтернатива куртке для прохладной погоды.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/50283/shu_20.8.2594845_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на молнии светло-серая",
+      "price": 4590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/44009/shu_31.03.2452763.jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-light-grey-25",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка на молнии с капюшоном на шнурке. Низ и манжеты оформлены широкими окантовками из мягкого трикотажа в рубчик.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/44009/shu_31.03.2452763.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка чёрная",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/27237/032A7825_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-quilted-jacket-black-24",
+      "audience": "male",
+      "available": null,
+      "description": "Легкая стеганая куртка с трикотажным воротником застегивается на кнопки и дополнена двумя боковыми карманами. Модель может быть дополнительным теплым слоем под верхнюю одежду или самостоятельным предметом гардероба.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/27237/032A7825_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободные штаны",
+      "price": 5990,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/62073/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015730-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-pants/man-loose-track-pantts-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Штаны прямого кроя из плотного мягкого хлопка, который хорошо сохраняет форму. Эластичный пояс и карманы обеспечивают комфорт для повседневной носки.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62073/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015730-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Рубашка на молнии бежевая",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/42200/shu_19.2.2536332_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-zipped-overshirt-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Новая модель создана для лаконичных образов. Можно носить вторым слоем как рубашку или как куртку в более тёплую погоду.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/42200/shu_19.2.2536332_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Толстовка на молнии",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/61926/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015669-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-violet-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Толстовка из плотного хлопка на молнии дополнена капюшоном на шнурке и боковыми карманами. Низ изделия и манжеты оформлены широкими эластичными вставками из трикотажа в рубчик, обеспечивающими комфортную посадку.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/61926/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015669-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка серая",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/27220/032A7816_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-quilted-jacket-grey-24",
+      "audience": "male",
+      "available": null,
+      "description": "Легкая стеганая куртка с трикотажным воротником застегивается на кнопки и дополнена двумя боковыми карманами. Модель может быть дополнительным теплым слоем под верхнюю одежду или самостоятельным предметом гардероба.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/27220/032A7816_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободные штаны",
+      "price": 5990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/62112/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015757-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-pants/man-loose-track-pantts-black",
+      "audience": "male",
+      "available": null,
+      "description": "Штаны прямого кроя из плотного мягкого хлопка, который хорошо сохраняет форму. Эластичный пояс и карманы обеспечивают комфорт для повседневной носки.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62112/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015757-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Рубашка на молнии чёрная",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/42201/shu_19.2.2536334.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-zipped-overshirt-black",
+      "audience": "male",
+      "available": null,
+      "description": "Новая модель создана для лаконичных образов. Можно носить вторым слоем как рубашку или как куртку в более тёплую погоду.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/42201/shu_19.2.2536334.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лёгкий свитер чёрный",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/52798/shu30.10_0094_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-knitwear/man-sweater-black-25",
+      "audience": "male",
+      "available": null,
+      "description": "Свитер свободного кроя из смесовой лёгкой пряжи с шерстью мохера и мериноса.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/52798/shu30.10_0094_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка светло-серая",
+      "price": 4990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/27872/steg-kurtka-svetlo-seraya.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-quilted-jacket-light-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Легкая стеганая куртка с трикотажным воротником. Модель застегивается на кнопки и дополнена двумя боковыми карманами. Может служить дополнительным теплым слоем под верхнюю одежду или носиться самостоятельно.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/27872/steg-kurtka-svetlo-seraya.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободные штаны",
+      "price": 5990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/62096/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015752-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-pants/man-loose-track-pantts-dark-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Штаны прямого кроя из плотного мягкого хлопка, который хорошо сохраняет форму. Эластичный пояс и карманы обеспечивают комфорт для повседневной носки.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62096/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015752-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Проклеенная рубашка молочная",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/6642/shu_1.6.211554-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/sealed-fabrics-shirt-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Проклеенная рубашка из трехслойной мембранной ткани сделана с помощью термической проклейки швов, за счет чего модель защищает от небольшого дождя и ветра. Плотный материал этой модели создает строгий силуэт в минималистичном стиле.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/6642/shu_1.6.211554-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лёгкий свитер светло-серый",
+      "price": 6590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/58869/shu30.10_0092_1-(2).jpg",
+      "url": "https://shuclothes.com/ru/man/man-knitwear/man-sweater-light-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Свитер свободного кроя из смесовой лёгкой пряжи с шерстью мохера и мериноса.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/58869/shu30.10_0092_1-(2).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая куртка чёрная",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/7645/shu_18.60.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-quilted-jacket-old-black",
+      "audience": "male",
+      "available": null,
+      "description": "Легкая стеганая куртка с трикотажным воротником. Модель застегивается на кнопки и дополнена двумя боковыми карманами. Может служить дополнительным теплым слоем под верхнюю одежду или носиться самостоятельно.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/7645/shu_18.60.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Проклеенная рубашка тёмно-серая",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/6645/shu_1.6.211561-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/sealed-fabrics-shirt-dark-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Проклеенная рубашка из трехслойной мембранной ткани сделана с помощью термической проклейки швов, за счет чего модель защищает от небольшого дождя и ветра. Плотный материал этой модели создает строгий силуэт в минималистичном стиле.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/6645/shu_1.6.211561-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Рипстоп куртка чёрная",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/33014/%D1%80%D0%B8%D0%BF%D1%81%D1%82%D0%BE%D0%BF1_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-black",
+      "audience": "male",
+      "available": null,
+      "description": "Демисезонная рипстоп куртка средней длины с капюшоном и кулиской внутри. функциональная модель застегивается на молнию и планку на магнитах, что обеспечивает дополнительную защиту от ветра. Два боковых кармана имеют вход сверху и сбоку и независимы друг от друга.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/33014/%D1%80%D0%B8%D0%BF%D1%81%D1%82%D0%BE%D0%BF1_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка укороченного кроя чёрная",
+      "price": 1590,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/46695/shu_17.6.2579105.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-basic-t-shirt-black-2025",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из натурального хлопка. Модель с круглым воротом и немного спущенной линией плеча представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/46695/shu_17.6.2579105.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Рипстоп куртка чёрная",
+      "price": 8490,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/50453/shu_20.8.2594891_.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-black-25",
+      "audience": "male",
+      "available": null,
+      "description": "Демисезонная рипстоп куртка средней длины с капюшоном и кулиской на талии. Функциональная модель дополнена трикотажными манжетами и планкой на магнитах для защиты от ветра. Два боковых кармана с доступом сверху и сбоку, а также внутренний на молнии. Швы проклеены.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/50453/shu_20.8.2594891_.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка укороченного кроя тёмно-серая",
+      "price": 1590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/46689/shu_17.6.25791141.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-basic-t-shirt-dark-grey-2025",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из натурального хлопка. Модель с круглым воротом и немного спущенной линией плеча представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/46689/shu_17.6.25791141.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Рипстоп куртка тёмно-серая",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/32999/%D1%80%D0%B8%D0%BF%D1%81%D1%82%D0%BE%D0%BF-%D1%81%D0%B5%D1%80%D0%B0%D1%8F1_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-dark-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Демисезонная рипстоп куртка средней длины с капюшоном и кулиской внутри. функциональная модель застегивается на молнию и планку на магнитах, что обеспечивает дополнительную защиту от ветра. Два боковых кармана имеют вход сверху и сбоку и независимы друг от друга.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/32999/%D1%80%D0%B8%D0%BF%D1%81%D1%82%D0%BE%D0%BF-%D1%81%D0%B5%D1%80%D0%B0%D1%8F1_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка укороченного кроя серая",
+      "price": 1590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/46677/shu_17.6.25791341.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-basic-t-shirt-grey-2025",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из натурального хлопка. Модель с круглым воротом и немного спущенной линией плеча представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/46677/shu_17.6.25791341.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Рипстоп куртка тёмно-серая",
+      "price": 8490,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/50459/shu_20.8.2594903_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-dark-grey-25",
+      "audience": "male",
+      "available": null,
+      "description": "Демисезонная рипстоп куртка средней длины с капюшоном и кулиской на талии. Функциональная модель дополнена трикотажными манжетами и планкой на магнитах для защиты от ветра. Два боковых кармана с доступом сверху и сбоку, а также внутренний на молнии. Швы проклеены.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/50459/shu_20.8.2594903_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Рипстоп куртка светло-серая",
+      "price": 7990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/32991/%D1%80%D0%B8%D0%BF%D1%81%D1%82%D0%BE%D0%BF-%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D0%BE-%D1%81%D0%B5%D1%80%D0%B0%D1%8F1_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-light-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Демисезонная рипстоп куртка средней длины с капюшоном и кулиской внутри. функциональная модель застегивается на молнию и планку на магнитах, что обеспечивает дополнительную защиту от ветра. Два боковых кармана имеют вход сверху и сбоку и независимы друг от друга.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/32991/%D1%80%D0%B8%D0%BF%D1%81%D1%82%D0%BE%D0%BF-%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D0%BE-%D1%81%D0%B5%D1%80%D0%B0%D1%8F1_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Куртка-трансформер тёмно-синяя",
+      "price": 9990,
+      "currency": "RUB",
+      "color": "темно-синий",
+      "image": "https://shuclothes.com/storage/17704/%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B5%D1%80_%D1%82%D0%B5%D0%BC%D0%BD%D0%BE%D1%81%D0%B8%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B41_0378.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-transformer-jacket-dark-blue",
+      "audience": "male",
+      "available": null,
+      "description": "Утепленная демисезонная куртка-трансформер с капюшоном и боковыми накладными карманами из непромокаемой ткани. Модель возможно носить в облегченном варианте или с дополнительной курткой-бомбером, которая также может служить отдельным предметом гардероба. Нижняя часть с дополнительной длиной фиксируется на скрытые кнопки.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/17704/%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B5%D1%80_%D1%82%D0%B5%D0%BC%D0%BD%D0%BE%D1%81%D0%B8%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B41_0378.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Жилет синий",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "синий",
+      "image": "https://shuclothes.com/storage/19316/vest_blue.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-waist-jacket-blue",
+      "audience": "male",
+      "available": null,
+      "description": "Жилет прямого кроя из мембранной ткани с легким синтетическим утеплителем. Модель с круглым воротом застегивается на двустороннюю молнию и дополнена двумя прорезными карманами.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/19316/vest_blue.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "SHU",
+      "price": 13990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/59934/shu_5.4.266034_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-warm-oversize-coat-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Городской оверсайз плащ из мембранной ткани с утеплителем DuPont™ Sorona®. Посадка регулируется кулиской на поясе, а ремешок на подкладе позволяет носить изделие через плечо. Модель дополнена капюшоном, который убирается в воротник-стойку. Также плащ имеет проклеенные швы и флисовые карманы под клапанами, обеспечивающие защиту рук от холода.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59934/shu_5.4.266034_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая рубашка на молнии чёрная",
+      "price": 12990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/59924/shu_5.4.265455_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-warm-quilted-jacket-black",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя DuPont™ Sorona®. Рубашка выполнена из ткани рипстоп, имеет волнообразную стёжку и удлинённую спинку, дополнена боковыми карманами и округлыми вырезами для комфортного движения во время прогулок.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59924/shu_5.4.265455_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая рубашка на молнии",
+      "price": 12990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/59919/shu_5.4.265441_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-warm-quilted-jacket-grey-green",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя DuPont™ Sorona®. Рубашка выполнена из ткани рипстоп, имеет волнообразную стёжку и удлинённую спинку, дополнена боковыми карманами и округлыми вырезами для комфортного движения во время прогулок.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59919/shu_5.4.265441_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная футболка с широким воротом чёрная",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/44153/shu_31.03.2452741.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-black-25",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя с широкими рукавами-реглан из плотного хлопка, который держит форму и создает лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/44153/shu_31.03.2452741.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая рубашка на молнии",
+      "price": 12990,
+      "currency": "RUB",
+      "color": "светло-зеленый",
+      "image": "https://shuclothes.com/storage/59914/shu_5.4.265466_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-warm-quilted-jacket-light-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя DuPont™ Sorona®. Рубашка выполнена из ткани рипстоп, имеет волнообразную стёжку и удлинённую спинку, дополнена боковыми карманами и округлыми вырезами для комфортного движения во время прогулок.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59914/shu_5.4.265466_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная футболка с широким воротом коричневая",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/45561/relaxedbrown.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-brown-25",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя с широкими рукавами-реглан из плотного хлопка, который держит форму и создает лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/45561/relaxedbrown.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Стёганая рубашка на молнии",
+      "price": 12990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/59909/shu_5.4.265475_1-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/man-warm-quilted-jacket-violet-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Модель свободного кроя с тонким слоем утеплителя DuPont™ Sorona®. Рубашка выполнена из ткани рипстоп, имеет волнообразную стёжку и удлинённую спинку, дополнена боковыми карманами и округлыми вырезами для комфортного движения во время прогулок.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/59909/shu_5.4.265475_1-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная футболка с широким воротом тёмно-серая",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/45573/relaxeddarkgrey.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-dark-grey-25",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя с широкими рукавами-реглан из плотного хлопка, который держит форму и создает лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/45573/relaxeddarkgrey.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Джинсовая куртка-рубашка чёрная",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/29078/032A7752_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/men-denim-shirt-jacket-black",
+      "audience": "male",
+      "available": null,
+      "description": "Дизайн джинсовки вдохновлен утилитарным и минималистичным образом рабочей куртки — прямой крой и четыре больших кармана. Мы использовали более плотный и фактурный деним, который сохраняет форму после многократных стирок.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/29078/032A7752_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная футболка с широким воротом серо-голубая",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/45569/relaxedblue.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-grey-blue-25",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя с широкими рукавами-реглан из плотного хлопка, который держит форму и создает лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/45569/relaxedblue.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Джинсовая куртка-рубашка тёмно-серая",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/29083/032A7741_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/men-denim-shirt-jacket-dark-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Дизайн джинсовки вдохновлен утилитарным и минималистичным образом рабочей куртки — прямой крой и четыре больших кармана. Мы использовали более плотный и фактурный деним, который сохраняет форму после многократных стирок.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/29083/032A7741_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная футболка с широким воротом светло-серая",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/45565/relaxedlightgrey.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-light-grey-25",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя с широкими рукавами-реглан из плотного хлопка, который держит форму и создает лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/45565/relaxedlightgrey.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Джинсовая куртка-рубашка светло-серая",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/29089/032A7732_11.jpg",
+      "url": "https://shuclothes.com/ru/man/man-outerwear/men-denim-shirt-jacket-light-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Дизайн джинсовки вдохновлен утилитарным и минималистичным образом рабочей куртки — прямой крой и четыре больших кармана. Мы использовали более плотный и фактурный деним, который сохраняет форму после многократных стирок.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/29089/032A7732_11.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Классический плащ UPCYCLE чёрный глянцевый",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/78469/shu_10.6.2452159_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-upcycle/classic-raincoat-upcycle-black-glossy-24-man",
+      "audience": "male",
+      "available": null,
+      "description": "Классический плащ SHU с капюшоном и накладными карманами из ткани, оставшейся с наших прошлых коллекций. Плащ выполнен из непромокаемой мембранной ткани, дополнен удобными карманами на кнопках и капюшоном. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/78469/shu_10.6.2452159_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная футболка с широким воротом белая",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "белый",
+      "image": "https://shuclothes.com/storage/44145/shu_31.03.2452748.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-white-25",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя с широкими рукавами-реглан из плотного хлопка, который держит форму и создает лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/44145/shu_31.03.2452748.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Классический плащ UPCYCLE чёрный матовый",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/78483/shu_10.6.2452174_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-upcycle/classic-raincoat-upcycle-black-matte-24-man",
+      "audience": "male",
+      "available": null,
+      "description": "Классический плащ SHU с капюшоном и накладными карманами из ткани, оставшейся с наших прошлых коллекций. Плащ выполнен из непромокаемой мембранной ткани, дополнен удобными карманами на кнопках и капюшоном. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/78483/shu_10.6.2452174_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Классический плащ UPCYCLE серо-голубой матовый",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/78455/Group-85.png",
+      "url": "https://shuclothes.com/ru/man/man-upcycle/classic-raincoat-upcycle-grey-blue-matte-24-man",
+      "audience": "male",
+      "available": null,
+      "description": "Классический плащ SHU с капюшоном и накладными карманами из ткани, оставшейся с наших прошлых коллекций. Плащ выполнен из непромокаемой мембранной ткани, дополнен удобными карманами на кнопках и капюшоном. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/78455/Group-85.png"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная оверсайз футболка",
+      "price": 3590,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/62252/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015780-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-oversise-t-shirt-black",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка оверсайз из плотного хлопка, который хорошо держит форму и создаёт лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62252/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015780-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Классический плащ UPCYCLE светло-серый",
+      "price": 3990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/78448/shu_10.6.2452149_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-upcycle/classic-raincoat-upcycle-light-grey-24-man",
+      "audience": "male",
+      "available": null,
+      "description": "Классический плащ SHU с капюшоном и накладными карманами из ткани, оставшейся с наших прошлых коллекций. Плащ выполнен из непромокаемой мембранной ткани, дополнен удобными карманами на кнопках и капюшоном. Единая размерная сетка для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/78448/shu_10.6.2452149_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная оверсайз футболка",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/62232/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015769-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-oversize-t-shirt-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка оверсайз из плотного хлопка, который хорошо держит форму и создаёт лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62232/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015769-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная оверсайз футболка",
+      "price": 2990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/62245/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015776-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-oversize-t-shirt-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка оверсайз из плотного хлопка, который хорошо держит форму и создаёт лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62245/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015776-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Плотная оверсайз футболка",
+      "price": 3590,
+      "currency": "RUB",
+      "color": "белый",
+      "image": "https://shuclothes.com/storage/62238/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015765-(1).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-oversize-t-shirt-milky-white",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка оверсайз из плотного хлопка, который хорошо держит форму и создаёт лаконичный силуэт. Эластичный ворот выполнен из ткани рибана. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62238/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015765-(1).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка из варёного хлопка бежевая",
+      "price": 1590,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/58571/shu30.10_0102_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из хлопка средней плотности со спущенной линией плеча. Ворот обработан эластичной рибаной. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/58571/shu30.10_0102_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка из варёного хлопка чёрная",
+      "price": 1990,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/58663/shu30.10_0111_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-black",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из хлопка средней плотности со спущенной линией плеча. Ворот обработан эластичной рибаной. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/58663/shu30.10_0111_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка из варёного хлопка тёмно-серая",
+      "price": 1590,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/58643/shu30.10_0107_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-dark-gray",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из хлопка средней плотности со спущенной линией плеча. Ворот обработан эластичной рибаной. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/58643/shu30.10_0107_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка из варёного хлопка светло-зелёная",
+      "price": 1590,
+      "currency": "RUB",
+      "color": "светло-зеленый",
+      "image": "https://shuclothes.com/storage/58622/shu30.10_0105_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-light-green",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из хлопка средней плотности со спущенной линией плеча. Ворот обработан эластичной рибаной. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/58622/shu30.10_0105_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка из варёного хлопка белая",
+      "price": 1990,
+      "currency": "RUB",
+      "color": "белый",
+      "image": "https://shuclothes.com/storage/58560/shu30.10_0100_1.jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-white",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из хлопка средней плотности со спущенной линией плеча. Ворот обработан эластичной рибаной. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/58560/shu30.10_0100_1.jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная футболка",
+      "price": 2590,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://shuclothes.com/storage/62273/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015841-(2).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shiirt-black",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из мягкого хлопка средней плотности дополнена эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62273/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015841-(2).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная футболка",
+      "price": 1990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/62294/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015828-(2).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shiirt-dark-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из мягкого хлопка средней плотности дополнена эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62294/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015828-(2).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная футболка",
+      "price": 1990,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://shuclothes.com/storage/62259/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015834-(2).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shirt-beige",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из мягкого хлопка средней плотности дополнена эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62259/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015834-(2).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная футболка",
+      "price": 1990,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://shuclothes.com/storage/62280/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015838-(2).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shirt-brown",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из мягкого хлопка средней плотности дополнена эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62280/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015838-(2).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная футболка",
+      "price": 1990,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://shuclothes.com/storage/62287/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015819-(2).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shirt-light-grey",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из мягкого хлопка средней плотности дополнена эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62287/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015819-(2).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свободная футболка",
+      "price": 2590,
+      "currency": "RUB",
+      "color": "белый",
+      "image": "https://shuclothes.com/storage/62266/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015811-(3).jpg",
+      "url": "https://shuclothes.com/ru/man/man-t-shirts/man-rellaxed-t-shirt-white",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка свободного кроя из мягкого хлопка средней плотности дополнена эластичным воротом из рибаны. Модель представлена в единой размерной сетке для мужчин и женщин.",
+      "source": "SHU visible price",
+      "imageAlternatives": [
+        "https://shuclothes.com/storage/62266/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015811-(3).jpg"
+      ],
+      "audienceStatus": "store-confirmed"
+    }
+  ]
+}

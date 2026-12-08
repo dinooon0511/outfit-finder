@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "host": "novayawear.com",
+  "generatedAt": "2026-12-08T09:06:37.871Z",
+  "blocked": false,
+  "source": "scheduled-worker",
+  "discovered": 136,
+  "scanned": 14,
+  "failed": 0,
+  "partial": true,
+  "coverage": {
+    "top": 4,
+    "bottom": 5,
+    "layer": 1,
+    "outer": 9,
+    "shoe": 0
+  },
+  "products": [
+    {
+      "url": "https://novayawear.com/product/%d1%81%d0%be%d0%bb%d0%be%d0%bc%d0%be%d0%bd-%d0%bf%d0%b0%d1%80%d0%ba%d0%b0-%d1%85%d0%b0%d0%ba%d0%b8/",
+      "name": "СОЛОМОН парка: хаки",
+      "price": 38400,
+      "currency": "RUB",
+      "color": "хаки",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/%d1%84%d1%80%d0%b5%d0%b4-%d0%ba%d1%83%d1%80%d1%82%d0%ba%d0%b0-%d1%81%d0%b5%d1%80%d1%8b%d0%b9/",
+      "name": "ФРЕД куртка: серый",
+      "price": 33000,
+      "currency": "RUB",
+      "color": "серый",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/%d1%81%d0%be%d0%bb%d0%be%d0%bc%d0%be%d0%bd-%d0%bf%d0%b0%d1%80%d0%ba%d0%b0-%d0%b1%d0%b5%d0%b6%d0%b5%d0%b2%d1%8b%d0%b9/",
+      "name": "СОЛОМОН парка: бежевый",
+      "price": 38400,
+      "currency": "RUB",
+      "color": "бежевый",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/fold-tshirt-black-m/",
+      "name": "ФОЛД футболка: черный",
+      "price": 2000,
+      "currency": "RUB",
+      "color": "черный",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/soundcloud_series_tshirt_white/",
+      "name": "SOUNDCLOUD series футболка: белая",
+      "price": 3500,
+      "currency": "RUB",
+      "color": "белая",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/lovecats_tshirt/",
+      "name": "ЛАВ КЭТС футболка: молочный",
+      "price": 4600,
+      "currency": "RUB",
+      "color": "молочный",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/casey_jacket-_brown_man/",
+      "name": "КЕЙСИ куртка: коричневый",
+      "price": 27000,
+      "currency": "RUB",
+      "color": "коричневый",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/pillow_park-_white_stone/",
+      "name": "ПИЛЛОУ парка: светло-серый",
+      "price": 27000,
+      "currency": "RUB",
+      "color": "светло-серый",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/ray_coat-_black/",
+      "name": "РЭЙ пальто: черный",
+      "price": 19800,
+      "currency": "RUB",
+      "color": "черный",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/%d0%b4%d1%8d%d0%b9%d0%bb%d0%b8-%d0%b1%d1%80%d1%8e%d0%ba%d0%b8-%d1%87%d0%b5%d1%80%d0%bd%d1%8b%d0%b9-m/",
+      "name": "ДЭЙЛИ брюки: черный",
+      "price": 12000,
+      "currency": "RUB",
+      "color": "черный",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/dailypants_milky_man-2/",
+      "name": "ДЭЙЛИ брюки: молочный",
+      "price": 12000,
+      "currency": "RUB",
+      "color": "молочный",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/dailypants_khaki_man-2/",
+      "name": "DAILY брюки: хаки",
+      "price": 12000,
+      "currency": "RUB",
+      "color": "хаки",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/adam-pants-marine-m/",
+      "name": "АДАМ брюки: серо-зеленый",
+      "price": 4900,
+      "currency": "RUB",
+      "color": "серо-зеленый",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/fox-overshirt-m/",
+      "name": "ФОКС рубашка: коричневый",
+      "price": 5500,
+      "currency": "RUB",
+      "color": "коричневый",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/adam-jacket-w/",
+      "name": "АДАМ пиджак: сине-серый",
+      "price": 9000,
+      "currency": "RUB",
+      "color": "сине-серый",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/vincent_man/",
+      "name": "ВИНСЕНТ куртка-жилет: нэви",
+      "price": 7300,
+      "currency": "RUB",
+      "color": "нэви",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/jogger-pants-green-m/",
+      "name": "ДЖОГГЕР ПАНТС брюки: зеленый",
+      "price": 6500,
+      "currency": "RUB",
+      "color": "зеленый",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/%d0%b1%d0%b8%d0%bb%d0%bb%d0%b8-%d0%bf%d0%b0%d0%bb%d1%8c%d1%82%d0%be-%d1%87%d0%b5%d1%80%d0%bd%d1%8b%d0%b9/",
+      "name": "БИЛЛИ пальто: черный",
+      "price": 42500,
+      "currency": "RUB",
+      "color": "черный",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "url": "https://novayawear.com/product/%d1%84%d1%80%d0%b5%d0%b4-%d0%ba%d1%83%d1%80%d1%82%d0%ba%d0%b0-%d1%82%d0%b5%d0%bc%d0%bd%d0%be-%d0%b7%d0%b5%d0%bb%d0%b5%d0%bd%d1%8b%d0%b9/",
+      "name": "ФРЕД куртка: темно-зеленый",
+      "price": 33000,
+      "currency": "RUB",
+      "color": "темно-зеленый",
+      "audience": "male",
+      "available": null,
+      "source": "NOVAYA men's visible catalog",
+      "audienceStatus": "store-confirmed"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "host": "chingate.store",
+  "generatedAt": "2026-12-08T08:59:42.983Z",
+  "blocked": false,
+  "source": "scheduled-worker",
+  "discovered": 75,
+  "scanned": 75,
+  "failed": 0,
+  "partial": false,
+  "coverage": {
+    "top": 0,
+    "bottom": 5,
+    "layer": 2,
+    "outer": 5,
+    "shoe": 0
+  },
+  "products": [
+    {
+      "name": "DISREGARD HOODIE DR/GR",
+      "description": "Изделие выполнено из плотного петлевого хлопка, сваренного по технологии garment dyed, за счет чего имеет базовый визуальный эффект с еле заметным при",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/a695c775-67de-4f70-bf97-81641ead34fa.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/a695c775-67de-4f70-bf97-81641ead34fa.webp"
+      ],
+      "price": 3990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/0cb576b0-1776-424c-a464-44d03be78f2e",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "PALTO PUFFER JACKET GRAY",
+      "description": "Пуховик включает в себя 2 внешних кармана на металлической кнопке с лого бренда и 2 внутренних кармана на молнии также в форме логотипа бренда.В этом ",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/e3636c12-0365-48b8-adc4-470b8d56e8b4.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/e3636c12-0365-48b8-adc4-470b8d56e8b4.webp"
+      ],
+      "price": 11990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/5ac4411f-a78c-44b9-bdbe-f2a5b7138002",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "DESERT JEANS BLUE",
+      "description": "Джинсы созданные из корейского денима 100% хлопка плотностью 12 унций. Прямая посадка, необработанный выход и уникальная варка.",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/9c8dce62-5d6e-4bbe-9448-4d336da776bd.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/9c8dce62-5d6e-4bbe-9448-4d336da776bd.webp"
+      ],
+      "price": 4490,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/5faf87ee-a80f-4cd5-8c48-55f6a1597a96",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "PALTO PUFFER JACKET BLACK",
+      "description": "Пуховик включает в себя 2 внешних кармана на металлической кнопке с лого бренда и 2 внутренних кармана на молнии также в форме логотипа бренда.В этом ",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/e75f1fa5-b95f-42f7-8691-086fb6545374.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/e75f1fa5-b95f-42f7-8691-086fb6545374.webp"
+      ],
+      "price": 11990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/b5f1ba62-9cba-49fb-a7e8-4f713ac3a5c1",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "DISREGARD HOODIE WH/GR",
+      "description": "Изделие выполнено из плотного петлевого хлопка, сваренного по технологии garment dyed, за счет чего имеет базовый визуальный эффект с еле заметным при",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/e84d14ff-233d-44a6-b59f-f7eedc3f47bc.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/e84d14ff-233d-44a6-b59f-f7eedc3f47bc.webp"
+      ],
+      "price": 3990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/b80b5870-6a4f-47b5-ad6b-12b4ef494c1b",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "DESERT JEANS BLACK",
+      "description": "Джинсы созданные из корейского денима 100% хлопка плотностью 12 унций. Прямая посадка, необработанный выход и уникальная варка.",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/dc2dd117-1829-4491-83c9-b2dc407d8d23.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/dc2dd117-1829-4491-83c9-b2dc407d8d23.webp"
+      ],
+      "price": 4490,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/c4a3d206-19d1-499b-b07b-3a8829611323",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "O.U. LINEN PANTS",
+      "description": "51% лён49% хлопокШирокий кройХлопковые плотные шнуркиКожаная бирка с отверстием под шнуркиФиксаторы для регулировки ширины на выходе",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/4799c30a-2564-4f65-b689-7f40d1a3b099.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/4799c30a-2564-4f65-b689-7f40d1a3b099.webp"
+      ],
+      "price": 4290,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/c8465f77-fab0-4594-a973-e607db973e08",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "DISREGARD JACKET BROWN",
+      "description": "Куртка, созданная из премиальной эко кожи с уникальным нанесением пигмента. На спине выполнено выпуклое тиснение логотипа. Вся куртка имеет уникальную",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/994f3cee-9eee-49cc-a6da-499ab5ca0398.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/994f3cee-9eee-49cc-a6da-499ab5ca0398.webp"
+      ],
+      "price": 8990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/c9639334-f09a-4340-bad7-87c24b0a6689",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "WASHED COTTON PANTS",
+      "description": "Широкие штаны из 100% вареного хлопка по технологии Acid Washedпо 2 защипа с каждой стороны для придания постоянного объемашнурок из 100% хлопка метал",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/2615ee36-55f8-4de2-b0c0-0a25a2f3b2cc.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/2615ee36-55f8-4de2-b0c0-0a25a2f3b2cc.webp"
+      ],
+      "price": 3190,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/e0962c3e-be3d-4890-8a7a-f9944be03222",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "DESERT JEANS GREY",
+      "description": "Джинсы созданные из корейского денима 100% хлопка плотностью 12 унций. Прямая посадка, необработанный выход и уникальная варка.",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/e5cebdee-8095-4f31-bb0d-2de26eaffd6a.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/e5cebdee-8095-4f31-bb0d-2de26eaffd6a.webp"
+      ],
+      "price": 4490,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/e2b5fac1-9f2c-4aaf-a6b3-235289de7184",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "KNITTED PUFFER JACKET MILK",
+      "description": "Вашему внимания представлен вязаный пуховик KNITTED PUFFER JACKET- Рассчитаны на температуру до -30 градусов.- Под вязаным слоем прошиты водонепроница",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/329a756e-4982-4489-a915-e49c9fd6e1f9.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/329a756e-4982-4489-a915-e49c9fd6e1f9.webp"
+      ],
+      "price": 14990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/e8b2a767-ebba-42e7-b811-b5b2fac30293",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": " BAZA PUFFER JACKET WHITE",
+      "description": "Пуховик выполнен из тонкой водоотталкивающей ткани рипстоп плетения, за счёт которой пуховик является прочным. Две из пяти расцветок этого пуховика яв",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/fd71598b-c638-4c6c-b596-e0720d653435.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/fd71598b-c638-4c6c-b596-e0720d653435.webp"
+      ],
+      "price": 8990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/fa3605d8-808e-4cfe-9a37-7b0f50802161",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    }
+  ]
+}
