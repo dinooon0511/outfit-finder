@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),{generate,classify}=require('./engine.js'),p=require('./demo.json');
-for(const [season,min,max] of [['winter',5,5],['mid',3,5],['summer',3,3],['any',3,3]]){const a=generate(p,'minimal',30000,season);assert.equal(a.length,5);assert(a.every(o=>o.complete&&o.items.length>=min&&o.items.length<=max&&o.total<=30000));}
+for(const [season,min,max] of [['winter',5,5],['mid',3,5],['summer',3,3],['any',3,5]]){const a=generate(p,'minimal',30000,season);assert.equal(a.length,5);assert(a.every(o=>o.complete&&o.items.length>=min&&o.items.length<=max&&o.total<=30000));}
 const sparse=generate(p.filter(x=>['top','bottom'].includes(x.category)),'minimal',10000,'winter');assert.equal(sparse.length,5);assert(sparse.every(o=>!o.complete&&o.items.length===2&&o.notes.length));
 assert.equal(generate(p,'minimal',1).length,0);assert.equal(generate(p.filter(x=>x.category!=='bottom'),'minimal',30000).length,0);assert.equal(classify({name:'Черные штаны',price:1000,url:'https://example.com/p'}).category,'bottom');assert.equal(classify({name:'Черные ботинки',price:1000,url:'https://example.com/b'}).category,'shoe');const mk=(name,category,price,i)=>({name,category,price,url:'https://example.com/'+i,currency:'RUB'});
 const boots=mk('Черные ботинки','shoe',5000,'boots'),fixture=[mk('Белая футболка','top',2000,1),mk('Черный свитер','layer',4000,2),mk('Черные брюки','bottom',4000,3),mk('Черная куртка','outer',5000,4),mk('Черные кеды','shoe',5000,5),boots];
@@ -8,4 +8,17 @@ assert(generate(fixture,'minimal',8000,'winter')[0].items.some(x=>x.category==='
 assert(generate(fixture.filter(x=>x!==boots),'minimal',25000,'winter')[0].items.some(x=>x.subtype==='sneaker'));
 assert(generate([...p,boots],'minimal',30000,'winter').every(o=>o.items.every(x=>x.subtype!=='shirt')));
 assert(generate([...p,boots],'minimal',30000,'summer').every(o=>o.items.every(x=>x.subtype!=='boot')));
+const imbalanced=[
+  ...Array.from({length:50},(_,i)=>mk('Черная футболка '+i,'top',2000,'tee-'+i)),
+  ...Array.from({length:3},(_,i)=>mk('Синие брюки '+i,'bottom',4000,'trousers-'+i))
+];
+assert.equal(imbalanced.filter(classify).length,53);
+const varied=generate(imbalanced,'minimal',10000);
+assert.equal(varied.length,5);
+assert.equal(new Set(varied.flatMap(look=>look.items.filter(item=>item.category==='top').map(item=>item.url))).size,5);
+assert.equal(new Set(varied.flatMap(look=>look.items.filter(item=>item.category==='bottom').map(item=>item.url))).size,3);
+const missingColor=[mk('Футболка','top',2000,'no-color-top'),mk('Брюки','bottom',3000,'no-color-bottom')];
+assert.equal(classify(missingColor[0]).color_family,'unknown');
+assert.equal(generate(missingColor,'minimal',6000).length,1);
+assert.equal(generate(missingColor,'dark_minimal',6000).length,0);
 console.log('PASS');

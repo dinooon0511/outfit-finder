@@ -3,11 +3,15 @@ on:
   push:
     paths:
       - 'worker/**'
+      - 'engine.js'
+      - 'test.js'
       - 'tests/**'
       - '.github/workflows/scanner-tests.yml'
   pull_request:
     paths:
       - 'worker/**'
+      - 'engine.js'
+      - 'test.js'
       - 'tests/**'
       - '.github/workflows/scanner-tests.yml'
 permissions:
@@ -23,3 +27,4 @@ jobs:
 
       - run: node tests/tilda.test.mjs
       - run: node tests/scan-continuation.test.mjs
+      - run: node test.js
