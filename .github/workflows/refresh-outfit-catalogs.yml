@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        group: [0, 1, 2, 3]
+        group: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,18 +30,19 @@ jobs:
         env:
           GROUP: ${{ matrix.group }}
         run: |
-          groups=('chernimcherno.com chingate.store limestore.com frht.ru all-onlineshop.ru' 'naipache.com bayzshop.ru www.gate31.ru mere.moscow thepuh.ru' 'kanzler-style.ru befree.ru outlaw.ru calledagarment.com rogovshop.ru' 'www.sela.ru fablestore.ru shuclothes.com grungejohn.com novayawear.com')
+          groups=('chernimcherno.com chingate.store limestore.com frht.ru all-onlineshop.ru' 'naipache.com bayzshop.ru www.gate31.ru mere.moscow thepuh.ru' 'kanzler-style.ru befree.ru outlaw.ru calledagarment.com rogovshop.ru' 'www.sela.ru fablestore.ru shuclothes.com grungejohn.com novayawear.com' 'hommeplusless.com stichmoscow.com theorlinesorg.com humanist.clothing' 'noconcept.ru zarina.ru www.ymkashix.ru www.kuzma.moscow ru.krakatauwear.com')
           for host in ${groups[$GROUP]}; do
             timeout 480 node scripts/refresh-outfit-catalog.mjs "$host" || echo "::warning::Catalog not replaced for $host"
           done
       - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
         with:
           name: catalog-group-${{ matrix.group }}
           path: catalogs/*.json
           if-no-files-found: warn
   publish:
     needs: collect
-    if: always() && !cancelled()
+    if: always() && !cancelled() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
