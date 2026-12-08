@@ -83,7 +83,11 @@ jobs:
                   if source.name!=new.get('host','')+'.json': continue
                   dest=target/source.name
                   old=json.loads(dest.read_text()) if dest.exists() else {}
-                  if date(new.get('generatedAt'))<=date(old.get('generatedAt')): continue
+                  old_date=date(old.get('generatedAt'))
+                  new_date=date(new.get('generatedAt'))
+                  expands_recent_partial=(old.get('partial') and not new.get('partial') and
+                      len(new['products'])>len(old.get('products',[])) and 0<=old_date-new_date<86400)
+                  if new_date<=old_date and not expands_recent_partial: continue
                   old_coverage=old.get('coverage',{}) if not old.get('blocked') else {}
                   new_coverage=new.get('coverage',{})
                   if old_coverage and any(new_coverage.get(key,0)<count*.65 for key,count in old_coverage.items()): continue
