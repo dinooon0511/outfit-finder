@@ -1,1124 +1,2208 @@
 {
   "schema": 1,
   "host": "mere.moscow",
-  "generatedAt": "2026-12-08T09:03:37.103Z",
+  "generatedAt": "2026-12-08T09:42:12.241Z",
   "blocked": false,
-  "source": "scheduled-worker",
-  "discovered": 79,
-  "scanned": 79,
-  "failed": 0,
+  "source": "reviewed-public-menswear-listing",
   "partial": false,
   "coverage": {
-    "top": 10,
-    "bottom": 35,
-    "layer": 7,
-    "outer": 17,
+    "top": 56,
+    "bottom": 66,
+    "layer": 43,
+    "outer": 54,
     "shoe": 0
   },
   "products": [
     {
-      "name": "Брюки из тонкого трикотажа, арабика",
-      "description": "Состав: 95% вискоза, 5% спандекс",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/8065/1893244801/IMG_1674.PNG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/8065/1893244801/IMG_1674.PNG"
-      ],
-      "price": 9900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-iz-tonkogo-trikotazha-arabika-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Лонгслив с капюшоном из тонкого трикотажа, черный",
-      "description": "Состав: 95% вискоза, 5% спандекс",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1881/2462156633/IMG_9722.JPG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1881/2462156633/IMG_9722.JPG"
-      ],
-      "price": 7900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-longslivy/product/longsliv-s-kapyushonom-iz-tonkogo-trikotazha-chernyy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Джемпер-поло вязаный из шерсти мериноса, мокко",
-      "description": "Состав: 50% шерсть мериноса, 50% акрил   Доступные цвета:  молоко серый меланж деним мокко кофейный маджента черный ",
-      "attributes": "Длина рукава: 53 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4504/745230744/Capture_One_Catalog0500___%D0%BA%D1%80%D1%83%D0%BF%D0%BD%D1%8B%D0%B8%CC%86_%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4504/745230744/Capture_One_Catalog0500___%D0%BA%D1%80%D1%83%D0%BF%D0%BD%D1%8B%D0%B8%CC%86_%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80.jpeg"
-      ],
-      "price": 18900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/svitery-kardigany-zhilety/product/dzhemper-polo-vyazannyy-iz-shersti-merinosa-mokko",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Бомбер-косуха унисекс из пальтовой шерсти, цвет черный",
-      "description": "Состав ткани верха: 47% шерсть 53% полиэстерПодкладка: 53% вискоза, 47% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/8105/2895134633/IMG_6285.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/8105/2895134633/IMG_6285.jpeg"
-      ],
-      "price": 46900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-kosuhi/product/bomber-kosuha-uniseks-iz-paltovoy-shersti-tsvet-chernyy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Пиджак мужской двубортный приталенный, корица",
-      "description": "Состав ткани: 65% полиэстер 32% вискоза 3% эластан  Подкладка:  53% вискоза, 47% полиэстерЛюбая стирка запрещена. Допускается обработка в химчистке.Разрешена химчистка с применением перхлорэтилена (углеводородных растворителей) по обычному режиму.Утюжить при температуре не более 110.Отбеливание запрещено.",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5889/3410720513/IMG_7851.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5889/3410720513/IMG_7851.jpg"
-      ],
+      "url": "https://mere.moscow/collection/men-pidzhaki/product/pidzhak-muzhskoy-dvubortnyy-pritalennyy-koritsa",
       "price": 28900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-pidzhaki/product/pidzhak-muzhskoy-dvubortnyy-pritalennyy-koritsa",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки карго мужские из хлопковой плащевки, черный",
-      "description": "Состав: 55% хлопок, 45% нейлон",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/458/842039754/1__3_.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/458/842039754/1__3_.jpg"
-      ],
-      "price": 11900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-kargo-muzhskie-iz-hlopkovoy-plaschevki-chernyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Лонгслив с капюшоном из тонкого трикотажа, молоко",
-      "description": "Состав: 95% вискоза, 5% спандекс",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/913/2462155665/IMG_9735.JPG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/913/2462155665/IMG_9735.JPG"
-      ],
-      "price": 7900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-longslivy/product/longsliv-s-kapyushonom-iz-tonkogo-trikotazha-moloko",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Бомбер-косуха унисекс из пальтовой шерсти, цвет пыльно-розовый",
-      "description": "Состав ткани верха: 47% шерсть 53% полиэстерПодкладка: 53% вискоза, 47% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/6697/2899745321/IMG_6361.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/6697/2899745321/IMG_6361.jpeg"
-      ],
-      "price": 46900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-kosuhi/product/bomber-kosuha-uniseks-iz-paltovoy-shersti-tsvet-pylno-rozovyy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки карго мужские из хлопковой плащевки, хаки",
-      "description": "Состав: 55% хлопок, 45% нейлон",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/238/842039534/1.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/238/842039534/1.jpg"
-      ],
-      "price": 11900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-kargo-muzhskie-iz-hlopkovoy-plaschevki-haki",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Безрукавка из плотного хлопка на кулиске, алый",
-      "description": "Состав: 97% хлопок, 3% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2497/3179694529/IMG_7623.PNG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2497/3179694529/IMG_7623.PNG"
-      ],
-      "price": 11900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-alyy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Свитер на молнии вязаный, мокко",
-      "description": "Состав: 50% шерсть мериноса, 50% акрил   Доступные цвета:  молоко речной жемчуг серый меланж деним шалфей какао мокко молочный шоколад кофейный винный маджента графит черный ",
-      "attributes": "Длина рукава: 55 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/6930/745175826/Capture_One_Catalog0755___%D0%BA%D1%80%D1%83%D0%BF%D0%BD%D1%8B%D0%B8%CC%86_%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/6930/745175826/Capture_One_Catalog0755___%D0%BA%D1%80%D1%83%D0%BF%D0%BD%D1%8B%D0%B8%CC%86_%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80.jpeg"
-      ],
-      "price": 21900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/svitery-kardigany-zhilety/product/sviter-na-molnii-vyazanyy-mokko",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Пальто-пиджак мужское, черно-белая елочка",
-      "description": "Состав ткани верха: 49% шерсть, 51% полиэстерСостав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "Длина рукава: 67 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4297/3213603017/Mere30.0112876.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4297/3213603017/Mere30.0112876.jpg"
-      ],
-      "price": 32900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-palto/product/palto-pidzhak-muzhskoe-seraya-kletka-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Тренч укороченный, голубой",
-      "description": "Состав ткани: 100% полиэстер Подкладка:  53% вискоза, 47% полиэстер  ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2345/3028125993/IMG_9444.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2345/3028125993/IMG_9444.jpeg"
-      ],
-      "price": 30900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trenchi/product/trench-ukorochennyy-goluboy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки карго мужские из хлопковой плащевки, серый",
-      "description": "Состав: 55% хлопок, 45% нейлон",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/425/842039721/1.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/425/842039721/1.jpg"
-      ],
-      "price": 11900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-kargo-muzhskie-iz-hlopkovoy-plaschevki-seryy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Безрукавка из плотного хлопка на кулиске, черный",
-      "description": "Состав: 97% хлопок, 3% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4841/3179713257/IMG_7626.PNG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4841/3179713257/IMG_7626.PNG"
-      ],
-      "price": 11900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-chernyy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Свитер с круглым горлом вязаный, бордо",
-      "description": "Состав: 50% шерсть мериноса, 50% акрил  ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/8118/941801398/Mere28.114194.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/8118/941801398/Mere28.114194.jpg"
-      ],
-      "price": 19900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/svitery-kardigany-zhilety/product/sviter-s-kruglym-gorlom-vyazanyy-bordo",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Бомбер-пилот с плечевой складкой из экокожи, молоко",
-      "description": "Состав ткани верха: экокожа (100% полиэстер)Состав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "Длина рукава: 66 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1801/3306071817/Mertre6231.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1801/3306071817/Mertre6231.jpg"
-      ],
-      "price": 33900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/bomber-pilot/product/bomber-pilot-s-plechevoy-skladkoy-iz-ekokozhi-moloko",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки карго мужские из хлопковой плащевки, темный беж",
-      "description": "Состав: 55% хлопок, 45% нейлон",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/104/842039400/1__2_.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/104/842039400/1__2_.jpg"
-      ],
-      "price": 11900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-kargo-muzhskie-iz-hlopkovoy-plaschevki-temnyy-bezh",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Безрукавка из плотного хлопка на кулиске, корица",
-      "description": "Состав: 97% хлопок, 3% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2793/3179678441/IMG_7624.PNG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2793/3179678441/IMG_7624.PNG"
-      ],
-      "price": 11900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-koritsa-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Свитер с круглым горлом вязаный, кофе",
-      "description": "Состав: 50% шерсть мериноса, 50% акрил  ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5083/951440347/Mere13.127416.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5083/951440347/Mere13.127416.jpg"
-      ],
-      "price": 19900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/svitery-kardigany-zhilety/product/sviter-s-kruglym-gorlom-vyazanyy-kofe",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Бомбер-пилот с плечевой складкой из экокожи, рептилия off-white",
-      "description": "Состав ткани верха: экокожа (100% полиэстер)Состав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "Длина рукава: 66 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/3521/3306622401/Mere26sep13407_2.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/3521/3306622401/Mere26sep13407_2.jpg"
-      ],
-      "price": 33900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/bomber-pilot/product/bomber-pilot-s-plechevoy-skladkoy-iz-ekokozhi-reptiliya-off-white",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские прямые, черный",
-      "description": "Состав ткани: 24% шерсть 74% полиэстер 2% лайкра",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4301/897994957/jayBf9gxuMvrMlQkJA3aID60jv1iGlwxgfcCb7MDnsQA_XURU_KaCfNBky-VS06Cr-trUFxA7Yas92GAxFIYhw__.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4301/897994957/jayBf9gxuMvrMlQkJA3aID60jv1iGlwxgfcCb7MDnsQA_XURU_KaCfNBky-VS06Cr-trUFxA7Yas92GAxFIYhw__.jpeg"
-      ],
-      "price": 14900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-pryamye-chernyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Безрукавка из плотного хлопка на кулиске, молоко",
-      "description": "Состав: 97% хлопок, 3% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4761/3179745945/IMG_7618.PNG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4761/3179745945/IMG_7618.PNG"
-      ],
-      "price": 11900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-moloko-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Свитер с круглым горлом вязаный, серый меланж",
-      "description": "Состав: 50% шерсть мериноса, 50% акрил  ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5346/906130658/jayBf9gxuMvrMlQkJA3aIASx9tvpynFbyWYjXBWxl_G3hr6CTMoOrZxsiG4Mxy3-TC_aqPCwhPw-QOPYXUyhWg__.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5346/906130658/jayBf9gxuMvrMlQkJA3aIASx9tvpynFbyWYjXBWxl_G3hr6CTMoOrZxsiG4Mxy3-TC_aqPCwhPw-QOPYXUyhWg__.jpeg"
-      ],
-      "price": 19900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/svitery-kardigany-zhilety/product/sviter-s-kruglym-gorlom-vyazanyy-seryy-melanzh",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Бомбер-пилот с плечевой складкой из пальтовой ткани, olive green",
-      "description": "Состав ткани верха: 70% шерсть, 30% полиэстерСостав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "Длина рукава: 66 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/6995/964705107/Mere24.018886.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/6995/964705107/Mere24.018886.jpg"
-      ],
-      "price": 41900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/bomber-pilot/product/bomber-pilot-s-plechevoy-skladkoy-iz-paltovoy-tkani-olive-green",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские прямые, графит",
-      "description": "Состав ткани: 38% вискоза 59% полиэстер 3% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4754/897987218/jayBf9gxuMvrMlQkJA3aIDCDkQKlIpPWgGDVrlDGij19J4FmCMAnIg9yqnaFvuRJ3kQiKYiYIIldhbpvmK00Kw__.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4754/897987218/jayBf9gxuMvrMlQkJA3aIDCDkQKlIpPWgGDVrlDGij19J4FmCMAnIg9yqnaFvuRJ3kQiKYiYIIldhbpvmK00Kw__.jpeg"
-      ],
-      "price": 14900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-pryamye-grafit",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Безрукавка из плотного хлопка на кулиске, жемчужно-серый",
-      "description": "Состав: 97% хлопок, 3% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1849/3179685689/IMG_7620.PNG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1849/3179685689/IMG_7620.PNG"
-      ],
-      "price": 11900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-zhemchuzhno-seryy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Свитер с круглым горлом вязаный, молоко",
-      "description": "Состав: 50% шерсть мериноса, 50% акрил  ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1863/906127175/jayBf9gxuMvrMlQkJA3aIIkFxaJRVNgCQP6ZyYyU-IJD13c9tQAN1bhD3dZ51Ie-r4ejY3DF_cduwV35HkuKQg__.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1863/906127175/jayBf9gxuMvrMlQkJA3aIIkFxaJRVNgCQP6ZyYyU-IJD13c9tQAN1bhD3dZ51Ie-r4ejY3DF_cduwV35HkuKQg__.jpeg"
-      ],
-      "price": 19900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/svitery-kardigany-zhilety/product/vyazanyy-pulover-merinos-molochnyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Бомбер-пилот с плечевой складкой из пальтовой ткани, жемчужно-серый",
-      "description": "Состав ткани верха: 100% шерстьСостав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "Длина рукава: 66 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7729/3306061361/Mere26sep15710.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7729/3306061361/Mere26sep15710.jpg"
-      ],
-      "price": 41900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/bomber-pilot/product/bomber-pilot-s-plechevoy-skladkoy-iz-paltovoy-tkani-zhemchuzhno-seryy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские шаровары, черный",
-      "description": "Состав ткани: 64% полиэстер 34% вискоза 2% эластан  Подкладка:  53% вискоза, 47% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1305/3156206873/IMG_7156-Photoroom.png",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1305/3156206873/IMG_7156-Photoroom.png"
-      ],
-      "price": 17900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-sharovary-chernyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Лонгслив-гимнастерка из трикотажа, черный",
-      "description": "Состав: 92% вискоза, 8% лайкра",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/8033/3271696225/IMG_7406.PNG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/8033/3271696225/IMG_7406.PNG"
-      ],
-      "price": 8900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men_new/product/longsliv-gimnasterka-iz-trikotazha-chernyy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Бомбер-пилот с плечевой складкой из пальтовой ткани, черный",
-      "description": "Состав ткани верха: 70% шерсть, 30% полиэстерСостав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "Длина рукава: 66 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4726/964711030/Mere24.019492.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4726/964711030/Mere24.019492.jpg"
-      ],
-      "price": 41900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/bomber-pilot/product/bomber-s-plechevoy-skladkoy-paltovka-chernyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/Xr09iRVWF7Q/rs:fit:1000:0:1/q:85/plain/images/products/1/5889/3410720513/IMG_7851.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
       "name": "Брюки мужские шаровары, корица",
-      "description": "Состав ткани: 65% полиэстер 32% вискоза 3% эластан  Подкладка:  53% вискоза, 47% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5553/3410720177/IMG_7263.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5553/3410720177/IMG_7263.jpg"
-      ],
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-sharovary-koritsa",
       "price": 17900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-sharovary-koritsa",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/_UKIpJRfgV8/rs:fit:1000:0:1/q:85/plain/images/products/1/5553/3410720177/IMG_7263.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские шаровары, черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-sharovary-chernyy",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/KZtOxaouQ3w/rs:fit:1000:0:1/q:85/plain/images/products/1/1305/3156206873/IMG_7156-Photoroom.png@png",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Лонгслив-гимнастерка из трикотажа, черный",
+      "url": "https://mere.moscow/collection/men_new/product/longsliv-gimnasterka-iz-trikotazha-chernyy-2",
+      "price": 8900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/10E1aoSkqac/rs:fit:1000:0:1/q:85/plain/images/products/1/8033/3271696225/IMG_7406.PNG@png",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
       "name": "Лонгслив-гимнастерка из трикотажа, молоко",
-      "description": "Состав: 92% вискоза, 8% лайкра",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7689/3271687689/%D0%94%D0%B8%D0%B7%D0%B0%D0%B8%CC%86%D0%BD_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7689/3271687689/%D0%94%D0%B8%D0%B7%D0%B0%D0%B8%CC%86%D0%BD_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png"
-      ],
+      "url": "https://mere.moscow/collection/men_new/product/longsliv-gimnasterka-iz-trikotazha-moloko-2",
       "price": 8900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/men_new/product/longsliv-gimnasterka-iz-trikotazha-moloko-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/2_ZpYxTMJ6c/rs:fit:1000:0:1/q:85/plain/images/products/1/7689/3271687689/%D0%94%D0%B8%D0%B7%D0%B0%D0%B8%CC%86%D0%BD_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png@png",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
-      "name": "Пальто BIG, беж",
-      "description": "Состав ткани верха: 50% шерсть, 50% полиэстерСостав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/3801/2511498969/Mere26sep14343.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/3801/2511498969/Mere26sep14343.jpg"
-      ],
-      "price": 57900,
+      "name": "Пальто-пиджак мужское, черно-белая елочка",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-pidzhak-muzhskoe-seraya-kletka-2",
+      "price": 32900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/palto-big/product/palto-big-bezh-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/UVLvB7tAAu0/rs:fit:1000:0:1/q:85/plain/images/products/1/4297/3213603017/Mere30.0112876.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
-      "name": "Брюки мужские широкие, черный",
-      "description": "Состав ткани: 75% полиэстер 23% вискоза 2% эластан Допускается ручная стирка (при температуре не выше 35-40). Разрешена химчистка с применением перхлорэтилена (углеводородных растворителей) по обычному режиму.Разрешено утюжить при температуре не более 110.",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/6657/3396909569/1.JPG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/6657/3396909569/1.JPG"
-      ],
-      "price": 17900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-chernyy-3",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Лонгслив Гэтсби, молоко",
-      "description": "Состав: 100% полиэстер  ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5601/2534290913/%D0%BC9173.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5601/2534290913/%D0%BC9173.jpg"
-      ],
-      "price": 14900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/party-collection-26-dlya-nego/product/longsliv-getsbi-moloko-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Пальто BIG, бургунди",
-      "description": "Состав ткани верха: 50% шерсть, 50% полиэстерСостав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2185/3304425609/Mere26sep14097.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2185/3304425609/Mere26sep14097.jpg"
-      ],
-      "price": 57900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/palto-big/product/palto-big-burgundi-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские широкие из эко-кожи, черный",
-      "description": "Состав: экокожа (100% полиэстер)Подкладка: 53% вискоза, 47% полиэстер Уход: Любая стирка запрещена. Допускается обработка в химчистке. Разрешена химчистка с применением перхлорэтилена (углеводородных растворителей) по обычному режиму. Не утюжить. Отбеливание запрещено.",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4147/969379891/Mere30.0114175.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4147/969379891/Mere30.0114175.jpg"
-      ],
-      "price": 17900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-iz-eko-kozhi-chernyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Пальто BIG, молоко",
-      "description": "Состав ткани верха: 100% полиэстерСостав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1905/3304400753/Mere26sep12910.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1905/3304400753/Mere26sep12910.jpg"
-      ],
-      "price": 57900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/palto-big/product/palto-big-moloko-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские широкие из эко-кожи, коричневый",
-      "description": "Состав: экокожа (100% полиэстер)Подкладка: 53% вискоза, 47% полиэстер Уход: Любая стирка запрещена. Допускается обработка в химчистке. Разрешена химчистка с применением перхлорэтилена (углеводородных растворителей) по обычному режиму. Не утюжить. Отбеливание запрещено.",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2897/3396905809/Mere13%D1%81%D0%B5%D0%BD%D1%82244375.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2897/3396905809/Mere13%D1%81%D0%B5%D0%BD%D1%82244375.jpg"
-      ],
-      "price": 17900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-iz-eko-kozhi-korichnevyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Пальто BIG, серый",
-      "description": "Состав ткани верха: 50% шерсть, 50% полиэстерСостав подкладки: 53% вискоза, 47% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7401/3304422633/Mere26sep13854.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7401/3304422633/Mere26sep13854.jpg"
-      ],
-      "price": 57900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/palto-big/product/palto-big-seryy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские широкие, коричневый",
-      "description": "Состав ткани: 80% полиэстер 18% вискоза 2% эластан Допускается ручная стирка (при температуре не выше 35-40). Разрешена химчистка с применением перхлорэтилена (углеводородных растворителей) по обычному режиму.Разрешено утюжить при температуре не более 110.",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7393/3396910305/2.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7393/3396910305/2.jpg"
-      ],
-      "price": 17900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-korichnevyy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские широкие, серая елочка",
-      "description": "Состав ткани: 60% вискоза, 36% полиэстер, 4% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7433/809630985/1.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7433/809630985/1.jpg"
-      ],
-      "price": 17900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-seraya-elochka",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские трикотаж макраме, черный",
-      "description": "Состав: 77% вискоза, 20% полиэстер, 3% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5236/1002009716/mere27.038431.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5236/1002009716/mere27.038431.jpg"
-      ],
-      "price": 12900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-trikotazh-makrame-chernyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские трикотаж макраме, молоко",
-      "description": "Состав: 77% вискоза, 20% полиэстер, 3% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5976/1002010456/mere27.039159.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5976/1002010456/mere27.039159.jpg"
-      ],
-      "price": 12900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-trikotazh-makrame-moloko",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские трикотаж макраме, песочный",
-      "description": "Состав: 77% вискоза, 20% полиэстер, 3% эластан",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5325/1002009805/mere27.038556.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5325/1002009805/mere27.038556.jpg"
-      ],
-      "price": 12900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-trikotazh-makrame-pesochnyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки широкие мужские из шитья, цвет черный",
-      "description": "Состав: 100% хлопок",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1786/859727610/1.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1786/859727610/1.jpg"
-      ],
+      "name": "Безрукавка из плотного хлопка на кулиске, молоко",
+      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-moloko-2",
       "price": 11900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-shirokie-muzhskie-iz-shitya-tsvet-chernyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/UGXQFXfoTFY/rs:fit:1000:0:1/q:85/plain/images/products/1/4761/3179745945/IMG_7618.PNG@png",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
-      "name": "Брюки широкие мужские из шитья, цвет молоко",
-      "description": "Состав: 100% хлопок",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/6474/859724106/1.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/6474/859724106/1.jpg"
-      ],
+      "name": "Безрукавка из плотного хлопка на кулиске, черный",
+      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-chernyy-2",
       "price": 11900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-shirokie-muzhskie-iz-shitya-tsvet-moloko",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/M5PyaohCnBI/rs:fit:1000:0:1/q:85/plain/images/products/1/4841/3179713257/IMG_7626.PNG@png",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
-      "name": "Брюки широкие мужские из шитья, цвет песочный",
-      "description": "Состав: 100% хлопок",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1247/859727071/jayBf9gxuMvrMlQkJA3aILv4DubDriWcG6itonlN7qz0AWEG3MepDmTaRKDwmo167OlIlJ0yKYvOpQboy8PQ6A__.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1247/859727071/jayBf9gxuMvrMlQkJA3aILv4DubDriWcG6itonlN7qz0AWEG3MepDmTaRKDwmo167OlIlJ0yKYvOpQboy8PQ6A__.jpeg"
-      ],
+      "name": "Безрукавка из плотного хлопка на кулиске, алый",
+      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-alyy-2",
       "price": 11900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-shirokie-muzhskie-iz-shitya-tsvet-pesochnyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/VDu9cNvUuKo/rs:fit:1000:0:1/q:85/plain/images/products/1/2497/3179694529/IMG_7623.PNG@png",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
-      "name": "Брюки вязаные мужские, бордо",
-      "description": "Состав ткани: 50% шерсть мериноса, 50% акрил",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1954/933455778/cYzgj9V-ZEAD2227qoWXs6WKL3VgWpXVKcgMgom3XRUjj6MphELBAMl6I0YIlpTinrTa_sB6e_NtNkHduQiviA__.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1954/933455778/cYzgj9V-ZEAD2227qoWXs6WKL3VgWpXVKcgMgom3XRUjj6MphELBAMl6I0YIlpTinrTa_sB6e_NtNkHduQiviA__.jpeg"
-      ],
-      "price": 16900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-bordo",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки вязаные мужские, черный",
-      "description": "Состав ткани: 50% шерсть мериноса, 50% акрил",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2510/915229134/cYzgj9V-ZEAD2227qoWXs_Zs9QtcmqvmRPpayPKofBdF6HmP46_4n5EoWjdPLay7QRRtfYr9ItCWtSX-wpla5Q__.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2510/915229134/cYzgj9V-ZEAD2227qoWXs_Zs9QtcmqvmRPpayPKofBdF6HmP46_4n5EoWjdPLay7QRRtfYr9ItCWtSX-wpla5Q__.jpeg"
-      ],
-      "price": 16900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-chernyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки вязаные мужские, кофе",
-      "description": "Состав ткани: 50% шерсть мериноса, 50% акрил",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4404/941773108/Mere28.113795.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4404/941773108/Mere28.113795.jpg"
-      ],
-      "price": 16900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-kofe",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки вязаные мужские, молоко",
-      "description": "Состав ткани: 50% шерсть мериноса, 50% акрил",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7553/938417537/Mertre1219.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7553/938417537/Mertre1219.jpg"
-      ],
-      "price": 16900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-moloko",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки вязаные мужские, серый меланж",
-      "description": "Состав ткани: 50% шерсть мериноса, 50% акрил",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/1778/933414642/cYzgj9V-ZEAD2227qoWXs8Nrc8MWf-3E2q2zqc0Qs26d5YlnquB6ZZlk4LHNU_HORbZMVdnQYtcfEj2saDQXJg__.jpeg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/1778/933414642/cYzgj9V-ZEAD2227qoWXs8Nrc8MWf-3E2q2zqc0Qs26d5YlnquB6ZZlk4LHNU_HORbZMVdnQYtcfEj2saDQXJg__.jpeg"
-      ],
-      "price": 16900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-temno-seryy-melanzh",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Джинсы широкие мужские, blue",
-      "description": "Состав: 100% хлопок",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/3048/809642984/2.JPG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/3048/809642984/2.JPG"
-      ],
-      "price": 13900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/dzhinsy-shirokie-muzhskie-blue",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Джинсы широкие мужские, черный",
-      "description": "Состав: 100% хлопок",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7507/822615379/1.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7507/822615379/1.jpg"
-      ],
-      "price": 13900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/dzhinsy-shirokie-muzhskie-chernyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Джинсы зауженные мужские, navy",
-      "description": "Состав: 100% хлопок",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/8158/842063838/1.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/8158/842063838/1.jpg"
-      ],
-      "price": 12900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/men-trousers/product/dzhinsy-zauzhennye-muzhskie-navy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки-дудочки мужские, вельвет кирпичный",
-      "description": "Состав: 100% полиэстер   Представлены в следующих цветах:  темный беж мокко серый черный серо-зеленый кирпичный ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/806/727802662/Mere-11.jpg30.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/806/727802662/Mere-11.jpg30.jpg"
-      ],
-      "price": 9900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-dudochki-muzhskie-velvet-kirpichnyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки-дудочки мужские, вельвет мокко",
-      "description": "Состав: 100% полиэстер   Представлены в следующих цветах:  темный беж мокко серый черный серо-зеленый кирпичный ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/844/727810892/Mere-4.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/844/727810892/Mere-4.jpg"
-      ],
-      "price": 9900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-dudochki-muzhskie-velvet-mokko",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки-дудочки мужские, вельвет серый",
-      "description": "Состав: 100% полиэстер   Представлены в следующих цветах:  темный беж мокко серый черный серо-зеленый кирпичный ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5182/727815230/Mere-11.jpg82.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5182/727815230/Mere-11.jpg82.jpg"
-      ],
-      "price": 9900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-dudochki-muzhskie-velvet-seryy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские зауженные, горчица",
-      "description": "Состав: 50% вискоза, 46% полиэстер, 4% эластан   Доступные цвета:  горчица жемчужно-серый серая клетка синяя клетка синяя елочка черный ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/3276/736914636/160.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/3276/736914636/160.jpg"
-      ],
-      "price": 12900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-muzhskie-gorchitsa",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские, синяя елочка",
-      "description": "Состав: 70% шерсть, 30% полиэстер   Доступные цвета:  горчица жемчужно-серый серая клетка синяя клетка синяя елочка черный ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7005/737712989/35.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7005/737712989/35.jpg"
-      ],
-      "price": 12900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-muzhskie-sinyaya-elochka",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские зауженные, синяя клетка",
-      "description": "Состав ткани верха: 100% шерстьСостав подкладки: 53% вискоза, 47% полиэстер   Доступные цвета:  горчица жемчужно-серый серая клетка синяя клетка синяя елочка черный ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5188/736916548/83.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5188/736916548/83.jpg"
-      ],
-      "price": 12900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-muzhskie-sinyaya-kletka",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские зауженные, жемчужно-серый",
-      "description": "Состав: 50% вискоза, 46% полиэстер, 4% эластан   Доступные цвета:  горчица жемчужно-серый серая клетка синяя клетка синяя елочка черный ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4566/736915926/Mere-26.0719923.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4566/736915926/Mere-26.0719923.jpg"
-      ],
-      "price": 14900,
-      "currency": "RUB",
-      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-muzhskie-zhemchuzhno-seryy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки мужские из костюмной вискозы, серо-беж клетка",
-      "description": "Состав: 48% вискоза, 35% шерсть, 17% полиэстер   Представлены в следующих цветах:  кемел серо-беж клетка графит клетка черный ",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/8181/726499317/IMG_0565.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/8181/726499317/IMG_0565.jpg"
-      ],
+      "name": "Безрукавка из плотного хлопка на кулиске, жемчужно-серый",
+      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-zhemchuzhno-seryy-2",
       "price": 11900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-sero-bezhevaya-kletka",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/H18E6f992RU/rs:fit:1000:0:1/q:85/plain/images/products/1/1849/3179685689/IMG_7620.PNG@png",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Безрукавка из плотного хлопка на кулиске, корица",
+      "url": "https://mere.moscow/collection/men-rubashki/product/bezrukavka-iz-plotnogo-hlopka-na-kuliske-koritsa-2",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/BlZCKZOY-14/rs:fit:1000:0:1/q:85/plain/images/products/1/2793/3179678441/IMG_7624.PNG@png",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Тренч укороченный, голубой",
+      "url": "https://mere.moscow/collection/men-trenchi/product/trench-ukorochennyy-goluboy-2",
+      "price": 30900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/jiA6mwBRtOk/rs:fit:1000:0:1/q:85/plain/images/products/1/2345/3028125993/IMG_9444.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Бомбер-косуха унисекс из пальтовой шерсти, цвет черный",
+      "url": "https://mere.moscow/collection/men-kosuhi/product/bomber-kosuha-uniseks-iz-paltovoy-shersti-tsvet-chernyy-2",
+      "price": 46900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/odAi2ZAhEyY/rs:fit:1000:0:1/q:85/plain/images/products/1/8105/2895134633/IMG_6285.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Бомбер-косуха унисекс из пальтовой шерсти, цвет пыльно-розовый",
+      "url": "https://mere.moscow/collection/men-kosuhi/product/bomber-kosuha-uniseks-iz-paltovoy-shersti-tsvet-pylno-rozovyy-2",
+      "price": 46900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/tNMtn1LAZMA/rs:fit:1000:0:1/q:85/plain/images/products/1/6697/2899745321/IMG_6361.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
       "name": "Брюки Гэтсби, черный",
-      "description": "Состав: 100% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/3465/2534264201/%D0%BC9016.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/3465/2534264201/%D0%BC9016.jpg"
-      ],
+      "url": "https://mere.moscow/collection/party-collection-26-dlya-nego/product/bryuki-getsbi-chernyy-2",
       "price": 14900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/party-collection-26-dlya-nego/product/bryuki-getsbi-chernyy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/g8dmqK41Uw8/rs:fit:1000:0:1/q:85/plain/images/products/1/3465/2534264201/%D0%BC9016.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
       "name": "Брюки Гэтсби, молоко",
-      "description": "Состав: 100% полиэстер",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5777/2534299281/%D0%BC9173.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5777/2534299281/%D0%BC9173.jpg"
-      ],
+      "url": "https://mere.moscow/collection/party-collection-26-dlya-nego/product/bryuki-getsbi-moloko-2",
       "price": 14900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/party-collection-26-dlya-nego/product/bryuki-getsbi-moloko-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/KaHRWzhuG-4/rs:fit:1000:0:1/q:85/plain/images/products/1/5777/2534299281/%D0%BC9173.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Лонгслив Гэтсби, молоко",
+      "url": "https://mere.moscow/collection/party-collection-26-dlya-nego/product/longsliv-getsbi-moloko-2",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/MlGBn7_zeAE/rs:fit:1000:0:1/q:85/plain/images/products/1/5601/2534290913/%D0%BC9173.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Лонгслив с капюшоном из тонкого трикотажа, черный",
+      "url": "https://mere.moscow/collection/men-longslivy/product/longsliv-s-kapyushonom-iz-tonkogo-trikotazha-chernyy-2",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/rgiWuK046JY/rs:fit:1000:0:1/q:85/plain/images/products/1/1881/2462156633/IMG_9722.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Лонгслив с капюшоном из тонкого трикотажа, молоко",
+      "url": "https://mere.moscow/collection/men-longslivy/product/longsliv-s-kapyushonom-iz-tonkogo-trikotazha-moloko",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/jSiJx0OOHMc/rs:fit:1000:0:1/q:85/plain/images/products/1/913/2462155665/IMG_9735.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки из тонкого трикотажа, арабика",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-iz-tonkogo-trikotazha-arabika-2",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/oX--E0WNPm4/rs:fit:1000:0:1/q:85/plain/images/products/1/8065/1893244801/IMG_1674.PNG@png",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки на кулиске из ажурного трикотажа, черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-na-kuliske-iz-azhurnogo-trikotazha-chernyy-2",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/DdzFzYJjQPo/rs:fit:1000:0:1/q:85/plain/images/products/1/4575/1015558623/Mere25.0417638.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки на кулиске из ажурного трикотажа, молоко",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-na-kuliske-iz-azhurnogo-trikotazha-moloko-2",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/HMpjScPsTfA/rs:fit:1000:0:1/q:85/plain/images/products/1/4564/1015558612/Mere25.0417548.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки-джоггеры из футера б/н мужские, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-bn-muzhskie-svetlo-seryy-melanzh",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/h68S9DRWxb0/rs:fit:1000:0:1/q:85/plain/images/products/1/2381/1014319437/Mere25.0415814.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки-джоггеры из футера б/н мужские, пыльно-голубой",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-bn-muzhskie-pylno-goluboy",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/a4dXz7pYbus/rs:fit:1000:0:1/q:85/plain/images/products/1/242/1014317298/Mere25.0415242.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки-джоггеры из футера б/н мужские, кофе",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-bn-muzhskie-kofe",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/GxTWTANr8v8/rs:fit:1000:0:1/q:85/plain/images/products/1/8131/1014316995/Mere25.0416757.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка унисекс футер б/н, пыльно-голубой",
+      "url": "https://mere.moscow/collection/men-futbolki-iz-futera/product/futbolka-uniseks-futer-bn-pylno-goluboy-2",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/QZk1d6qfVRU/rs:fit:1000:0:1/q:85/plain/images/products/1/3703/1014312567/Mere25.0415232.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка унисекс футер б/н, кофе",
+      "url": "https://mere.moscow/collection/men-futbolki-iz-futera/product/futbolka-uniseks-futer-bn-kofe-2",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/gatzyQNkYuU/rs:fit:1000:0:1/q:85/plain/images/products/1/3530/1014312394/Mere25.0416668.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка унисекс футер б/н, черный",
+      "url": "https://mere.moscow/collection/men-futbolki-iz-futera/product/futbolka-uniseks-futer-bn-chernyy-2",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/soLwuUzED2c/rs:fit:1000:0:1/q:85/plain/images/products/1/3320/1014312184/Mere25.0417162.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Олимпийка на молнии из футера б/н мужская, светло-серый меланж",
+      "url": "https://mere.moscow/collection/olimpiyki-iz-futera/product/olimpiyka-na-molnii-iz-futera-bn-muzhskaya-svetlo-seryy-melanzh",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/DFcK0RWx13U/rs:fit:1000:0:1/q:85/plain/images/products/1/4938/1014281034/Mere25.0415845.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Олимпийка на молнии из футера б/н мужская, пыльно-голубой",
+      "url": "https://mere.moscow/collection/olimpiyki-iz-futera/product/olimpiyka-na-molnii-iz-futera-bn-muzhskaya-pylno-goluboy",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/qgdFqwz0kl4/rs:fit:1000:0:1/q:85/plain/images/products/1/4356/1014280452/Mere25.0415419.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Олимпийка на молнии из футера б/н мужская, черный",
+      "url": "https://mere.moscow/collection/olimpiyki-iz-futera/product/olimpiyka-na-molnii-iz-futera-bn-muzhskaya-chernyy",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/UBijmg9NWQU/rs:fit:1000:0:1/q:85/plain/images/products/1/3933/1014280029/Mere25.0417029.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Кроп-худи унисекс б/н, кофе",
+      "url": "https://mere.moscow/collection/men-hudi-iz-futera/product/krop-hudi-uniseks-bn-kofe-2",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/konrBQSj3qc/rs:fit:1000:0:1/q:85/plain/images/products/1/753/1014268657/Mere25.0416437.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Кроп-худи унисекс б/н, черный",
+      "url": "https://mere.moscow/collection/men-hudi-iz-futera/product/krop-hudi-uniseks-bn-chernyy-2",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/U_TO5ju_qGc/rs:fit:1000:0:1/q:85/plain/images/products/1/524/1014268428/Mere25.0417316.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка-кроп джинсовая мужская, черный",
+      "url": "https://mere.moscow/collection/men-denim/product/rubashka-krop-dzhinsovaya-muzhskaya-chernyy",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/1Iy_VYCyLUY/rs:fit:1000:0:1/q:85/plain/images/products/1/845/1012802381/Mere25.0417434.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка-кроп джинсовая мужская, blue",
+      "url": "https://mere.moscow/collection/men-denim/product/rubashka-krop-dzhinsovaya-muzhskaya-blue",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/efO3JFYkOZU/rs:fit:1000:0:1/q:85/plain/images/products/1/928/1012802464/Mere25.0417527.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские трикотаж макраме, черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-trikotazh-makrame-chernyy",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/PvT7oqrdRBE/rs:fit:1000:0:1/q:85/plain/images/products/1/5236/1002009716/mere27.038431.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские трикотаж макраме, песочный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-trikotazh-makrame-pesochnyy",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/V4OjSlAtqpI/rs:fit:1000:0:1/q:85/plain/images/products/1/5325/1002009805/mere27.038556.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские трикотаж макраме, молоко",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-trikotazh-makrame-moloko",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/VTuBov3DeCs/rs:fit:1000:0:1/q:85/plain/images/products/1/5976/1002010456/mere27.039159.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка мужская трикотаж макраме, черный",
+      "url": "https://mere.moscow/collection/men-kostyumy-rubashki/product/rubashka-muzhskaya-trikotazh-makrame-chernyy",
+      "price": 19900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/J_9ljDPXIhs/rs:fit:1000:0:1/q:85/plain/images/products/1/732/1002013404/mere27.038436.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка мужская трикотаж макраме, молоко",
+      "url": "https://mere.moscow/collection/men-kostyumy-rubashki/product/rrubashka-muzhskaya-trikotazh-makrame-moloko",
+      "price": 19900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/sVyC5Ciw8LI/rs:fit:1000:0:1/q:85/plain/images/products/1/1715/1002014387/mere27.039204.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка скини, цвет черный",
+      "url": "https://mere.moscow/collection/obrazy-na-svadby-2/product/futbolka-skini-tsvet-chernyy-2",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/mFUhh5naZHE/rs:fit:1000:0:1/q:85/plain/images/products/1/1360/999507280/mere27.037160.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка скини, цвет коричневый",
+      "url": "https://mere.moscow/collection/obrazy-na-svadby-2/product/futbolka-skini-tsvet-korichnevyy-2",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/zvYad3rpZ0U/rs:fit:1000:0:1/q:85/plain/images/products/1/2594/999508514/mere27.038218.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка скини, цвет молоко",
+      "url": "https://mere.moscow/collection/obrazy-na-svadby-2/product/futbolka-skini-tsvet-moloko-2",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/EruzaxKjVck/rs:fit:1000:0:1/q:85/plain/images/products/1/3909/999509829/mere27.039401.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Водолазка унисекс из тонкого трикотажа, молоко",
+      "url": "https://mere.moscow/collection/vodolazki-d2a1e8/product/vodolazka-uniseks-iz-tonkogo-trikotazha-moloko-2",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/4AL6PReY4og/rs:fit:1000:0:1/q:85/plain/images/products/1/3987/997887891/mere27.037535.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Водолазка унисекс из тонкого трикотажа, пудра",
+      "url": "https://mere.moscow/collection/vodolazki-d2a1e8/product/vodolazka-uniseks-iz-tonkogo-trikotazha-pudra-2",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/5ByoTiIdRRM/rs:fit:1000:0:1/q:85/plain/images/products/1/4508/997888412/mere27.037834.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Водолазка унисекс из тонкого трикотажа, голубой",
+      "url": "https://mere.moscow/collection/vodolazki-d2a1e8/product/vodolazka-uniseks-iz-tonkogo-trikotazha-goluboy-2",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/nY-RO4fIz84/rs:fit:1000:0:1/q:85/plain/images/products/1/4635/997888539/mere27.039018.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Водолазка унисекс из тонкого трикотажа, кофе",
+      "url": "https://mere.moscow/collection/vodolazki-d2a1e8/product/vodolazka-uniseks-iz-tonkogo-trikotazha-kofe-2",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/KiscKdHvAYs/rs:fit:1000:0:1/q:85/plain/images/products/1/4762/997888666/mere27.038135.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Водолазка унисекс из тонкого трикотажа, черный",
+      "url": "https://mere.moscow/collection/vodolazki-d2a1e8/product/vodolazka-uniseks-iz-tonkogo-trikotazha-chernyy-2",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/cxKnrPuUdvM/rs:fit:1000:0:1/q:85/plain/images/products/1/4922/997888826/mere27.036785.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки из тонкого трикотажа, молоко",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-iz-tonkogo-trikotazha-moloko-2",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/wgnyWHTyhM4/rs:fit:1000:0:1/q:85/plain/images/products/1/3183/997878895/mere27.037411.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки из тонкого трикотажа, пудра",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-iz-tonkogo-trikotazha-pudra-2",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Z5vEJMSe-vw/rs:fit:1000:0:1/q:85/plain/images/products/1/3209/997878921/mere27.037754.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки из тонкого трикотажа, голубой",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-iz-tonkogo-trikotazha-goluboy-2",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/YLUD3KzXKas/rs:fit:1000:0:1/q:85/plain/images/products/1/4106/997879818/mere27.038880.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Бомбер-пилот с плечевой складкой из джинсы мужской, голубой",
+      "url": "https://mere.moscow/collection/men-bombery/product/bomber-pilot-s-plechevoy-skladkoy-iz-denima-muzhskoy-goluboy",
+      "price": 31900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/eBE_uDICAAU/rs:fit:1000:0:1/q:85/plain/images/products/1/6646/996743670/mere27.037621.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Топ-водолазка из тонкого трикотажа, молоко",
+      "url": "https://mere.moscow/collection/men-futbolki/product/top-vodolazka-iz-tonkogo-trikotazha-moloko-2",
+      "price": 3500,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/_sHWu5iGkKU/rs:fit:1000:0:1/q:85/plain/images/products/1/179/996999347/mere27.037655.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские широкие, черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-chernyy-3",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/_C_kDBMyxKY/rs:fit:1000:0:1/q:85/plain/images/products/1/6657/3396909569/1.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские широкие, коричневый",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-korichnevyy-2",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/6rdamHyuJEU/rs:fit:1000:0:1/q:85/plain/images/products/1/7393/3396910305/2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пиджак мужской оверсайз, серый",
+      "url": "https://mere.moscow/collection/men-pidzhaki/product/pidzhak-muzhskoy-oversayz-seryy",
+      "price": 28900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/ELc46JSNzq0/rs:fit:1000:0:1/q:85/plain/images/products/1/617/991396457/Mere30.0111745.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пиджак мужской оверсайз, черный",
+      "url": "https://mere.moscow/collection/men-pidzhaki/product/pidzhak-muzhskoy-oversayz-chernyy-3",
+      "price": 28900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/44dYok1vH2U/rs:fit:1000:0:1/q:85/plain/images/products/1/6497/3396917601/1.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто с плечевой складкой мужское, черный",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-s-plechevoy-skladkoy-muzhskoe-chernyy",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Agk-2FqPx_o/rs:fit:1000:0:1/q:85/plain/images/products/1/5554/969160114/Mere30.0113162.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто с плечевой складкой мужское, жемчужно-серый",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-s-plechevoy-skladkoy-muzhskoe-zhemchuzhno-seryy",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/0mY7337qxm0/rs:fit:1000:0:1/q:85/plain/images/products/1/1522/969156082/Mere30.0113720.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто true daddy мужское, кофе елочка",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-true-daddy-muzhskoe-kofe-elochka",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/8AF8nQJenwI/rs:fit:1000:0:1/q:85/plain/images/products/1/6168/969152536/Mere30.0111208.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто true daddy мужское, серый",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-true-daddy-muzhskoe-seryy",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/gI-ksf1_TmI/rs:fit:1000:0:1/q:85/plain/images/products/1/6748/969153116/Mere30.0112746.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто true daddy мужское, черный",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-true-daddy-muzhskoe-chernyy-2",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/58NHGfhq_o0/rs:fit:1000:0:1/q:85/plain/images/products/1/4353/3333427457/1.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитер с круглым горлом вязаный, кофе",
+      "url": "https://mere.moscow/collection/men-vyazanye-svitery/product/sviter-s-kruglym-gorlom-vyazanyy-kofe-2",
+      "price": 19900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/VVlwhd5y4VA/rs:fit:1000:0:1/q:85/plain/images/products/1/83/951443539/Mere13.120334.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто из экомеха укороченное, белый песец",
+      "url": "https://mere.moscow/collection/shuby_men/product/palto-iz-ekomeha-ukorochennoe-belyy-pesets-2",
+      "price": 51900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/iGvfDhXQ_uI/rs:fit:1000:0:1/q:85/plain/images/products/1/402/951493010/Mere28.115722.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто из экомеха укороченное, волк",
+      "url": "https://mere.moscow/collection/shuby_men/product/palto-iz-ekomeha-ukorochennoe-volk-2",
+      "price": 51900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/fmAqeLLIQ90/rs:fit:1000:0:1/q:85/plain/images/products/1/4216/949522552/Mere13.120185.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто из экомеха укороченное, черный",
+      "url": "https://mere.moscow/collection/shuby_men/product/palto-iz-ekomeha-ukorochennoe-chernyy-3",
+      "price": 51900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/j6AhMwJBv-8/rs:fit:1000:0:1/q:85/plain/images/products/1/7441/949525777/Mere13.120825.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто из экомеха оверсайз длинное, черный",
+      "url": "https://mere.moscow/collection/shuby_men/product/palto-iz-ekomeha-oversayz-dlinnoe-chernyy-2",
+      "price": 68900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/qWV8TZs7JOY/rs:fit:1000:0:1/q:85/plain/images/products/1/1465/949527993/Mere13.120750.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто из экомеха оверсайз длинное, волк",
+      "url": "https://mere.moscow/collection/shuby_men/product/palto-iz-ekomeha-oversayz-dlinnoe-volk-2",
+      "price": 68900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/rIroneeiVIM/rs:fit:1000:0:1/q:85/plain/images/products/1/2432/949520768/Mere13.120505.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто из экомеха оверсайз длинное, белый песец",
+      "url": "https://mere.moscow/collection/shuby_men/product/palto-iz-ekomeha-oversayz-dlinnoe-belyy-pesets-2",
+      "price": 68900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/pg4kwZ306B8/rs:fit:1000:0:1/q:85/plain/images/products/1/7793/942759537/Mere28.116218.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитер с круглым горлом вязаный, бордо",
+      "url": "https://mere.moscow/collection/men-vyazanye-svitery/product/sviter-s-kruglym-gorlom-vyazanyy-bordo-2",
+      "price": 19900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Y97U52zdHxQ/rs:fit:1000:0:1/q:85/plain/images/products/1/3176/942476392/Mere28.114738.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак оверсайз со стежкой унисекс, алый",
+      "url": "https://mere.moscow/collection/anoraki/product/anorak-oversayz-so-stezhkoy-uniseks-alyy-2",
+      "price": 25900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Lgl0ms-hb-I/rs:fit:1000:0:1/q:85/plain/images/products/1/1115/941040731/Mere28.114097.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак оверсайз со стежкой унисекс, песочный",
+      "url": "https://mere.moscow/collection/anoraki/product/anorak-oversayz-so-stezhkoy-uniseks-pesochnyy-2",
+      "price": 25900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/rm6o09_qQAE/rs:fit:1000:0:1/q:85/plain/images/products/1/1580/941041196/Mere28.115172.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак оверсайз со стежкой унисекс, хаки",
+      "url": "https://mere.moscow/collection/anoraki/product/anorak-oversayz-so-stezhkoy-uniseks-haki-2",
+      "price": 25900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/KkJR_BhFjbs/rs:fit:1000:0:1/q:85/plain/images/products/1/1842/941041458/Mere28.115989.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     },
     {
       "name": "Брюки в пижамном стиле, сияющий беж",
-      "description": "Состав ткани: 73% полиэстер 16% вискоза 7% люрекс 4% эластан Подкладка: 95% вискоза 5% спандекс",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/3145/2534329417/%D0%BC9207.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/3145/2534329417/%D0%BC9207.jpg"
-      ],
+      "url": "https://mere.moscow/collection/party-collection-26-dlya-nego/product/bryuki-v-pizhamnom-stile-siyayuschiy-bezh-2",
       "price": 9900,
       "currency": "RUB",
-      "url": "https://mere.moscow/collection/party-collection-26-dlya-nego/product/bryuki-v-pizhamnom-stile-siyayuschiy-bezh-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
+      "image": "https://cdn.insales-shop.ru/r/iRYNeTHdmus/rs:fit:1000:0:1/q:85/plain/images/products/1/3145/2534329417/%D0%BC9207.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Дубленка короткая двусторонняя, цвет черный с белым мехом",
+      "url": "https://mere.moscow/collection/dublenki_men/product/dublenka-korotkaya-dvustoronnyaya-tsvet-chernyy-s-belym-mehom-2",
+      "price": 87900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/YAhvBm3AWCo/rs:fit:1000:0:1/q:85/plain/images/products/1/5265/3465180305/MereNY0425.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Дубленка короткая двусторонняя, цвет рыжий с белым мехом",
+      "url": "https://mere.moscow/collection/dublenki_men/product/dublenka-korotkaya-dvustoronnyaya-tsvet-ryzhiy-s-belym-mehom-2",
+      "price": 87900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/VbiwzO1sMFg/rs:fit:1000:0:1/q:85/plain/images/products/1/4321/3465179361/MereNY0701.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Дубленка короткая двусторонняя, цвет бежевый с белым мехом",
+      "url": "https://mere.moscow/collection/dublenki_men/product/dublenka-korotkaya-dvustoronnyaya-tsvet-bezhevyy-s-belym-mehom-2",
+      "price": 87900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/p010nFh_a_c/rs:fit:1000:0:1/q:85/plain/images/products/1/2849/3465177889/MereNY0514.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие из футера с начесом мужские, графит",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-shirokie-iz-futera-s-nachesom-muzhskie-grafit",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/jc7D3g0JeE8/rs:fit:1000:0:1/q:85/plain/images/products/1/4494/942608782/Mere28.115198.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие из футера с начесом мужские, кофе",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-shirokie-iz-futera-s-nachesom-muzhskie-kofe",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/blefpwAIv44/rs:fit:1000:0:1/q:85/plain/images/products/1/5440/942658880/Mere28.115943.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие из футера с начесом мужские, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-shirokie-iz-futera-s-nachesom-muzhskie-svetlo-seryy-melanzh",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/xTUjdUlKL3U/rs:fit:1000:0:1/q:85/plain/images/products/1/512/942744064/Mere28.116160.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки-джоггеры из футера с начесом мужские, графит",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-s-nachesom-muzhskie-grafit-2",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/yBA2LRZnz-k/rs:fit:1000:0:1/q:85/plain/images/products/1/732/942891740/Mere28.116964.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки-джоггеры из футера с начесом мужские, бургунди",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-s-nachesom-muzhskie-burgundi",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/EkIvkU28UFo/rs:fit:1000:0:1/q:85/plain/images/products/1/991/942851039/Mere28.116520.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Олимпийка на молнии из футера с начесом мужская, графит",
+      "url": "https://mere.moscow/collection/olimpiyki-iz-futera/product/olimpiyka-na-molnii-iz-futera-s-nachesom-muzhskaya-grafit",
+      "price": 13900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/sbK2JGcqPSk/rs:fit:1000:0:1/q:85/plain/images/products/1/2053/942606341/Mere28.115192.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Олимпийка на молнии из футера с начесом мужская, светло-серый меланж...",
+      "url": "https://mere.moscow/collection/olimpiyki-iz-futera/product/olimpiyka-na-molnii-iz-futera-s-nachesom-muzhskaya-svseryy-melanzh",
+      "price": 13900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/T8sz5-Qx9Z0/rs:fit:1000:0:1/q:85/plain/images/products/1/7467/930684203/cYzgj9V-ZEAD2227qoWXs5NuP749Cu5dHw7E_rEpInzawMlZlDYFLVsH8hzEoBeH94fFpuMVX27yVv9tIsS7hw__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитшот унисекс из футера с начесом, черный",
+      "url": "https://mere.moscow/collection/svitshoty-iz-futera/product/svitshot-uniseks-iz-futera-s-nachesom-chernyy-2",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/i2VBP45pKho/rs:fit:1000:0:1/q:85/plain/images/products/1/2278/942885094/Mere28.116907.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитшот унисекс из футера с начесом, светло-серый меланж",
+      "url": "https://mere.moscow/collection/svitshoty-iz-futera/product/svitshot-uniseks-futer-s-nachesom-svetlo-seryy-melanzh",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/sTPgVrmqmtg/rs:fit:1000:0:1/q:85/plain/images/products/1/6221/942807117/Mere28.116307.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Худи на молнии унисекс футер с начесом, черный",
+      "url": "https://mere.moscow/collection/men-hudi-iz-futera/product/hudi-na-molnii-uniseks-futer-s-nachesom-chernyy-2",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/uHfJk9_bH7A/rs:fit:1000:0:1/q:85/plain/images/products/1/7171/942857219/Mere28.116634.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Худи на молнии унисекс футер с начесом, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men-hudi-iz-futera/product/hudi-na-molnii-uniseks-futer-s-nachesom-svseryy-melanzh-2",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/JaCbBcQtwGw/rs:fit:1000:0:1/q:85/plain/images/products/1/558/930685486/cYzgj9V-ZEAD2227qoWXs4XvcsERyMrNL3FJjLNv5JvgqdXo7yEYka_uxHrXsjalFu1lODjmqcAmlX0HFjL-xg__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пиджак мужской оверсайз из эко-кожи, коричневый",
+      "url": "https://mere.moscow/collection/men-pidzhaki/product/pidzhak-muzhskoy-oversayz-iz-eko-kozhi-korichnevyy",
+      "price": 28900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/OovDsGihIO8/rs:fit:1000:0:1/q:85/plain/images/products/1/5993/3465172841/MereNY2295.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пиджак мужской оверсайз из эко-кожи, черный",
+      "url": "https://mere.moscow/collection/men-pidzhaki/product/pidzhak-muzhskoy-oversayz-iz-eko-kozhi-chernyy",
+      "price": 28900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/BM80AlSeXc4/rs:fit:1000:0:1/q:85/plain/images/products/1/6985/3465173833/MereNY1055.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Плащ оверсайз мужской из эко-кожи, коричневый",
+      "url": "https://mere.moscow/collection/plaschi/product/plasch-oversayz-muzhskoy-iz-eko-kozhi-korichnevyy",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/zb48I_HUtPA/rs:fit:1000:0:1/q:85/plain/images/products/1/4681/3360887369/Mere13%D1%81%D0%B5%D0%BD%D1%82244480.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Плащ оверсайз мужской из эко-кожи, угольно-черный",
+      "url": "https://mere.moscow/collection/plaschi/product/plasch-oversayz-muzhskoy-iz-eko-kozhi-ugolno-chernyy",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/IGgKr7UQ5Zk/rs:fit:1000:0:1/q:85/plain/images/products/1/4806/969388742/Mere30.0112553.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские широкие из эко-кожи, коричневый",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-iz-eko-kozhi-korichnevyy",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/4_PBPdzqHxI/rs:fit:1000:0:1/q:85/plain/images/products/1/2897/3396905809/Mere13%D1%81%D0%B5%D0%BD%D1%82244375.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские широкие из эко-кожи, черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-iz-eko-kozhi-chernyy",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/V2UqOlOaD3s/rs:fit:1000:0:1/q:85/plain/images/products/1/4147/969379891/Mere30.0114175.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка мужская из эко-кожи, коричневый",
+      "url": "https://mere.moscow/collection/men-kostyumy-rubashki/product/rubashka-muzhskaya-iz-eko-kozhi-korichnevyy",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/EPFQHoP1HYk/rs:fit:1000:0:1/q:85/plain/images/products/1/5121/3360887809/Mere13%D1%81%D0%B5%D0%BD%D1%82244448.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка мужская из эко-кожи, черный",
+      "url": "https://mere.moscow/collection/men-kostyumy-rubashki/product/rubashka-muzhskaya-iz-eko-kozhi-chernyy",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/ZlIhgMe2EFk/rs:fit:1000:0:1/q:85/plain/images/products/1/1808/969385744/Mere30.0113974.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто BIG, молоко",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-big-moloko",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/CBt04EZ1kQg/rs:fit:1000:0:1/q:85/plain/images/products/1/127/969302143/Mere30.0114338.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто BIG, беж",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-big-bezh",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/vejNYTlPFak/rs:fit:1000:0:1/q:85/plain/images/products/1/1175/969294999/Mere30.0114412.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто BIG, серый",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-big-seryy",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/2H-XQzcBvYI/rs:fit:1000:0:1/q:85/plain/images/products/1/7263/969292895/Mere30.0113284.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто BIG, бургунди",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-big-burgundi",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/ZxAAl6QO0vs/rs:fit:1000:0:1/q:85/plain/images/products/1/3645/969289277/Mere30.0114574.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитер с круглым горлом вязаный, серый меланж",
+      "url": "https://mere.moscow/collection/men-vyazanye-svitery/product/sviter-s-kruglym-gorlom-vyazanyy-seryy-melanzh-2",
+      "price": 19900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/TbjsUcLhBic/rs:fit:1000:0:1/q:85/plain/images/products/1/6518/913086838/cYzgj9V-ZEAD2227qoWXs9cAsgPsz4d34m0MchCrq-Yu9HUKMMyuTiY57SW2pKiSh6xLNnVHWYLeBD3o9MNQvA__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитер с круглым горлом вязаный, молоко",
+      "url": "https://mere.moscow/collection/men-vyazanye-svitery/product/sviter-s-kruglym-gorlom-vyazanyy-moloko",
+      "price": 19900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/YDy_7EYUsxU/rs:fit:1000:0:1/q:85/plain/images/products/1/5566/913085886/cYzgj9V-ZEAD2227qoWXs6JLxJ6yzWP1VtYrjrq_NIiCOyrgKymydRm3SsyMxGFXMR80rVodOQgONO7aF-qFJw__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки вязаные мужские, черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-chernyy",
+      "price": 16900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/p3NP3hXim1s/rs:fit:1000:0:1/q:85/plain/images/products/1/2510/915229134/cYzgj9V-ZEAD2227qoWXs_Zs9QtcmqvmRPpayPKofBdF6HmP46_4n5EoWjdPLay7QRRtfYr9ItCWtSX-wpla5Q__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки вязаные мужские, кофе",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-kofe",
+      "price": 16900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/CP1oKZFe8I8/rs:fit:1000:0:1/q:85/plain/images/products/1/4404/941773108/Mere28.113795.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки вязаные мужские, серый меланж",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-temno-seryy-melanzh",
+      "price": 16900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/bpb8HsHl3PU/rs:fit:1000:0:1/q:85/plain/images/products/1/1778/933414642/cYzgj9V-ZEAD2227qoWXs8Nrc8MWf-3E2q2zqc0Qs26d5YlnquB6ZZlk4LHNU_HORbZMVdnQYtcfEj2saDQXJg__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки вязаные мужские, бордо",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-bordo",
+      "price": 16900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/dGJZZnQy59k/rs:fit:1000:0:1/q:85/plain/images/products/1/1954/933455778/cYzgj9V-ZEAD2227qoWXs6WKL3VgWpXVKcgMgom3XRUjj6MphELBAMl6I0YIlpTinrTa_sB6e_NtNkHduQiviA__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки вязаные мужские, молоко",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-vyazanye-muzhskie-moloko",
+      "price": 16900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/YJ9zj7hdhpQ/rs:fit:1000:0:1/q:85/plain/images/products/1/7553/938417537/Mertre1219.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитер-водолазка мужская, кофе",
+      "url": "https://mere.moscow/collection/vodolazki-2/product/vodolazka-muzhskaya-kofe",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/T0MplsqBev4/rs:fit:1000:0:1/q:85/plain/images/products/1/5886/933467902/cYzgj9V-ZEAD2227qoWXs4sdDgU9_QQBHa5wQveD37t81q-bteQrRcbie40RWR8tpO5_c2vY5zxm8p7Gjqvghw__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитер-водолазка мужская, серый меланж",
+      "url": "https://mere.moscow/collection/vodolazki-2/product/vodolazka-muzhskaya-temno-seryy-melanzh",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/yiZWvxGHj1Y/rs:fit:1000:0:1/q:85/plain/images/products/1/7771/933404251/cYzgj9V-ZEAD2227qoWXs05kai0jEEY5EENbHm7vt0ulxUR1jia9yCvxWfMlyXgId0__2kl3pz2CMfU9kAPg0A__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитер-водолазка мужская, бордо",
+      "url": "https://mere.moscow/collection/vodolazki-2/product/vodolazka-muzhskaya-bordo",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/B6Ebg8i5SFE/rs:fit:1000:0:1/q:85/plain/images/products/1/4059/933457883/cYzgj9V-ZEAD2227qoWXszmgFH1KoUODsh2S6pl-2VcFfJwVV0SeUOyfhwz-h3ncmoxgn31XxpbGKO2BfjQLVQ__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитер-водолазка мужская, молоко",
+      "url": "https://mere.moscow/collection/vodolazki-2/product/vodolazka-muzhskaya-moloko",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/9QxjDC49Zm0/rs:fit:1000:0:1/q:85/plain/images/products/1/3217/2274143377/Mertre1255.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские прямые, черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-pryamye-chernyy",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/G3h0e1DnawY/rs:fit:1000:0:1/q:85/plain/images/products/1/4301/897994957/jayBf9gxuMvrMlQkJA3aID60jv1iGlwxgfcCb7MDnsQA_XURU_KaCfNBky-VS06Cr-trUFxA7Yas92GAxFIYhw__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские прямые, графит",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-pryamye-grafit",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/9bzkcIF5P7c/rs:fit:1000:0:1/q:85/plain/images/products/1/4754/897987218/jayBf9gxuMvrMlQkJA3aIDCDkQKlIpPWgGDVrlDGij19J4FmCMAnIg9yqnaFvuRJ3kQiKYiYIIldhbpvmK00Kw__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Бомбер-пилот с плечевой складкой из пальтовой ткани мужской, графит",
+      "url": "https://mere.moscow/collection/men-bombery/product/bomber-pilot-s-plechevoy-skladkoy-iz-paltovoy-tkani-muzhskoy-grafit",
+      "price": 41900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/reP9jEreQiE/rs:fit:1000:0:1/q:85/plain/images/products/1/7177/969341961/Mere30.0112824.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Бомбер-пилот с плечевой складкой из пальтовой ткани мужской, olive green...",
+      "url": "https://mere.moscow/collection/men-bombery/product/bomber-pilot-s-plechevoy-skladkoy-iz-paltovoy-tkani-muzhskoy-olive-green",
+      "price": 41900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/NGDkuYz7Ocg/rs:fit:1000:0:1/q:85/plain/images/products/1/6930/969341714/Mere30.0114141.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Бомбер двусторонний стеганый унисекс, серый",
+      "url": "https://mere.moscow/collection/men-bombery/product/bomber-dvustoronniy-stegannyy-uniseks-seryy-2",
+      "price": 29900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/iFf4USLiuoI/rs:fit:1000:0:1/q:85/plain/images/products/1/393/3263095177/Mertre1471.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Бомбер двусторонний стеганый унисекс, беж",
+      "url": "https://mere.moscow/collection/men-bombery/product/bomber-dvustoronniy-stegannyy-uniseks-bezh-2",
+      "price": 29900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/2THk1hXPAwY/rs:fit:1000:0:1/q:85/plain/images/products/1/6849/3263060673/Mertre1139.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие мужские из шитья, цвет черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-shirokie-muzhskie-iz-shitya-tsvet-chernyy",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/FLLMhnFGd9s/rs:fit:1000:0:1/q:85/plain/images/products/1/1786/859727610/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие мужские из шитья, цвет песочный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-shirokie-muzhskie-iz-shitya-tsvet-pesochnyy",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/VtXHr8MyY34/rs:fit:1000:0:1/q:85/plain/images/products/1/1247/859727071/jayBf9gxuMvrMlQkJA3aILv4DubDriWcG6itonlN7qz0AWEG3MepDmTaRKDwmo167OlIlJ0yKYvOpQboy8PQ6A__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие мужские из шитья, цвет молоко",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-shirokie-muzhskie-iz-shitya-tsvet-moloko",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/7fyXRh3i8FA/rs:fit:1000:0:1/q:85/plain/images/products/1/6545/3049068945/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка с коротким рукавом мужская из шитья, цвет песочный",
+      "url": "https://mere.moscow/collection/men-kostyumy-rubashki/product/rubashka-s-korotkim-rukavom-muzhskaya-iz-shitya-tsvet-pesochnyy",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/GcmvJspXq-I/rs:fit:1000:0:1/q:85/plain/images/products/1/4729/3049067129/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка с коротким рукавом мужская из шитья, цвет молоко",
+      "url": "https://mere.moscow/collection/men-kostyumy-rubashki/product/rubashka-s-korotkim-rukavom-muzhskaya-iz-shitya-tsvet-moloko",
+      "price": 14900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/4iSuusXZbGA/rs:fit:1000:0:1/q:85/plain/images/products/1/7257/3049069657/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка-поло вязаный хлопок, черный",
+      "url": "https://mere.moscow/collection/new-men/product/futbolka-polo-vyazanyy-hlopok-chernyy-2",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/9HfSvFrd_m8/rs:fit:1000:0:1/q:85/plain/images/products/1/944/850633648/3.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка-поло вязаный хлопок, алый",
+      "url": "https://mere.moscow/collection/men-futbolki/product/futbolka-polo-vyazanyy-hlopok-alyy-2",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/LCmW_ZL_-no/rs:fit:1000:0:1/q:85/plain/images/products/1/721/850633425/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка-алкоголичка вязаная, хлопок, белый",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-vyazanaya-hlopok-belyy",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/bqT5p_1loNE/rs:fit:1000:0:1/q:85/plain/images/products/1/6219/850270283/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка-алкоголичка вязаная, хлопок, голубой",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-vyazanaya-hlopok-goluboy",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Sxfr2UbjX94/rs:fit:1000:0:1/q:85/plain/images/products/1/5615/850269679/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пиджак мужской оверсайз изо льна, черный",
+      "url": "https://mere.moscow/collection/men-pidzhaki/product/pidzhak-muzhskoy-oversayz-izo-lna-chernyy",
+      "price": 28900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/SJKDRyGxPmI/rs:fit:1000:0:1/q:85/plain/images/products/1/4645/850121253/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пиджак мужской оверсайз изо льна, корица",
+      "url": "https://mere.moscow/collection/men-pidzhaki/product/pidzhak-muzhskoy-oversayz-izo-lna-koritsa",
+      "price": 28900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/M4EdNAZmbnc/rs:fit:1000:0:1/q:85/plain/images/products/1/7442/850115858/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пиджак мужской оверсайз изо льна, серый",
+      "url": "https://mere.moscow/collection/men-pidzhaki/product/pidzhak-muzhskoy-oversayz-izo-lna-seryy",
+      "price": 28900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/lySMDh3XZgo/rs:fit:1000:0:1/q:85/plain/images/products/1/2309/850110725/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие из льняного трикотажа мужские, алый",
+      "url": "https://mere.moscow/collection/men-len/product/bryuki-shirokie-iz-lnyanogo-trikotazha-muzhskie-alyy",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/3JjaVNgEcbk/rs:fit:1000:0:1/q:85/plain/images/products/1/5947/854972219/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие из льняного трикотажа мужские, белый",
+      "url": "https://mere.moscow/collection/men-len/product/bryuki-shirokie-iz-lnyanogo-trikotazha-muzhskie-belyy",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/YVoJ_P7w9ZM/rs:fit:1000:0:1/q:85/plain/images/products/1/5898/854972170/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка-алкоголичка вязаная, хлопок, черный",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-vyazanaya-hlopok-chernyy",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/xSQ3SeioVfs/rs:fit:1000:0:1/q:85/plain/images/products/1/3638/850267702/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка-алкоголичка вязаная, хлопок, алый",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-vyazanaya-hlopok-alyy-2",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/fZhdyK4rEW8/rs:fit:1000:0:1/q:85/plain/images/products/1/3518/850267582/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка-алкоголичка вязаная, хлопок, капучино",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-vyazanaya-hlopok-kapuchino",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/SnDEHAbeIao/rs:fit:1000:0:1/q:85/plain/images/products/1/2248/850266312/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка джинсовая оверсайз мужская, черный",
+      "url": "https://mere.moscow/collection/men-denim/product/rubashka-dzhinsovaya-oversayz-muzhskaya-chernyy",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/C_stvc12UZA/rs:fit:1000:0:1/q:85/plain/images/products/1/2555/842066427/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Олимпийка двусторонняя мужская из хлопковой плащевки, темный беж/хаки",
+      "url": "https://mere.moscow/collection/verhnyaya-odezhda-sale-m/product/olimpiyka-dvustoronnyaya-muzhskaya-iz-hlopkovoy-plaschevki-temnyy-bezhhaki",
+      "price": 21900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/5TXFxDQnqWk/rs:fit:1000:0:1/q:85/plain/images/products/1/6875/842037979/1-_2_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Олимпийка двусторонняя мужская из хлопковой плащевки, серый/черный",
+      "url": "https://mere.moscow/collection/verhnyaya-odezhda-sale-m/product/olimpiyka-dvustoronnyaya-muzhskaya-iz-hlopkovoy-plaschevki-seryychernyy",
+      "price": 21900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/7KD7I8CPZ_o/rs:fit:1000:0:1/q:85/plain/images/products/1/6967/842038071/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки карго мужские из хлопковой плащевки, темный беж",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-kargo-muzhskie-iz-hlopkovoy-plaschevki-temnyy-bezh",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/LrL7fO-BMO4/rs:fit:1000:0:1/q:85/plain/images/products/1/104/842039400/1__2_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки карго мужские из хлопковой плащевки, хаки",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-kargo-muzhskie-iz-hlopkovoy-plaschevki-haki",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/dYfo_awyzws/rs:fit:1000:0:1/q:85/plain/images/products/1/238/842039534/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки карго мужские из хлопковой плащевки, серый",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-kargo-muzhskie-iz-hlopkovoy-plaschevki-seryy",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/dl0aNuOZr54/rs:fit:1000:0:1/q:85/plain/images/products/1/425/842039721/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки карго мужские из хлопковой плащевки, черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-kargo-muzhskie-iz-hlopkovoy-plaschevki-chernyy",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/vK-5ZOuCq_0/rs:fit:1000:0:1/q:85/plain/images/products/1/458/842039754/1__3_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка с надписью, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men-futbolki/product/futbolka-s-nadpisyu-svetlo-seryy-melanzh",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/SAFvBWPq_6U/rs:fit:1000:0:1/q:85/plain/images/products/1/7649/840465889/1-_12_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка с надписью, голубой деним",
+      "url": "https://mere.moscow/collection/men-futbolki/product/futbolka-s-nadpisyu-goluboy-denim",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/eItTobswX0c/rs:fit:1000:0:1/q:85/plain/images/products/1/7641/840465881/1-_10_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка с надписью, алый",
+      "url": "https://mere.moscow/collection/men-futbolki/product/futbolka-s-nadpisyu-alyy",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Ex2D-40NiSU/rs:fit:1000:0:1/q:85/plain/images/products/1/7633/840465873/1-_8_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка с надписью, темный графит",
+      "url": "https://mere.moscow/collection/men-futbolki/product/futbolka-s-nadpisyu-temnyy-grafit",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/GvsHdstXNio/rs:fit:1000:0:1/q:85/plain/images/products/1/7616/840465856/1-_13_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Косуха из джинсы мужская, синий деним",
+      "url": "https://mere.moscow/collection/men-kosuhi/product/kosuha-iz-dzhinsy-muzhskaya-siniy-denim",
+      "price": 31900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/r_GWLiHfP-0/rs:fit:1000:0:1/q:85/plain/images/products/1/5855/840447711/3-_2_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Косуха из джинсы мужская, черный",
+      "url": "https://mere.moscow/collection/men-kosuhi/product/kosuha-iz-dzhinsy-muzhskaya-chernyy-2",
+      "price": 31900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/kSKVaoiFgis/rs:fit:1000:0:1/q:85/plain/images/products/1/5828/840447684/1-_3_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка из футера б/н, унисекс, небесно-голубой",
+      "url": "https://mere.moscow/collection/men/product/futbolka-iz-futera-uniseks-nebesno-goluboy",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/iuAy3W3FP1g/rs:fit:1000:0:1/q:85/plain/images/products/1/6778/849500794/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Худи на молнии из футера б/н, унисекс, графит",
+      "url": "https://mere.moscow/collection/men-hudi-iz-futera/product/hudi-na-molnii-iz-futera-uniseks-grafit",
+      "price": 13900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/FqPFWIrjD4A/rs:fit:1000:0:1/q:85/plain/images/products/1/923/831832987/1-_20_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитшот оверсайз из футера б/н мужской, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men/product/svitshot-oversayz-iz-futera-muzhskoy-svetlo-seryy-melanzh",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/OtqzU7Yn28s/rs:fit:1000:0:1/q:85/plain/images/products/1/741/831832805/1-1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки джоггеры из футера б/н мужские, алый",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-muzhskie-alyy",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/WyD6AkJGAwU/rs:fit:1000:0:1/q:85/plain/images/products/1/7672/831831544/1-_8_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие из футера б/н мужские, алый",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-shirokie-iz-futera-muzhskie-alyy",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/A04kXHDvfUQ/rs:fit:1000:0:1/q:85/plain/images/products/1/8034/831831906/1-_1_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Джинсы широкие мужские, черный",
+      "url": "https://mere.moscow/collection/men-trousers/product/dzhinsy-shirokie-muzhskie-chernyy",
+      "price": 13900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/fXUzUnhYneg/rs:fit:1000:0:1/q:85/plain/images/products/1/7507/822615379/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак оверсайз, плащевка (унисекс), алый",
+      "url": "https://mere.moscow/collection/anoraki/product/anorak-oversayz-plaschevka-uniseks-alyy-2",
+      "price": 21900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/lkca7nTfL8U/rs:fit:1000:0:1/q:85/plain/images/products/1/6940/818248476/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак оверсайз, плащевка (унисекс), серый",
+      "url": "https://mere.moscow/collection/anoraki/product/anorak-oversayz-plaschevka-uniseks-seryy-2",
+      "price": 21900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/lrB55UQUYKs/rs:fit:1000:0:1/q:85/plain/images/products/1/7170/818248706/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак оверсайз, плащевка (унисекс), беж",
+      "url": "https://mere.moscow/collection/anoraki/product/anorak-oversayz-plaschevka-uniseks-bezh-2",
+      "price": 21900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Q19Sl9sT_Rs/rs:fit:1000:0:1/q:85/plain/images/products/1/7097/818248633/1_2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак оверсайз, плащевка (унисекс), молоко",
+      "url": "https://mere.moscow/collection/anoraki/product/anorak-oversayz-plaschevka-uniseks-moloko-2",
+      "price": 21900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/qlKSiCCgzRE/rs:fit:1000:0:1/q:85/plain/images/products/1/6992/818248528/1_3.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто true daddy мужское, жемчужно-серая клетка",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-true-daddy-muzhskoe-zhemchuzhno-seraya-kletka",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/B3ZvnFsUTCc/rs:fit:1000:0:1/q:85/plain/images/products/1/1904/816351088/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские широкие, серая елочка",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-seraya-elochka",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/N8q2QeXX7ds/rs:fit:1000:0:1/q:85/plain/images/products/1/7433/809630985/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка \"алкоголичка\" мужская, алый",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-muzhskaya-alyy",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/i1cioNWpbNk/rs:fit:1000:0:1/q:85/plain/images/products/1/1662/808068734/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка \"алкоголичка\" мужская, серый",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-muzhskaya-seryy",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/FdFKP2gARqw/rs:fit:1000:0:1/q:85/plain/images/products/1/4858/808071930/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка \"алкоголичка\" мужская, беж",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-muzhskaya-bezh",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/DNJ1UOQf3VE/rs:fit:1000:0:1/q:85/plain/images/products/1/2383/808069455/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Лонгслив мужской, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men-longslivy/product/longsliv-muzhskoy-svetlo-seryy-melanzh",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/nZkOGsdoB7Q/rs:fit:1000:0:1/q:85/plain/images/products/1/1658/808060538/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка оверсайз мужская, хлопок, белый",
+      "url": "https://mere.moscow/collection/men-kostyumy-rubashki/product/rubashka-oversayz-muzhskaya-hlopok-belyy-2",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/T_jgH8gFkMw/rs:fit:1000:0:1/q:85/plain/images/products/1/3359/810855711/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка оверсайз мужская, хлопок, голубой",
+      "url": "https://mere.moscow/collection/men-kostyumy-rubashki/product/rubashka-oversayz-muzhskaya-hlopok-goluboy-2",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/R7qxaQuqEe4/rs:fit:1000:0:1/q:85/plain/images/products/1/3649/810856001/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитшот оверсайз из футера с начесом мужской, графит",
+      "url": "https://mere.moscow/collection/svitshoty-iz-futera/product/svitshot-oversayz-iz-futera-s-nachesom-muzhskoy-grafit",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/RoBvCRuW-8w/rs:fit:1000:0:1/q:85/plain/images/products/1/2664/753379944/MERE15.0951968.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитшот оверсайз из футера с начесом мужской, темно-синий",
+      "url": "https://mere.moscow/collection/mid-season-men/product/svitshot-oversayz-iz-futera-s-nachesom-muzhskoy-temno-siniy",
+      "price": 8900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/DaxgmkXbobs/rs:fit:1000:0:1/q:85/plain/images/products/1/2593/753379873/MERE15.0950123.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитшот оверсайз из футера с начесом мужской, черный",
+      "url": "https://mere.moscow/collection/svitshoty-iz-futera/product/svitshot-oversayz-iz-futera-s-nachesom-muzhskoy-chernyy",
+      "price": 10900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/6QQyPtTE-_s/rs:fit:1000:0:1/q:85/plain/images/products/1/2583/753379863/MERE15.0952931_3.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки прямые из футера с начесом мужские, графит",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-pryamye-iz-futera-s-nachesom-muzhskie-grafit",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/K150YYGj6RY/rs:fit:1000:0:1/q:85/plain/images/products/1/2066/753379346/MERE15.0951747_2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки прямые из футера с начесом мужские, черный",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-pryamye-iz-futera-s-nachesom-muzhskie-chernyy",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/4dOvmV2e_Nc/rs:fit:1000:0:1/q:85/plain/images/products/1/2039/753379319/MERE15.0952896_2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак оверсайз из экомеха, молоко",
+      "url": "https://mere.moscow/collection/anoraki/product/anorak-oversayz-iz-ekomeha-moloko-2",
+      "price": 28900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/JfRti_7w82I/rs:fit:1000:0:1/q:85/plain/images/products/1/3660/913092172/cYzgj9V-ZEAD2227qoWXsyOJ4-8gC9qS8GU2WCaTRnApW71U6jo_OFgzc37EHo4OhGe50eKgMZj7rWNEJZY05Q__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак оверсайз из экомеха, беж",
+      "url": "https://mere.moscow/collection/anoraki/product/anorak-oversayz-iz-ekomeha-bezh-2",
+      "price": 28900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/RXNW5p5kTaQ/rs:fit:1000:0:1/q:85/plain/images/products/1/5803/753088171/MERE15.0952140_2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто true daddy мужское, синий в широкую полоску",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-true-daddy-muzhskoe-siniy-v-shirokuyu-polosku",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/pzpmJXrikB8/rs:fit:1000:0:1/q:85/plain/images/products/1/7207/752581671/5-_19_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Джемпер-поло вязаный из шерсти мериноса, мокко",
+      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/dzhemper-polo-vyazannyy-iz-shersti-merinosa-mokko-2",
+      "price": 18900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/3rREc5qzKG8/rs:fit:1000:0:1/q:85/plain/images/products/1/4421/749498693/1-_197_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Джемпер-поло вязаный из шерсти мериноса, кофейный",
+      "url": "https://mere.moscow/collection/men-vyazanye-dzhempery-polo/product/dzhemper-polo-vyazannyy-iz-shersti-merinosa-kofeynyy-2",
+      "price": 18900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/JtFlNHedHKQ/rs:fit:1000:0:1/q:85/plain/images/products/1/1325/915227949/cYzgj9V-ZEAD2227qoWXs_GQSqQVgQniSNTN9CcAas3Xr276G6g-EsmUjjLGBsgZBkOX49nKg3vTtMT8VjPzOA__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитер на молнии вязаный мужской, мокко",
+      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/sviter-na-molnii-vyazanyy-muzhskoy-mokko",
+      "price": 21900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Se4W6FAdeaA/rs:fit:1000:0:1/q:85/plain/images/products/1/2995/749497267/1-_215_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Бомбер двусторонний, фуксия/черный",
+      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bomber-dvustoronniy-fuksiyachernyy-2",
+      "price": 31900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Z5J8dEFWKt0/rs:fit:1000:0:1/q:85/plain/images/products/1/3984/745926544/5-_32_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки карго мужские, хлопок, беж",
+      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-kargo-muzhskie-hlopok-bezh",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/XCuz9fMynRo/rs:fit:1000:0:1/q:85/plain/images/products/1/2074/815130650/1_2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки карго мужские, хлопок, серый",
+      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/bryuki-kargo-muzhskie-hlopok-seryy",
+      "price": 11900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/IAECnZTyNbc/rs:fit:1000:0:1/q:85/plain/images/products/1/2050/815130626/1__1__3.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка \"алкоголичка\" мужская, графит",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-muzhskaya-grafit",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/4MxVMZdL4bg/rs:fit:1000:0:1/q:85/plain/images/products/1/3251/808070323/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка \"алкоголичка\" мужская, молоко",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-muzhskaya-moloko",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/UecAOMXiKV0/rs:fit:1000:0:1/q:85/plain/images/products/1/3700/808070772/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка \"алкоголичка\" мужская, черный",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-muzhskaya-chernyy",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/WGydtXT0qi4/rs:fit:1000:0:1/q:85/plain/images/products/1/5675/808072747/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Майка \"алкоголичка\" мужская, какао",
+      "url": "https://mere.moscow/collection/men-mayki/product/mayka-alkogolichka-muzhskaya-kakao",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/RMTMhAP9zYI/rs:fit:1000:0:1/q:85/plain/images/products/1/1539/715826691/IMG_0197.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Рубашка джинсовая оверсайз мужская, blue",
+      "url": "https://mere.moscow/collection/men-denim/product/rubashka-dzhinsovaya-oversayz-muzhskaya-blue",
+      "price": 17900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/57nHU1eUMHw/rs:fit:1000:0:1/q:85/plain/images/products/1/7673/3396918777/9.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Лонгслив мужской, молоко",
+      "url": "https://mere.moscow/collection/men-longslivy/product/longsliv-muzhskoy-moloko",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/LHsospH-M3Y/rs:fit:1000:0:1/q:85/plain/images/products/1/6841/3396917945/8.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка-поло вязаный хлопок, капучино",
+      "url": "https://mere.moscow/collection/men-futbolki/product/rubashka-polo-kroshe-kapuchino-2",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/ZIZrBL2pB38/rs:fit:1000:0:1/q:85/plain/images/products/1/7876/850624196/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пиджак мужской, лен капучино",
+      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/pidzhak-muzhskoy-len-kapuchino",
+      "price": 21900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/8v4nD_0QmQo/rs:fit:1000:0:1/q:85/plain/images/products/1/2533/680946149/imgonline-com-ua-CompressBySize-xz7kdmDjgo0.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пиджак мужской, лен светло-серый",
+      "url": "https://mere.moscow/collection/lastchanceclose30042025/product/pidzhak-muzhskoy-len-svetlo-seryy",
+      "price": 21900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/QzqpfcEFnyI/rs:fit:1000:0:1/q:85/plain/images/products/1/6361/679155929/imgonline-com-ua-CompressBySize-tofz1kTVnXX7.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Косуха из джинсы мужская, синий",
+      "url": "https://mere.moscow/collection/men-kosuhi/product/kosuha-iz-dzhinsy-muzhskaya-siniy",
+      "price": 31900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/3PgyUrQIqXk/rs:fit:1000:0:1/q:85/plain/images/products/1/4802/732410562/Mere-26.jpg82.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Косуха из джинсы мужская, беж",
+      "url": "https://mere.moscow/collection/denim-drop/product/kosuha-iz-dzhinsy-muzhskaya-bezh",
+      "price": 31900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/wSDuwwQ-o_Q/rs:fit:1000:0:1/q:85/plain/images/products/1/6241/840448097/3.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка с надписью, пыльно-голубой",
+      "url": "https://mere.moscow/collection/smotret-vse-525201/product/futbolka-s-nadpisyu-muzhskaya-pylno-goluboy",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/sPLSVChrU6E/rs:fit:1000:0:1/q:85/plain/images/products/1/5750/656766582/1_%D0%B8%D0%BB%D0%B8_%D0%B5%D1%89%D1%91_IMG_6837.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Худи из футера мужской, молоко",
+      "url": "https://mere.moscow/collection/men-hudi-iz-futera/product/hudi-iz-futera-muzhskoy-moloko",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/HOxwoTsBleA/rs:fit:1000:0:1/q:85/plain/images/products/1/4837/675435237/imgonline-com-ua-CompressBySize-2LzO4agLpJWssMf.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Худи из футера мужской, угольно-черный",
+      "url": "https://mere.moscow/collection/men-hudi-iz-futera/product/hudi-iz-futera-muzhskoy-ugolno-chernyy",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/mdhxDhSRpbQ/rs:fit:1000:0:1/q:85/plain/images/products/1/3187/675449971/imgonline-com-ua-CompressBySize-SeY3eRsExmTk.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Худи из футера мужской, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men-hudi-iz-futera/product/hudi-iz-futera-muzhskoy-svetlo-seryy-melanzh",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/vskC8x17Clg/rs:fit:1000:0:1/q:85/plain/images/products/1/4069/662212581/1-%D0%B8%D0%BB%D0%B8-IMG_0189.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки джоггеры из футера б/н мужские, молоко",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-muzhskie-moloko",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/22NSw3xsPU4/rs:fit:1000:0:1/q:85/plain/images/products/1/7704/831831576/1__1__2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки джоггеры из футера б/н мужские, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-muzhskie-svetlo-seryy-melanzh",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/I4wZ_jHQqB0/rs:fit:1000:0:1/q:85/plain/images/products/1/7715/831831587/1_2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки джоггеры из футера б/н мужские, синий туман",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-muzhskie-siniy-tuman",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/C9e6uWHYa7s/rs:fit:1000:0:1/q:85/plain/images/products/1/7729/831831601/1__1__2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак из футера б/н мужской, угольно-черный",
+      "url": "https://mere.moscow/collection/men-anoraki-iz-futera/product/anorak-iz-futera-muzhskoy-ugolno-chernyy",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/2f-B-iwFGL4/rs:fit:1000:0:1/q:85/plain/images/products/1/254/831832318/1-_7_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак из футера б/н мужской, молоко",
+      "url": "https://mere.moscow/collection/men-anoraki-iz-futera/product/anorak-iz-futera-muzhskoy-moloko",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/vweDeWsjIok/rs:fit:1000:0:1/q:85/plain/images/products/1/204/831832268/1-_4_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Анорак из футера б/н мужской, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men-anoraki-iz-futera/product/anorak-iz-futera-muzhskoy-svetlo-seryy-melanzh",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/3n_HKOaOC24/rs:fit:1000:0:1/q:85/plain/images/products/1/217/831832281/1-_5_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие из футера б/н мужские, молоко",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-shirokie-iz-futera-muzhskie-moloko",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/lUvpkjgGLDg/rs:fit:1000:0:1/q:85/plain/images/products/1/8066/831831938/1-_2_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки широкие из футера б/н мужские, синий туман",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-shirokie-iz-futera-muzhskie-siniy-tuman",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/ST6s-AfzrWg/rs:fit:1000:0:1/q:85/plain/images/products/1/8093/831831965/1-_3_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Джинсы широкие мужские, blue",
+      "url": "https://mere.moscow/collection/men-trousers/product/dzhinsy-shirokie-muzhskie-blue",
+      "price": 13900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/M0ODODNaTSQ/rs:fit:1000:0:1/q:85/plain/images/products/1/3048/809642984/2.JPG@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Джинсы зауженные мужские, navy",
+      "url": "https://mere.moscow/collection/men-trousers/product/dzhinsy-zauzhennye-muzhskie-navy",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/v4qWmFvnLuM/rs:fit:1000:0:1/q:85/plain/images/products/1/8158/842063838/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пуховик мужской, хаки",
+      "url": "https://mere.moscow/collection/men-puhoviki/product/puhovik-muzhskoy-haki",
+      "price": 34900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/7cmOsHA0QFY/rs:fit:1000:0:1/q:85/plain/images/products/1/4457/788722025/Mere20.1063502.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка с надписью, лайм",
+      "url": "https://mere.moscow/collection/men-futbolki/product/futbolka-s-nadpisyu-muzhskaya-laym",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Ff5BAnzuXoY/rs:fit:1000:0:1/q:85/plain/images/products/1/2162/656820338/1_%D0%B8%D0%BB%D0%B8_IMG_1916.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Футболка с надписью, молоко",
+      "url": "https://mere.moscow/collection/men-futbolki/product/futbolka-s-nadpisyu-muzhskaya-moloko",
+      "price": 6900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/oeZ0qKaa05w/rs:fit:1000:0:1/q:85/plain/images/products/1/8181/840466421/2-_11_.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки джоггеры из футера с начесом мужские, серый меланж",
+      "url": "https://mere.moscow/collection/mid-season-men/product/bryuki-dzhoggery-iz-futera-s-nachesom-muzhskie-seryy-melanzh",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/dQoc9dxYoz4/rs:fit:1000:0:1/q:85/plain/images/products/1/2551/753379831/MERE15.0949817_2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки джоггеры из футера с начесом мужские, черный",
+      "url": "https://mere.moscow/collection/mid-season-men/product/bryuki-dzhoggery-iz-futera-s-nachesom-muzhskie-chernyy",
+      "price": 5900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/K1ihagYOGdQ/rs:fit:1000:0:1/q:85/plain/images/products/1/2535/753379815/MERE15.0952799_2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки-джоггеры из футера с начесом мужские, кофе",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-s-nachesom-muzhskie-kofe",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/BLnWN3s41Nw/rs:fit:1000:0:1/q:85/plain/images/products/1/8089/930627481/cYzgj9V-ZEAD2227qoWXs1zfm1AIAccKb-IxiMraUlk0I86W4bM7HTmgIQP9vGB2p5bjyLXlqYjlvmdKcivy-Q__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки-джоггеры из футера с начесом мужские, светло-серый меланж",
+      "url": "https://mere.moscow/collection/men-bryuki-iz-futera/product/bryuki-dzhoggery-iz-futera-s-nachesom-muzhskie-svetlo-seryy-melanzh",
+      "price": 9900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/I-DhRpIv0c8/rs:fit:1000:0:1/q:85/plain/images/products/1/6600/930683336/cYzgj9V-ZEAD2227qoWXs7rh7bCf_CYtIdBkvKgeFBuQrItvx5pvpugpQ3hM0_81XjbiTLKJ8qVpbVcCv9hVIw__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Свитшот унисекс из футера с начесом, графит",
+      "url": "https://mere.moscow/collection/svitshoty-iz-futera/product/svitshot-uniseks-iz-futera-s-nachesom-grafit-2",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/IbkpDC7RAeA/rs:fit:1000:0:1/q:85/plain/images/products/1/4257/942854305/Mere28.116592.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Худи на молнии унисекс футер с начесом, графит",
+      "url": "https://mere.moscow/collection/men-hudi-iz-futera/product/hudi-na-molnii-uniseks-futer-s-nachesom-grafit-2",
+      "price": 15900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/x158PKk2NfU/rs:fit:1000:0:1/q:85/plain/images/products/1/16/942858256/Mere28.116750.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Брюки мужские широкие вельвет, графит",
+      "url": "https://mere.moscow/collection/men-trousers/product/bryuki-muzhskie-shirokie-velvet-grafit",
+      "price": 12900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/AiFcaWnsog0/rs:fit:1000:0:1/q:85/plain/images/products/1/423/914424231/cYzgj9V-ZEAD2227qoWXs8U_yPrSD1c2IVG2F9eC87ArEsOix-_ct159RMuNvb2Al0loptkFMaVY2Xifhjg9Fw__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Бомбер двусторонний стеганый унисекс, черный",
+      "url": "https://mere.moscow/collection/men-bombery/product/bomber-dvustoronniy-stegannyy-uniseks-chernyy-2",
+      "price": 29900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/zHABlFjzAUg/rs:fit:1000:0:1/q:85/plain/images/products/1/3033/3263056857/Mertre0768.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Лонгслив мужской, графит",
+      "url": "https://mere.moscow/collection/men-longslivy/product/longsliv-muzhskoy-grafit",
+      "price": 7900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/eTrblWPF_PM/rs:fit:1000:0:1/q:85/plain/images/products/1/8155/808058843/1.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пальто-плащ оверсайз мужское, беж елочка",
+      "url": "https://mere.moscow/collection/men-palto/product/palto-plasch-oversayz-muzhskoe-bezh-elochka",
+      "price": 57900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/qIHNyW4jxNg/rs:fit:1000:0:1/q:85/plain/images/products/1/4613/752914949/MERE15.0950176_2.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Джемпер-поло вязаный из шерсти мериноса, молоко",
+      "url": "https://mere.moscow/collection/men-vyazanye-dzhempery-polo/product/dzhemper-polo-vyazannyy-iz-shersti-merinosa-moloko-2",
+      "price": 18900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/Y1X4zK91hVo/rs:fit:1000:0:1/q:85/plain/images/products/1/7253/915225685/cYzgj9V-ZEAD2227qoWXs2x1hxigarB0poBf034mEQBvk9ZsPbgtuot02QR5WMV6_rP7VP9KOjXpO500449u1A__.jpeg@jpeg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
+    },
+    {
+      "name": "Пуховик мужской, угольно-черный",
+      "url": "https://mere.moscow/collection/men-puhoviki/product/puhovik-muzhskoy-chernyy",
+      "price": 34900,
+      "currency": "RUB",
+      "image": "https://cdn.insales-shop.ru/r/jwbJXmyE8aI/rs:fit:1000:0:1/q:85/plain/images/products/1/6836/788724404/Mere20.1063854.jpg@jpg",
+      "available": null,
+      "audienceStatus": "confirmed",
+      "source": "MERE public menswear listing"
     }
-  ]
+  ],
+  "pages": 9
 }
