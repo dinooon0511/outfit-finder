@@ -261,7 +261,7 @@ for(const o of previous)for(const p of o.items){const k=modelKey(p);modelHistory
 while(selected.length<5&&candidates.length){let best=-1,bscore=-Infinity;const storePriority=candidates.reduce((n,o)=>Math.max(n,o.storeCount),0);const priority=candidates.reduce((n,o)=>o.storeCount===storePriority?Math.max(n,o.priority):n,-Infinity);
 for(let i=0;i<candidates.length;i++){const o=candidates[i];if(o.priority!==priority||o.storeCount!==storePriority)continue;const overlap=history.reduce((max,z)=>Math.max(max,o.items.filter(p=>z.items.some(q=>modelKey(q)===modelKey(p))).length/Math.max(o.items.length,z.items.length)),0);let penalty=0;
 for(const p of o.items){if(lockedUrls.has(p.url))continue;const k=modelKey(p),used=batchCounts.get(k)||0;penalty+=used*used*(p.category==='outer'?210:p.category==='bottom'?200:p.category==='shoe'?155:180)+(modelHistory.get(k)||0)*35+(counts.get(p.url)||0)*10;}
-const score=o.score+o.shoeBonus-penalty-70*overlap-22*(palettes.get(palette(o))||0)-15*(shapes.get(shape(o))||0);if(score>bscore){best=i;bscore=score}}
+const score=(o.styleScore??o.score)+o.shoeBonus-penalty-70*overlap-22*(palettes.get(palette(o))||0)-15*(shapes.get(shape(o))||0);if(score>bscore){best=i;bscore=score}}
 if(best<0)break;const o=candidates.splice(best,1)[0];selected.push(o);history.push(o);for(const p of o.items){counts.set(p.url,(counts.get(p.url)||0)+1);const k=modelKey(p);batchCounts.set(k,(batchCounts.get(k)||0)+1)}palettes.set(palette(o),(palettes.get(palette(o))||0)+1);shapes.set(shape(o),(shapes.get(shape(o))||0)+1)}
 return selected}
 function replacementGroup(p){return ['top','layer'].includes(p.category)?'upper':p.category}
@@ -277,7 +277,7 @@ if(!items.some(x=>x.category==='top'||x.category==='layer'))continue;
 const o=evaluate(items,style,effective,budget);if(!o||o.total<minBudget)continue;
 const result=outfitDetails(o,minimums,effective,budget);
 if(result.priority<original.priority||result.missing.length>original.missing.length)continue;
-result.storeCount=outfitStoreCount(items);options.push({product:p,outfit:result,rank:result.score+result.shoeBonus+(p.category===old.category?3:0)+(p.color_family===old.color_family?2:0)});
+result.storeCount=outfitStoreCount(items);options.push({product:p,outfit:result,rank:(result.styleScore??result.score)+result.shoeBonus+(p.category===old.category?3:0)+(p.color_family===old.color_family?2:0)});
 }
 return options.sort((a,b)=>b.outfit.storeCount-a.outfit.storeCount||b.rank-a.rank||a.outfit.total-b.outfit.total||a.product.url.localeCompare(b.product.url));
 }
