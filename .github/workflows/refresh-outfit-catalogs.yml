@@ -1,0 +1,76 @@
+name: Refresh Outfit Finder catalogs
+on:
+  schedule:
+    - cron: '17 */12 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/refresh-outfit-catalogs.yml'
+      - 'scripts/refresh-outfit-catalog.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: outfit-catalog-refresh
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect stores sequentially
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          groups=('chernimcherno.com chingate.store limestore.com frht.ru all-onlineshop.ru' 'naipache.com bayzshop.ru www.gate31.ru mere.moscow thepuh.ru' 'kanzler-style.ru befree.ru outlaw.ru calledagarment.com rogovshop.ru' 'www.sela.ru fablestore.ru shuclothes.com grungejohn.com novayawear.com')
+          for host in ${groups[$GROUP]}; do
+            timeout 480 node scripts/refresh-outfit-catalog.mjs "$host" || echo "::warning::Catalog not replaced for $host"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-group-${{ matrix.group }}
+          path: catalogs/*.json
+          if-no-files-found: warn
+  publish:
+    needs: collect
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: catalog-group-*
+          path: refreshed
+      - name: Publish only newer successful snapshots
+        run: |
+          python - <<'PY'
+          import json, pathlib, shutil
+          target=pathlib.Path('catalogs')
+          target.mkdir(exist_ok=True)
+          for source in pathlib.Path('refreshed').rglob('*.json'):
+              try:
+                  new=json.loads(source.read_text())
+                  if new.get('schema')!=1 or new.get('blocked') or not new.get('products'): continue
+                  dest=target/source.name
+                  old=json.loads(dest.read_text()) if dest.exists() else {}
+                  from datetime import datetime
+                  def date(x): return datetime.fromisoformat(x.replace('Z','+00:00')).timestamp() if x else 0
+                  if date(new.get('generatedAt'))>date(old.get('generatedAt')): shutil.copyfile(source,dest)
+              except Exception as e: print(source,e)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalogs
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh verified store catalogs"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
