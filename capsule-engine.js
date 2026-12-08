@@ -71,7 +71,7 @@ function enumerate(items,o,cache){
  const counts=Object.values(usage),scores=looks.map(p=>p.styleScore??p.score).sort((a,b)=>a-b);
  return {looks,lookCount:looks.length,usageByUrl:usage,partnerCounts:Object.fromEntries([...partners].map(([u,v])=>[u,v.size])),coverage:items.length?counts.filter(n=>n>=2).length/items.length:0,minUsage:counts.length?Math.min(...counts):0,partnerCoverage:items.length?[...partners.values()].filter(s=>s.size>=2).length/items.length:0,basePairs:pairs.size,mean:scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:0,lower:scores.length?scores[Math.floor((scores.length-1)*.25)]:0}
 }
-function enumerateCapsuleLooks(items,opts){const o=options(opts);const p=prepare(items,o);if(p.length!==items.length||p.length>20||sum(p)>o.cap)return {looks:[],lookCount:0,usageByUrl:{},reason:'invalid_items'};return enumerate(p,o)}
+function enumerateCapsuleLooks(items,opts){const o=options(opts);const p=prepare(items,o);if(p.length!==items.length||p.length>20||new Set(p.map(modelColor)).size!==p.length||sum(p)>o.cap)return {looks:[],lookCount:0,usageByUrl:{},reason:'invalid_items'};return enumerate(p,o)}
 function inspect(items,o,cache,requested=o.count){
  const total=sum(items),unique=new Set(items.map(modelColor)),locked=o.locked.every(u=>items.some(p=>p.url===u)),palette=[...new Set(items.flatMap(known))].sort(),brands=[...new Set(items.map(E.productStore).filter(Boolean))];
  const stats=enumerate(items,o,cache),q=capsuleQuotas(items.length>=6?Math.min(20,items.length):6,o.season),g=group(items);
@@ -103,10 +103,10 @@ function generateCapsules(raw,opts={}){
  const minima=o.effective==='summer'?{top:0,bottom:2,layer:0,outer:0,shoe:1}:o.effective==='winter'?{top:0,bottom:1,layer:1,outer:1,shoe:1}:{top:0,bottom:1,layer:0,outer:0,shoe:1};
  if(CATS.some(c=>g[c].length<minima[c])||!g.top.length&&!g.layer.length||o.effective!=='summer'&&!all.some(warm))return {capsules:[],fallback:null,...empty(o,'missing_category')};
  function quotaVariants(n){
-  const target=capsuleQuotas(n,o.season),lockedGroups=group(locks),variants=[];
+  const target=capsuleQuotas(n,o.season),lockedGroups=group(locks),variants=[],capacity=Object.fromEntries(CATS.map(c=>[c,new Set(g[c].map(modelColor)).size]));
   // Enumerate feasible counts, then prioritize target shape. Only counts, not catalog combinations.
   function walk(i,left,q){if(i===CATS.length){if(left)return;const upp=q.top+q.layer;if(upp<2)return;const cost=CATS.reduce((v,c)=>v+Math.abs(q[c]-target[c]),0);variants.push({q:{...q},cost});return}
-   const c=CATS[i],lo=Math.max(minima[c],lockedGroups[c].length),hi=Math.min(left,new Set(g[c].map(modelColor)).size);for(let x=lo;x<=hi;x++){q[c]=x;walk(i+1,left-x,q)}}
+   const c=CATS[i],lo=Math.max(minima[c],lockedGroups[c].length),hi=Math.min(left,capacity[c]);for(let x=lo;x<=hi;x++){q[c]=x;walk(i+1,left-x,q)}}
   walk(0,n,{});return variants.sort((a,b)=>a.cost-b.cost||b.q.bottom-a.q.bottom||b.q.top-a.q.top).slice(0,16).map(x=>x.q)
  }
  function addCandidate(items,n){
@@ -176,11 +176,11 @@ function generateCapsules(raw,opts={}){
 function capsuleReplacements(raw,capsule,itemUrl,opts={}){
  const o=options({...opts,count:capsule?.items?.length,locked:opts.locked??capsule?.locked??[]}),old=capsule?.items?.find(p=>p.url===itemUrl);
  if(!old||o.locked.includes(itemUrl))return [];
- const all=prepare(raw,o),rest=prepare(capsule.items.filter(p=>p.url!==itemUrl),o);
+ const all=prepare(raw,o),byUrl=new Map(all.map(p=>[p.url,p])),rest=capsule.items.filter(p=>p.url!==itemUrl).map(p=>byUrl.get(p.url)).filter(Boolean);
  if(rest.length!==o.count-1)return [];
- const keys=new Set(rest.map(modelColor)),cache=new Map(),out=[],deadline=Date.now()+o.maxMs;
+ const keys=new Set(rest.map(modelColor)),urls=new Set(rest.map(p=>p.url)),cache=new Map(),out=[],deadline=Date.now()+o.maxMs;
  const groupKey=p=>['top','layer'].includes(p.category)?'upper':p.category;
- const choices=all.filter(p=>p.url!==itemUrl&&groupKey(p)===groupKey(old)&&!keys.has(modelColor(p))&&sum(rest)+cents(p)>=o.floor&&sum(rest)+cents(p)<=o.cap).sort((a,b)=>E.preferenceWeight(b,o.prefs)-E.preferenceWeight(a,o.prefs)||cents(a)-cents(b));
+ const choices=all.filter(p=>p.url!==itemUrl&&!urls.has(p.url)&&groupKey(p)===groupKey(old)&&!keys.has(modelColor(p))&&sum(rest)+cents(p)>=o.floor&&sum(rest)+cents(p)<=o.cap).sort((a,b)=>E.preferenceWeight(b,o.prefs)-E.preferenceWeight(a,o.prefs)||cents(a)-cents(b));
  for(const p of choices){if(Date.now()>=deadline)break;const c=inspect([...rest,p],o,cache);if(c.complete)out.push({product:p,capsule:c,priceDelta:c.total-capsule.total,lookDelta:c.lookCount-capsule.lookCount})}
  return out.sort((a,b)=>b.capsule.score-a.capsule.score).slice(0,30)
 }
