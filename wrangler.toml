@@ -17,3 +17,17 @@ namespace_id = "9182001"
 [ratelimits.simple]
 limit = 120
 period = 60
+
+[previews.vars]
+BETA_HOSTS = "limestore.com,chingate.store"
+UNIVERSAL_BETA = "1"
+
+[previews.browser]
+binding = "BROWSER"
+
+[[previews.ratelimits]]
+name = "SCAN_LIMITER"
+namespace_id = "9182002"
+[previews.ratelimits.simple]
+limit = 120
+period = 60
