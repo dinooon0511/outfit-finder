@@ -22,3 +22,4 @@ jobs:
       - run: node tests/platform.test.mjs
 
       - run: node tests/tilda.test.mjs
+      - run: node tests/scan-continuation.test.mjs
