@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "rogovshop.ru",
-  "generatedAt": "2026-12-08T09:01:08.210Z",
+  "generatedAt": "2026-12-08T09:42:13.269Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 49,

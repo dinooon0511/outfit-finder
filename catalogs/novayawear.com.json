@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "host": "novayawear.com",
-  "generatedAt": "2026-12-08T09:06:37.871Z",
+  "generatedAt": "2026-12-08T09:42:01.126Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 136,
-  "scanned": 14,
+  "scanned": 136,
   "failed": 0,
-  "partial": true,
+  "partial": false,
   "coverage": {
     "top": 4,
     "bottom": 5,
