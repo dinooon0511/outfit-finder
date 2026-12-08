@@ -50,4 +50,7 @@ const coatRule=garment('Черное пальто'),jacketRule=garment('Черн
 assert(designerShirt.no_overlayer);assert(!classicDesignerShirt.no_overlayer);
 assert(valid([basicPants,designerShirt]));assert(!valid([basicPants,designerShirt,crew]));assert(!valid([basicPants,designerShirt,jacketRule]));
 assert(valid([basicPants,basicTee,blazerRule]));assert(!valid([basicPants,basicTee,blazerRule,coatRule]));assert(!valid([basicPants,basicTee,blazerRule,jacketRule]));
+const jeansRule=(name,description='',fit='',host='www.sela.ru')=>({name,description,fit,price:2000,currency:'RUB',url:'https://'+host+'/jeans-test/'+(++seq)});
+for(const p of [jeansRule('Зауженные джинсы'),jeansRule('Свободные зауженные книзу джинсы'),jeansRule('Black slim fit jeans','','','other.test'),jeansRule('Черные джинсы','Штанины заужены книзу'),jeansRule('Черные джинсы','','skinny')])assert.equal(classify(p),null);
+for(const p of [jeansRule('Прямые джинсы'),jeansRule('Широкие джинсы'),jeansRule('Джинсы багги'),jeansRule('Свободные укороченные джинсы'),{...jeansRule('Черные зауженные брюки'),url:'https://other.test/trousers/1'}])assert(classify(p));
 console.log('PASS');
