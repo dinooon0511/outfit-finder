@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "all-onlineshop.ru",
-  "generatedAt": "2026-12-08T14:13:43.886632+00:00",
+  "generatedAt": "2026-12-08T15:08:07.303908+00:00",
   "blocked": false,
   "products": [
     {
@@ -904,7 +904,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.776
+      "colorConfidence": 0.0
     },
     {
       "name": "Оверсайз худи crop в цвете ivory",
@@ -928,7 +928,7 @@
         "sam": "молочный"
       },
       "colorCandidate": null,
-      "colorConfidence": 0.618
+      "colorConfidence": 0.617
     },
     {
       "name": "Джоггеры прямого кроя с регулируемыми резинками в цвете washed milk",
@@ -952,7 +952,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.651
+      "colorConfidence": 0.65
     },
     {
       "name": "Утепленная оверсайз куртка в спортивном стиле в цвете black",
@@ -1273,7 +1273,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.88
+      "colorConfidence": 0.879
     },
     {
       "name": "Лонгслив из лёгкого вязаного трикотажа в цвете white",
@@ -1432,7 +1432,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.811
+      "colorConfidence": 0.812
     },
     {
       "name": "Шорты багги в цвете white",
@@ -1618,7 +1618,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.469
+      "colorConfidence": 0.47
     },
     {
       "name": "Брюки прямого кроя в цвете black в тонкую полоску",
@@ -1987,7 +1987,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.294
+      "colorConfidence": 0.359
     },
     {
       "name": "Оверсайз puffer khaki с защипами на рукавах",
@@ -2146,7 +2146,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.672
+      "colorConfidence": 0.669
     },
     {
       "name": "Оверсайз puffer graphite с защипами на рукавах",
