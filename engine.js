@@ -81,6 +81,45 @@ const minimums=seasonalMinimums(groups,effective);
 const candidates=[],keys=new Set(previous.map(o=>outfitKey(o.items))),patternSeen=new Set();let seed=71;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
 function visit(items){const key=outfitKey(items);if(keys.has(key))return;keys.add(key);const o=evaluate(items,style,effective,budget);if(!o||o.total<minBudget)return;const detail=outfitDetails(o,minimums,effective,budget);detail.storeCount=outfitStoreCount(items);candidates.push(detail)}
 for(const pattern of patterns){if([...lockedByCategory.keys()].some(k=>!pattern.includes(k)))continue;const pk=pattern.slice().sort().join('|');if(patternSeen.has(pk))continue;patternSeen.add(pk);const pools=pattern.map(k=>lockedByCategory.has(k)?[lockedByCategory.get(k)]:lists[k]);if(pools.some(p=>!p.length))continue;const combinations=pools.reduce((n,p)=>n*p.length,1);if(combinations<=3500){const walk=(i,arr,total)=>{if(total>budget)return;if(i===pools.length){visit(arr);return}for(const p of pools[i])walk(i+1,[...arr,p],total+p.price)};walk(0,[],0)}else{for(let i=0;i<3500;i++){const items=pools.map(p=>p[Math.floor(rand()*p.length)]);visit(items)}for(let i=0;i<Math.min(900,Math.max(...pools.map(p=>p.length)));i++)visit(pools.map((p,j)=>p[(i+j)%p.length]));visit(pools.map(p=>p.reduce((a,b)=>a.price<b.price?a:b)));const byStore=pools.map(pool=>{const map=new Map();for(const p of pool){const host=productStore(p);if(!map.has(host))map.set(host,[]);map.get(host).push(p)}return map});if(new Set(byStore.flatMap(map=>[...map.keys()])).size>1){for(let i=0;i<1000;i++){const used=new Set(),items=[];const order=pools.map((_,j)=>j).sort((a,b)=>byStore[a].size-byStore[b].size||((a+i)%pools.length)-((b+i)%pools.length));for(const j of order){const map=byStore[j],fresh=[...map.keys()].filter(h=>!used.has(h)),hosts=fresh.length?fresh:[...map.keys()],host=hosts[Math.floor(rand()*hosts.length)],pool=map.get(host);used.add(host);items[j]=pool[Math.floor(rand()*pool.length)]}visit(items)}}}}
+// Explicit store assignments: equal search opportunity even for very small catalogs.
+const storeKeyCache=new Map();
+const hostOf=p=>{if(!storeKeyCache.has(p.url))storeKeyCache.set(p.url,productStore(p));return storeKeyCache.get(p.url)};
+if(new Set(Object.values(lists).flat().map(hostOf)).size>1){
+ for(const pattern of patterns){
+  if([...lockedByCategory.keys()].some(k=>!pattern.includes(k)))continue;
+  const pools=pattern.map(k=>lockedByCategory.has(k)?[lockedByCategory.get(k)]:lists[k]);
+  if(pools.some(p=>!p.length))continue;
+  const maps=pools.map(pool=>{const m=new Map();for(const p of pool){const h=hostOf(p);if(!m.has(h))m.set(h,[]);m.get(h).push(p)}return m});
+  const assignments=[];
+  function assign(i,hosts){if(i===maps.length){if(new Set(hosts).size>1)assignments.push(hosts);return}for(const h of maps[i].keys())assign(i+1,[...hosts,h])}
+  // The UI allows up to three stores. Bound assignment enumeration for imported catalogs.
+  if(new Set(maps.flatMap(m=>[...m.keys()])).size>3)continue;
+  assign(0,[]);
+  assignments.sort((a,b)=>new Set(b).size-new Set(a).size);
+  for(const hosts of assignments){
+   const parts=hosts.map((h,i)=>maps[i].get(h));
+   const cheapest=parts.map(p=>p.reduce((a,b)=>a.price<=b.price?a:b));
+   if(cheapest.reduce((sum,p)=>sum+p.price,0)>budget)continue;
+   visit(cheapest);
+   const combinations=parts.reduce((n,p)=>n*p.length,1);
+   if(combinations<=400){
+    function walk(i,arr,total){if(total>budget)return;if(i===parts.length){visit(arr);return}for(const p of parts[i])walk(i+1,[...arr,p],total+p.price)}
+    walk(0,[],0);
+   }else{
+    // Anchor each item from the smallest pool, pairing it with affordable items in other stores.
+    const anchor=parts.reduce((a,p,i)=>p.length<parts[a].length?i:a,0);
+    const samples=Math.min(240,Math.max(48,parts[anchor].length*4));
+    for(let i=0;i<samples;i++){
+     const items=cheapest.slice();items[anchor]=parts[anchor][i%parts[anchor].length];
+     let remaining=budget-items.reduce((sum,p)=>sum+p.price,0);
+     if(remaining<0)continue;
+     for(let k=0;k<parts.length;k++){const j=(k+i)%parts.length;if(j===anchor)continue;const pool=parts[j],max=items[j].price+remaining;let pick=pool[Math.floor(rand()*pool.length)];if(pick.price>max){const affordable=pool.filter(p=>p.price<=max);pick=affordable[Math.floor(rand()*affordable.length)]||items[j]}remaining+=items[j].price-pick.price;items[j]=pick}
+     visit(items);
+    }
+   }
+  }
+ }
+}
 const selected=[],counts=new Map(),palettes=new Map(),shapes=new Map();
 const palette=o=>[...new Set(o.items.flatMap(p=>p.colors||[p.color_family]))].sort().join('|');
 const shape=o=>o.items.map(p=>p.subtype+' '+p.fit+' '+(p.leg_shape||'')+' '+(p.length||'')).sort().join('|');
@@ -88,7 +127,7 @@ for(const o of previous){for(const p of o.items)counts.set(p.url,(counts.get(p.u
 const modelKey=p=>p.category+'|'+String(p.name||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/giu,' ').trim()+'|'+p.color_family;
 const history=previous.concat(selected),batchCounts=new Map(),modelHistory=new Map();
 for(const o of previous)for(const p of o.items){const k=modelKey(p);modelHistory.set(k,(modelHistory.get(k)||0)+1)}
-while(selected.length<5&&candidates.length){let best=-1,bscore=-Infinity;const priority=candidates.reduce((n,o)=>Math.max(n,o.priority),-Infinity);const storePriority=candidates.reduce((n,o)=>o.priority===priority?Math.max(n,o.storeCount):n,0);
+while(selected.length<5&&candidates.length){let best=-1,bscore=-Infinity;const storePriority=candidates.reduce((n,o)=>Math.max(n,o.storeCount),0);const priority=candidates.reduce((n,o)=>o.storeCount===storePriority?Math.max(n,o.priority):n,-Infinity);
 for(let i=0;i<candidates.length;i++){const o=candidates[i];if(o.priority!==priority||o.storeCount!==storePriority)continue;const overlap=history.reduce((max,z)=>Math.max(max,o.items.filter(p=>z.items.some(q=>modelKey(q)===modelKey(p))).length/Math.max(o.items.length,z.items.length)),0);let penalty=0;
 for(const p of o.items){if(lockedUrls.has(p.url))continue;const k=modelKey(p),used=batchCounts.get(k)||0;penalty+=used*used*(p.category==='outer'?210:p.category==='bottom'?200:p.category==='shoe'?155:180)+(modelHistory.get(k)||0)*35+(counts.get(p.url)||0)*10;}
 const score=o.score+o.shoeBonus-penalty-70*overlap-22*(palettes.get(palette(o))||0)-15*(shapes.get(shape(o))||0);if(score>bscore){best=i;bscore=score}}
