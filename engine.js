@@ -128,9 +128,9 @@ function layeringAllowed(items){
 }
 // Soft stylistic ranking, not blanket prohibitions. Missing evidence is neutral.
 function trustedVisual(p){
- const v=p.visual_profile;if(!v||!['alpha','packshot'].includes(v.method)||!['high','medium'].includes(v.confidence)||v.category!==p.category||!Array.isArray(v.rgb)||v.rgb.length!==3||!v.rgb.every(x=>Number.isFinite(x)&&x>=0&&x<=255)||!['lightness','saturation','contrast','texture_signal'].every(k=>Number.isFinite(v[k])&&v[k]>=0&&v[k]<=1))return null;
+ const v=p.visual_profile;if(!v||!['alpha','packshot','pose-region'].includes(v.method)||!['high','medium'].includes(v.confidence)||v.category!==p.category||!Array.isArray(v.rgb)||v.rgb.length!==3||!v.rgb.every(x=>Number.isFinite(x)&&x>=0&&x<=255)||!['lightness','saturation','contrast','texture_signal'].every(k=>Number.isFinite(v[k])&&v[k]>=0&&v[k]<=1))return null;
  const images=[p.image,...(Array.isArray(p.imageAlternatives)?p.imageAlternatives:[])];if(!images.includes(v.image))return null;
- if(v.declared_color!==p.color_family)return null;
+ if(v.declared_color!==p.color_family||v.method==='pose-region'&&(p.color_family==='unknown'||v.confidence!=='medium'))return null;
  return v
 }
 function styleHarmony(items,style){
