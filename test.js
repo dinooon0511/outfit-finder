@@ -44,4 +44,10 @@ const small=Array.from({length:12},(_,i)=>garment('Белая футболка '
 const mixed=generate([...large,...small],'minimal',10000,'summer');
 assert.equal(mixed.length,5);assert(mixed.every(o=>new Set(o.items.map(x=>new URL(x.url).hostname)).size===2));
 
+const designerShirt=garment('Белая рубашка Матадор','Укрепленная линия плеч и декоративные фигурные канты','','chernimcherno.com');
+const classicDesignerShirt=garment('Белая рубашка','Классическая рубашка прилегающего кроя','','chernimcherno.com');
+const coatRule=garment('Черное пальто'),jacketRule=garment('Черная куртка'),blazerRule=garment('Черный пиджак');
+assert(designerShirt.no_overlayer);assert(!classicDesignerShirt.no_overlayer);
+assert(valid([basicPants,designerShirt]));assert(!valid([basicPants,designerShirt,crew]));assert(!valid([basicPants,designerShirt,jacketRule]));
+assert(valid([basicPants,basicTee,blazerRule]));assert(!valid([basicPants,basicTee,blazerRule,coatRule]));assert(!valid([basicPants,basicTee,blazerRule,jacketRule]));
 console.log('PASS');
