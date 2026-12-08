@@ -53,4 +53,13 @@ assert(valid([basicPants,basicTee,blazerRule]));assert(!valid([basicPants,basicT
 const jeansRule=(name,description='',fit='',host='www.sela.ru')=>({name,description,fit,price:2000,currency:'RUB',url:'https://'+host+'/jeans-test/'+(++seq)});
 for(const p of [jeansRule('Зауженные джинсы'),jeansRule('Свободные зауженные книзу джинсы'),jeansRule('Black slim fit jeans','','','other.test'),jeansRule('Черные джинсы','Штанины заужены книзу'),jeansRule('Черные джинсы','','skinny')])assert.equal(classify(p),null);
 for(const p of [jeansRule('Прямые джинсы'),jeansRule('Широкие джинсы'),jeansRule('Джинсы багги'),jeansRule('Свободные укороченные джинсы'),{...jeansRule('Черные зауженные брюки'),url:'https://other.test/trousers/1'}])assert(classify(p));
+const crop=garment('Белая футболка оверсайз','Укороченный силуэт'),longWide=garment('Белая футболка оверсайз','Удлиненный силуэт'),widePants=garment('Черные широкие брюки'),chunky=garment('Черные дерби','Массивная подошва'),sleek=garment('Черные дерби','Зауженный мыс и тонкая подошва');
+assert.equal(crop.fit_profile,'oversize');assert.equal(crop.hem_length,'cropped');assert.equal(widePants.leg_profile,'wide');assert.equal(chunky.shoe_shape,'chunky');assert.equal(sleek.shoe_shape,'sleek');
+const quality=items=>evaluate(items,'minimal','any',20000).styleScore;
+assert(quality([widePants,crop,chunky])>quality([widePants,longWide,chunky]));
+assert(quality([widePants,crop,chunky])>quality([widePants,crop,sleek]));
+const boldTop=garment('Белая футболка','Крупный графический принт'),boldBottom=garment('Черные брюки','Крупный контрастный принт'),plainBottom=garment('Черные брюки','Однотонная ткань');
+assert(quality([boldTop,plainBottom])>quality([boldTop,boldBottom]));
+assert.equal(garment('Черная футболка','Сочетайте с широкими брюками').fit_profile,'unknown');
+assert.equal(garment('Черная футболка').hem_length,'unknown');
 console.log('PASS');
