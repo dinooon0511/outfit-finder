@@ -1,0 +1,88 @@
+name: Analyze product photographs
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 3 * * 2,5'
+  push:
+    paths:
+      - 'scripts/analyze-product-photos.py'
+      - 'scripts/visual-candidates.cjs'
+      - '.github/workflows/analyze-product-photos.yml'
+permissions:
+  contents: write
+concurrency:
+  group: outfit-photo-analysis
+  cancel-in-progress: false
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 Pillow==12.1.1 numpy==2.2.6
+      - name: Test photo metrics
+        run: python scripts/test-photo-analysis.py
+      - name: Analyze catalog images
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          groups=('chernimcherno.com chingate.store limestore.com frht.ru all-onlineshop.ru' 'naipache.com bayzshop.ru www.gate31.ru mere.moscow thepuh.ru' 'kanzler-style.ru befree.ru outlaw.ru calledagarment.com rogovshop.ru' 'www.sela.ru fablestore.ru shuclothes.com grungejohn.com novayawear.com' 'noconcept.ru zarina.ru ru.krakatauwear.com stichmoscow.com hommeplusless.com')
+          for host in ${groups[$GROUP]}; do
+            timeout 240 python scripts/analyze-product-photos.py "$host" || echo "::warning::Visual analysis incomplete for $host"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: visual-group-${{ matrix.group }}
+          path: catalog-visual/*.json
+          if-no-files-found: warn
+  publish:
+    needs: analyze
+    if: always() && !cancelled() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: visual-group-*
+          path: results
+      - name: Publish metadata only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p catalog-visual
+            python - <<'PY'
+          import json,pathlib
+          target=pathlib.Path('catalog-visual')
+          for source in pathlib.Path('results').rglob('*.json'):
+              data=json.loads(source.read_text())
+              if data.get('schema')!=1 or source.name!=data.get('host','')+'.json': continue
+              dest=target/source.name
+              old=json.loads(dest.read_text()) if dest.exists() else {'profiles':{}}
+              catalog=json.loads((pathlib.Path('catalogs')/source.name).read_text())
+              current={p['url'] for p in catalog.get('products',[])}
+              data['profiles']={k:v for k,v in {**old.get('profiles',{}),**data.get('profiles',{})}.items() if k in current}
+              dest.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
+          PY
+            git add catalog-visual
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Update offline product visual metadata"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
