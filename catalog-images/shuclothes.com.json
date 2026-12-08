@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "host": "shuclothes.com",
+  "images": {
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-oversize-longsleeve-beige": [
+      "https://shuclothes.com/storage/62423/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015788-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-one-button-hoodie-black-25": [
+      "https://shuclothes.com/storage/44113/shu_31.03.2452671.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-butoned-jacket-black": [
+      "https://shuclothes.com/storage/59884/shu_5.4.265669_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-shoes/man-warm-winter-boots-black-24": [
+      "https://shuclothes.com/storage/35018/shu_22.8.2475741_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-loose-and-relaxed-jeans-grey-2025": [
+      "https://shuclothes.com/storage/42159/shu_19.2.2536283.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-oversize-longsleeve-black": [
+      "https://shuclothes.com/storage/62445/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015793-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-one-button-hoodie-brown-25": [
+      "https://shuclothes.com/storage/44059/shu_31.03.2452679.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-butoned-jacket-brown": [
+      "https://shuclothes.com/storage/59871/shu_5.4.265625_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-shoes/man-warm-winter-boots-dark-grey-24": [
+      "https://shuclothes.com/storage/35049/shu_22.8.2475736_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-black": [
+      "https://shuclothes.com/storage/24008/___________________3447.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-oversize-longsleeve-brown": [
+      "https://shuclothes.com/storage/62437/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015803-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-one-button-hoodie-dark-grey-25": [
+      "https://shuclothes.com/storage/44073/shu_31.03.2452702.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-butoned-jacket-light-grey": [
+      "https://shuclothes.com/storage/59877/shu_5.4.265607_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-black-2023": [
+      "https://shuclothes.com/storage/24185/1%D1%851-1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-oversize-longsleeve-milky-white": [
+      "https://shuclothes.com/storage/62430/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015874-(2).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-casual-jacket-black-24": [
+      "https://shuclothes.com/storage/26990/032A7756_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-blue": [
+      "https://shuclothes.com/storage/24171/1%D1%851-2.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-beige": [
+      "https://shuclothes.com/storage/62383/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015861-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-one-button-hoodie-light-grey-25": [
+      "https://shuclothes.com/storage/44789/Frame-22.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-dark-blue": [
+      "https://shuclothes.com/storage/24005/___________________3375.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-black": [
+      "https://shuclothes.com/storage/62395/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015881-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-casual-jacket-dark-grey-24": [
+      "https://shuclothes.com/storage/26940/032A7774_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-brown": [
+      "https://shuclothes.com/storage/62402/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015868-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-beige": [
+      "https://shuclothes.com/storage/61971/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015712-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-down-jacket-grey-25": [
+      "https://shuclothes.com/storage/50367/shu_20.8.2595013_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-regular-waist-tapered-leg-jeans-grey-blue": [
+      "https://shuclothes.com/storage/11490/%D0%A1%D0%B5%D1%81%D1%81%D0%B8%D1%8F-%D0%B1%D0%B5%D0%B7-%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F7063.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-dark-grey": [
+      "https://shuclothes.com/storage/62416/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015855-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-black": [
+      "https://shuclothes.com/storage/61962/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015701-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-light-parka-black-24": [
+      "https://shuclothes.com/storage/27167/032A7609_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-straight-jeans-black-2025": [
+      "https://shuclothes.com/storage/42210/shu_19.2.2536267.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-light-grey": [
+      "https://shuclothes.com/storage/62409/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015852_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-brown": [
+      "https://shuclothes.com/storage/61980/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015721-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-lightweight-short-jacket-black-24": [
+      "https://shuclothes.com/storage/27104/032A7866_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-windbreaker-black-24": [
+      "https://shuclothes.com/storage/26919/032A7595_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-long-sleeves/man-relaxed-longsleeve-white": [
+      "https://cdn.shuclothes.com/sig/size:1200/q:100/aHR0cHM6Ly9zaHVjbG90aGVzLmNvbS9zdG9yYWdlLzc0MTgxL3NodV8xOC44LjI2NDM0NDEuanBn"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-dark-grey": [
+      "https://shuclothes.com/storage/61944/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015684-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-windbreaker-light-grey-24": [
+      "https://shuclothes.com/storage/26892/032A7591_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-straight-jeans-grey-2025": [
+      "https://shuclothes.com/storage/42208/shu_19.2.2536266.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-cropped-warm-shirt-black": [
+      "https://shuclothes.com/storage/61450/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015624_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-pocket-hoodie-violet-brown": [
+      "https://shuclothes.com/storage/61953/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015693-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-packable-jacket-black": [
+      "https://shuclothes.com/storage/42172/shu_19.2.2536139.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-wide-long-regular-waist-jeans-black": [
+      "https://shuclothes.com/storage/6823/%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE-%D0%9C%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B4%D0%B6%D0%B8%D0%BD%D1%81%D1%8B-%D1%87%D1%91%D1%80%D0%BD%D1%8B%D0%B5.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-cropped-warm-shirt-brown": [
+      "https://shuclothes.com/storage/61414/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015603_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-beige": [
+      "https://shuclothes.com/storage/74597/shu_18.8.2643219.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-packable-jacket-grey": [
+      "https://shuclothes.com/storage/42173/shu_19.2.2536133.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-jeans/man-wide-long-regular-waist-jeans-light-grey": [
+      "https://shuclothes.com/storage/6819/%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B4%D0%B6%D0%B8%D0%BD%D1%81%D1%8B-%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D0%BE-%D1%81%D0%B5%D1%80%D1%8B%D0%B5-%D0%9C.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-cropped-warm-shirt-grey": [
+      "https://shuclothes.com/storage/61432/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015615_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-black": [
+      "https://shuclothes.com/storage/61935/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015678-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-packable-jacket-grey-blue": [
+      "https://shuclothes.com/storage/42218/shu_19.2.2536125.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-pants/man-creased-nylon-pants-beige": [
+      "https://shuclothes.com/storage/61790/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015954-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-sealed-fabrics-shirt-blue": [
+      "https://shuclothes.com/storage/6635/shu_1.6.211529-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-black-25": [
+      "https://shuclothes.com/storage/43973/shu_31.03.2452649.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-pants/man-creased-nylon-pants-black": [
+      "https://shuclothes.com/storage/61814/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015932-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-warm-shirt-light-grey-24": [
+      "https://shuclothes.com/storage/27319/032A7577_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-brown": [
+      "https://shuclothes.com/storage/61911/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015653-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-packablle-jacket-beige": [
+      "https://shuclothes.com/storage/59889/shu_5.4.265520_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-pants/man-creased-nylon-pants-brown": [
+      "https://shuclothes.com/storage/61806/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015939-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-warm-zipped-overshirt-black-25": [
+      "https://shuclothes.com/storage/50295/shu_20.8.2594829_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-brown-25": [
+      "https://shuclothes.com/storage/43991/shu_31.03.2452655.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-packablle-jacket-black": [
+      "https://shuclothes.com/storage/59904/shu_5.4.265572_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-pants/man-creased-nylon-pants-dark-grey": [
+      "https://shuclothes.com/storage/61800/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015950_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-warm-zipped-overshirt-dark-grey-25": [
+      "https://shuclothes.com/storage/50289/shu_20.8.2594813_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-dark-grey": [
+      "https://shuclothes.com/storage/61920/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015661-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-packablle-jacket-brown": [
+      "https://shuclothes.com/storage/59894/shu_5.4.265552_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-pants/man-loose-track-pants-brown": [
+      "https://shuclothes.com/storage/62088/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015740-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-dark-grey-25": [
+      "https://shuclothes.com/storage/44027/shu_31.03.2452735.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-packablle-jacket-grey": [
+      "https://shuclothes.com/storage/59899/shu_5.4.265539_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-pants/man-loose-track-pants-violet-brown": [
+      "https://shuclothes.com/storage/62104/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015744-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-warm-zipped-overshirt-light-green-25": [
+      "https://shuclothes.com/storage/50283/shu_20.8.2594845_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-light-grey-25": [
+      "https://shuclothes.com/storage/44009/shu_31.03.2452763.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-quilted-jacket-black-24": [
+      "https://shuclothes.com/storage/27237/032A7825_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-pants/man-loose-track-pantts-beige": [
+      "https://shuclothes.com/storage/62073/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015730-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-zipped-overshirt-beige": [
+      "https://shuclothes.com/storage/42200/shu_19.2.2536332_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-hoodies/man-zipped-hoodie-violet-brown": [
+      "https://shuclothes.com/storage/61926/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015669-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-quilted-jacket-grey-24": [
+      "https://shuclothes.com/storage/27220/032A7816_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-pants/man-loose-track-pantts-black": [
+      "https://shuclothes.com/storage/62112/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015757-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-zipped-overshirt-black": [
+      "https://shuclothes.com/storage/42201/shu_19.2.2536334.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-knitwear/man-sweater-black-25": [
+      "https://shuclothes.com/storage/52798/shu30.10_0094_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-quilted-jacket-light-grey": [
+      "https://shuclothes.com/storage/27872/steg-kurtka-svetlo-seraya.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-pants/man-loose-track-pantts-dark-grey": [
+      "https://shuclothes.com/storage/62096/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015752-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/sealed-fabrics-shirt-beige": [
+      "https://shuclothes.com/storage/6642/shu_1.6.211554-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-knitwear/man-sweater-light-grey": [
+      "https://shuclothes.com/storage/58869/shu30.10_0092_1-(2).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-quilted-jacket-old-black": [
+      "https://shuclothes.com/storage/7645/shu_18.60.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/sealed-fabrics-shirt-dark-grey": [
+      "https://shuclothes.com/storage/6645/shu_1.6.211561-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-black": [
+      "https://shuclothes.com/storage/33014/%D1%80%D0%B8%D0%BF%D1%81%D1%82%D0%BE%D0%BF1_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-basic-t-shirt-black-2025": [
+      "https://shuclothes.com/storage/46695/shu_17.6.2579105.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-black-25": [
+      "https://shuclothes.com/storage/50453/shu_20.8.2594891_.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-basic-t-shirt-dark-grey-2025": [
+      "https://shuclothes.com/storage/46689/shu_17.6.25791141.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-dark-grey": [
+      "https://shuclothes.com/storage/32999/%D1%80%D0%B8%D0%BF%D1%81%D1%82%D0%BE%D0%BF-%D1%81%D0%B5%D1%80%D0%B0%D1%8F1_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-basic-t-shirt-grey-2025": [
+      "https://shuclothes.com/storage/46677/shu_17.6.25791341.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-dark-grey-25": [
+      "https://shuclothes.com/storage/50459/shu_20.8.2594903_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-ripstop-jacket-light-grey": [
+      "https://shuclothes.com/storage/32991/%D1%80%D0%B8%D0%BF%D1%81%D1%82%D0%BE%D0%BF-%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D0%BE-%D1%81%D0%B5%D1%80%D0%B0%D1%8F1_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-transformer-jacket-dark-blue": [
+      "https://shuclothes.com/storage/17704/%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B5%D1%80_%D1%82%D0%B5%D0%BC%D0%BD%D0%BE%D1%81%D0%B8%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B41_0378.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-waist-jacket-blue": [
+      "https://shuclothes.com/storage/19316/vest_blue.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-warm-oversize-coat-brown": [
+      "https://shuclothes.com/storage/59934/shu_5.4.266034_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-warm-quilted-jacket-black": [
+      "https://shuclothes.com/storage/59924/shu_5.4.265455_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-warm-quilted-jacket-grey-green": [
+      "https://shuclothes.com/storage/59919/shu_5.4.265441_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-black-25": [
+      "https://shuclothes.com/storage/44153/shu_31.03.2452741.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-warm-quilted-jacket-light-grey": [
+      "https://shuclothes.com/storage/59914/shu_5.4.265466_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-brown-25": [
+      "https://shuclothes.com/storage/45561/relaxedbrown.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/man-warm-quilted-jacket-violet-brown": [
+      "https://shuclothes.com/storage/59909/shu_5.4.265475_1-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-dark-grey-25": [
+      "https://shuclothes.com/storage/45573/relaxeddarkgrey.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/men-denim-shirt-jacket-black": [
+      "https://shuclothes.com/storage/29078/032A7752_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-grey-blue-25": [
+      "https://shuclothes.com/storage/45569/relaxedblue.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/men-denim-shirt-jacket-dark-grey": [
+      "https://shuclothes.com/storage/29083/032A7741_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-light-grey-25": [
+      "https://shuclothes.com/storage/45565/relaxedlightgrey.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-outerwear/men-denim-shirt-jacket-light-grey": [
+      "https://shuclothes.com/storage/29089/032A7732_11.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-upcycle/classic-raincoat-upcycle-black-glossy-24-man": [
+      "https://shuclothes.com/storage/78469/shu_10.6.2452159_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-mock-neck-t-shirt-white-25": [
+      "https://shuclothes.com/storage/44145/shu_31.03.2452748.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-upcycle/classic-raincoat-upcycle-black-matte-24-man": [
+      "https://shuclothes.com/storage/78483/shu_10.6.2452174_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-upcycle/classic-raincoat-upcycle-grey-blue-matte-24-man": [
+      "https://shuclothes.com/storage/78455/Group-85.png"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-oversise-t-shirt-black": [
+      "https://shuclothes.com/storage/62252/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015780-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-upcycle/classic-raincoat-upcycle-light-grey-24-man": [
+      "https://shuclothes.com/storage/78448/shu_10.6.2452149_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-oversize-t-shirt-beige": [
+      "https://shuclothes.com/storage/62232/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015769-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-oversize-t-shirt-brown": [
+      "https://shuclothes.com/storage/62245/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015776-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-oversize-t-shirt-milky-white": [
+      "https://shuclothes.com/storage/62238/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015765-(1).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-beige": [
+      "https://shuclothes.com/storage/58571/shu30.10_0102_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-black": [
+      "https://shuclothes.com/storage/58663/shu30.10_0111_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-dark-gray": [
+      "https://shuclothes.com/storage/58643/shu30.10_0107_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-light-green": [
+      "https://shuclothes.com/storage/58622/shu30.10_0105_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-oversized-t-shirt-white": [
+      "https://shuclothes.com/storage/58560/shu30.10_0100_1.jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shiirt-black": [
+      "https://shuclothes.com/storage/62273/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015841-(2).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shiirt-dark-grey": [
+      "https://shuclothes.com/storage/62294/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015828-(2).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shirt-beige": [
+      "https://shuclothes.com/storage/62259/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015834-(2).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shirt-brown": [
+      "https://shuclothes.com/storage/62280/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015838-(2).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-relaxed-t-shirt-light-grey": [
+      "https://shuclothes.com/storage/62287/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015819-(2).jpg"
+    ],
+    "https://shuclothes.com/ru/man/man-t-shirts/man-rellaxed-t-shirt-white": [
+      "https://shuclothes.com/storage/62266/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%B4%D1%8015811-(3).jpg"
+    ]
+  }
+}
