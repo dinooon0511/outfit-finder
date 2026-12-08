@@ -30,7 +30,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests==2.32.5 Pillow==12.1.1 numpy==2.2.6
+      - run: pip install requests==2.32.5 Pillow==12.1.1 numpy==2.2.6 mediapipe==0.10.32
+      - name: Download pinned pose model
+        run: |
+          curl -fL --retry 2 --max-time 120 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task' -o pose_landmarker_lite.task
+          echo '59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a  pose_landmarker_lite.task' | sha256sum -c -
       - name: Test photo metrics
         run: python scripts/test-photo-analysis.py
       - name: Analyze catalog images
@@ -39,7 +43,7 @@ jobs:
         run: |
           groups=('chernimcherno.com chingate.store limestore.com frht.ru all-onlineshop.ru' 'naipache.com bayzshop.ru www.gate31.ru mere.moscow thepuh.ru' 'kanzler-style.ru befree.ru outlaw.ru calledagarment.com rogovshop.ru' 'www.sela.ru fablestore.ru shuclothes.com grungejohn.com novayawear.com' 'noconcept.ru zarina.ru ru.krakatauwear.com stichmoscow.com hommeplusless.com')
           for host in ${groups[$GROUP]}; do
-            timeout 240 python scripts/analyze-product-photos.py "$host" || echo "::warning::Visual analysis incomplete for $host"
+            timeout 300 python scripts/analyze-product-photos.py "$host" || echo "::warning::Visual analysis incomplete for $host"
           done
       - uses: actions/upload-artifact@v4
         if: always() && !cancelled()
