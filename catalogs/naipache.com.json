@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "host": "naipache.com",
+  "generatedAt": "2026-12-08T08:14:30.548Z",
+  "blocked": false,
+  "source": "scheduled-worker",
+  "discovered": 311,
+  "products": [
+    {
+      "name": "Джинсы RED MARK",
+      "description": "",
+      "price": 9900,
+      "currency": "RUB",
+      "url": "https://naipache.com/men/jeans/tproduct/1234952916-229249514892-dzhinsi-red-mark",
+      "image": "https://static.tildacdn.com/stor6264-6261-4161-b538-633833666663/bf2e4694f027b995ab5ee599db061d86.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Худи Correlation — серый меланж | NAIPACHE",
+      "description": "Худи унисекс на молнии из хлопкового футера плотностью 480 г/м² с флок-принтом. Цвет — серый меланж. Размеры S–XL.",
+      "price": 16990,
+      "currency": "RUB",
+      "url": "https://naipache.com/hoodies/tproduct/919636495-333787301493-hudi-correlation",
+      "image": "https://static.tildacdn.com/tila3461-3961-4266-a234-353632303033/2613004810-1.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Худи Correlation — чёрный | NAIPACHE",
+      "description": "Худи унисекс на молнии из хлопкового футера плотностью 480 г/м² с флок-принтом. Цвет — чёрный. Размеры S–XL.",
+      "price": 16990,
+      "currency": "RUB",
+      "url": "https://naipache.com/hoodies/tproduct/919636495-335550206193-hudi-correlation",
+      "image": "https://static.tildacdn.com/tila6264-3832-4239-a261-643934653732/2613004900-2.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Худи Correlation — серый меланж | NAIPACHE",
+      "description": "Худи унисекс на молнии из хлопкового футера плотностью 480 г/м² с флок-принтом. Цвет — серый меланж. Размеры S–XL.",
+      "price": 16990,
+      "currency": "RUB",
+      "url": "https://naipache.com/hoodies/tproduct/919636495-389170671203-hudi-correlation",
+      "image": "https://static.tildacdn.com/tila6338-3832-4466-a538-336562636634/2613004810-2.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Худи Correlation — чёрный | NAIPACHE",
+      "description": "Худи унисекс на молнии из хлопкового футера плотностью 480 г/м² с флок-принтом. Цвет — чёрный. Размеры S–XL.",
+      "price": 16990,
+      "currency": "RUB",
+      "url": "https://naipache.com/hoodies/tproduct/919636495-526893764613-hudi-correlation",
+      "image": "https://static.tildacdn.com/tila3839-3035-4436-a363-313363646638/2613004900-1.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка BLACK DOCTRINE",
+      "description": "",
+      "price": 11990,
+      "currency": "RUB",
+      "url": "https://naipache.com/men/t-shirts/tproduct/1234977496-922150683182-futbolka-black-doctrine",
+      "image": "https://static.tildacdn.com/stor3364-3234-4439-a532-306330336337/efeaa1b07d4078b74eabea80aacded3c.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "audienceStatus": "store-confirmed"
+    }
+  ]
+}
