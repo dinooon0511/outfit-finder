@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "stichmoscow.com",
-  "generatedAt": "2026-12-08T16:02:12.477977+00:00",
+  "generatedAt": "2026-12-08T17:04:43.107062+00:00",
   "blocked": false,
   "products": [
     {
@@ -50,7 +50,7 @@
         "sam": "черный"
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.843
+      "colorConfidence": 0.825
     },
     {
       "name": "Брюки из трикотажа",
@@ -74,7 +74,7 @@
         "sam": "черный"
       },
       "colorCandidate": null,
-      "colorConfidence": 0.696
+      "colorConfidence": 0.526
     },
     {
       "name": "Пальто двубортное",
@@ -122,7 +122,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.407
+      "colorConfidence": 0.412
     },
     {
       "name": "Прямая рубашка",
@@ -146,7 +146,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.288
+      "colorConfidence": 0.293
     },
     {
       "name": "Брюки",
@@ -170,7 +170,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.495
+      "colorConfidence": 0.499
     },
     {
       "name": "Пальто-пиджак",
@@ -194,7 +194,7 @@
         "sam": "черный"
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.852
+      "colorConfidence": 0.853
     },
     {
       "name": "Пиджак двубортный",
@@ -266,7 +266,7 @@
         "sam": null
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.741
+      "colorConfidence": 0.742
     },
     {
       "name": "Утепленное мужское пальто с накладными карманами",
@@ -362,7 +362,7 @@
         "sam": null
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.818
+      "colorConfidence": 0.819
     },
     {
       "name": "Утепленная длинная парка с капюшоном",
@@ -458,7 +458,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.477
+      "colorConfidence": 0.48
     },
     {
       "name": "Короткое утепленное мужское пальто с накладными карманами",
@@ -482,7 +482,7 @@
         "sam": null
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.725
+      "colorConfidence": 0.733
     },
     {
       "name": "Мужской комбинезон",
@@ -506,7 +506,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.624
+      "colorConfidence": 0.604
     },
     {
       "name": "Рубашка с кулиской",
@@ -530,7 +530,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.251
+      "colorConfidence": 0.256
     },
     {
       "name": "Укороченные брюки с двойными складками",
@@ -554,7 +554,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.236
+      "colorConfidence": 0.237
     },
     {
       "name": "Парка с отлетной кокеткой",
@@ -578,7 +578,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.455
+      "colorConfidence": 0.452
     },
     {
       "name": "Кардиган",
@@ -602,7 +602,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.375
+      "colorConfidence": 0.339
     },
     {
       "name": "Рубашка на кнопках",
@@ -626,7 +626,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.255
+      "colorConfidence": 0.347
     },
     {
       "name": "парка зимняя",
@@ -650,7 +650,7 @@
         "sam": null
       },
       "colorCandidate": "черный",
-      "colorConfidence": 0.817
+      "colorConfidence": 0.811
     },
     {
       "name": "Свитшот",
@@ -674,7 +674,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.522
+      "colorConfidence": 0.505
     },
     {
       "name": "Рубашка свободного кроя",
@@ -722,7 +722,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.355
+      "colorConfidence": 0.348
     },
     {
       "name": "Футболка с разрезами",
@@ -746,7 +746,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.754
+      "colorConfidence": 0.755
     },
     {
       "name": "Пиджак с врезными карманами",
@@ -770,7 +770,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.322
+      "colorConfidence": 0.321
     },
     {
       "name": "Рубашка свободного кроя",
@@ -818,7 +818,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.286
+      "colorConfidence": 0.374
     },
     {
       "name": "Базовая футболка",
@@ -938,7 +938,7 @@
         "sam": null
       },
       "colorCandidate": null,
-      "colorConfidence": 0.425
+      "colorConfidence": 0.427
     }
   ],
   "discovered": 43,
