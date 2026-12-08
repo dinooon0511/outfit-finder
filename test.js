@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),{generate,classify}=require('./engine.js'),p=require('./demo.json');
+const assert=require('node:assert/strict'),{generate,classify,evaluate}=require('./engine.js'),p=require('./demo.json');
 for(const [season,min,max] of [['winter',5,5],['mid',3,5],['summer',3,3],['any',3,5]]){const a=generate(p,'minimal',30000,season);assert.equal(a.length,5);assert(a.every(o=>o.complete&&o.items.length>=min&&o.items.length<=max&&o.total<=30000));}
 const sparse=generate(p.filter(x=>['top','bottom'].includes(x.category)),'minimal',10000,'winter');assert.equal(sparse.length,5);assert(sparse.every(o=>!o.complete&&o.items.length===2&&o.notes.length));
 assert.equal(generate(p,'minimal',1).length,0);assert.equal(generate(p.filter(x=>x.category!=='bottom'),'minimal',30000).length,0);assert.equal(classify({name:'Черные штаны',price:1000,url:'https://example.com/p'}).category,'bottom');assert.equal(classify({name:'Черные ботинки',price:1000,url:'https://example.com/b'}).category,'shoe');const mk=(name,category,price,i)=>({name,category,price,url:'https://example.com/'+i,currency:'RUB'});
@@ -21,4 +21,27 @@ const missingColor=[mk('Футболка','top',2000,'no-color-top'),mk('Брю�
 assert.equal(classify(missingColor[0]).color_family,'unknown');
 assert.equal(generate(missingColor,'minimal',6000).length,1);
 assert.equal(generate(missingColor,'dark_minimal',6000).length,0);
+
+let seq=0;
+const garment=(name,description='',color='',host='example.com')=>classify({name,description,color,price:2000,url:'https://'+host+'/rules-'+(++seq),currency:'RUB'});
+const basicPants=garment('Черные брюки'),basicTee=garment('Белая футболка'),basicShirt=garment('Белая рубашка'),basicPolo=garment('Белое поло'),basicLong=garment('Белый лонгслив');
+const highNeck=garment('Черный джемпер','Высокий ворот'),shortKnit=garment('Черный джемпер','Короткий рукав'),zipLayer=garment('Черная кофта','Застежка на молнии'),sportPants=garment('Черные брюки','Спортивные брюки из трикотажа'),crew=garment('Черный свитер','Круглый вырез');
+const valid=items=>!!evaluate(items,'minimal','any',20000);
+assert(!valid([basicPants,basicShirt,highNeck]));
+for(const under of [basicTee,basicLong,basicShirt])assert(!valid([basicPants,under,shortKnit]));
+assert(valid([basicPants,shortKnit]));
+assert(!valid([basicPants,basicPolo,crew]));
+assert(!valid([basicPants,basicShirt,zipLayer]));
+for(const under of [basicTee,basicLong])assert(valid([basicPants,under,zipLayer]));
+assert(!valid([sportPants,basicShirt]));
+assert(valid([sportPants,basicTee]));
+assert(valid([basicPants,basicShirt]));
+assert(!valid([garment('Красные брюки'),garment('Желтая футболка')]));
+assert(!valid([garment('Черные брюки','','черный / белый'),garment('Бежевый джемпер','','бежевый / коричневый')]));
+assert(valid([garment('Бежевые брюки'),basicTee,garment('Коричневый кардиган')]));
+const large=Array.from({length:100},(_,i)=>[garment('Черная футболка '+i,'','','big.test'),garment('Черные брюки '+i,'','','big.test'),garment('Черные кеды '+i,'','','big.test')]).flat();
+const small=Array.from({length:12},(_,i)=>garment('Белая футболка '+i,'','','small.test'));
+const mixed=generate([...large,...small],'minimal',10000,'summer');
+assert.equal(mixed.length,5);assert(mixed.every(o=>new Set(o.items.map(x=>new URL(x.url).hostname)).size===2));
+
 console.log('PASS');
