@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "thepuh.ru",
-  "generatedAt": "2026-12-08T23:37:02.884Z",
+  "generatedAt": "2026-12-09T11:19:20.624Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 80,
@@ -10,8 +10,8 @@
   "partial": false,
   "coverage": {
     "top": 15,
-    "bottom": 28,
-    "layer": 9,
+    "bottom": 27,
+    "layer": 10,
     "outer": 17,
     "shoe": 0
   },
@@ -878,21 +878,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Широкие голубые джинсы DHolics",
-      "description": "Светлые джинсы с мягкой варкой и свободной посадкой. Объёмный силуэт и лёгкая потертость создают ощущение расслабленного образа. Хорошо работают в многослойности и дают чистую, спокойную базу на каждый день.",
+      "name": "Светло-серые джинсы The Puh SIG",
+      "description": "Светло-серые джинсы свободного кроя. Модель выполнена из плотного денима в мягком сером оттенке и дополнена защипами, которые добавляют объём и комфортную посадку. Универсальный вариант для повседневного гардероба, который легко сочетается с рубашками, поло и лёгким верхом в натуральной палитре.",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/860/gnecxrmfyhlr9dc2qlz1bpsjrwv4ezlo.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/161/wrhyou54o9pdpelt82k7hwmuylvgpm9e.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/860/gnecxrmfyhlr9dc2qlz1bpsjrwv4ezlo.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/e62/td300a0xxcnfsxgc85ja81mq1nqfke87.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/845/jgcevs7t7j972w91hiz1nbq4p49lwmgg.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1b0/dwixzas368da2rl4xn9g10wz0qieqrzj.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/eec/nyw1wnjsbobexkao8o2fjv70r34s3bmd.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1c1/m4xqrkvmxjasdfjypt6ro18gkdetoiu0.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/161/wrhyou54o9pdpelt82k7hwmuylvgpm9e.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fa4/3vpzkikm3momck36cw6tz5tnc7mcebff.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/0f7/s5071vheemdar1ji344el9bjstjx9917.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/40a/p9py010iii4ud55qyqplso49bvsoxrps.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/60b/1e2g1r6oxp7uhmjq48a905uge7rwhq9k.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c15/is6lv8fgzopju3seeewayis3knxjjw2r.webp"
       ],
-      "price": 12000,
+      "price": 11000,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/50714/",
+      "url": "https://thepuh.ru/man/product/50827/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -941,27 +941,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Светло-серые джинсы The Puh SIG",
-      "description": "Светло-серые джинсы свободного кроя. Модель выполнена из плотного денима в мягком сером оттенке и дополнена защипами, которые добавляют объём и комфортную посадку. Универсальный вариант для повседневного гардероба, который легко сочетается с рубашками, поло и лёгким верхом в натуральной палитре.",
-      "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/161/wrhyou54o9pdpelt82k7hwmuylvgpm9e.webp",
-      "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/161/wrhyou54o9pdpelt82k7hwmuylvgpm9e.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fa4/3vpzkikm3momck36cw6tz5tnc7mcebff.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/0f7/s5071vheemdar1ji344el9bjstjx9917.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/40a/p9py010iii4ud55qyqplso49bvsoxrps.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/60b/1e2g1r6oxp7uhmjq48a905uge7rwhq9k.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c15/is6lv8fgzopju3seeewayis3knxjjw2r.webp"
-      ],
-      "price": 11000,
-      "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/50827/",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Темно-синие широкие льняные брюки SIG",
       "description": "Темно-синие широкие брюки выполнены из натурального льна. Модель на комфортной резинке с контрастной кулиской. Модель дополнена пуговичной застежкой по низу для изменения силуэта при желании.",
       "attributes": "",
@@ -977,27 +956,6 @@
       "price": 14500,
       "currency": "RUB",
       "url": "https://thepuh.ru/man/product/52637/",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Светло-бежевые широкие льняные брюки SIG",
-      "description": "Светло-бежевые широкие брюки выполнены из натурального льна. Модель на комфортной резинке с контрастной кулиской. Модель дополнена пуговичной застежкой по низу для изменения силуэта при желании.",
-      "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1bf/zm27ghxmy2581spcbrt8vo10gmc9m9p4.webp",
-      "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1bf/zm27ghxmy2581spcbrt8vo10gmc9m9p4.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/e89/zy25ka8cwfwf77ju813dp1zr3r1yj8x3.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/eb6/5yf08igq0vvkh7hfi98fevtg235hy90q.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/009/0gck26uwjosupu3de669l8w2o7i4y2za.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/ab7/4a0kdk39jsoxqv05q2o9ufaq1zd3l0g7.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/cda/0w9s9qg8a83yueqyvs095su7bdi7ojf9.webp"
-      ],
-      "price": 14500,
-      "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/52641/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1025,21 +983,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Синие брюки DOT",
-      "description": "Мужские брюки из плотного фактурного хлопка — стильная интерпретация классической модели в современном исполнении. Свободный крой и выразительные защипы спереди создают элегантный силуэт и обеспечивают свободу движений. Эластичная вставка сзади на поясе отвечает за комфортную посадку. Универсальная модель, которая легко вписывается как в повседневные образы, так и в более собранные классические комплекты.",
+      "name": "Светло-бежевые широкие льняные брюки SIG",
+      "description": "Светло-бежевые широкие брюки выполнены из натурального льна. Модель на комфортной резинке с контрастной кулиской. Модель дополнена пуговичной застежкой по низу для изменения силуэта при желании.",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/46c/qftkuy9u9y8m5um5rv8fr7j2pvkiw8yj.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1bf/zm27ghxmy2581spcbrt8vo10gmc9m9p4.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/46c/qftkuy9u9y8m5um5rv8fr7j2pvkiw8yj.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/dbb/ldqzj8al3bzbt1ew92vl2lnwzb4qicn9.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/689/f0zi74tkl609xkanmytob5vn17n32thc.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/db9/53pi12bb6epdbe92vavv7te09wx717vg.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/e4e/fb2u70u9ns329oq6t415cvxucazq5i62.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/47b/f1l9mx5w7en4xelghbg570ax7rhn6ql7.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1bf/zm27ghxmy2581spcbrt8vo10gmc9m9p4.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/e89/zy25ka8cwfwf77ju813dp1zr3r1yj8x3.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/eb6/5yf08igq0vvkh7hfi98fevtg235hy90q.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/009/0gck26uwjosupu3de669l8w2o7i4y2za.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/ab7/4a0kdk39jsoxqv05q2o9ufaq1zd3l0g7.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/cda/0w9s9qg8a83yueqyvs095su7bdi7ojf9.webp"
       ],
-      "price": 12500,
+      "price": 14500,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/54178/",
+      "url": "https://thepuh.ru/man/product/52641/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1061,6 +1019,27 @@
       "price": 14000,
       "currency": "RUB",
       "url": "https://thepuh.ru/man/product/51117/",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Синие брюки DOT",
+      "description": "Мужские брюки из плотного фактурного хлопка — стильная интерпретация классической модели в современном исполнении. Свободный крой и выразительные защипы спереди создают элегантный силуэт и обеспечивают свободу движений. Эластичная вставка сзади на поясе отвечает за комфортную посадку. Универсальная модель, которая легко вписывается как в повседневные образы, так и в более собранные классические комплекты.",
+      "attributes": "",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/46c/qftkuy9u9y8m5um5rv8fr7j2pvkiw8yj.webp",
+      "imageAlternatives": [
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/46c/qftkuy9u9y8m5um5rv8fr7j2pvkiw8yj.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/dbb/ldqzj8al3bzbt1ew92vl2lnwzb4qicn9.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/689/f0zi74tkl609xkanmytob5vn17n32thc.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/db9/53pi12bb6epdbe92vavv7te09wx717vg.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/e4e/fb2u70u9ns329oq6t415cvxucazq5i62.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/47b/f1l9mx5w7en4xelghbg570ax7rhn6ql7.webp"
+      ],
+      "price": 12500,
+      "currency": "RUB",
+      "url": "https://thepuh.ru/man/product/54178/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1124,6 +1103,27 @@
       "price": 15500,
       "currency": "RUB",
       "url": "https://thepuh.ru/man/product/54286/",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Бежевый свитер крупной вязки QWE",
+      "description": "Незаменимый айтем осенне-зимнего сезона - шерстяной свитер крупной вязки в стиле фильма Брат. Модель бежевого цвета с открытым отложным воротником-апаш выполнена в объемном гранжевом крое.",
+      "attributes": "",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/08a/d6e5fjgc7z8gyqtvyj2vm80p8aey2czx.webp",
+      "imageAlternatives": [
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/08a/d6e5fjgc7z8gyqtvyj2vm80p8aey2czx.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/29d/vpyk7757v1f5eu3gsd11ns6qrmzcmdwz.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/226/uv4ltge9dejhi0zjmb7r0zqtegux9jfp.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/981/0iet1xl359y0svaruqn32k5s4n98gfve.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/3ea/i88kgzlpoo27nfmuxe24rhg5h094ydtu.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/6c1/40b8zg4axpc5z6dgbi5ts00dbchsm520.webp"
+      ],
+      "price": 10500,
+      "currency": "RUB",
+      "url": "https://thepuh.ru/man/product/53631/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",

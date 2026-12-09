@@ -1,10 +1,13 @@
 {
   "schema": 1,
   "host": "grungejohn.com",
-  "generatedAt": "2026-12-08T09:42:19.417Z",
+  "generatedAt": "2026-12-09T11:25:07.318Z",
   "blocked": false,
-  "source": "reviewed-worker-scan",
-  "partial": true,
+  "source": "scheduled-worker",
+  "discovered": 89,
+  "scanned": 89,
+  "failed": 0,
+  "partial": false,
   "coverage": {
     "top": 10,
     "bottom": 7,
@@ -1152,6 +1155,5 @@
       "sku": "31DJ57WP-BLK",
       "audienceStatus": "store-confirmed"
     }
-  ],
-  "discovered": 89
+  ]
 }

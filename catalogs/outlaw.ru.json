@@ -1,16 +1,29 @@
 {
   "schema": 1,
   "host": "outlaw.ru",
-  "generatedAt": "2026-12-08T08:18:34.502Z",
+  "generatedAt": "2026-12-09T11:18:39.849Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 30,
+  "discovered": 108,
+  "scanned": 108,
+  "failed": 0,
+  "partial": false,
+  "coverage": {
+    "top": 25,
+    "bottom": 6,
+    "layer": 5,
+    "outer": 5,
+    "shoe": 2
+  },
   "products": [
     {
       "name": "AYTLO X DEMIX BLACK PANTS",
       "description": "Мужские брюки оверсайз из коллаборации Demix x Аутло выполнены из плотного синтетического материала. Три кармана, пряжки на талии и утяжки по низу позволяют регулировать посадку.",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/7969/2981265185/1.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/7969/2981265185/1.jpg"
+      ],
       "price": 6000,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/aytlo-x-demix-black-pants",
@@ -20,13 +33,48 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Black Basic Logo Hoodie",
-      "description": "Худи с карманом-кенгуру спереди и логотипом, напечатанным в 3D",
+      "name": "AYTLO X DEMIX MENS POLO",
+      "description": "Мужское поло свободного кроя из коллаборации Demix x Аутло. Контрастная отделка и дополнительные швы на передней и задней стороне изделия, молния у воротника.",
       "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5489/3431921009/neuralbox_1795108641.png",
-      "price": 16800,
+      "image": "https://cdn.insales-shop.ru/images/products/1/5441/2981279041/1.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/5441/2981279041/1.jpg"
+      ],
+      "price": 3000,
       "currency": "RUB",
-      "url": "https://outlaw.ru/product/black-basic-logo-hoodie",
+      "url": "https://outlaw.ru/product/aytlo-x-demix-mens-polo",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Baltika Hoodie 0",
+      "description": "Худи свободного кроя. Силуэт прямой, капюшон с отстегивающейся ветрозащитной деталью. По рукавам изделия фигурные швы. На груди принт &laquo;Балтика&raquo; с состаренным эффектом. По всему изделию варка.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/8009/3226361673/IMG_1742_4.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/8009/3226361673/IMG_1742_4.png"
+      ],
+      "price": 13500,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/baltika-hoodie-0",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Black Jersey Bomber",
+      "description": "Черный трикотажный бомбер на молнии с объемным логотипом на спине",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6689/824760865/3_4.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6689/824760865/3_4.jpg"
+      ],
+      "price": 22800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/black-jersey-bomber",
       "available": null,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -37,9 +85,188 @@
       "description": "Мужские кеды Demix x AYTLO в эстетике 70-х. Верх из премиальной натуральной кожи, классическая шнуровка, резиновая подошва с рисунком, отсылающим к футбольным моделям.",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/3913/2981261129/000.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/3913/2981261129/000.jpg"
+      ],
       "price": 10000,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/aytlo-x-demix-grey-womens-sneakers",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Basic Concrete Cargo Pants",
+      "description": "Светлые карго брюки цвета хаки. Логотип бренда Аутло вышит на левой стороне. Внизу штанин вставлены ленты для регуляции.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/2678/775375478/1355.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/2678/775375478/1355.png"
+      ],
+      "price": 12800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/basic-concrete-cargo-pants",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Black Basic Logo Hoodie",
+      "description": "Худи с карманом-кенгуру спереди и логотипом, напечатанным в 3D",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5489/3431921009/neuralbox_1795108641.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/5489/3431921009/neuralbox_1795108641.png"
+      ],
+      "price": 16800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/black-basic-logo-hoodie",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Black Track Jacket",
+      "description": "Черная спортивная ветровка на молнии оверсайз-силуэта. Ткань основы - нейлоновая плащевка, подклад - спортивная сетка. Слева на груди расположено лого АУТЛО в спортивном стиле. Сзади под воротником принт цифры 10 в честь десятилетия бренда. Низ ветровки и рукава на широкой резинке.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6871/862657239/Black_Track_Jacket-1-for-her.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6871/862657239/Black_Track_Jacket-1-for-her.jpg"
+      ],
+      "price": 20800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/black-track-jacket",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "DEMIX X AYTLO BLACK UCRAZY",
+      "description": "Кроссовки Demix x Аутло выполнены из износостойкой натуральной кожи с флисовой подкладкой для тепла. Вставка ENRBLAST снижает нагрузку на суставы, обеспечивая комфорт. Резиновая подметка с протектором улучшает сцепление, а шнуровка с дополнительными петлями фиксирует стопу и регулирует посадку.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/4721/2433798769/23-4.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/4721/2433798769/23-4.jpg"
+      ],
+      "price": 6500,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/krossovki-uteplennye-muzhskie-demix-h-aytlo",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Basic Swampy Cargo Pants",
+      "description": "Темные карго брюки цвета хаки. Логотип бренда Аутло вышит на левой стороне. Внизу штанин вставлены ленты для регуляции.\n ",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/1106/769729618/0275.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/1106/769729618/0275.png"
+      ],
+      "price": 12800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/basic-swampy-cargo-pants",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Black Bubble Outlaw Hoodie",
+      "description": "Худи с капюшоном на подкладе. Низ подвернут на изнанку, из-за чего создается силуэт баллона. На спине объемный оттиск \"Outlaw\". Спереди внизу карман кенгуру. ",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6729/3431840329/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F6184.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6729/3431840329/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F6184.png"
+      ],
+      "price": 13800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/black-bubble-outlaw-hoodie",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Brown Jersey Bomber",
+      "description": "Коричневый трикотажный бомбер на молнии с объемным логотипом на спине.Также логотип бренда Аутло вышит на груди.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/7126/769735638/1720.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/7126/769735638/1720.png"
+      ],
+      "price": 22800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/brown-jersey-bomber",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Black Track Pants",
+      "description": "Спортивные штаны черного цвета. Ткань основы - нейлоновая плащевка, подклад - спортивная сетка. По бокам штанин - белые контрастные лампасы. По бокам врезные карманы на потайной молнии. На левой штанине под поясом расположен логотип АУТЛО в спортивном стиле.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/1949/843663261/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8035357.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/1949/843663261/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8035357.jpg"
+      ],
+      "price": 15200,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/black-track-pants",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Baltika T-shirt 0",
+      "description": "Футболка свободного кроя. На груди принт &laquo;Балтика&raquo;, имитирующий вышивку крестиком. По всему изделию варка, имитирующая след от фартука. ",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6065/3226359729/IMG_1790_4.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6065/3226359729/IMG_1790_4.png"
+      ],
+      "price": 8000,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/baltika-t-shirt-0",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Charcoal Bubble Outlaw Hoodie",
+      "description": "Худи с капюшоном на подкладе. Низ подвернут на изнанку, из-за чего создается силуэт баллона. На спине объемный оттиск \"Outlaw\". Спереди внизу карман кенгуру. ",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/4955/787608411/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F5514.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/4955/787608411/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F5514.png"
+      ],
+      "price": 13800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/charcoal-bubble-outlaw-hoodie",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Ghosty Cargo Pants",
+      "description": "Вареные карго штаны с рисунком заломов. Материал верха твил. Средняя посадка и широкая форма. Внизу штанин вставлены ленты для регуляции.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5748/824759924/4_2.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/5748/824759924/4_2.jpg"
+      ],
+      "price": 16000,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/ghosty-cargo-pants",
       "available": null,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -50,9 +277,44 @@
       "description": "Белая хлопковая рубашка с коротким рукавом на пуговицах. Передний карман зашит вышивкой логотипа \"АYТЛО\". Посадка - оверсайз.",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/523/891617803/white_shirt-1-for-him.JPG",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/523/891617803/white_shirt-1-for-him.JPG"
+      ],
       "price": 16500,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/basic-white-shirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Ghosty Bomber",
+      "description": "Вареный унисекс бомбер свободного кроя. Силуэт - объемный, оверсайз. Рукава подвернуты внутрь, низ на резинке, по бокам - карманы. В качестве материала использован плотный футер с подкладкой. Цвет бомбера черный с вываренным эффектом разводов",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/2068/843982868/5_1.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/2068/843982868/5_1.jpg"
+      ],
+      "price": 22800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/ghosty-bomber",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "White Track Pants",
+      "description": "Спортивные штаны белого цвета. Ткань основы - нейлоновая плащевка, подклад - спортивная сетка. По бокам штанин - черные контрастные лампасы. По бокам врезные карманы на потайной молнии. На левой штанине под поясом расположен логотип АУТЛО в спортивном стиле.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6058/862476202/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8035440.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6058/862476202/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8035440.jpg"
+      ],
+      "price": 15200,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/white-track-pants",
       "available": null,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -63,9 +325,60 @@
       "description": "Классическая футболка черного цвета с коротким рукавом и круглым вырезом. 3D-принт шелкографией логотипа спереди.",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/7088/715660208/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B33251_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_4.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/7088/715660208/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B33251_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_4.png"
+      ],
       "price": 8000,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/black-basic-t-shirt-40",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Orange hell printed sweatshirt",
+      "description": "Толстовка-оверсайз с длинными рукавами: приспущенные плечи и круглый вырез",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5424/647968048/01_a5e861c4-4252-4bd0-9fc9-b4e5ecd4c30a.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/5424/647968048/01_a5e861c4-4252-4bd0-9fc9-b4e5ecd4c30a.png"
+      ],
+      "price": 5400,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/orange-hell-printed-sweatshirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "White Track Jacket",
+      "description": "Белая спортивная ветровка на молнии оверсайз-силуэта. Ткань основы - нейлоновая плащевка, подклад - спортивная сетка. Снаружи рукава и по бокам контрастные вставки черного цвета, на груди контрасный черный кант. Слева на груди расположено лого АУТЛО в спортивном стиле. Сзади под воротником цифра 10 в честь десятилетия бренда.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6069/843667381/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8035413.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6069/843667381/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8035413.jpg"
+      ],
+      "price": 20800,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/white-track-jacket",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Black Kafka Longsleeve",
+      "description": "Лонгслив оверсайз силуэта в стиле спонсорских мото-лонгов. Рукава и горловина на резинке. На груди принт с большим логотипом \"Outlaw\" и множеством маленьких логотипов, стилизованных под спонсорские. В маленькие логотипы вписаны цитаты Франца Кафки: \"Grealty he failed, but he had grealty dared\" и \"The last glass of milk has not yet been drunk\". На рукавах зеркальный принт с ангелочком, оседлавшим символ 2024 года - дракона. Поверх рисунка на рукаве - надпись \"Outlaw Racing Team 2024\". ",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/2917/787606373/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F5655.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/2917/787606373/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F5655.png"
+      ],
+      "price": 8700,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/black-kafka-longsleeve",
       "available": null,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -76,6 +389,9 @@
       "description": "Футболка оверсайзного силуэта с вышивкой \"Аутло Москва\" на груди",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/4970/647967594/10.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/4970/647967594/10.png"
+      ],
       "price": 9500,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/black-oversized-t-shirt",
@@ -89,9 +405,92 @@
       "description": "Лонгслив синего цвета с принтом логотипа. Круглый вырез и слегка завышенная посадка.",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/6576/647969200/longsleevebasicblue.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6576/647969200/longsleevebasicblue.png"
+      ],
       "price": 12100,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/blue-basic-longsleeve",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Castlevania Logo T-Shirt",
+      "description": "Футболка свободного кроя в желтом цвете, сделанная из плотного футера двухнитки. На груди располагается логотип бренда АУТЛО в готическом стиле темно-фиолетового цвета.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/2017/843630561/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8036164.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/2017/843630561/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8036164.jpg"
+      ],
+      "price": 6600,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/castlevania-logo-t-shirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Classic Black Shirt",
+      "description": "Классическая черная рубашка с длинными рукавами. Посадка - легкий оверсайз.Карман на груди зашит логотипом Аутло в рабочем стиле. ",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/331/769728843/0114.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/331/769728843/0114.png"
+      ],
+      "price": 17500,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/classic-black-shirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Classic Swampy Shirt",
+      "description": "Классическая рубашка с принтом и длинными рукавами",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5378/769725698/1029.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/5378/769725698/1029.png"
+      ],
+      "price": 10700,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/classic-swampy-shirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Family Affirmations T-shirt",
+      "description": "Футболка с надписями-аффирмациями в черном цвете. Надписи выполнены мятно-зеленым цветом разными шрифтами в технике шелкографии, также на футболке присутствует логотип бренда АУТЛО. ",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/1141/843613301/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8036191.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/1141/843613301/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8036191.jpg"
+      ],
+      "price": 10500,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/family-affirmations-t-shirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Ghosty Shirt",
+      "description": "Вареная мужская рубашка свободного кроя. Материал рубашки - хлопковый поплин.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5169/813380657/4_3.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/5169/813380657/4_3.jpg"
+      ],
+      "price": 13600,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/ghosty-shirt",
       "available": null,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -102,6 +501,9 @@
       "description": "Классическая футболка серого цвета с коротким рукавом и круглым вырезом. 3D-принт логотипа спереди.",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/1848/647964472/tshirtbasicgrey.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/1848/647964472/tshirtbasicgrey.png"
+      ],
       "price": 8000,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/grey-basic-t-shirt-30",
@@ -115,9 +517,44 @@
       "description": "Классическая футболка серого цвета с коротким рукавом и круглым вырезом",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/7189/715660309/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B33243_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_4.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/7189/715660309/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B33243_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_4.png"
+      ],
       "price": 8000,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/grey-basic-t-shirt-40",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Grey Hooded Longsleeve",
+      "description": "Лонгслив с капюшоном и 3D логотипом",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6796/687790732/grey_longsleeve.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6796/687790732/grey_longsleeve.png"
+      ],
+      "price": 8700,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/grey-hooded-longsleeve",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Grey Kafka Longsleeve",
+      "description": "Лонгслив оверсайз силуэта в стиле спонсорских мото-лонгов. Рукава и горловина на резинке. На груди принт с большим логотипом \"Outlaw\" и множеством маленьких логотипов, стилизованных под спонсорские. В маленькие логотипы вписаны цитаты Франца Кафки: \"Grealty he failed, but he had grealty dared\" и \"The last glass of milk has not yet been drunk\". На рукавах зеркальный принт с ангелочком, оседлавшим символ 2024 года - дракона. Поверх рисунка на рукаве - надпись \"Outlaw Racing Team 2024\".",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/2738/787606194/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F5413.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/2738/787606194/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F5413.png"
+      ],
+      "price": 8700,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/grey-kafka-longsleeve",
       "available": null,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -128,9 +565,108 @@
       "description": "Хлопковая футболка с круглым вырезом серого меланжевого цвета с вышивкой",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/6214/715659334/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B33280_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_4.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6214/715659334/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B33280_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_4.png"
+      ],
       "price": 9500,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/grey-oversized-t-shirt-2",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Kisu Shirt",
+      "description": "Классическая мужская рубашка свободного кроя",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/1322/787604778/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F5238.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/1322/787604778/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F5238.png"
+      ],
+      "price": 14400,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/kisu-shirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Kisu T-Shirt",
+      "description": "Черная плотная футболка",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/3207/787647623/kisu_tshirt.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/3207/787647623/kisu_tshirt.jpg"
+      ],
+      "price": 6600,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/kisu-t-shirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Milky oversized t-shirt",
+      "description": "Хлопковая футболка с круглым вырезом молочного цвета с вышивкой",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/3348/647965972/234.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/3348/647965972/234.png"
+      ],
+      "price": 9500,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/milky-oversized-t-shirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "My Dear Shirt",
+      "description": "Мужская классическая рубашка кремового цвета свободного прилегания. По середине груди располагается принт надписи в готическом стиле \"MAY I SEE YOU HOME, MY DEAR?\" и вышивкой-ребусом этой фразы на спине.",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6714/862476858/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8035675.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6714/862476858/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%8035675.jpg"
+      ],
+      "price": 14000,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/my-dear-shirt",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Steel Outlaw Beanie",
+      "description": "Удлиненная шапка-бини с вышивкой Аутло на отвороте",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/470/787677654/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F6200.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/470/787677654/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_20_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F6200.png"
+      ],
+      "price": 6900,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/steel-outlaw-beanie",
+      "available": null,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Team Aytlo T-Shirt",
+      "description": "Футболка свободного кроя цвета сливочного масла. На спине шелкографией нанесены принт: \"Team Aytlo 10\" в кругу змеи уробороса, символизирующей бесконечность, и надпись \"It&rsquo;s a family affair\".",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/2070/980264982/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B33276_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_3.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/2070/980264982/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B33276_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_3.jpg"
+      ],
+      "price": 10500,
+      "currency": "RUB",
+      "url": "https://outlaw.ru/product/team-aytlo-t-shirt-3",
       "available": null,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -141,6 +677,9 @@
       "description": "Белая футболка классического кроя с круглым вырезом и коротким рукавом с 3D-принтом логотипа спереди",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/2285/647964909/13_2.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/2285/647964909/13_2.jpg"
+      ],
       "price": 8000,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/white-basic-t-shirt-30",
@@ -154,6 +693,9 @@
       "description": "Классическая футболка белого цвета с коротким рукавом и круглым вырезом. 3D-принт шелкографией логотипа спереди.",
       "attributes": "",
       "image": "https://cdn.insales-shop.ru/images/products/1/6810/715659930/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B32924_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_4.png",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6810/715659930/%D0%B0%D1%83%D1%82%D0%BB%D0%BE_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B32924_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_4.png"
+      ],
       "price": 8000,
       "currency": "RUB",
       "url": "https://outlaw.ru/product/white-basic-t-shirt-40",
