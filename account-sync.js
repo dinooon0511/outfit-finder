@@ -38,7 +38,7 @@ function merge(k,base,incoming){
 }
 function create(storage,options={}){
  const hash=options.hash|| (async x=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x))),n=>n.toString(16).padStart(2,'0')).join(''));
- let scope=null,client=null,view={},running=false,epoch=0,timer=null,ready=false,blocked=false;
+ let scope=null,client=null,view={},running=false,epoch=0,timer=null,ready=false,blocked=false,pulled=false;
  const status=options.status||(()=>{}),refresh=options.refresh||(()=>{}),canRefresh=options.canRefresh||(()=>true);
  const prefix='finder-account-v1:',makeRev=()=>globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random();
  function load(uid){const raw=storage.getItem(prefix+uid);if(!raw)return {data:{},ops:{}};const x=JSON.parse(raw);if(!obj(x.data)||!obj(x.ops))throw Error('Кэш аккаунта повреждён');return x}
@@ -61,7 +61,7 @@ function create(storage,options={}){
  }
  function snapshot(){return clone(Object.fromEntries(keys.map(k=>[k,view[k]??empty(k)])))}
  function importData(data){
-  if(blocked)throw Error('Дождись загрузки аккаунта');
+  if(blocked||scope&&!pulled)throw Error('Сначала дождись первой успешной синхронизации аккаунта.');
   if(!obj(data)||keys.some(k=>!Object.prototype.hasOwnProperty.call(data,k)))throw Error('Неверный формат резервной копии.');
   const checked=Object.fromEntries(keys.map(k=>[k,validate(k,data[k])]));
   const next=Object.fromEntries(keys.map(k=>[k,merge(k,view[k]??empty(k),checked[k])]));
@@ -72,17 +72,17 @@ function create(storage,options={}){
   }else{for(const k of keys)if(next[k]!==null)storage.setItem(k,JSON.stringify(next[k]));view=next}
   refresh(snapshot(),false);return snapshot();
  }
- function hasGuest(){try{const d=guest();return keys.some(k=>spec[k].single?d[k]!=null:d[k].length>0)}catch{return false}}
- function importGuest(){if(!scope)throw Error('Сначала войди в аккаунт');const data=guest();importData(data);/* keep the original guest copy as a recovery source; never auto-import it into another account. */return true}
+ function hasGuest(){try{if(scope&&load(scope).guestImported)return false;const d=guest();return keys.some(k=>spec[k].single?d[k]!=null:d[k].length>0)}catch{return false}}
+ function importGuest(){if(!scope)throw Error('Сначала войди в аккаунт');const data=guest();importData(data);const cache=load(scope);cache.guestImported=true;save(scope,cache);refresh(snapshot(),false);return true}
  function schedule(delay=600){clearTimeout(timer);if(scope&&ready)timer=setTimeout(()=>void sync(),delay)}
  function activate(c,uid){
   if(scope===uid&&ready&&!blocked)return;
-  blocked=true;epoch++;clearTimeout(timer);scope=uid||null;client=c||null;running=false;ready=false;
+  blocked=true;epoch++;clearTimeout(timer);scope=uid||null;client=c||null;running=false;ready=false;pulled=false;
   try{view=readData(scope);ready=true;refresh(snapshot(),true);status(scope?'Загрузка данных аккаунта…':'Данные хранятся на этом устройстве.');if(scope)schedule(0)}
   catch(e){view=Object.fromEntries(keys.map(k=>[k,empty(k)]));refresh(snapshot(),true);status('Не удалось прочитать локальный кэш. Восстанови его из резервной копии.');throw e}
   finally{blocked=false}
  }
- function lock(){blocked=true;epoch++;clearTimeout(timer);running=false;ready=false}
+ function lock(){blocked=true;epoch++;clearTimeout(timer);running=false;ready=false;pulled=false}
  async function sync(){
   if(!scope||!client||!ready||blocked||running)return false;
   const uid=scope,c=client,token=epoch;running=true;
@@ -114,7 +114,7 @@ function create(storage,options={}){
     remote[k]=validate(k,val);
    }
    check();
-   const cache=load(uid);for(const k of keys)cache.data[k]=overlay(k,remote[k],cache.ops[k]||[]);save(uid,cache);
+   const cache=load(uid);for(const k of keys)cache.data[k]=overlay(k,remote[k],cache.ops[k]||[]);save(uid,cache);pulled=true;
    if(canRefresh()){const next=readData(uid);if(!same(next,view)){view=next;refresh(snapshot(),false)}}
    const hasOps=keys.some(k=>(cache.ops[k]||[]).length);status(hasOps?'Есть изменения для синхронизации…':'Синхронизировано с аккаунтом.');
    if(hasOps||!canRefresh())schedule(2000);return true;
@@ -123,7 +123,7 @@ function create(storage,options={}){
  }
  function init(){try{view=readData(null)}catch{view=Object.fromEntries(keys.map(k=>[k,empty(k)]))}}
  init();
- return {read,write,snapshot,importData,importGuest,hasGuest,activate,lock,sync,schedule,scope:()=>scope,ready:()=>ready};
+ return {read,write,snapshot,importData,importGuest,hasGuest,activate,lock,sync,schedule,scope:()=>scope,ready:()=>ready,cloudReady:()=>pulled};
 }
 return {create,keys,validate,changes,overlay,merge};
 });
