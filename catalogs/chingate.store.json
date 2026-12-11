@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "host": "chingate.store",
-  "generatedAt": "2026-12-08T09:39:31.174Z",
+  "generatedAt": "2026-12-11T05:51:57.030Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 75,
-  "scanned": 75,
+  "discovered": 76,
+  "scanned": 76,
   "failed": 0,
   "partial": false,
   "coverage": {
     "top": 0,
     "bottom": 5,
-    "layer": 2,
-    "outer": 5,
+    "layer": 3,
+    "outer": 6,
     "shoe": 0
   },
   "products": [
@@ -28,6 +28,40 @@
       "price": 3990,
       "currency": "RUB",
       "url": "https://chingate.store/product/0cb576b0-1776-424c-a464-44d03be78f2e",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "DISREGARD PANTS DR/GR",
+      "description": "Изделие выполнено из плотного петлевого хлопка, сваренного по технологии acid washed, за счет чего имеет базовый визуальный эффект с еле заметным прин",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/53e1794d-a76a-4897-9688-88bf123bf69d.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/53e1794d-a76a-4897-9688-88bf123bf69d.webp"
+      ],
+      "price": 5990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/0df3a920-c3d5-4692-ae68-877dd0e68947",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "STRIPE ZIP-HOODIE BLACK ",
+      "description": "Зип-худи, созданное из плотного 460 гр петлевого 100% хлопка. На руках и груши выполнены нашивки из ручной вышивки строчкой. Худи сварено по технологи",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/2c4fc217-4320-4a2a-9d04-dd34d1adf7f1.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/2c4fc217-4320-4a2a-9d04-dd34d1adf7f1.webp"
+      ],
+      "price": 4490,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/2f775449-7015-40a7-8ba4-7c3ed33246a1",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -51,17 +85,34 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "DESERT JEANS BLUE",
-      "description": "Джинсы созданные из корейского денима 100% хлопка плотностью 12 унций. Прямая посадка, необработанный выход и уникальная варка.",
+      "name": "O.U. LINEN PANTS",
+      "description": "51% лён49% хлопокШирокий кройХлопковые плотные шнуркиКожаная бирка с отверстием под шнуркиФиксаторы для регулировки ширины на выходе",
       "attributes": "",
       "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/9c8dce62-5d6e-4bbe-9448-4d336da776bd.webp",
+      "image": "https://chingate.store/api/product-images/89681e81-6721-41c3-86ba-3b619e093b0e.webp",
       "imageAlternatives": [
-        "https://chingate.store/api/product-images/9c8dce62-5d6e-4bbe-9448-4d336da776bd.webp"
+        "https://chingate.store/api/product-images/89681e81-6721-41c3-86ba-3b619e093b0e.webp"
       ],
-      "price": 4490,
+      "price": 7990,
       "currency": "RUB",
-      "url": "https://chingate.store/product/5faf87ee-a80f-4cd5-8c48-55f6a1597a96",
+      "url": "https://chingate.store/product/6f611e18-6f07-4382-9087-95c9ab144639",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "X-RAY PUFFER JACKET WHITE",
+      "description": "•Для данного пуховика была подобрана и заказана из Европы прозрачная водоотталкивающая ткань рип-стоп плетения в 5 цветах.•Прошили их в 3 слоя, чтобы ",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/8298387a-ef5c-4be4-80b1-4315f7422703.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/8298387a-ef5c-4be4-80b1-4315f7422703.webp"
+      ],
+      "price": 14990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/7a7274f9-8915-48cb-825f-d76ca1e50cfe",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -147,23 +198,6 @@
       "price": 8990,
       "currency": "RUB",
       "url": "https://chingate.store/product/c9639334-f09a-4340-bad7-87c24b0a6689",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "WASHED COTTON PANTS",
-      "description": "Широкие штаны из 100% вареного хлопка по технологии Acid Washedпо 2 защипа с каждой стороны для придания постоянного объемашнурок из 100% хлопка метал",
-      "attributes": "",
-      "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/2615ee36-55f8-4de2-b0c0-0a25a2f3b2cc.webp",
-      "imageAlternatives": [
-        "https://chingate.store/api/product-images/2615ee36-55f8-4de2-b0c0-0a25a2f3b2cc.webp"
-      ],
-      "price": 3190,
-      "currency": "RUB",
-      "url": "https://chingate.store/product/e0962c3e-be3d-4890-8a7a-f9944be03222",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
