@@ -4,6 +4,9 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 compatibility_flags = ["global_fetch_strictly_public"]
 
+[[kv_namespaces]]
+binding = "SHARED_LOOKS"
+
 [vars]
 BETA_HOSTS = "limestore.com,chingate.store"
 UNIVERSAL_BETA = "1"
