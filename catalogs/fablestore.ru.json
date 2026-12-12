@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "host": "fablestore.ru",
-  "generatedAt": "2026-12-11T05:52:17.124Z",
+  "generatedAt": "2026-12-12T05:52:42.583Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 135,
-  "scanned": 119,
+  "discovered": 134,
+  "scanned": 118,
   "failed": 16,
   "partial": false,
   "coverage": {
     "top": 33,
     "bottom": 24,
-    "layer": 18,
+    "layer": 19,
     "outer": 17,
     "shoe": 0
   },
@@ -735,16 +735,30 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Лонгслив FABLE PROTOTYPE (Black)",
-      "price": 7900,
+      "name": "Джемпер FABLE POLO BLESS (Blue)",
+      "price": 8900,
       "currency": "RUB",
-      "color": "черный",
-      "image": "https://fablestore.ru/upload/iblock/d8b/m8xyo5a4jmywoti2kelyfj2mr741fdsc.jpg",
-      "url": "https://fablestore.ru/catalog/man/longsleeves/longsliv_prototype_black/",
+      "color": "синий",
+      "image": "https://fablestore.ru/upload/iblock/a6e/rc4o845lcm306f211x7r3tqc6o40263f.jpeg",
+      "url": "https://fablestore.ru/catalog/man/t-shirts/futbolka_polo_bless_blue/",
       "audience": "male",
       "available": null,
-      "description": "Лонгслив FABLE PROTOTYPE (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "description": "Джемпер FABLE POLO BLESS (Blue) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Пиджак FABLE KLASSIC (Grey)",
+      "price": 17500,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://fablestore.ru/upload/iblock/e81/b1f0i8guu3ao5v1dwwctn80dkvpc7byd.jpg",
+      "url": "https://fablestore.ru/catalog/man/blazers/pidzhak_klassic_grey/",
+      "audience": "male",
+      "available": null,
+      "description": "Пиджак FABLE KLASSIC (Grey) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
+      "attributes": "Длина рукава: 61",
       "audienceStatus": "store-confirmed"
     },
     {
@@ -770,6 +784,19 @@
       "audience": "male",
       "available": null,
       "description": "Лонгслив FABLE LA NUIT (Beige) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лонгслив FABLE PROTOTYPE (Black)",
+      "price": 7900,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://fablestore.ru/upload/iblock/d8b/m8xyo5a4jmywoti2kelyfj2mr741fdsc.jpg",
+      "url": "https://fablestore.ru/catalog/man/longsleeves/longsliv_prototype_black/",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив FABLE PROTOTYPE (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
       "audienceStatus": "store-confirmed"
     },
@@ -1027,19 +1054,6 @@
       "description": "Футболка FABLE UNIFORM NEW (Navi) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
       "attributes": "Длина рукава: 19",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Джемпер FABLE POLO BLESS (Blue)",
-      "price": 8900,
-      "currency": "RUB",
-      "color": "синий",
-      "image": "https://fablestore.ru/upload/iblock/a6e/rc4o845lcm306f211x7r3tqc6o40263f.jpeg",
-      "url": "https://fablestore.ru/catalog/man/t-shirts/futbolka_polo_bless_blue/",
-      "audience": "male",
-      "available": null,
-      "description": "Джемпер FABLE POLO BLESS (Blue) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
       "audienceStatus": "store-confirmed"
     },
     {

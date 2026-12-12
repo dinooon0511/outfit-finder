@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "noconcept.ru",
-  "generatedAt": "2026-12-11T05:57:03.263Z",
+  "generatedAt": "2026-12-12T05:57:18.600Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 288,

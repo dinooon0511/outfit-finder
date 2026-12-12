@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "grungejohn.com",
-  "generatedAt": "2026-12-10T03:08:06.603Z",
+  "generatedAt": "2026-12-12T05:55:08.842Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 89,
@@ -9,10 +9,10 @@
   "failed": 0,
   "partial": false,
   "coverage": {
-    "top": 10,
-    "bottom": 7,
-    "layer": 14,
-    "outer": 18,
+    "top": 11,
+    "bottom": 8,
+    "layer": 15,
+    "outer": 20,
     "shoe": 0
   },
   "products": [
@@ -84,6 +84,28 @@
       "colorSource": "sku-code-inferred",
       "displayName": "Свитер 5 · черный",
       "sku": "25SW5-BLK",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Брюки 52",
+      "description": "Мы предлагаем широкий ассортимент качественной одежды по адекватным ценам.",
+      "productCategory": "Мужское/Одежда/Брюки",
+      "price": 6450,
+      "currency": "RUB",
+      "url": "https://grungejohn.com/catalog/muzhskoe/odezhda_1/bryuki_1/bryuki_52/",
+      "image": "https://grungejohn.com/upload/iblock/aea/xrcl0f59p5giy7tt92fuwkb3vrprk94x.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [
+        "https://grungejohn.com/upload/iblock/aea/xrcl0f59p5giy7tt92fuwkb3vrprk94x.jpg",
+        "https://grungejohn.com/upload/iblock/c45/fyrnrfz6xqxdsbo9iw5fll57ng4wtkhf.jpg",
+        "https://grungejohn.com/upload/iblock/5d5/iqrb7j2na2p5ol1x2vnjja7l1iqzscct.jpg",
+        "https://grungejohn.com/upload/iblock/d95/akjwwaobizy9q86ah3bqlmjxwv7purxi.jpg",
+        "https://grungejohn.com/upload/iblock/29f/l6hiwemjwn87d5jtg00i6qptgz2hpsz7.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+      ],
+      "displayName": "Брюки 52",
+      "sku": "25PT52-VGGR",
       "audienceStatus": "store-confirmed"
     },
     {
@@ -194,8 +216,8 @@
         "https://grungejohn.com/upload/iblock/c95/oxjtftd45jn0qqcmddiutu5gqlh9iwlx.jpg",
         "https://grungejohn.com/upload/iblock/e4d/p9zr1yttnb5lplwfg7x94u0nw8yza95j.jpg",
         "https://grungejohn.com/upload/iblock/45d/ffx33t8o1xzageg23dv5j79c4ck990io.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/d20b3f9bf364127a0191dbbca0fb8b7e.webp",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/db7/600_600_1/e3a0om1aa43mew4lw5pkjau3o43c0vdf.jpg"
       ],
       "colorSource": "sku-code-inferred",
       "displayName": "Брюки 52 · черный",
@@ -264,8 +286,8 @@
         "https://grungejohn.com/upload/iblock/32d/cj12ysp6d5dzfmx4cqwwh3fk82uj7ss5.jpg",
         "https://grungejohn.com/upload/iblock/a90/avet1h6lbzku2swosqadivqcpuw5u7qy.jpg",
         "https://grungejohn.com/upload/iblock/e8b/tcghwud2e6jjncutlbk8jsl7nxtx0ard.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/c6cb52975a5d3bb9792a872ae1fb9d54.webp",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/db7/600_600_1/e3a0om1aa43mew4lw5pkjau3o43c0vdf.jpg"
       ],
       "colorSource": "sku-code-inferred",
       "displayName": "Брюки 59A/1 · хаки",
@@ -312,8 +334,8 @@
         "https://grungejohn.com/upload/iblock/e38/y87n9lwc771vk3p3lwkzpekoy18z6vc6.jpg",
         "https://grungejohn.com/upload/iblock/6b6/b3rttytqohs6gss7zdizkkpuv1crp4gx.jpg",
         "https://grungejohn.com/upload/iblock/157/8z1h60hylk5y8uskg83taen78so1ds6w.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/d95bd8be3383e662a3cd24d795809fde.webp",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/db7/600_600_1/e3a0om1aa43mew4lw5pkjau3o43c0vdf.jpg"
       ],
       "colorSource": "sku-code-inferred",
       "displayName": "Свитер 8A · коричневый",
@@ -384,8 +406,8 @@
         "https://grungejohn.com/upload/iblock/737/j0ynedpqlb45imjhq5h6dvcapa1ilju6.jpg",
         "https://grungejohn.com/upload/iblock/0d1/6b1n8113xclojuj5kml7wh3n6jdkzab3.jpg",
         "https://grungejohn.com/upload/iblock/390/6h7pj1vu9hq717vegctuqv8dr2pnyje6.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/c0e23bfc3984d97c660ffbf4a7752082.webp",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/db7/600_600_1/e3a0om1aa43mew4lw5pkjau3o43c0vdf.jpg"
       ],
       "colorSource": "sku-code-inferred",
       "displayName": "Свитер 8A · черный",
@@ -456,8 +478,8 @@
         "https://grungejohn.com/upload/iblock/207/8fgc6ytsli2p1g0u3v68mf5huq7ffd1t.jpg",
         "https://grungejohn.com/upload/iblock/a7a/5ip9xwvdafib7led4ee5vt79m24jzo8y.jpg",
         "https://grungejohn.com/upload/iblock/747/0mxj1oxcbm2knnvzs88i2fv0g3fn8vmc.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/cfe9e58512560f4eacf9da826931f7ba.webp",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/db7/600_600_1/e3a0om1aa43mew4lw5pkjau3o43c0vdf.jpg"
       ],
       "colorSource": "sku-code-inferred",
       "displayName": "Свитер 9A · черный",
@@ -526,8 +548,8 @@
         "https://grungejohn.com/upload/iblock/a77/k9lvvx4u2u8j6608wcrc9xqfr32w5dvj.jpg",
         "https://grungejohn.com/upload/iblock/fd5/4837tjjtkz48b0f69ihsb7g1rotx273p.jpg",
         "https://grungejohn.com/upload/iblock/7c6/jgkcchnq6dfwye1dhv5ryu3j4mp3taot.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/0314e783f7049139c4086120930a7f21.webp",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/db7/600_600_1/e3a0om1aa43mew4lw5pkjau3o43c0vdf.jpg"
       ],
       "colorSource": "sku-code-inferred",
       "displayName": "Свитер 9A · синий",
@@ -782,6 +804,30 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "Рубашка 8",
+      "description": "Мы предлагаем широкий ассортимент качественной одежды по адекватным ценам.",
+      "color": "синий",
+      "productCategory": "Мужское/Верхняя одежда/Все куртки",
+      "price": 34900,
+      "currency": "RUB",
+      "url": "https://grungejohn.com/catalog/muzhskoe/verkhnyaya_odezhda_2/vse_kurtki_2/rubashka_8/",
+      "image": "https://grungejohn.com/upload/iblock/cf3/gbgok1qqte42f7sxdcwu4vmf4m95lszs.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [
+        "https://grungejohn.com/upload/iblock/cf3/gbgok1qqte42f7sxdcwu4vmf4m95lszs.jpg",
+        "https://grungejohn.com/upload/iblock/4fd/0xx31e3xxytwy850dl5dbjcy5zfi8hzj.jpg",
+        "https://grungejohn.com/upload/iblock/c8d/doaxnr75a6ihq5mqjo0fev20lbldt2zi.jpg",
+        "https://grungejohn.com/upload/iblock/644/a9dc2we6vcij2p49heq2ex7kzrqczao8.jpg",
+        "https://grungejohn.com/upload/iblock/cb5/0jqltk27fyy7tuimytsphswfphvdeaxy.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+      ],
+      "colorSource": "sku-code-inferred",
+      "displayName": "Рубашка 8 · синий",
+      "sku": "30OS8-BLU",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "Худи 56A",
       "description": "Мы предлагаем широкий ассортимент качественной одежды по адекватным ценам.",
       "color": "черный",
@@ -794,10 +840,10 @@
       "source": "HTML metadata",
       "imageAlternatives": [
         "https://grungejohn.com/upload/iblock/865/ib9ciaa4mqarfaom2wxz1a8xrqet1b8d.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/b384d4a9c9bbf4cae736d8d4b5c98785.webp",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/c36a1792cf429212bad5204914c26ec3.webp",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/81c903c2d912709f459ede058391756e.webp",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/7485cfb6c3442143e319ed424d09ea1f.webp",
+        "https://grungejohn.com/upload/iblock/b70/lthy4414lbwgqne7zqcfmiltcsd7d3ng.jpg",
+        "https://grungejohn.com/upload/iblock/d03/s7uuravduj43zqyv6c6x2iklrxhu45q9.jpg",
+        "https://grungejohn.com/upload/iblock/d0d/byao9q2bwj2s6wvjgxml0r65ghhdxyab.jpg",
+        "https://grungejohn.com/upload/iblock/bb6/0ymsj7weob9aq1btlr4wl6ypic3196f7.jpg",
         "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
       ],
       "colorSource": "sku-code-inferred",
@@ -898,6 +944,28 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "Куртка пуховик 38",
+      "description": "Мы предлагаем широкий ассортимент качественной одежды по адекватным ценам.",
+      "productCategory": "Мужское/Верхняя одежда/Все куртки",
+      "price": 58900,
+      "currency": "RUB",
+      "url": "https://grungejohn.com/catalog/muzhskoe/verkhnyaya_odezhda_2/vse_kurtki_2/kurtka_pukhovik_38/",
+      "image": "https://grungejohn.com/upload/iblock/93e/lnz7g8o15ean2nbzb7ehpmofky9pa01j.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [
+        "https://grungejohn.com/upload/iblock/93e/lnz7g8o15ean2nbzb7ehpmofky9pa01j.jpg",
+        "https://grungejohn.com/upload/iblock/198/xdmbbo02mgb43f3d6us6ikowakctqbq5.jpg",
+        "https://grungejohn.com/upload/iblock/5d3/95d5e86hcxz17386b6mxgw2qzefur769.jpg",
+        "https://grungejohn.com/upload/iblock/b26/scr4rvjsflclltoxfqgnelsbz7sidyls.jpg",
+        "https://grungejohn.com/upload/iblock/62d/l7qctmgodg2in9ft9eux362r8f6bkaxj.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+      ],
+      "displayName": "Куртка пуховик 38",
+      "sku": "31DJ38-GRM",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "Брюки карго 24",
       "description": "Мы предлагаем широкий ассортимент качественной одежды по адекватным ценам.",
       "color": "хаки",
@@ -919,6 +987,30 @@
       "colorSource": "sku-code-inferred",
       "displayName": "Брюки карго 24 · хаки",
       "sku": "31CP24A-KHK",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Куртка пуховик 38",
+      "description": "Мы предлагаем широкий ассортимент качественной одежды по адекватным ценам.",
+      "color": "черный",
+      "productCategory": "Мужское/Верхняя одежда/Все куртки",
+      "price": 58900,
+      "currency": "RUB",
+      "url": "https://grungejohn.com/catalog/muzhskoe/verkhnyaya_odezhda_2/vse_kurtki_2/kurtka_pukhovik_38_1/",
+      "image": "https://grungejohn.com/upload/iblock/50e/48jl0dw9mf4yaxjetv9iwwooutdxwl4h.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [
+        "https://grungejohn.com/upload/iblock/50e/48jl0dw9mf4yaxjetv9iwwooutdxwl4h.jpg",
+        "https://grungejohn.com/upload/iblock/3c0/5p2pj5hm4p8s7omcvlfp4hafqijlrsk4.jpg",
+        "https://grungejohn.com/upload/iblock/c9d/2hvx4cdvx6fv0b4svm7x01byola6go8l.jpg",
+        "https://grungejohn.com/upload/iblock/a5d/15jcsavwafqmmtc146ighun7smiz4f8w.jpg",
+        "https://grungejohn.com/upload/iblock/d46/p70x2lnwtj3tmg9eewxl0ts1h9t0n07k.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+      ],
+      "colorSource": "sku-code-inferred",
+      "displayName": "Куртка пуховик 38 · черный",
+      "sku": "31DJ38-BLK",
       "audienceStatus": "store-confirmed"
     },
     {
@@ -1053,8 +1145,8 @@
         "https://grungejohn.com/upload/iblock/eb3/yz653tsemiidq8abtm1rh2ds54u0hrtg.jpg",
         "https://grungejohn.com/upload/iblock/10f/i13t65hu8eqega9tgbs9fv9r9iefm1cs.jpg",
         "https://grungejohn.com/upload/iblock/00c/fjsvfbw5mjbcawxwdh9aac1d7eykgudz.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/b6852f952636d191e3492275adfe51b0.webp",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/db7/600_600_1/e3a0om1aa43mew4lw5pkjau3o43c0vdf.jpg"
       ],
       "colorSource": "sku-code-inferred",
       "displayName": "Куртка пуховик 41 PT · черный",
@@ -1077,8 +1169,8 @@
         "https://grungejohn.com/upload/iblock/89e/i1oycx4be9icegnpsuqtf3mylw5rheq2.jpg",
         "https://grungejohn.com/upload/iblock/528/e5os9lbarjlrq1pjv822c3sey1die7qb.jpg",
         "https://grungejohn.com/upload/iblock/13f/qsk33vduqs2hhqnp42cwyu0p4n33334b.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/2eaa3810ceae25d0d1a76f9c1a1cd35e.webp",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/db7/600_600_1/e3a0om1aa43mew4lw5pkjau3o43c0vdf.jpg"
       ],
       "colorSource": "sku-code-inferred",
       "displayName": "Куртка пуховик 41 PT · синий",
@@ -1100,8 +1192,8 @@
         "https://grungejohn.com/upload/iblock/00e/lry2lrw9gctksuu07njld7whas1ph4ke.jpg",
         "https://grungejohn.com/upload/iblock/2f2/pjyi2oogrx1rz2wmjqdxrfx04ob6hn0s.jpg",
         "https://grungejohn.com/upload/iblock/10c/an1bete4edlhsfe9x5lso6z1ddadaz3r.jpg",
-        "https://grungejohn.com/upload/webp_cache/gjoe_detail/468678335ab6a9e29867e013e2aaa0f1.webp",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/db7/600_600_1/e3a0om1aa43mew4lw5pkjau3o43c0vdf.jpg"
       ],
       "displayName": "Куртка пуховик 41 PT",
       "sku": "31DJ41PT-OLV",
@@ -1153,6 +1245,30 @@
       "colorSource": "sku-code-inferred",
       "displayName": "Куртка пуховик 57WP · черный",
       "sku": "31DJ57WP-BLK",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Пиджак 4",
+      "description": "Мы предлагаем широкий ассортимент качественной одежды по адекватным ценам.",
+      "color": "черный",
+      "productCategory": "Мужское/Верхняя одежда/Все куртки",
+      "price": 29900,
+      "currency": "RUB",
+      "url": "https://grungejohn.com/catalog/muzhskoe/verkhnyaya_odezhda_2/vse_kurtki_2/pidzhak_4/",
+      "image": "https://grungejohn.com/upload/iblock/17c/4sa0t4q5xa5cy95roiai3jlir1d3b9fm.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "imageAlternatives": [
+        "https://grungejohn.com/upload/iblock/17c/4sa0t4q5xa5cy95roiai3jlir1d3b9fm.jpg",
+        "https://grungejohn.com/upload/iblock/ede/z4dtryued421pzyzc1nczws5o8n2q6ho.jpg",
+        "https://grungejohn.com/upload/iblock/0ef/e6y6jmu29nf5k2hywgty3r6qwwj29bjm.jpg",
+        "https://grungejohn.com/upload/iblock/06d/5ad9vofd0crs6h1af7f6dqnethct4w2l.jpg",
+        "https://grungejohn.com/upload/iblock/682/0o1c5esqyzizfmi0i5h1p4vsuimeozb6.jpg",
+        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
+      ],
+      "colorSource": "sku-code-inferred",
+      "displayName": "Пиджак 4 · черный",
+      "sku": "30BL4-BLK",
       "audienceStatus": "store-confirmed"
     }
   ]
