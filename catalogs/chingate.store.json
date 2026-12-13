@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "host": "chingate.store",
-  "generatedAt": "2026-12-11T05:51:57.030Z",
+  "generatedAt": "2026-12-13T04:22:18.308Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 76,
-  "scanned": 76,
+  "discovered": 78,
+  "scanned": 78,
   "failed": 0,
   "partial": false,
   "coverage": {
     "top": 0,
     "bottom": 5,
     "layer": 3,
-    "outer": 6,
+    "outer": 4,
     "shoe": 0
   },
   "products": [
@@ -93,7 +93,7 @@
       "imageAlternatives": [
         "https://chingate.store/api/product-images/89681e81-6721-41c3-86ba-3b619e093b0e.webp"
       ],
-      "price": 7990,
+      "price": 4290,
       "currency": "RUB",
       "url": "https://chingate.store/product/6f611e18-6f07-4382-9087-95c9ab144639",
       "available": true,
@@ -102,17 +102,17 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "X-RAY PUFFER JACKET WHITE",
-      "description": "•Для данного пуховика была подобрана и заказана из Европы прозрачная водоотталкивающая ткань рип-стоп плетения в 5 цветах.•Прошили их в 3 слоя, чтобы ",
+      "name": "DISREGARD JACKET BL",
+      "description": "Куртка, созданная из премиальной эко кожи с уникальным нанесением пигмента. На спине выполнено выпуклое тиснение логотипа. Вся куртка имеет уникальную",
       "attributes": "",
       "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/8298387a-ef5c-4be4-80b1-4315f7422703.webp",
+      "image": "https://chingate.store/api/product-images/2d89c053-9290-4658-aefb-6ef7254dd69b.webp",
       "imageAlternatives": [
-        "https://chingate.store/api/product-images/8298387a-ef5c-4be4-80b1-4315f7422703.webp"
+        "https://chingate.store/api/product-images/2d89c053-9290-4658-aefb-6ef7254dd69b.webp"
       ],
-      "price": 14990,
+      "price": 8990,
       "currency": "RUB",
-      "url": "https://chingate.store/product/7a7274f9-8915-48cb-825f-d76ca1e50cfe",
+      "url": "https://chingate.store/product/83b7b551-4973-436f-b6d4-8711349a3bab",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -187,23 +187,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "DISREGARD JACKET BROWN",
-      "description": "Куртка, созданная из премиальной эко кожи с уникальным нанесением пигмента. На спине выполнено выпуклое тиснение логотипа. Вся куртка имеет уникальную",
-      "attributes": "",
-      "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/994f3cee-9eee-49cc-a6da-499ab5ca0398.webp",
-      "imageAlternatives": [
-        "https://chingate.store/api/product-images/994f3cee-9eee-49cc-a6da-499ab5ca0398.webp"
-      ],
-      "price": 8990,
-      "currency": "RUB",
-      "url": "https://chingate.store/product/c9639334-f09a-4340-bad7-87c24b0a6689",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "DESERT JEANS GREY",
       "description": "Джинсы созданные из корейского денима 100% хлопка плотностью 12 унций. Прямая посадка, необработанный выход и уникальная варка.",
       "attributes": "",
@@ -232,23 +215,6 @@
       "price": 14990,
       "currency": "RUB",
       "url": "https://chingate.store/product/e8b2a767-ebba-42e7-b811-b5b2fac30293",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": " BAZA PUFFER JACKET WHITE",
-      "description": "Пуховик выполнен из тонкой водоотталкивающей ткани рипстоп плетения, за счёт которой пуховик является прочным. Две из пяти расцветок этого пуховика яв",
-      "attributes": "",
-      "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/fd71598b-c638-4c6c-b596-e0720d653435.webp",
-      "imageAlternatives": [
-        "https://chingate.store/api/product-images/fd71598b-c638-4c6c-b596-e0720d653435.webp"
-      ],
-      "price": 8990,
-      "currency": "RUB",
-      "url": "https://chingate.store/product/fa3605d8-808e-4cfe-9a37-7b0f50802161",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",

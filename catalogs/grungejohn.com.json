@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "grungejohn.com",
-  "generatedAt": "2026-12-12T05:55:08.842Z",
+  "generatedAt": "2026-12-13T04:25:29.465Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 89,
@@ -9,7 +9,7 @@
   "failed": 0,
   "partial": false,
   "coverage": {
-    "top": 11,
+    "top": 10,
     "bottom": 8,
     "layer": 15,
     "outer": 20,
@@ -506,30 +506,6 @@
       ],
       "displayName": "Куртка 13",
       "sku": "30J13-BEG",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Лонгслив 16A",
-      "description": "Мы предлагаем широкий ассортимент качественной одежды по адекватным ценам.",
-      "color": "хаки",
-      "productCategory": "Мужское/Одежда/Футболки и лонгсливы",
-      "price": 9900,
-      "currency": "RUB",
-      "url": "https://grungejohn.com/catalog/muzhskoe/odezhda_1/futbolki_i_longslivy_1/longsliv_16a_2/",
-      "image": "https://grungejohn.com/upload/iblock/8f1/8a8fvqkv80l6tn50f2rmkb2u64lcoi89.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "imageAlternatives": [
-        "https://grungejohn.com/upload/iblock/8f1/8a8fvqkv80l6tn50f2rmkb2u64lcoi89.jpg",
-        "https://grungejohn.com/upload/iblock/13e/h43obti63ovvs4wh0s61674i56402mq4.jpg",
-        "https://grungejohn.com/upload/iblock/1fe/l18b3disjqdmksbx1ycvr1zy1p3xk25a.jpg",
-        "https://grungejohn.com/upload/iblock/36c/aa2c1eaovh9tehfvhbp5p3hx45c3f75m.jpg",
-        "https://grungejohn.com/upload/iblock/3c5/mvsdiz2qt5ixhvzjnftxi9a8pg4o2qhm.jpg",
-        "https://grungejohn.com/upload/resize_cache/iblock/f0f/600_600_1/uvahnq78ftxg3ezfn9yq5bkwa371l3uz.jpg"
-      ],
-      "colorSource": "sku-code-inferred",
-      "displayName": "Лонгслив 16A · хаки",
-      "sku": "30LS16A-KHK",
       "audienceStatus": "store-confirmed"
     },
     {
