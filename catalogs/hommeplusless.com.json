@@ -1,9 +1,76 @@
 {
   "schema": 1,
   "host": "hommeplusless.com",
-  "generatedAt": "2026-12-08T17:36:49.628148+00:00",
+  "generatedAt": "2026-12-14T03:49:17.360Z",
   "blocked": false,
-  "products": [],
-  "discovered": 117,
-  "partial": true
+  "source": "scheduled-worker",
+  "discovered": 121,
+  "scanned": 121,
+  "failed": 0,
+  "partial": false,
+  "coverage": {
+    "top": 0,
+    "bottom": 3,
+    "layer": 1,
+    "outer": 0,
+    "shoe": 0
+  },
+  "products": [
+    {
+      "name": "MILLION DIAMOND JEANS",
+      "description": "",
+      "audience": "unisex",
+      "price": 9890,
+      "currency": "RUB",
+      "url": "https://hommeplusless.com/allclo/tproduct/797625725-221704465213-million-diamond-jeans",
+      "image": "https://static.tildacdn.com/stor3339-6332-4231-a262-336536663233/1260828aa6e089c303d530968eda9b3e.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "MONOGRAM JEANS SKY BLUE",
+      "description": "",
+      "audience": "unisex",
+      "price": 8890,
+      "currency": "RUB",
+      "url": "https://hommeplusless.com/allclo/tproduct/797625725-345008359202-monogram-jeans-sky-blue",
+      "image": "https://static.tildacdn.com/stor3539-6433-4238-b664-363630366163/54494284.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "DIAMOND PANTS GREY",
+      "description": "ОТПРАВКА 18-20 ДНЕЙ",
+      "audience": "unisex",
+      "price": 6890,
+      "currency": "RUB",
+      "url": "https://hommeplusless.com/allclo/tproduct/797625725-662750552173-diamond-pants-grey",
+      "image": "https://static.tildacdn.com/stor6434-3666-4133-b965-343538633565/fda96f74aaf0962819749bc6698b2c15.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "DIAMOND ZIP HOODIE",
+      "description": "",
+      "audience": "unisex",
+      "price": 9890,
+      "currency": "RUB",
+      "url": "https://hommeplusless.com/hoodies/tproduct/797626955-214595561402-diamond-zip-hoodie",
+      "image": "https://static.tildacdn.com/stor3933-3064-4966-b334-343036303361/1cd82fd2870cfa27f46c290d704fc7b0.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "attributes": "",
+      "imageAlternatives": [],
+      "audienceStatus": "store-confirmed"
+    }
+  ]
 }

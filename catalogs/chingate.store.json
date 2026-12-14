@@ -1,21 +1,72 @@
 {
   "schema": 1,
   "host": "chingate.store",
-  "generatedAt": "2026-12-13T04:22:18.308Z",
+  "generatedAt": "2026-12-14T03:48:22.865Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 78,
-  "scanned": 78,
+  "discovered": 84,
+  "scanned": 84,
   "failed": 0,
   "partial": false,
   "coverage": {
-    "top": 0,
+    "top": 10,
     "bottom": 5,
-    "layer": 3,
-    "outer": 4,
+    "layer": 2,
+    "outer": 5,
     "shoe": 0
   },
   "products": [
+    {
+      "name": "X-RAY PUFFER JACKET BLACK",
+      "description": "Отправка предзаказа через 5-8 недель (отсчет срока ожидания начинается от 21.09)•Для данного пуховика была подобрана и заказана из Европы прозрачная в",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/276d95b3-8d0e-419d-bb46-d2421ab9a462.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/276d95b3-8d0e-419d-bb46-d2421ab9a462.webp"
+      ],
+      "price": 14990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/015745fe-6948-461f-b65b-1c61cc710d52",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "NOZHNICI SLIM TEE (WOMEN)",
+      "description": "ЖЕНСКАЯ ОБЛЕГАЮЩАЯ ФУТБОЛКА",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/e1909b32-d7e0-402c-ab9f-2982371980c1.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/e1909b32-d7e0-402c-ab9f-2982371980c1.webp"
+      ],
+      "price": 790,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/0a1e3be2-7fef-4a93-b083-0d933b4185dc",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "NOZHNICI TEE",
+      "description": "Оверсайз кроп100% хлопок220 гр",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/8b3f689d-6b27-46ce-8182-ae6fb7203711.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/8b3f689d-6b27-46ce-8182-ae6fb7203711.webp"
+      ],
+      "price": 1190,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/0ade2698-21a0-45d4-b8e0-8165a5b52071",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
     {
       "name": "DISREGARD HOODIE DR/GR",
       "description": "Изделие выполнено из плотного петлевого хлопка, сваренного по технологии garment dyed, за счет чего имеет базовый визуальный эффект с еле заметным при",
@@ -51,17 +102,51 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "STRIPE ZIP-HOODIE BLACK ",
-      "description": "Зип-худи, созданное из плотного 460 гр петлевого 100% хлопка. На руках и груши выполнены нашивки из ручной вышивки строчкой. Худи сварено по технологи",
+      "name": "NFP REGULAR TEE (WOMEN)",
+      "description": "РЕГУЛЯР КРОП100% хлопок220 гр",
       "attributes": "",
       "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/2c4fc217-4320-4a2a-9d04-dd34d1adf7f1.webp",
+      "image": "https://chingate.store/api/product-images/b3b9f21f-bcc3-4ac6-bf42-f5e0e66b3a72.webp",
       "imageAlternatives": [
-        "https://chingate.store/api/product-images/2c4fc217-4320-4a2a-9d04-dd34d1adf7f1.webp"
+        "https://chingate.store/api/product-images/b3b9f21f-bcc3-4ac6-bf42-f5e0e66b3a72.webp"
       ],
-      "price": 4490,
+      "price": 790,
       "currency": "RUB",
-      "url": "https://chingate.store/product/2f775449-7015-40a7-8ba4-7c3ed33246a1",
+      "url": "https://chingate.store/product/3f0d2eeb-dc08-485f-8268-3bdd72812609",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "TAILLEUR SLIM TEE (WOMEN)",
+      "description": "ЖЕНСКАЯ ФУТБОЛКА КРОЯ ФУЛЛ СЛИМ",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/5b1d72e7-81b4-4ef1-b226-e6b32848fe80.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/5b1d72e7-81b4-4ef1-b226-e6b32848fe80.webp"
+      ],
+      "price": 790,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/43369160-8bab-4215-80f5-de42fec66aee",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "NOZHNICI SLIM TEE (WOMEN)",
+      "description": "Женская облегающая футболка",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/32b43e0c-7e2c-47fd-ba2f-7abc6e4db907.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/32b43e0c-7e2c-47fd-ba2f-7abc6e4db907.webp"
+      ],
+      "price": 790,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/446878e9-9693-4802-8c1c-9073ec86a943",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -79,6 +164,23 @@
       "price": 11990,
       "currency": "RUB",
       "url": "https://chingate.store/product/5ac4411f-a78c-44b9-bdbe-f2a5b7138002",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "NOZHNICI TEE",
+      "description": "Оверсайз кроп100% хлопок220 гр",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/b1c75ec3-c08b-4bf5-8bf1-702585eeff70.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/b1c75ec3-c08b-4bf5-8bf1-702585eeff70.webp"
+      ],
+      "price": 1190,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/655e672a-89ba-4df8-b819-b1155fac4fe2",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -119,6 +221,40 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "WASHED T.A. TEE",
+      "description": "ТЕХНОЛОГИЯ ВАРКИ ACID WASHEDОверсайз кроп100% хлопок220 гр",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/f0549b1d-c18c-42ac-bf89-a9f3cb42b3cc.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/f0549b1d-c18c-42ac-bf89-a9f3cb42b3cc.webp"
+      ],
+      "price": 1190,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/8f363d49-837f-440d-b76b-3c7d2ff75649",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "NOZHNICI TEE",
+      "description": "Оверсайз кроп100% хлопок220 гр",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/ea4de1b4-2197-4a28-bbc0-1c1331038af1.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/ea4de1b4-2197-4a28-bbc0-1c1331038af1.webp"
+      ],
+      "price": 1190,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/ae1db911-a27d-4234-93eb-4e572da64be9",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "PALTO PUFFER JACKET BLACK",
       "description": "Пуховик включает в себя 2 внешних кармана на металлической кнопке с лого бренда и 2 внутренних кармана на молнии также в форме логотипа бренда.В этом ",
       "attributes": "",
@@ -147,6 +283,23 @@
       "price": 3990,
       "currency": "RUB",
       "url": "https://chingate.store/product/b80b5870-6a4f-47b5-ad6b-12b4ef494c1b",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "WASHED SIN MIEDO TEE",
+      "description": "ТЕХНОЛОГИЯ ВАРКИ ACID WASHED Оверсайз кроп100% хлопок220 гр",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/d00c3327-eeaf-4a6c-9716-76f12f3a029d.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/d00c3327-eeaf-4a6c-9716-76f12f3a029d.webp"
+      ],
+      "price": 1190,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/be24de60-c317-4610-b8e4-d939c986687f",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -215,6 +368,23 @@
       "price": 14990,
       "currency": "RUB",
       "url": "https://chingate.store/product/e8b2a767-ebba-42e7-b811-b5b2fac30293",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "IBD SLIM TEE (WOMEN) BLACK",
+      "description": "ЖЕНСКАЯ ОБЛЕГАЮЩАЯ ФУТБОЛКА",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/b9a8a1fb-6aa9-483b-b35e-bf01885785ca.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/b9a8a1fb-6aa9-483b-b35e-bf01885785ca.webp"
+      ],
+      "price": 790,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/edc1311d-eba5-4bee-960e-080fe15b9ee6",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
