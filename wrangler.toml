@@ -7,6 +7,10 @@ compatibility_flags = ["global_fetch_strictly_public"]
 [[kv_namespaces]]
 binding = "SHARED_LOOKS"
 
+[[d1_databases]]
+binding = "MARKETING_DB"
+database_name = "outfit-finder-marketing"
+
 [vars]
 BETA_HOSTS = "limestore.com,chingate.store"
 UNIVERSAL_BETA = "1"
