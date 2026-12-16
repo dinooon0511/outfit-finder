@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "host": "chingate.store",
-  "generatedAt": "2026-12-14T03:48:22.865Z",
+  "generatedAt": "2026-12-16T05:54:54.781Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 84,
-  "scanned": 84,
+  "discovered": 89,
+  "scanned": 89,
   "failed": 0,
   "partial": false,
   "coverage": {
-    "top": 10,
-    "bottom": 5,
+    "top": 8,
+    "bottom": 4,
     "layer": 2,
-    "outer": 5,
+    "outer": 10,
     "shoe": 0
   },
   "products": [
@@ -45,23 +45,6 @@
       "price": 790,
       "currency": "RUB",
       "url": "https://chingate.store/product/0a1e3be2-7fef-4a93-b083-0d933b4185dc",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "NOZHNICI TEE",
-      "description": "Оверсайз кроп100% хлопок220 гр",
-      "attributes": "",
-      "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/8b3f689d-6b27-46ce-8182-ae6fb7203711.webp",
-      "imageAlternatives": [
-        "https://chingate.store/api/product-images/8b3f689d-6b27-46ce-8182-ae6fb7203711.webp"
-      ],
-      "price": 1190,
-      "currency": "RUB",
-      "url": "https://chingate.store/product/0ade2698-21a0-45d4-b8e0-8165a5b52071",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -103,6 +86,23 @@
     },
     {
       "name": "NFP REGULAR TEE (WOMEN)",
+      "description": "NFP REGULAR TEE (WOMEN). Streetwear от CHINGATE.",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/4f4dca01-726c-43be-b9b7-5bef9fbabaa4.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/4f4dca01-726c-43be-b9b7-5bef9fbabaa4.webp"
+      ],
+      "price": 790,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/17ecfe02-8d49-47ae-9168-946c14a4f945",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "NFP REGULAR TEE (WOMEN)",
       "description": "РЕГУЛЯР КРОП100% хлопок220 гр",
       "attributes": "",
       "productCategory": "Clothing",
@@ -113,40 +113,6 @@
       "price": 790,
       "currency": "RUB",
       "url": "https://chingate.store/product/3f0d2eeb-dc08-485f-8268-3bdd72812609",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "TAILLEUR SLIM TEE (WOMEN)",
-      "description": "ЖЕНСКАЯ ФУТБОЛКА КРОЯ ФУЛЛ СЛИМ",
-      "attributes": "",
-      "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/5b1d72e7-81b4-4ef1-b226-e6b32848fe80.webp",
-      "imageAlternatives": [
-        "https://chingate.store/api/product-images/5b1d72e7-81b4-4ef1-b226-e6b32848fe80.webp"
-      ],
-      "price": 790,
-      "currency": "RUB",
-      "url": "https://chingate.store/product/43369160-8bab-4215-80f5-de42fec66aee",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "NOZHNICI SLIM TEE (WOMEN)",
-      "description": "Женская облегающая футболка",
-      "attributes": "",
-      "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/32b43e0c-7e2c-47fd-ba2f-7abc6e4db907.webp",
-      "imageAlternatives": [
-        "https://chingate.store/api/product-images/32b43e0c-7e2c-47fd-ba2f-7abc6e4db907.webp"
-      ],
-      "price": 790,
-      "currency": "RUB",
-      "url": "https://chingate.store/product/446878e9-9693-4802-8c1c-9073ec86a943",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -170,102 +136,102 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "NOZHNICI TEE",
-      "description": "Оверсайз кроп100% хлопок220 гр",
+      "name": "T.A. MOSCOW REGULAR TEE (WOMEN)",
+      "description": "T.A. MOSCOW REGULAR TEE (WOMEN). Streetwear от CHINGATE.",
       "attributes": "",
       "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/b1c75ec3-c08b-4bf5-8bf1-702585eeff70.webp",
+      "image": "https://chingate.store/api/product-images/154e686d-aa37-4f44-a452-36db326f6bf5.webp",
       "imageAlternatives": [
-        "https://chingate.store/api/product-images/b1c75ec3-c08b-4bf5-8bf1-702585eeff70.webp"
+        "https://chingate.store/api/product-images/154e686d-aa37-4f44-a452-36db326f6bf5.webp"
       ],
-      "price": 1190,
+      "price": 790,
       "currency": "RUB",
-      "url": "https://chingate.store/product/655e672a-89ba-4df8-b819-b1155fac4fe2",
+      "url": "https://chingate.store/product/63b3293a-9401-43d1-a745-15221efb5f04",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "O.U. LINEN PANTS",
-      "description": "51% лён49% хлопокШирокий кройХлопковые плотные шнуркиКожаная бирка с отверстием под шнуркиФиксаторы для регулировки ширины на выходе",
+      "name": "BAZA PUFFER JACKET BLUE",
+      "description": "Пуховик выполнен из тонкой водоотталкивающей ткани рипстоп плетения, за счёт которой пуховик является прочным. Две из пяти расцветок этого пуховика яв",
       "attributes": "",
       "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/89681e81-6721-41c3-86ba-3b619e093b0e.webp",
+      "image": "https://chingate.store/api/product-images/b7696bba-c6d3-428c-8a1d-a85c42e30abf.webp",
       "imageAlternatives": [
-        "https://chingate.store/api/product-images/89681e81-6721-41c3-86ba-3b619e093b0e.webp"
-      ],
-      "price": 4290,
-      "currency": "RUB",
-      "url": "https://chingate.store/product/6f611e18-6f07-4382-9087-95c9ab144639",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "DISREGARD JACKET BL",
-      "description": "Куртка, созданная из премиальной эко кожи с уникальным нанесением пигмента. На спине выполнено выпуклое тиснение логотипа. Вся куртка имеет уникальную",
-      "attributes": "",
-      "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/2d89c053-9290-4658-aefb-6ef7254dd69b.webp",
-      "imageAlternatives": [
-        "https://chingate.store/api/product-images/2d89c053-9290-4658-aefb-6ef7254dd69b.webp"
+        "https://chingate.store/api/product-images/b7696bba-c6d3-428c-8a1d-a85c42e30abf.webp"
       ],
       "price": 8990,
       "currency": "RUB",
-      "url": "https://chingate.store/product/83b7b551-4973-436f-b6d4-8711349a3bab",
+      "url": "https://chingate.store/product/669c73a9-a2cb-4a23-9ad3-77c5a8cb1c34",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "WASHED T.A. TEE",
-      "description": "ТЕХНОЛОГИЯ ВАРКИ ACID WASHEDОверсайз кроп100% хлопок220 гр",
+      "name": "TA REGULAR TEE (WOMEN)",
+      "description": "РЕГУЛЯР КРОП100% хлопок220 гр",
       "attributes": "",
       "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/f0549b1d-c18c-42ac-bf89-a9f3cb42b3cc.webp",
+      "image": "https://chingate.store/api/product-images/db18b848-b7c9-4b8b-a772-a24036c0890d.webp",
       "imageAlternatives": [
-        "https://chingate.store/api/product-images/f0549b1d-c18c-42ac-bf89-a9f3cb42b3cc.webp"
+        "https://chingate.store/api/product-images/db18b848-b7c9-4b8b-a772-a24036c0890d.webp"
       ],
-      "price": 1190,
+      "price": 790,
       "currency": "RUB",
-      "url": "https://chingate.store/product/8f363d49-837f-440d-b76b-3c7d2ff75649",
+      "url": "https://chingate.store/product/6bbb5f6d-2633-40b9-bf79-3e2dec13e8ac",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "NOZHNICI TEE",
-      "description": "Оверсайз кроп100% хлопок220 гр",
+      "name": "X-RAY PUFFER JACKET WHITE",
+      "description": "•Для данного пуховика была подобрана и заказана из Европы прозрачная водоотталкивающая ткань рип-стоп плетения в 5 цветах.•Прошили их в 3 слоя, чтобы ",
       "attributes": "",
       "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/ea4de1b4-2197-4a28-bbc0-1c1331038af1.webp",
+      "image": "https://chingate.store/api/product-images/8298387a-ef5c-4be4-80b1-4315f7422703.webp",
       "imageAlternatives": [
-        "https://chingate.store/api/product-images/ea4de1b4-2197-4a28-bbc0-1c1331038af1.webp"
+        "https://chingate.store/api/product-images/8298387a-ef5c-4be4-80b1-4315f7422703.webp"
       ],
-      "price": 1190,
+      "price": 14990,
       "currency": "RUB",
-      "url": "https://chingate.store/product/ae1db911-a27d-4234-93eb-4e572da64be9",
+      "url": "https://chingate.store/product/7a7274f9-8915-48cb-825f-d76ca1e50cfe",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "PALTO PUFFER JACKET BLACK",
-      "description": "Пуховик включает в себя 2 внешних кармана на металлической кнопке с лого бренда и 2 внутренних кармана на молнии также в форме логотипа бренда.В этом ",
+      "name": "SORRY REGULAR TEE (WOMEN)",
+      "description": "РЕГУЛЯР КРОП100% хлопок220 гр",
       "attributes": "",
       "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/e75f1fa5-b95f-42f7-8691-086fb6545374.webp",
+      "image": "https://chingate.store/api/product-images/198d3a24-51e9-4d94-9da6-4a2fe0ead1f5.webp",
       "imageAlternatives": [
-        "https://chingate.store/api/product-images/e75f1fa5-b95f-42f7-8691-086fb6545374.webp"
+        "https://chingate.store/api/product-images/198d3a24-51e9-4d94-9da6-4a2fe0ead1f5.webp"
       ],
-      "price": 11990,
+      "price": 790,
       "currency": "RUB",
-      "url": "https://chingate.store/product/b5f1ba62-9cba-49fb-a7e8-4f713ac3a5c1",
+      "url": "https://chingate.store/product/8ba81fd4-9838-4af3-b490-dc4d135395cf",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "X-RAY PUFFER JACKET BEIGE",
+      "description": "•Для данного пуховика была подобрана и заказана из Европы прозрачная водоотталкивающая ткань рип-стоп плетения в 5 цветах.•Прошили их в 3 слоя, чтобы ",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/523e5909-670b-4448-9650-37becd415047.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/523e5909-670b-4448-9650-37becd415047.webp"
+      ],
+      "price": 14990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/b135b32f-1dfe-4c22-84bf-65801df8efc8",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -289,17 +255,17 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "WASHED SIN MIEDO TEE",
-      "description": "ТЕХНОЛОГИЯ ВАРКИ ACID WASHED Оверсайз кроп100% хлопок220 гр",
+      "name": "X-RAY PUFFER JACKET GREY",
+      "description": "•Для данного пуховика была подобрана и заказана из Европы прозрачная водоотталкивающая ткань рип-стоп плетения в 5 цветах.•Прошили их в 3 слоя, чтобы ",
       "attributes": "",
       "productCategory": "Clothing",
-      "image": "https://chingate.store/api/product-images/d00c3327-eeaf-4a6c-9716-76f12f3a029d.webp",
+      "image": "https://chingate.store/api/product-images/1447a979-a16f-4e9e-ae6d-c6da9b6239a4.webp",
       "imageAlternatives": [
-        "https://chingate.store/api/product-images/d00c3327-eeaf-4a6c-9716-76f12f3a029d.webp"
+        "https://chingate.store/api/product-images/1447a979-a16f-4e9e-ae6d-c6da9b6239a4.webp"
       ],
-      "price": 1190,
+      "price": 14990,
       "currency": "RUB",
-      "url": "https://chingate.store/product/be24de60-c317-4610-b8e4-d939c986687f",
+      "url": "https://chingate.store/product/c1f99c12-469a-4f8f-a339-5e24b57e7333",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -340,6 +306,40 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "BAZA PUFFER JACKET BLACK",
+      "description": "Пуховик выполнен из тонкой водоотталкивающей ткани рипстоп плетения, за счёт которой пуховик является прочным. Две из пяти расцветок этого пуховика яв",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/244adf37-1179-47b6-b464-7c352568934f.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/244adf37-1179-47b6-b464-7c352568934f.webp"
+      ],
+      "price": 8990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/cf18b566-82e4-4949-88ca-9f570ed3f3a4",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "SM REGULAR TEE (WOMEN)",
+      "description": "РЕГУЛЯР КРОП100% хлопок220 гр",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/e1f17c43-6898-4927-9fec-8000056aa3ae.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/e1f17c43-6898-4927-9fec-8000056aa3ae.webp"
+      ],
+      "price": 790,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/d67bfcdb-28ee-4a9b-9db0-29e233454711",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "DESERT JEANS GREY",
       "description": "Джинсы созданные из корейского денима 100% хлопка плотностью 12 унций. Прямая посадка, необработанный выход и уникальная варка.",
       "attributes": "",
@@ -351,6 +351,23 @@
       "price": 4490,
       "currency": "RUB",
       "url": "https://chingate.store/product/e2b5fac1-9f2c-4aaf-a6b3-235289de7184",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "BAZA PUFFER JACKET SKY BLUE",
+      "description": "Пуховик выполнен из тонкой водоотталкивающей ткани рипстоп плетения, за счёт которой пуховик является прочным. Две из пяти расцветок этого пуховика яв",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/31e6aac1-bef7-411d-8994-d74f51c5224e.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/31e6aac1-bef7-411d-8994-d74f51c5224e.webp"
+      ],
+      "price": 8990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/e4958c66-9ad0-43c3-bc8b-eb89a841824e",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -385,6 +402,23 @@
       "price": 790,
       "currency": "RUB",
       "url": "https://chingate.store/product/edc1311d-eba5-4bee-960e-080fe15b9ee6",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": " BAZA PUFFER JACKET WHITE",
+      "description": "Пуховик выполнен из тонкой водоотталкивающей ткани рипстоп плетения, за счёт которой пуховик является прочным. Две из пяти расцветок этого пуховика яв",
+      "attributes": "",
+      "productCategory": "Clothing",
+      "image": "https://chingate.store/api/product-images/fd71598b-c638-4c6c-b596-e0720d653435.webp",
+      "imageAlternatives": [
+        "https://chingate.store/api/product-images/fd71598b-c638-4c6c-b596-e0720d653435.webp"
+      ],
+      "price": 8990,
+      "currency": "RUB",
+      "url": "https://chingate.store/product/fa3605d8-808e-4cfe-9a37-7b0f50802161",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
