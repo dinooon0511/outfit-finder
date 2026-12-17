@@ -1,0 +1,86 @@
+name: Prefer original product photos without people
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 4 * * 1,4'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/prefer-product-photos.py'
+      - '.github/workflows/prefer-product-photos.yml'
+permissions:
+  contents: write
+concurrency:
+  group: outfit-photo-preferences
+  cancel-in-progress: false
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        host: [chernimcherno.com, chingate.store, limestore.com, frht.ru, all-onlineshop.ru, naipache.com, bayzshop.ru, www.gate31.ru, mere.moscow, thepuh.ru, kanzler-style.ru, befree.ru, outlaw.ru, calledagarment.com, rogovshop.ru, www.sela.ru, fablestore.ru, shuclothes.com, grungejohn.com, novayawear.com, noconcept.ru, zarina.ru, ru.krakatauwear.com, stichmoscow.com, hommeplusless.com]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 beautifulsoup4==4.13.5 Pillow==12.1.1 numpy==2.2.6 mediapipe==0.10.32
+      - name: Download official object detection model
+        run: curl -fL --retry 2 --max-time 120 'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite' -o efficientdet.tflite
+      - run: python scripts/test-prefer-product-photos.py
+      - name: Check existing catalog without modifying it
+        env:
+          HOST: ${{ matrix.host }}
+        run: |
+          before=$(sha256sum "catalogs/$HOST.json")
+          timeout 2700 python scripts/prefer-product-photos.py "$HOST" || echo "::warning::Partial photo audit for $HOST"
+          test "$before" = "$(sha256sum "catalogs/$HOST.json")"
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: photos-${{ matrix.host }}
+          path: catalog-photo-preferences/${{ matrix.host }}.json
+          if-no-files-found: warn
+  publish:
+    needs: analyze
+    if: always() && !cancelled() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: photos-*
+          path: results
+      - name: Publish image preferences only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p catalog-photo-preferences
+            python - <<'PY'
+          import json,pathlib,collections
+          target=pathlib.Path('catalog-photo-preferences')
+          for source in pathlib.Path('results').rglob('*.json'):
+              data=json.loads(source.read_text())
+              if data.get('schema')!=1 or source.name!=data.get('host','')+'.json': continue
+              dest=target/source.name
+              old=json.loads(dest.read_text()) if dest.exists() else {'photos':{}}
+              catalog=json.loads((pathlib.Path('catalogs')/source.name).read_text())
+              current={p['url']:p.get('image') for p in catalog.get('products',[])}
+              data['photos']={k:v for k,v in {**old.get('photos',{}),**data.get('photos',{})}.items() if k in current and v.get('original')==current[k]}
+              dest.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
+              print(data['host'],len(current),'products unchanged',collections.Counter(v['status'] for v in data['photos'].values()))
+          PY
+            git add catalog-photo-preferences
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Update original product photo preferences only"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
