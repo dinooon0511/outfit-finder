@@ -1,6 +1,6 @@
 """Read-only second opinion for photo-audit-v2 artifacts. Never changes catalogs.
 
-Run plan mode without a key. Pilot and full need OPENROUTER_API_KEY.
+Local inference only; no external inference API.
 All output is a review artifact, not a production image preference.
 """
 import argparse
@@ -16,7 +16,7 @@ import sys
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MODEL = "google/gemini-2.5-flash-lite"
+MODEL = "Qwen/Qwen2.5-VL-3B-Instruct"
 # A real reproducible regression example, visually checked on the store CDN.
 KNOWN = {
     "https://zarina.ru/catalog/product/zr2609043302-50/": {
@@ -126,7 +126,6 @@ class VisionBlocked(Exception):
     pass
 
 def call_vision(key, product, reference, batch):
-    import requests
     hint = {k: str(product.get(k, ""))[:180] for k in ("name", "category", "color", "sku", "article")}
     prompt = (
         "You inspect original retailer fashion photographs. Decide independently for each numbered candidate. "
@@ -148,21 +147,35 @@ def call_vision(key, product, reference, batch):
     for i, (_, img) in enumerate(batch, 1):
         content += [{"type": "text", "text": f"Candidate {i}:"},
                     {"type": "image_url", "image_url": {"url": img[0]}}]
-    payload = {"model": MODEL, "messages": [{"role": "user", "content": content}],
-               "temperature": 0, "max_tokens": 500, "response_format": {"type": "json_object"},
-               "provider": {"allow_fallbacks": False, "require_parameters": True}}
-    try:
-        r = requests.post("https://openrouter.ai/api/v1/chat/completions",
-                          headers={"Authorization": "Bearer " + key}, json=payload, timeout=(10, 75))
-        if r.status_code in {401, 402, 403, 429}:
-            raise VisionBlocked(f"OpenRouter HTTP {r.status_code}")
-        r.raise_for_status()
-        response = r.json()
-        values = validate(response["choices"][0]["message"]["content"], set(range(1, len(batch)+1)))
-        return values, response.get("usage", {})
-    except requests.RequestException as exc:
-        # Never log the request/body/API key.
-        raise RuntimeError("vision request failed: " + type(exc).__name__) from None
+    global LOCAL_MODEL, LOCAL_PROCESSOR
+    import torch
+    from PIL import Image
+    from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
+    if LOCAL_MODEL is None:
+        torch.set_num_threads(2)
+        LOCAL_PROCESSOR = AutoProcessor.from_pretrained(MODEL, min_pixels=256*28*28, max_pixels=512*28*28)
+        LOCAL_MODEL = Qwen2_5_VLForConditionalGeneration.from_pretrained(MODEL, torch_dtype=torch.float32, low_cpu_mem_usage=True).eval()
+    images = []
+    parts = []
+    for part in content:
+        if part["type"] == "text":
+            parts.append(part)
+        else:
+            raw = base64.b64decode(part["image_url"]["url"].split(",",1)[1])
+            images.append(Image.open(io.BytesIO(raw)).convert("RGB"))
+            parts.append({"type":"image"})
+    messages = [{"role":"user","content":parts}]
+    prompt_text = LOCAL_PROCESSOR.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    inputs = LOCAL_PROCESSOR(text=[prompt_text], images=images, padding=True, return_tensors="pt")
+    with torch.inference_mode():
+        output = LOCAL_MODEL.generate(**inputs, max_new_tokens=600, do_sample=False)
+    raw = LOCAL_PROCESSOR.batch_decode(output[:,inputs.input_ids.shape[1]:], skip_special_tokens=True)[0].strip()
+    if raw.startswith("```"):
+        raw = re.sub(r"^```(?:json)?\\s*|\\s*```$", "", raw).strip()
+    return validate(raw, set(range(1,len(batch)+1))), {}
+
+LOCAL_MODEL = None
+LOCAL_PROCESSOR = None
 
 def get_json(path, default=None):
     if path.exists():
@@ -192,7 +205,7 @@ def main():
     host = args.host
     if not re.fullmatch(r"[a-z0-9.-]+", host) or not 1 <= args.max_requests <= 1000 or not 1 <= args.max_images <= 24:
         parser.error("invalid limits or host")
-    key = os.environ.get("OPENROUTER_API_KEY", "")
+    key = "local"
     catalog = get_json(ROOT / "catalogs" / (host + ".json"))["products"]
     prior = get_json(ROOT / "catalog-photo-preferences" / (host + ".json"), {"photos": {}})["photos"]
     overlay = get_json(ROOT / "catalog-images" / (host + ".json"), {"images": {}})["images"]
@@ -211,7 +224,7 @@ def main():
     results = {}
     requests_used = 0
     usage = collections.Counter()
-    blocked = "OPENROUTER_API_KEY unavailable" if args.mode != "plan" and not key else None
+    blocked = "local inference unavailable" if args.mode != "plan" and not key else None
     failures = 0
     out = ROOT / "photo-vision-review"
     out.mkdir(exist_ok=True)
