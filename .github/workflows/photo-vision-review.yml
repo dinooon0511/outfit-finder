@@ -1,0 +1,115 @@
+name: Photo vision review v3
+on:
+  workflow_dispatch:
+    inputs:
+      audit_run_id:
+        description: "Completed Experimental photo audit v2 run ID"
+        type: string
+        default: "50113683073"
+      mode:
+        description: "plan = free report; pilot = bounded AI; full = AI across catalog"
+        type: choice
+        options: [plan, pilot, full]
+        default: pilot
+      max_requests_per_store:
+        description: "Maximum paid vision requests per store in full mode (1-1000)"
+        type: number
+        default: 300
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/photo-vision-review.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: photo-vision-review
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test-photo-vision-review.py
+  review:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        host: [chernimcherno.com, chingate.store, limestore.com, frht.ru, all-onlineshop.ru, naipache.com, bayzshop.ru, www.gate31.ru, mere.moscow, thepuh.ru, kanzler-style.ru, befree.ru, outlaw.ru, calledagarment.com, rogovshop.ru, www.sela.ru, fablestore.ru, shuclothes.com, grungejohn.com, novayawear.com, noconcept.ru, zarina.ru, ru.krakatauwear.com, stichmoscow.com, hommeplusless.com]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 Pillow numpy
+      - name: Download prior audit (read only)
+        uses: actions/download-artifact@v4
+        with:
+          name: audit-v2-${{ matrix.host }}
+          run-id: ${{ inputs.audit_run_id || '50113683073' }}
+          github-token: ${{ github.token }}
+          path: previous-audit
+      - name: Review; never publish
+        env:
+          HOST: ${{ matrix.host }}
+          MODE: ${{ inputs.mode || 'plan' }}
+          LIMIT: ${{ inputs.max_requests_per_store || 300 }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ "$MODE" = "plan" ]; then unset OPENROUTER_API_KEY; LIMIT=1; fi
+          if [ "$MODE" = "pilot" ]; then LIMIT=3; fi
+          python scripts/photo-vision-review.py --host "$HOST" --audit "previous-audit/$HOST.json" --mode "$MODE" --max-requests "$LIMIT"
+      - name: Verify that production catalog is untouched
+        if: always() && !cancelled()
+        run: git diff --exit-code -- catalogs catalog-images catalog-photo-preferences
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: review-v3-${{ matrix.host }}
+          path: photo-vision-review/${{ matrix.host }}.json
+          if-no-files-found: error
+  summary:
+    needs: review
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: review-v3-*
+          path: reviews
+          merge-multiple: true
+      - name: Summarize coverage and decisions
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, collections
+          rows = []
+          total = collections.Counter()
+          for f in sorted(pathlib.Path("reviews").glob("*.json")):
+              d = json.loads(f.read_text())
+              c = collections.Counter(d["counts"])
+              c["products"] = d["catalog_products"]
+              c["processed"] = d["reviewed_products"]
+              c["requests"] = d["requests"]
+              total.update(c)
+              rows.append({"host": d["host"], "counts": dict(c), "blocked": d.get("blocked")})
+          summary = {"shops": len(rows), "total": dict(total), "shops_detail": rows}
+          pathlib.Path("photo-vision-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("## Photo vision review (proposals only)", file=out)
+              print(f"Reports: {len(rows)}/25; products: {total['products']}; covered: {total['processed']}", file=out)
+              for k, v in sorted(total.items()): print(f"- {k}: {v}", file=out)
+          if len(rows) != 25 or any(r["blocked"] for r in rows) or total["processed"] != total["products"]:
+              raise SystemExit("Incomplete review; consult store artifacts")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: photo-vision-summary
+          path: photo-vision-summary.json
