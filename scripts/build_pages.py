@@ -15,7 +15,7 @@ for name in required:
     if not src.is_file():
         raise FileNotFoundError(name)
     shutil.copy2(src, dist / name)
-for folder in ("catalogs", "catalog-images", "catalog-visual"):
+for folder in ("catalogs", "catalog-images", "catalog-visual", "catalog-articles", "catalog-photo-preferences"):
     source = root / folder
     if source.is_dir():
         (dist / folder).mkdir()

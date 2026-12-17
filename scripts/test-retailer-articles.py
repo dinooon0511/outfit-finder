@@ -8,3 +8,7 @@ assert a.page_sku(p,b'<script type="application/ld+json">{"@type":"Product","nam
 assert a.page_sku(p,b'<meta property="product:retailer_item_id" content="123">') is None
 assert a.page_sku(p,b'<span itemprop="sku">A123</span><span itemprop="sku">B123</span>') is None
 print('Retailer article tests passed')
+
+assert a.page_sku(p,'<div class="product-info"><dl><dt>Артикул</dt><dd>M345-01</dd></dl></div>'.encode())=='M345-01'
+assert a.page_sku(p,b'<div class="recommendations"><div data-article="R123"></div></div>') is None
+assert a.page_sku(p,b'<div class="product-info"><span data-product-article="A123"></span></div>')=='A123'

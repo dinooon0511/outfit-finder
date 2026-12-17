@@ -52,6 +52,17 @@ def page_sku(p,raw):
     for tag in soup.select('.product-sku,.product__sku,.product-article,.product__article,.product-code,.product__code'):
         value=tag.get_text(' ',strip=True)
         if c:=label(value) or code(value):candidates.append(c)
+    if candidates:return candidates[0] if len(set(candidates))==1 else None
+    # Some retailers render an explicit article label and value as separate elements.
+    # Limit fallback to the main product details, never search arbitrary page text.
+    for scope in soup.select('.product-detail, .product__details, .product-info, .product__info, .product-information, .product-card__info, [data-product-details], [itemtype$="/Product"]'):
+        for tag in scope.select('[data-article],[data-sku],[data-product-article]'):
+            if c:=code(tag.get('data-article') or tag.get('data-sku') or tag.get('data-product-article')):candidates.append(c)
+        for tag in scope.find_all(['dt','span','div','th','label']):
+            if tag.find(['div','span','dt','dd','td','label','th']):continue
+            if re.fullmatch(r'(?:артикул|sku|код товара)\s*[:№#]?',tag.get_text(' ',strip=True),re.I):
+                value=tag.find_next_sibling()
+                if value and (c:=code(value.get_text(' ',strip=True))):candidates.append(c)
     return candidates[0] if candidates and len(set(candidates))==1 else None
 
 def main():

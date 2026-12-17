@@ -18,3 +18,13 @@ with patch.object(m,'read',lambda *args:None):
     result=m.choose(p,[],hosts,set(),None)
     assert not result['preferred'] and result['status']=='incomplete'
 print('Photo preference tests passed')
+
+assert m.generic_photo('https://shop.example/img/og-image.jpg')
+assert m.generic_photo('https://shop.example/opengraph-image?123')
+assert not m.generic_photo('https://shop.example/coat.jpg')
+assert m.page_gallery(p,hosts,b'<meta property="og:image" content="/banner.jpg">')==[]
+assert m.page_gallery(p,hosts,b'<script type="application/ld+json">{"@type":"Product","name":"Other","image":"/wrong.jpg"}</script>')==[]
+z={'url':'https://zarina.ru/catalog/product/coat','image':'https://imgcdn.zarina.ru/zr2612043302_71_1.webp'}
+assert m.page_gallery(z,{'zarina.ru','imgcdn.zarina.ru'},b'<script>{"media":["https://imgcdn.zarina.ru/zr2612043302_71_2.webp","https://imgcdn.zarina.ru/zr2612043302_72_2.webp"]}</script>')==['https://imgcdn.zarina.ru/zr2612043302_71_2.webp']
+with patch.object(m,'read',fetch),patch.object(m,'person_status',detect):
+    assert m.choose(p,[],hosts,set(),{'original':p['image'],'preferred':'https://shop.example/img/og-image.jpg'})['preferred']=='https://shop.example/hanger.jpg'
