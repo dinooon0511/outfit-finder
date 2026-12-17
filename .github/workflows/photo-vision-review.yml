@@ -7,12 +7,12 @@ on:
         type: string
         default: "50113683073"
       mode:
-        description: "plan = free report; pilot = bounded AI; full = AI across catalog"
+        description: "plan = report; pilot = local AI sample; full = local AI across catalog"
         type: choice
         options: [plan, pilot, full]
         default: pilot
       max_requests_per_store:
-        description: "Maximum paid vision requests per store in full mode (1-1000)"
+        description: "Maximum local vision batches per store in full mode (1-1000)"
         type: number
         default: 300
   push:
@@ -49,6 +49,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests beautifulsoup4 Pillow numpy
+      - name: Install local vision model runtime
+        if: ${{ inputs.mode != 'plan' }}
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=4.49,<5" accelerate
       - name: Download prior audit (read only)
         uses: actions/download-artifact@v4
         with:
@@ -59,11 +64,10 @@ jobs:
       - name: Review; never publish
         env:
           HOST: ${{ matrix.host }}
-          MODE: ${{ inputs.mode || 'plan' }}
+          MODE: ${{ inputs.mode || 'pilot' }}
           LIMIT: ${{ inputs.max_requests_per_store || 300 }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          if [ "$MODE" = "plan" ]; then unset OPENROUTER_API_KEY; LIMIT=1; fi
+          if [ "$MODE" = "plan" ]; then LIMIT=1; fi
           if [ "$MODE" = "pilot" ]; then LIMIT=3; fi
           python scripts/photo-vision-review.py --host "$HOST" --audit "previous-audit/$HOST.json" --mode "$MODE" --max-requests "$LIMIT"
       - name: Verify that production catalog is untouched
