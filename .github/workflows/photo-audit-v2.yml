@@ -1,0 +1,42 @@
+name: Experimental photo audit v2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/photo-audit-v2.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        host: [chernimcherno.com, chingate.store, limestore.com, frht.ru, all-onlineshop.ru, naipache.com, bayzshop.ru, www.gate31.ru, mere.moscow, thepuh.ru, kanzler-style.ru, befree.ru, outlaw.ru, calledagarment.com, rogovshop.ru, www.sela.ru, fablestore.ru, shuclothes.com, grungejohn.com, novayawear.com, noconcept.ru, zarina.ru, ru.krakatauwear.com, stichmoscow.com, hommeplusless.com]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install open_clip_torch playwright requests beautifulsoup4 Pillow numpy mediapipe==0.10.32
+      - run: python -m playwright install --with-deps chromium
+      - run: curl -fL --retry 2 --max-time 120 'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite' -o efficientdet.tflite
+      - name: Audit without modifying production
+        env:
+          HOST: ${{ matrix.host }}
+          OMP_NUM_THREADS: '2'
+        run: |
+          before=$(sha256sum "catalogs/$HOST.json")
+          timeout 9000 python scripts/photo-audit-v2.py "$HOST"
+          test "$before" = "$(sha256sum "catalogs/$HOST.json")"
+          git diff --exit-code -- catalogs catalog-photo-preferences
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: audit-v2-${{ matrix.host }}
+          path: photo-audit-v2/${{ matrix.host }}.json
+          if-no-files-found: warn
