@@ -18,7 +18,7 @@
 .samplelook img:last-child{left:60%;top:66%;width:38%;height:32%}
 .pcfilters summary{cursor:pointer;line-height:44px;font-weight:500}
 .pcpanel,.pctile,.pcnote{overflow-wrap:anywhere}
-:focus-visible{outline:2px solid #576d50;outline-offset:3px}
+:focus-visible{outline:2px solid #323e85;outline-offset:3px}
 @media(max-width:740px){
 html{scroll-padding-bottom:110px;-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -29,17 +29,17 @@ header .brand{width:100%;gap:8px;align-items:center}
 .brand>div{display:flex;align-items:center;justify-content:space-between;flex:1}
 .brand .brand-mark{width:31px;height:31px;border-radius:10px}
 .brand .brand-name{font-size:20px}
-.brand .brand-sub{font-size:9px;letter-spacing:.1em;margin:0;background:#e8ebe1;border-radius:20px;padding:6px 9px}
-header .main-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;inset:auto 0 0;width:100%;background:#fffefbf7;border:0;border-top:1px solid #25292314;border-radius:0;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #20241f08;backdrop-filter:blur(16px)}
+.brand .brand-sub{font-size:9px;letter-spacing:.1em;margin:0;background:#edecf1;border-radius:20px;padding:6px 9px}
+header .main-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;inset:auto 0 0;width:100%;background:#fffefbf7;border:0;border-top:1px solid #1c1b1b14;border-radius:0;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #323e8508;backdrop-filter:blur(16px)}
 .main-nav .nav-link:before{display:none!important}
-header .main-nav .nav-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:56px;color:#666b60;border:0;padding:0;letter-spacing:-.02em;font-size:clamp(10px,2.95vw,12px);border-radius:16px;transition:none}
+header .main-nav .nav-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:56px;color:#62657a;border:0;padding:0;letter-spacing:-.02em;font-size:clamp(10px,2.95vw,12px);border-radius:16px;transition:none}
 .main-nav .tabicon{display:block;flex:none}
-header .main-nav .nav-link.is-active{background:#202b22;color:white}
+header .main-nav .nav-link.is-active{background:#323e85;color:white}
 .main-nav #nav-looks.is-active svg{fill:currentColor}
 .hero,.account-page,.favorites-heading,#closet-page>.pcpanel{padding:21px 0 14px;margin:0;gap:8px}
 .hero .eyebrow,.account-intro .eyebrow,.favorites-heading .eyebrow,.hero .steps-note,.workspace>.panel>.small:first-of-type,.workspace>.panel>.panel-heading{display:none}
 .hero h1,.account-intro h1,.favorites-heading h1,#closet-page>.pcpanel>h2{font-size:clamp(32px,9vw,42px);line-height:1.08;letter-spacing:-.05em;margin:0 0 5px}
-.hero-copy p,.account-intro p,.pcnote,.favorites-heading p{font-size:14px;line-height:1.45;margin:8px 0;color:#60665c}
+.hero-copy p,.account-intro p,.pcnote,.favorites-heading p{font-size:14px;line-height:1.45;margin:8px 0;color:#62657a}
 .account-intro{margin:0}
 .pcbar{display:grid;grid-template-columns:1fr auto;gap:7px;margin:0 0 15px}
 .pcbar button{font-size:14px;padding:8px 12px;min-height:46px;border-radius:14px}
@@ -74,11 +74,11 @@ input:not([type=checkbox],[type=range],[type=radio]),select,textarea{font-size:1
 .pctoast:not(:empty){bottom:calc(85px + env(safe-area-inset-bottom))}
 @media(max-width:355px){.pcbar button{font-size:12px;padding:8px}.pcmodal .pcrow label{min-width:0}.pcbtn{padding-inline:9px}}
 }
-.upload-area{display:grid;place-items:center;gap:6px;border:1px dashed #b6bcac;background:#f8f8f5;border-radius:16px;padding:12px}
+.upload-area{display:grid;place-items:center;gap:6px;border:1px dashed #b6bcac;background:#f4f4f6;border-radius:16px;padding:12px}
 .upload-area img{height:92px;max-width:100%;object-fit:contain}
 .upload-area .pcnote{font-size:12px;margin:0}
 .itemmenu{display:grid;gap:6px}.itemmenu .pclink{color:#943b31}
-.owned{position:relative}.itemmore{position:absolute;top:3px;right:3px;width:44px;height:44px;cursor:pointer;background:radial-gradient(circle,#fff 54%,transparent 56%);letter-spacing:1px;border:0;color:#282d22}
+.owned{position:relative}.itemmore{position:absolute;top:3px;right:3px;width:44px;height:44px;cursor:pointer;background:radial-gradient(circle,#fff 54%,transparent 56%);letter-spacing:1px;border:0;color:#1c1b1b}
 @media(max-width:740px){
 .pcmodal>.pcbtn{width:100%;min-height:48px}
 .cover button{width:44px;height:44px;flex-shrink:0}

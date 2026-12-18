@@ -9,7 +9,7 @@ function select(dict,val){const s=e('select');for(const [k,v] of Object.entries(
 function field(t,input){const l=e('label',t);l.append(input);return l}
 function input(ph,type='text'){let a=e('input');a.type=type;a.placeholder=ph;return a}
 const dlg=e('dialog',null,'pcmodal');document.body.append(dlg);
-function modal(title,...nodes){let head=box();head.append(e('h2',title),btn('Закрыть',()=>dlg.close(),'pclink'));dlg.replaceChildren(head,...nodes);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function modal(title,...nodes){if(dlg.contains(accountTools)){accountTools.hidden=true;$('account-page').append(accountTools)}let head=box();head.append(e('h2',title),btn('Закрыть',()=>dlg.close(),'pclink'));dlg.replaceChildren(head,...nodes);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 const toast=e('div',null,'pctoast');toast.role='status';document.body.append(toast);
 function flash(t){toast.textContent=t;clearTimeout(flash.timer);flash.timer=setTimeout(()=>toast.textContent='',3200)}
 const initial=()=>({today:null,until:0,items:[],looks:[],history:[],settings:{},shift:0});
@@ -99,12 +99,12 @@ async function claimConfirmed(){
 }
 
 if(signupArrival||authArrival.searchParams.has('pclo_confirm')){
- const screen=document.createElement('main');
+ const screen=document.createElement('main');screen.className='confirm-screen';
  screen.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;font-family:IBM Plex Mono,monospace;gap:18px';
- const brand=document.createElement('h1');brand.textContent='P:CLO';
+
  const heading=document.createElement('h2');heading.textContent='Проверяем подтверждение…';
  const note=document.createElement('p');note.style.maxWidth='420px';
- screen.append(brand,heading,note);document.body.append(screen);
+ screen.append(brandLogo(),heading,note);document.body.append(screen);
  let confirmed=false,transferred=false;
  try{
  const hash=authArrival.searchParams.get('token_hash');
@@ -135,7 +135,7 @@ async function cloud(action,next){
  identity=current?.user||null;
  if(!identity)return action==='state'?Response.json({signed:false}):new Response(null,{status:401});
  const {items,looks,settings,history,today}=next||{};
- const {data,error:err,status}=await sb.rpc('pclo_personal',{a:action==='state'&&!state.registered?'start':action,v:state.owner===identity.id?rev:0,owner_id:action==='state'?identity.id:state.owner,body:next?{items,looks,settings,history,today}:null,nonce:crypto.randomUUID()}).abortSignal(AbortSignal.timeout(25000));
+ const {data,error:err,status}=await sb.rpc('pclo_personal',{a:action==='state'&&!state.registered?'start':action,v:state.owner===identity.id?rev:0,owner_id:action==='state'?identity.id:state.owner,body:action==='renew'?{period:next?.period||'month'}:next?{items,looks,settings,history,today}:null,nonce:crypto.randomUUID()}).abortSignal(AbortSignal.timeout(25000));
  if(err)return new Response(null,{status:status>=400?status:503});
  return Response.json(data)
 }
@@ -163,7 +163,7 @@ async function request(action='state',next){
 }
 const check=()=>request();
 async function save(change){
- if(!active()||!online){flash('Проверь подключение и доступ Personal');await check();return false}
+ if(!active()||!online){flash('Проверь подключение и доступ PRO');await check();return false}
  const next=structuredClone(state);change(next);return request('save',next)
 }
 function refresh(){
@@ -186,7 +186,7 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  const wrap=field(update?'Новый пароль':'Пароль',pass);
  const show=btn('Показать',()=>{pass.type=pass.type==='password'?'text':'password';show.textContent=pass.type==='text'?'Скрыть':'Показать'},'pclink reveal');wrap.append(show);f.append(wrap)
  }
- if(signup)f.append(label('7 дней бесплатно без карты. Далее 399 ₽ в месяц вручную. Через 14 дней без продления удалим данные Personal. Аккаунт останется.'));
+ if(signup)f.append(label('7 дней бесплатно без карты. Далее 399 ₽ в месяц вручную. Через 14 дней без продления удалим данные PRO. Аккаунт останется.'));
  f.append(message,submit);
  const change=k=>authForm(k,next,email.value);
  if(!update)f.append(btn(signup||reset?'Уже есть аккаунт? Войти':'Создать аккаунт',()=>change(signup||reset?'login':'signup'),'pclink'));
@@ -244,7 +244,7 @@ function authLink(){
  },'pclink')
 }
 function gate(next){
- if(!online)return modal('Нет связи с Personal',btn('Повторить',async()=>{if(await check()){dlg.close();gate(next)}}));
+ if(!online)return modal('Нет связи с PRO',btn('Повторить',async()=>{if(await check()){dlg.close();gate(next)}}));
  if(active())return next();
  if(state.signed){navigatePage('account');return}
  authForm('signup',next)
@@ -261,21 +261,150 @@ async function legacy(panel){
  }))}}
  }catch{}
 }
+let planView=false,period='year';
+const accountTools=document.querySelector('.account-panel');accountTools.hidden=true;
+const person=()=>state.settings?.profile||{};
+const displayName=()=>person().name||identity?.user_metadata?.full_name||identity?.email?.split('@')[0]||'Гость';
+const styleNames={everyday:'Классический повседневный',office:'Деловой',date:'На свидание'};
+function asset(name,cls=''){
+ const i=e('img',null,cls);i.alt='';i.src='./brand/'+name;return i
+}
+function avatar(small=false){
+ const node=box('profile-avatar'+(small?' mini':''));
+ const pic=asset(small?'mini.webp':'avatar.webp','portrait');
+ if(/^data:image\/(webp|jpeg|png);base64,/.test(person().photo||''))pic.src=person().photo;
+ node.append(asset(small?'rim-mini.svg':'rim.svg','rim'),pic);return node
+}
+function iconButton(name,caption,fn,cls=''){
+ const b=btn('',fn,'design-icon '+cls);b.setAttribute('aria-label',caption);b.append(asset(name+'.svg'));return b
+}
+function brandLogo(){
+ const wrap=box('signature');wrap.append(asset('logo.png'));wrap.setAttribute('aria-label','P:CLO');wrap.setAttribute('role','img');return wrap
+}
+function showPlans(value=true){
+ dlg.close();planView=value;profile();window.scrollTo({top:0,behavior:'instant'});
+ plan.querySelector('h1')?.focus({preventScroll:true})
+}
+function invite(){
+ const url=new URL(location.pathname,location.origin).href;
+ const copy=async()=>{try{await navigator.clipboard.writeText(url);flash('Ссылка скопирована')}catch{const field=input('Ссылка');field.value=url;field.readOnly=true;modal('Пригласить друга',field);field.select()}};
+ if(navigator.share)navigator.share({title:'P:CLO',text:'Попробуй собрать образ в P:CLO',url}).catch(err=>{if(err.name!=='AbortError')copy()});
+ else copy()
+}
+function accessDescription(compact=false){
+ if(!online)return 'Нет связи с профилем. Проверь подключение.';
+ if(!state.registered)return 'Собирай образы в магазинах бесплатно. Войди, чтобы попробовать личный гардероб на 7 дней без карты.';
+ if(expired())return 'Срок хранения истёк. Аккаунт и локальное избранное сохранены.';
+ if(compact){
+ const at=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ return (active()?'Доступ до ':'Доступ истёк ')+at(state.until)+'.\nБез продления удалим данные PRO '+at(state.until+14*day)+'. Аккаунт и избранное останутся.'
+ }
+ return (active()?'Доступ до ':'Доступ закончился ')+date(state.until)+'.\nБез продления удалим вещи, фото, образы, историю и настройки '+date(state.until+14*day)+'. Аккаунт и локальное избранное останутся.'
+}
+function accountMenu(){
+ const actions=box('profile-menu');
+ if(identity)actions.append(label(identity.email));
+ if(!online)actions.append(btn('Повторить подключение',check));
+ if(!identity)actions.append(btn('Войти по почте',()=>authForm('login',()=>navigatePage('account')),'pcbtn dark'),btn('Создать аккаунт',()=>authForm('signup',()=>navigatePage('account'))));
+ if(identity&&active())actions.append(btn('Редактировать профиль',()=>editData()));
+ actions.append(btn('Подписка PRO',()=>showPlans()),btn('Пригласить друга',invite));
+ if(state.registered&&!expired()){
+ actions.append(btn('Скачать данные PRO',()=>{let a=e('a');const {items,looks,settings,today,history}=state;a.href=URL.createObjectURL(new Blob([JSON.stringify({items,looks,settings,today,history})],{type:'application/json'}));a.download='personal.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}));
+ if(active()&&!state.items.length&&!state.looks.length)legacy(actions)
+ }
+ actions.append(accountTools);accountTools.hidden=false;
+ if(state.registered&&!expired())actions.append(btn('Очистить данные PRO',async()=>{if(confirm('Безвозвратно удалить облачные вещи, фото, образы, историю и настройки?')&&await request('clear'))dlg.close()},'pclink danger'));
+ if(identity)actions.append(authLink());
+ actions.append(label(notice));modal('Настройки',actions)
+}
+function editData(focus='name'){
+ if(!active())return state.signed?showPlans():authForm('signup',()=>navigatePage('account'));
+ const user=person(),form=e('form',null,'measure-form'),avatarBox=avatar(true),file=input('','file'),err=label(''),fields={},grid=box('measure-grid');
+ file.hidden=true;file.accept='image/png,image/jpeg,image/webp';
+ const pick=btn('Выбрать фото',()=>file.click()),remove=btn('Убрать фото',()=>{photoData='';file.value='';avatarBox.lastChild.src='./brand/mini.webp';remove.hidden=true},'pclink');
+ let photoData=user.photo||'';remove.hidden=!photoData;
+ const top=box('user-photo');top.append(avatarBox,pick,remove,file);form.append(top);
+ for(const [key,title,ph] of [['name','Имя','Как тебя называть?'],['gender','Пол'],['height','Рост, см','190'],['weight','Вес, кг','78'],['top','Размер верха','M / 48'],['bottom','Размер низа','M / 46'],['shoes','Размер обуви','45']]){
+ const x=key==='gender'?select({'':'Не указан',male:'Мужской',female:'Женский'},user[key]):input(ph);
+ x.value=user[key]||'';x.maxLength=key==='name'?48:10;
+ if(['height','weight','shoes'].includes(key))x.inputMode='decimal';
+ fields[key]=x;grid.append(field(title,x))
+ }
+ const submit=btn('Сохранить',null,'pcbtn dark');submit.type='submit';
+ file.onchange=async()=>{if(!file.files[0])return;submit.disabled=true;pick.disabled=true;try{photoData=await compress(file.files[0]);avatarBox.lastChild.src=photoData;remove.hidden=false;err.textContent=''}catch(ex){err.textContent=ex.message}finally{submit.disabled=false;pick.disabled=false}};
+ form.onsubmit=async ev=>{ev.preventDefault();submit.disabled=true;try{const profile={photo:photoData};for(const [k,v] of Object.entries(fields))profile[k]=v.value.trim();
+ if(await save(s=>s.settings.profile=profile)){dlg.close();flash('Профиль обновлён')}else err.textContent='Проверь соединение и свободное место.'}finally{submit.disabled=false}};
+ form.append(grid,err,submit);modal('Мои данные',form);if(focus!=='none')fields[focus]?.focus()
+}
+function chooseStyle(){
+ if(!active())return state.signed?showPlans():authForm('signup',()=>navigatePage('account'));
+ const group=box('profile-menu');
+ for(const [val,title] of Object.entries(styleNames))group.append(btn(title,async()=>{if(await save(s=>s.settings.occasion=val)){dlg.close();found=[];flash('Сохранено для подбора образов')}},(state.settings.occasion||'everyday')===val?'pcbtn dark':'pcbtn'));
+ modal('Стиль образов',group)
+}
 function profile(){
- const panel=box('pcpanel');
- panel.append(e('h2',!online?'Нет связи с Personal':!state.registered?'Free':active()?state.trial?'Personal · пробный период':'Personal · тестовый месяц':grace()?'Personal · только просмотр':'Free · аккаунт сохранён'),label(notice));
- if(identity)panel.append(label(identity.email));if(!online)panel.append(btn('Повторить подключение',check));
- else if(!state.registered)panel.append(btn('Войти по почте',()=>authForm(),'pcbtn dark'),btn('Регистрация · 7 дней бесплатно',()=>gate(()=>navigatePage('closet'))));
- else{
- panel.append(label(expired()?'Срок хранения истёк. Повторный пробный период недоступен.':(active()?'Доступ до ':'Доступ закончился ')+date(state.until)+'. Без продления удалим вещи, фото, образы, историю и настройки '+date(state.until+14*day)+'. Аккаунт и локальное избранное останутся.'));
- panel.append(btn('Оплатить 399 ₽ · имитация',async()=>{if(await request('renew'))flash('Продлено на месяц. Деньги не списаны.')},'pcbtn dark'),btn('Мой гардероб',()=>navigatePage('closet')));
- if(!expired()){
- panel.append(btn('Скачать данные Personal',()=>{let a=e('a');const {items,looks,settings,today,history}=state;a.href=URL.createObjectURL(new Blob([JSON.stringify({items,looks,settings,today,history})],{type:'application/json'}));a.download='personal.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}),btn('Очистить Personal',()=>{if(confirm('Безвозвратно удалить облачные вещи, фото, образы, историю и настройки?'))request('clear')}));
- if(active()&&!state.items.length&&!state.looks.length)legacy(panel)
+ document.body.classList.toggle('show-plans',currentPage==='account'&&planView);
+ if(planView)return renderPlans();
+ const main=box('profile-layout'),top=box('profile-top'),actions=box('profile-actions'),pair=box('profile-pair'),card=box('membership');
+ const bell=iconButton('bell','Уведомления',()=>modal('Уведомления',label(accessDescription()),btn('Посмотреть тарифы',()=>showPlans(),'pcbtn dark')),'profile-bell');
+ const menu=iconButton('menu','Настройки',accountMenu,'profile-menu-icon');
+ const title=e('h1',displayName());title.tabIndex=-1;
+ const status=!online?'Нет связи':active()?(state.trial?'PRO · пробный период':'PRO'):grace()?'Light · только просмотр':'Light';
+ top.append(bell,menu,avatar(),title,e('p','Статус: '+status));
+ actions.append(btn(!online?'Подключиться':identity?'Редактировать':'Войти',()=>!online?check():identity?editData():authForm('login',()=>navigatePage('account')),'white-action'),btn('Пригласить друга',invite,'line-action'));
+ top.append(actions);
+ const promote=btn(active()&&!state.trial?'Продлить PRO':'Перейти на PRO',()=>showPlans(),'membership-cta');
+ promote.append(e('span','399 ₽/мес'));
+ card.append(avatar(true),e('strong',displayName()),e('p',accessDescription(true)),promote);
+ const wardrobe=btn('',()=>navigatePage('closet'),'wardrobe-peek');
+ if(active()&&state.items.length){
+ const grid=box('preview-grid');state.items.slice(0,6).forEach(x=>grid.append(photo(x)));wardrobe.append(grid)
+ }else{
+ wardrobe.append(asset('locked.webp','wardrobe-photo'),box('frost'));
+ if(!active())wardrobe.append(asset('lock.svg','wardrobe-lock'))
  }
+ wardrobe.append(e('span',active()&&!state.items.length?'Добавить вещи':'Твой гардероб','wardrobe-tag'));pair.append(card,wardrobe);
+ const personal=box('personal-card'),choice=box('personal-choice'),data=box('data-card'),user=person();
+ const style=btn(styleNames[state.settings?.occasion]||styleNames.everyday,chooseStyle,'style-pick');style.append(asset('dropdown.svg'));
+ choice.append(e('small','Персонализация'),e('p','Настрой свои параметры для удобного поиска'),style);
+ const gender=btn('Пол: '+({male:'мужской',female:'женский'}[user.gender]||'не указан'),()=>editData('gender'),'gender');gender.append(asset('down.svg'));
+ const stats=box('data-fields');
+ for(const [key,unit,desc] of [['height',' cm','Рост'],['top','','Размер верха'],['shoes','','Размер обуви'],['weight',' kg','Вес'],['bottom','','Размер низа']]){
+ const v=user[key]?user[key]+unit:({height:'Рост',weight:'Вес',top:'Верх',bottom:'Низ',shoes:'Обувь'})[key];
+ const b=btn(v,()=>editData(key),'data-field');b.setAttribute('aria-label',desc+' · '+v);stats.append(b)
  }
- if(identity)panel.append(authLink());
- plan.replaceChildren(panel)
+ stats.append(iconButton('edit','Изменить параметры',()=>editData('none'),'data-edit'));
+ data.append(e('h2','Мои данные'),gender,brandLogo(),stats);personal.append(choice,data);
+ main.append(top,pair,personal);plan.replaceChildren(main)
+}
+function renderPlans(){
+ const page=box('subscription-layout'),hero=box('plan-art'),title=e('h1','P:CLO PRO');
+ title.tabIndex=-1;
+ const back=iconButton('back','Вернуться в профиль',()=>showPlans(false),'plan-back');
+ hero.append(asset('denim.webp','denim'),brandLogo(),back,e('span','Подписка PRO','plan-badge'),title);
+ const offers=e('fieldset',null,'offers');offers.append(e('legend','Выбери свой план'));
+ for(const annual of [true,false]){
+ const row=e('label',null,'plan-row'),radio=input('','radio'),cost=box('plan-cost');
+ radio.name='plan-period';radio.value=annual?'year':'month';radio.checked=period===radio.value;radio.onchange=()=>period=radio.value;
+ cost.append(e('span',annual?'299 ₽ / мес':'399 ₽ / мес'));
+ if(annual){cost.append(e('small','3 588 ₽ / год'));row.append(e('span','Выгода 25%','saving'))}
+ row.append(radio,e('span',annual?'P:CLO PRO НА ГОД':'P:CLO PRO НА МЕСЯЦ'),cost);offers.append(row)
+ }
+ function confirmPlan(){
+ if(!online)return modal('Нет связи',btn('Повторить',async()=>{if(await check())dlg.close()}));
+ if(!identity)return authForm('signup',()=>navigatePage('account'));
+ const annual=period==='year',confirmButton=btn('Подтвердить без списания',async()=>{
+ confirmButton.disabled=true;
+ try{if(await request('renew',{period:annual?'year':'month'})){dlg.close();showPlans(false);flash('PRO продлён на '+(annual?'год':'месяц')+'. Деньги не списаны.')}}finally{confirmButton.disabled=false}
+ },'pcbtn dark');
+ modal('Тестовое оформление',label(annual?'P:CLO PRO на год · 3 588 ₽':'P:CLO PRO на месяц · 399 ₽'),label('Реального списания и автопродления нет.'),confirmButton)
+ }
+ const links=box('plan-info');
+ for(const [title,content] of [['Пользовательское соглашение','Это тестовая версия приложения. Для теста используй только тестовые фотографии.'],['Политика конфиденциальности','Избранное хранится в браузере. Гардероб и настройки PRO сохраняются в аккаунте. Через 14 дней после окончания доступа данные PRO удаляются.'],['Договор оферты','Тестовое оформление не списывает деньги. Автопродления нет.']]){
+ links.append(btn(title,()=>modal(title,label(content),label('Полный документ пока не опубликован.')),'plan-doc'))
+ }
+ page.append(hero,offers,btn('Оформить подписку PRO',confirmPlan,'plan-order'),btn('Оформить позже',()=>showPlans(false),'plan-later'),links);
+ plan.replaceChildren(page)
 }
 function photo(p){
  let img=e('img');img.loading='lazy';img.alt=p.title||p.name;img.referrerPolicy='no-referrer';
@@ -284,7 +413,7 @@ function photo(p){
 }
 function tile(p){
  const t=box('pctile');t.append(photo(p),e('strong',p.title||p.displayName||p.name));
- if(p.personal)t.append(label([colors[p.color_family],p.size].filter(Boolean).join(' · ')),label('✓ В гардеробе'));
+ if(p.personal){t.append(label([colors[p.color_family],p.size].filter(Boolean).join(' · ')));if(has(p))t.append(label('✓ В гардеробе'))}
  else{t.append(label((brandNames.get(publishedHost(shopLabel(p)))||shopLabel(p))+' · '+money(p.price)));appendArticle(t,p)}
  return t
 }
@@ -476,7 +605,7 @@ function completePublic(o,card){
    for(const n of d.options){const p=n.items.find(x=>!o.items.some(y=>y.url===x.url)),tileEl=tile(p);tileEl.append(label('Итого '+money(n.total)),btn('Добавить в образ',()=>{dlg.close();publicCopy({...n,locked:o.locked||[]})},'pcbtn dark'));result.append(tileEl)}
   }catch{msg.textContent='Каталог недоступен'}finally{run.disabled=false}
  },'pcbtn dark');
- modal('Дополнить комплект',label(publicOutfitNote(o)),field('Другой магазин',shop),field('Дополнительный бюджет',budget),run,msg,result,btn('Оставить как есть',()=>dlg.close()),btn('Использовать свои вещи · Personal',()=>gate(()=>ownComplete(o))))
+ modal('Дополнить комплект',label(publicOutfitNote(o)),field('Другой магазин',shop),field('Дополнительный бюджет',budget),run,msg,result,btn('Оставить как есть',()=>dlg.close()),btn('Использовать свои вещи · PRO',()=>gate(()=>ownComplete(o))))
 }
 async function ownComplete(o){
  if(!active())return;
@@ -564,7 +693,7 @@ function showDeck(host){
   }
   let o=found[pos],card=box('lookdeck'),hero=box('cover'),body=box('sheetbody'),list=box('pieces'),actions=box(),count=String(pos+1).padStart(2,'0')+' / '+String(found.length).padStart(2,'0');
   let photos=lookPhotos[occasion],bg=photos[pos%photos.length],fallback=o.items.find(x=>x.image)?.image||'./basics/0.webp';
-  hero.style.backgroundImage='linear-gradient(112deg,#140f0bd9,#19120c77),url("'+bg+'"),url("'+fallback+'")';
+  hero.style.backgroundImage='linear-gradient(112deg,#10183cbf,#11183655),url("'+bg+'"),url("'+fallback+'")';
   let prev=btn('‹',()=>move(-1)),next=btn('›',()=>move(1));
   prev.disabled=!pos;next.disabled=pos===found.length-1;prev.ariaLabel='Назад';next.ariaLabel='Далее';
   let controls=box();controls.append(e('span',count),...found.map((_,i)=>e('i',null,pos===i?'on':'')));
@@ -618,7 +747,7 @@ function closet(){
  const looks=currentPage==='looks';
 
  root.replaceChildren();const bar=box('pcpanel');root.append(bar);
- bar.append(e('div','PERSONAL   /   '+state.items.length+' ИЗ 300','eyebrow'),e('h2','Мой гардероб'));
+ bar.append(e('h2','Мой гардероб'));if(state.items.length)bar.append(e('small',state.items.length+' из 300 вещей','closet-count'));
  if(looks){
   bar.replaceChildren(e('h2','Образы'));
   if(state.today&&new Date(state.today.time).toDateString()===new Date().toDateString()){
@@ -627,14 +756,14 @@ function closet(){
   }
   if(!active()||!state.items.length){
    if(!grace())bar.append(sample(true));
-   bar.append(label(grace()?'Сохранённые образы доступны для просмотра.':'Добавь свои вещи, чтобы листать образы дня. Для подбора с покупкой достаточно одной вещи.'),btn('В гардероб',()=>navigatePage('closet'),'pcbtn dark'),btn('Подбор из магазинов',()=>navigatePage('selection')))
+   bar.append(label(grace()?'Сохранённые образы доступны для просмотра.':'Добавь хотя бы одну вещь в гардероб, чтобы листать образы дня.'),btn('В гардероб',()=>navigatePage('closet'),'pcbtn dark'),btn('Подбор из магазинов',()=>navigatePage('selection')))
   }
  }else if(!active()){
   if(!grace())bar.append(sample(false));
-  bar.append(label(grace()?'Только просмотр. До удаления — '+date(state.until+14*day):'Добавляй вещи по фото, из каталога или из базовой коллекции. Собирай комплекты из того, что уже есть.'),btn(state.registered?'Перейти в профиль':'Попробовать 7 дней',()=>state.registered?navigatePage('account'):gate(closet),'pcbtn dark'));
+  bar.append(label(grace()?'Только просмотр. До удаления — '+date(state.until+14*day):'Сохраняй свои вещи по фото или из каталога, чтобы собирать образы из того, что уже есть.'),btn(state.registered?'Перейти в профиль':'Попробовать 7 дней',()=>state.registered?navigatePage('account'):gate(closet),'pcbtn dark'));
   if(!grace()){if(!state.signed)bar.append(btn('Уже есть аккаунт? Войти',()=>authForm(),'pclink'));return}
  }else{
-  const controls=box();bar.append(label('Добавь свои вещи или выбери похожие из 148 базовых. Синхронизация с аккаунтом · до 300 вещей и 12 МБ.'),controls);
+  const controls=box();bar.append(label('Добавь фото или выбери похожие вещи из каталога. До 300 вещей и 12 МБ.'),controls);
   controls.append(btn('+ Фото или вручную',()=>editor(),'pcbtn dark'),btn('Базовые вещи',templates),btn('Из магазина',browse));
  }
  if(!looks&&!state.signed)bar.append(btn('Уже есть аккаунт? Войти',()=>authForm(),'pclink'));const grid=box('pcgrid');root.append(grid);
@@ -699,7 +828,7 @@ function closet(){
    if(ticket!==session||!active())return;
     if(!options.length){filters.open=true;results.replaceChildren();found=[];msg.textContent='Нет сочетания. Нужны верх и низ. Проверь сезон, выбранные вещи и бюджет или добавь магазин.';return}
     if(daily){const recent=state.history.slice(0,3).flatMap(h=>h.urls);let score=o=>o.items.filter(x=>recent.includes(x.url)).length;options.sort((a,b)=>Number(b.complete)-Number(a.complete)||score(a)-score(b));options=options.map(o=>({...o,daily:true}))}
-    pos=0;votes=[];found=options;await save(s=>s.settings=settings);root.scrollIntoView({block:'start'})
+    pos=0;votes=[];found=options;await save(s=>s.settings={...s.settings,...settings});root.scrollIntoView({block:'start'})
    }catch(ex){msg.textContent='Не удалось собрать. Проверь параметры.';console.warn(ex)}finally{actions.querySelectorAll('button').forEach(b=>b.disabled=false)}
   }
   actions.append(...[['day','Образ дня'],['looks','Варианты'],['cap','Капсула']].map(([key,title])=>btn(title,()=>run(key),key===(found[0]?.capsule?'cap':found.length&&!found[0].daily?'looks':'day')?'pcbtn dark':'pcbtn')));paint();
@@ -712,10 +841,12 @@ function closet(){
  if(state.history.length){let h=e('details');h.append(e('summary','История носки'));for(let r of state.history)h.append(label(date(r.time)+' · '+r.urls.map(u=>state.items.find(x=>x.url===u)).filter(Boolean).map(p=>p.title||p.name).join(', ')));root.append(h)}
 }
 function page(p){
+ planView=false;document.body.classList.remove('show-plans');
  for(const id of ['looks','closet']){const el=$('nav-'+id);if(id===p)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
  session++;root.hidden=!['looks','closet'].includes(p);$('nav-looks').classList.toggle('is-active',p==='looks');if(p==='looks'&&!found.length&&active()&&state.items.length){autoRun=true;if(!requestedKind&&(!state.items.some(p=>personalRow(p)?.category==='bottom')||!state.items.some(p=>['top','layer'].includes(personalRow(p)?.category))))mode='mix'}$('nav-closet').classList.toggle('is-active',p==='closet');
  if(!root.hidden)closet();if(p==='account')profile()
 }
+$('about-app').onclick=()=>modal('О P:CLO',label('Бесплатно подбирай образы из магазинов, собирай капсулы и делись ими. Избранное остаётся в этом браузере.'),label('В PRO можно добавить свои вещи и выбирать образы дня. Первые 7 дней после регистрации — бесплатно, без карты.'),label(notice),btn('Открыть профиль',()=>{dlg.close();navigatePage('account')},'pcbtn dark'));
 $('browse').onclick=browse;
 window.PC={page,offer,total,completePublic,sharedReplace};
 $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>navigatePage('looks');
