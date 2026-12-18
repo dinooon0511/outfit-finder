@@ -25,6 +25,77 @@ const signupArrival=!authArrival.searchParams.has('recovery')&&authArrival.searc
 let stopSignupWait=()=>{};
 const sb=window.supabase.createClient('https://maqhxkhltckttfwhyoqn.supabase.co','sb_publishable_PI-la72WM_8vQClRljs1NQ__O4I4FRp',{auth:{storageKey:'pclo-qa-session',flowType:'pkce'}});
 let identity=null;
+const pairKey='pclo-registration-device-v1';
+const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
+const pack=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unpack=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+const bytes=s=>new TextEncoder().encode(s);
+function readPair(){
+ try{
+ const p=JSON.parse(localStorage.getItem(pairKey)||'null');
+ if(p&&p.deadline>Date.now()&&p.secret&&p.key)return p;
+ if(p)localStorage.removeItem(pairKey)
+ }catch{}
+ return null
+}
+function forgetPair(secret){
+ try{if(readPair()?.secret===secret)localStorage.removeItem(pairKey)}catch{}
+}
+async function createPair(address){
+ const secret=hex(crypto.getRandomValues(new Uint8Array(32)));
+ const hash=hex(await crypto.subtle.digest('SHA-256',bytes(secret)));
+ const keys=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+ const key=await crypto.subtle.exportKey('jwk',keys.privateKey);
+ const publicKey=await crypto.subtle.exportKey('jwk',keys.publicKey);
+ const p={secret,key,address:address.toLowerCase(),deadline:Date.now()+86400000};
+ localStorage.setItem(pairKey,JSON.stringify(p));
+ return {p,meta:{hash,publicKey}}
+}
+async function sealSession(verifier,session,user){
+ const pair=user.user_metadata?.pclo_pair;
+ if(!pair?.hash||!pair?.publicKey||!session)return false;
+ const rsa=await crypto.subtle.importKey('jwk',pair.publicKey,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const aes=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const wrapped=await crypto.subtle.encrypt({name:'RSA-OAEP'},rsa,await crypto.subtle.exportKey('raw',aes));
+ const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,bytes(JSON.stringify({access_token:session.access_token,refresh_token:session.refresh_token})));
+ const {error}=await verifier.rpc('pclo_confirm_publish',{h:pair.hash,payload:{wrapped:pack(wrapped),iv:pack(iv),body:pack(payload)}});
+ if(error)throw error;
+ return true
+}
+let claiming=false;
+async function claimConfirmed(){
+ if(claiming||document.hidden||signupArrival||authArrival.searchParams.has('pclo_confirm')||authArrival.searchParams.has('recovery'))return false;
+ const p=readPair();if(!p)return false;
+ claiming=true;
+ try{
+ const claim=async()=>{
+ const fresh=readPair();if(fresh?.secret!==p.secret)return false;
+ const {data:{session:current}}=await sb.auth.getSession();
+ if(current){
+ if(current.user.email?.toLowerCase()===p.address&&current.user.email_confirmed_at){forgetPair(p.secret);stopSignupWait();dlg.close();await check();navigatePage('account');return true}
+ return false
+ }
+ const {data:env,error}=await sb.rpc('pclo_confirm_claim',{secret:p.secret,consume:false}).abortSignal(AbortSignal.timeout(12000));
+ if(error||!env)return false;
+ const rsa=await crypto.subtle.importKey('jwk',p.key,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+ const aes=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'RSA-OAEP'},rsa,unpack(env.wrapped)),{name:'AES-GCM'},false,['decrypt']);
+ const payload=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(env.iv)},aes,unpack(env.body))));
+ if(readPair()?.secret!==p.secret)return false;
+ const {data:verified,error:verifyError}=await sb.auth.getUser(payload.access_token);
+ if(verifyError||verified.user?.email?.toLowerCase()!==p.address||!verified.user.email_confirmed_at)return false;
+ const {data,error:sessionError}=await sb.auth.setSession(payload);
+ if(sessionError||!data.session)return false;
+ forgetPair(p.secret);
+ try{await sb.rpc('pclo_confirm_claim',{secret:p.secret,consume:true}).abortSignal(AbortSignal.timeout(5000))}catch{}
+ stopSignupWait();dlg.close();await check();navigatePage('account');
+ if(!state.signed)setTimeout(check,500);
+ flash('Почта подтверждена. Добро пожаловать!');return true
+ };
+ return navigator.locks?await navigator.locks.request('pclo-registration-claim',claim):await claim()
+ }catch{return false}finally{claiming=false}
+}
+
 if(signupArrival||authArrival.searchParams.has('pclo_confirm')){
  const screen=document.createElement('main');
  screen.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;font-family:IBM Plex Mono,monospace;gap:18px';
@@ -32,20 +103,28 @@ if(signupArrival||authArrival.searchParams.has('pclo_confirm')){
  const heading=document.createElement('h2');heading.textContent='Проверяем подтверждение…';
  const note=document.createElement('p');note.style.maxWidth='420px';
  screen.append(brand,heading,note);document.body.append(screen);
- let confirmed=false;
+ let confirmed=false,transferred=false;
  try{
  const hash=authArrival.searchParams.get('token_hash');
  if(hash&&authArrival.searchParams.has('pclo_confirm')){
  const verifier=window.supabase.createClient('https://maqhxkhltckttfwhyoqn.supabase.co','sb_publishable_PI-la72WM_8vQClRljs1NQ__O4I4FRp',{auth:{storageKey:'pclo-confirm-only',persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ history.replaceState(null,'',location.pathname);
  const {data,error}=await verifier.auth.verifyOtp({token_hash:hash,type:'email'});
  confirmed=!error&&!!data.user?.email_confirmed_at;
+ if(confirmed&&data.session){
+ try{transferred=await sealSession(verifier,data.session,data.user)}catch{}
+ if(!transferred){
+ // Older registrations have no device ticket. Keep the existing browser session.
+ await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+ }
+ }
  }else{
  const {data}=await sb.auth.getSession();confirmed=!!data.session?.user?.email_confirmed_at;
  }
  }catch{}
  history.replaceState(null,'',location.pathname);
  heading.textContent=confirmed?'Почта подтверждена':signupArrival?'Вернись в приложение':'Не удалось подтвердить почту';
- note.textContent=confirmed?'Вернись в исходную вкладку P:CLO. Вход завершится автоматически. Эту вкладку можно закрыть.':signupArrival?'Вернись в исходную вкладку P:CLO, чтобы проверить подтверждение и завершить вход.':'Ссылка недействительна или уже использована. Вернись в приложение и при необходимости запроси новое письмо.';
+ note.textContent=confirmed?(transferred?'Вернись в исходную вкладку P:CLO. Вход завершится автоматически. Эту вкладку можно закрыть.':'Почта подтверждена. Вернись в приложение. Если вход не завершился автоматически, открой профиль или войди один раз.'):signupArrival?'Вернись в исходную вкладку P:CLO, чтобы проверить подтверждение и завершить вход.':'Ссылка недействительна или уже использована. Вернись в приложение и при необходимости запроси новое письмо.';
  return;
 }
 async function cloud(action,next){
@@ -126,12 +205,16 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  ev.preventDefault();submit.disabled=true;message.textContent='Подождите…';
  const credentials={email:email.value.trim(),password:pass.value},url=location.origin+'/';
  try{
- const result=signup?await sb.auth.signUp({...credentials,options:{emailRedirectTo:url}}):reset?await sb.auth.resetPasswordForEmail(credentials.email,{redirectTo:url+'?recovery=1'}):update?await sb.auth.updateUser({password:pass.value}):await sb.auth.signInWithPassword(credentials);
+ const pairing=signup?await createPair(credentials.email):null;
+ const result=signup?await sb.auth.signUp({...credentials,options:{emailRedirectTo:url,data:{pclo_pair:pairing.meta}}}):reset?await sb.auth.resetPasswordForEmail(credentials.email,{redirectTo:url+'?recovery=1'}):update?await sb.auth.updateUser({password:pass.value}):await sb.auth.signInWithPassword(credentials);
  if(result.error)throw result.error;
  if(signup&&!result.data.session&&result.data.user?.identities?.length){
- pass.value='';awaitSignup(credentials,next);return;
+ pass.value='';credentials.password='';
+ awaitSignup(credentials.email,next);return;
  }
+ if(pairing)forgetPair(pairing.p.secret);
  if(reset||signup&&!result.data.session){pass.value='';message.textContent=reset?'Если аккаунт существует, письмо со ссылкой придёт на почту.':Array.isArray(result.data.user?.identities)&&result.data.user.identities.length===0?'Если ты уже регистрировался, войди или восстанови пароль. Если почта не подтверждена, запроси письмо повторно.':'Если адрес новый, проверь почту и спам. Если аккаунт уже есть, войди или восстанови пароль. При необходимости запроси подтверждение повторно.';return}
+ if(!signup&&!reset&&!update){const p=readPair();if(p)forgetPair(p.secret)}
  dlg.close();await check();if(active())next();else navigatePage('account')
  }catch(err){
  message.textContent=err.status===429?'Слишком много попыток. Попробуй позже.':err.code==='invalid_credentials'?'Проверь почту и пароль.':err.code==='email_not_confirmed'?'Подтверди почту по ссылке из письма или нажми «Отправить подтверждение повторно».':err.code==='user_already_exists'?'Если аккаунт уже есть, войди или восстанови пароль.':err.code==='weak_password'?'Придумай более сложный пароль.':'Не удалось выполнить запрос. Проверь почту и подключение.'
@@ -139,45 +222,21 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  };
  modal(signup?'Регистрация':reset?'Восстановление пароля':update?'Новый пароль':'Вход в P:CLO',f,label(notice))
 }
-function awaitSignup(credentials,next){
- let secret=credentials.password;credentials.password='';
- const address=credentials.email,deadline=Date.now()+15*60*1000;
- let stopped=false,busy=false,lastAttempt=0,timer;
+function awaitSignup(address,next){
  const status=label('Ожидаем подтверждения почты…');status.role='status';
- const retry=btn('Я подтвердил почту',()=>attempt(),'pcbtn dark');
+ const retry=btn('Я подтвердил почту',async()=>{if(!await claimConfirmed())status.textContent='Подтверждение ещё не получено. Проверь письмо.'},'pcbtn dark');
  const resend=btn('Отправить письмо повторно',async()=>{
  resend.disabled=true;
  try{const {error}=await sb.auth.resend({type:'signup',email:address,options:{emailRedirectTo:location.origin+'/'}});if(error)throw error;status.textContent='Запрос отправлен. Проверь почту и спам.'}
  catch{status.textContent='Не удалось отправить письмо. Попробуй позже.'}
- finally{if(!stopped)setTimeout(()=>{resend.disabled=false},60000)}
+ finally{setTimeout(()=>{resend.disabled=false},60000)}
  },'pclink');
- function stop(){stopped=true;secret='';clearInterval(timer);document.removeEventListener('visibilitychange',wake);window.removeEventListener('focus',wake);dlg.removeEventListener('close',closed);window.removeEventListener('pagehide',stop)}
- function closed(){if(!dlg.open)stop()}
- function wake(){if(!document.hidden)attempt()}
- async function attempt(){
- if(stopped||busy||document.hidden||Date.now()-lastAttempt<5000)return;
- if(Date.now()>deadline){stop();status.textContent='Время ожидания истекло. Войди после подтверждения.';retry.disabled=true;return}
- busy=true;lastAttempt=Date.now();
- try{
- const {data:{session:existing}}=await sb.auth.getSession();
- if(stopped)return;
- if(existing&&existing.user.email?.toLowerCase()!==address.toLowerCase()){stop();status.textContent='Открыт другой аккаунт. Войди с нужной почтой.';return}
- const result=existing?{data:{session:existing}}:await sb.auth.signInWithPassword({email:address,password:secret});
- if(stopped)return;
- if(result.data?.session){stop();dlg.close();await check();if(active())next();else navigatePage('account');return}
- if(result.error?.status===429){lastAttempt=Date.now()+60000;status.textContent='Слишком много запросов. Подождём немного.'}
- else if(result.error?.code==='email_not_confirmed')status.textContent='Ожидаем подтверждения почты…';
- else if(result.error?.code==='invalid_credentials'){status.textContent='Пока не удалось войти. Проверим снова после подтверждения.'}
- else status.textContent='Проверим ещё раз. Можно вернуться после подтверждения.';
- }catch{if(!stopped)status.textContent='Нет связи. Повторим проверку.'}
- finally{busy=false}
- }
- stopSignupWait=stop;
- modal('Подтверди почту',label('Отправили письмо на '+address+'. Перейди по ссылке и вернись в эту вкладку. Вход произойдёт автоматически.'),status,retry,resend,btn('Изменить почту',()=>authForm('signup',next,address),'pclink'),btn('Войти вручную',()=>authForm('login',next,address),'pclink'));
- dlg.addEventListener('close',closed);window.addEventListener('pagehide',stop);window.addEventListener('focus',wake);document.addEventListener('visibilitychange',wake);timer=setInterval(attempt,15000);
+ stopSignupWait=()=>{};
+ modal('Подтверди почту',label('Отправили письмо на '+address+'. Перейди по ссылке и вернись в приложение. Вход произойдёт автоматически, даже если ты открыл письмо в другом браузере.'),status,retry,resend,btn('Изменить почту',()=>authForm('signup',next,address),'pclink'),btn('Войти вручную',()=>authForm('login',next,address),'pclink'));
 }
 function authLink(){
  return btn('Выйти из аккаунта',async()=>{
+ const pair=readPair();if(pair)forgetPair(pair.secret);
  const {error}=await sb.auth.signOut({scope:'local'});if(error)return flash('Не удалось выйти. Повтори попытку.');location.replace(location.pathname)
  },'pclink')
 }
@@ -660,7 +719,13 @@ $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>na
 for(const [id,m] of [['own','mine'],['mixed','mix']])$(id).onclick=()=>gate(()=>{mode=m;found=[];navigatePage('looks')});
 renderFavorites();
 await check();
-sb.auth.onAuthStateChange((event,s)=>{
+ if(readPair())void claimConfirmed();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void claimConfirmed()});
+ window.addEventListener('focus',()=>void claimConfirmed());
+ window.addEventListener('pageshow',()=>void claimConfirmed());
+ window.addEventListener('storage',ev=>{if(ev.key===pairKey&&readPair())void claimConfirmed()});
+ setInterval(()=>{if(readPair()&&!claiming)void claimConfirmed()},10000);
+ sb.auth.onAuthStateChange((event,s)=>{
  if(event==='SIGNED_OUT'&&state.signed)location.replace(location.pathname);
  if(event==='SIGNED_IN'&&state.owner&&s?.user.id!==state.owner)location.replace(location.pathname);
 });
