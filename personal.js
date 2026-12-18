@@ -82,17 +82,29 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  f.append(message,submit);
  const change=k=>authForm(k,next,email.value);
  if(!update)f.append(btn(signup||reset?'Уже есть аккаунт? Войти':'Создать аккаунт',()=>change(signup||reset?'login':'signup'),'pclink'));
- if(kind==='login')f.append(btn('Забыли пароль?',()=>change('reset'),'pclink'));
+ if(kind==='login'||signup)f.append(btn('Забыли пароль?',()=>change('reset'),'pclink'));
+ if(kind==='login'||signup){
+ const resend=btn('Отправить подтверждение повторно',async()=>{
+ if(!email.reportValidity())return;
+ resend.disabled=true;submit.disabled=true;message.textContent='Подождите…';
+ try{
+ const {error}=await sb.auth.resend({type:'signup',email:email.value.trim(),options:{emailRedirectTo:location.origin+'/'}});
+ if(error)throw error;
+ message.textContent='Если адрес ожидает подтверждения, письмо будет отправлено. Если аккаунт уже подтверждён, войди или восстанови пароль.';
+ }catch(err){message.textContent=err.status===429||err.code==='over_email_send_rate_limit'?'Слишком много запросов. Попробуй позже.':'Не удалось запросить письмо. Проверь адрес и попробуй позже.'}
+ finally{resend.disabled=false;submit.disabled=false}
+ },'pclink');f.append(resend);
+ }
  f.onsubmit=async ev=>{
  ev.preventDefault();submit.disabled=true;message.textContent='Подождите…';
  const credentials={email:email.value.trim(),password:pass.value},url=location.origin+'/';
  try{
  const result=signup?await sb.auth.signUp({...credentials,options:{emailRedirectTo:url}}):reset?await sb.auth.resetPasswordForEmail(credentials.email,{redirectTo:url+'?recovery=1'}):update?await sb.auth.updateUser({password:pass.value}):await sb.auth.signInWithPassword(credentials);
  if(result.error)throw result.error;
- if(reset||signup&&!result.data.session){pass.value='';message.textContent=reset?'Если аккаунт существует, письмо со ссылкой придёт на почту.':'Проверь почту, подтверди адрес и вернись сюда для входа.';return}
+ if(reset||signup&&!result.data.session){pass.value='';message.textContent=reset?'Если аккаунт существует, письмо со ссылкой придёт на почту.':Array.isArray(result.data.user?.identities)&&result.data.user.identities.length===0?'Если ты уже регистрировался, войди или восстанови пароль. Если почта не подтверждена, запроси письмо повторно.':'Если адрес новый, проверь почту и спам. Если аккаунт уже есть, войди или восстанови пароль. При необходимости запроси подтверждение повторно.';return}
  dlg.close();await check();if(active())next();else navigatePage('account')
  }catch(err){
- message.textContent=err.status===429?'Слишком много попыток. Попробуй позже.':err.code==='invalid_credentials'?'Проверь почту и пароль.':err.code==='email_not_confirmed'?'Подтверди почту по ссылке из письма.':err.code==='user_already_exists'?'Этот адрес уже зарегистрирован. Нажми «Войти».':err.code==='weak_password'?'Придумай более сложный пароль.':'Не удалось выполнить запрос. Проверь почту и подключение.'
+ message.textContent=err.status===429?'Слишком много попыток. Попробуй позже.':err.code==='invalid_credentials'?'Проверь почту и пароль.':err.code==='email_not_confirmed'?'Подтверди почту по ссылке из письма или нажми «Отправить подтверждение повторно».':err.code==='user_already_exists'?'Если аккаунт уже есть, войди или восстанови пароль.':err.code==='weak_password'?'Придумай более сложный пароль.':'Не удалось выполнить запрос. Проверь почту и подключение.'
  }finally{submit.disabled=false}
  };
  modal(signup?'Регистрация':reset?'Восстановление пароля':update?'Новый пароль':'Вход в P:CLO',f,label(notice))
