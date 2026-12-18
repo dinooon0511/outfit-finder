@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P:CLO · Проверка хранения</title>
+<style>body{font:18px system-ui;background:#f8f6f1;margin:10vw;color:#202720}button{background:#202720;color:white;padding:16px;border:0;border-radius:20px;font:inherit}</style>
+<h1>P:CLO · Проверка хранения</h1><p>Проверяет связь с базой и хранилищем. Удаляет только просроченные данные и неиспользуемые копии.</p>
+<button>Проверить сроки хранения</button><p role="status"></p>
+<script>
+const statusText=document.querySelector('[role=status]');
+document.querySelector('button').onclick=async function(){
+ this.disabled=true;statusText.textContent='Проверяем…';
+ try{
+ const r=await fetch('/api/maintenance',{method:'POST',headers:{'X-Pclo':'1'}}),x=await r.json();
+ if(!r.ok||!x.completed)throw Error();
+ statusText.textContent='Проверка завершена · '+new Date(x.completed).toISOString()
+ }catch{statusText.textContent='Проверка не завершена'}finally{this.disabled=false}
+}
+</script></html>
