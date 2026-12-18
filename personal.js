@@ -20,6 +20,9 @@ const active=()=>state.until>now(),grace=()=>state.until>0&&!active()&&now()<sta
 const expired=()=>state.until>0&&now()>=state.until+14*day;
 const has=p=>state.items.some(i=>i.url===p.url);
 let pending=false,online=false;
+const authArrival=new URL(location.href);
+const signupArrival=!authArrival.searchParams.has('recovery')&&authArrival.searchParams.has('code');
+let stopSignupWait=()=>{};
 const sb=window.supabase.createClient('https://maqhxkhltckttfwhyoqn.supabase.co','sb_publishable_PI-la72WM_8vQClRljs1NQ__O4I4FRp',{auth:{storageKey:'pclo-qa-session',flowType:'pkce'}});
 let identity=null;
 async function cloud(action,next){
@@ -68,6 +71,7 @@ function refresh(){
 }
 const notice='Тестовая версия · используй только тестовые фото. Реальных списаний нет.';
 function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
+ stopSignupWait();
  const signup=kind==='signup',reset=kind==='reset',update=kind==='update';
  const f=e('form',null,'email-form'),email=input('name@example.com','email'),pass=input(signup?'Минимум 8 символов':'Пароль','password');
  email.required=pass.required=true;email.autocomplete='email';email.name='email';email.value=address;pass.name='password';pass.autocomplete=signup||update?'new-password':'current-password';pass.minLength=signup||update?8:1;
@@ -101,6 +105,9 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  try{
  const result=signup?await sb.auth.signUp({...credentials,options:{emailRedirectTo:url}}):reset?await sb.auth.resetPasswordForEmail(credentials.email,{redirectTo:url+'?recovery=1'}):update?await sb.auth.updateUser({password:pass.value}):await sb.auth.signInWithPassword(credentials);
  if(result.error)throw result.error;
+ if(signup&&!result.data.session&&result.data.user?.identities?.length){
+ pass.value='';awaitSignup(credentials,next);return;
+ }
  if(reset||signup&&!result.data.session){pass.value='';message.textContent=reset?'Если аккаунт существует, письмо со ссылкой придёт на почту.':Array.isArray(result.data.user?.identities)&&result.data.user.identities.length===0?'Если ты уже регистрировался, войди или восстанови пароль. Если почта не подтверждена, запроси письмо повторно.':'Если адрес новый, проверь почту и спам. Если аккаунт уже есть, войди или восстанови пароль. При необходимости запроси подтверждение повторно.';return}
  dlg.close();await check();if(active())next();else navigatePage('account')
  }catch(err){
@@ -108,6 +115,43 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  }finally{submit.disabled=false}
  };
  modal(signup?'Регистрация':reset?'Восстановление пароля':update?'Новый пароль':'Вход в P:CLO',f,label(notice))
+}
+function awaitSignup(credentials,next){
+ let secret=credentials.password;credentials.password='';
+ const address=credentials.email,deadline=Date.now()+15*60*1000;
+ let stopped=false,busy=false,lastAttempt=0,timer;
+ const status=label('Ожидаем подтверждения почты…');status.role='status';
+ const retry=btn('Я подтвердил почту',()=>attempt(),'pcbtn dark');
+ const resend=btn('Отправить письмо повторно',async()=>{
+ resend.disabled=true;
+ try{const {error}=await sb.auth.resend({type:'signup',email:address,options:{emailRedirectTo:location.origin+'/'}});if(error)throw error;status.textContent='Запрос отправлен. Проверь почту и спам.'}
+ catch{status.textContent='Не удалось отправить письмо. Попробуй позже.'}
+ finally{if(!stopped)setTimeout(()=>{resend.disabled=false},60000)}
+ },'pclink');
+ function stop(){stopped=true;secret='';clearInterval(timer);document.removeEventListener('visibilitychange',wake);window.removeEventListener('focus',wake);dlg.removeEventListener('close',closed);window.removeEventListener('pagehide',stop)}
+ function closed(){if(!dlg.open)stop()}
+ function wake(){if(!document.hidden)attempt()}
+ async function attempt(){
+ if(stopped||busy||document.hidden||Date.now()-lastAttempt<15000)return;
+ if(Date.now()>deadline){stop();status.textContent='Время ожидания истекло. Войди после подтверждения.';retry.disabled=true;return}
+ busy=true;lastAttempt=Date.now();
+ try{
+ const {data:{session:existing}}=await sb.auth.getSession();
+ if(stopped)return;
+ if(existing&&existing.user.email?.toLowerCase()!==address.toLowerCase()){stop();status.textContent='Открыт другой аккаунт. Войди с нужной почтой.';return}
+ const result=existing?{data:{session:existing}}:await sb.auth.signInWithPassword({email:address,password:secret});
+ if(stopped)return;
+ if(result.data?.session){stop();dlg.close();await check();if(active())next();else navigatePage('account');return}
+ if(result.error?.status===429){lastAttempt=Date.now()+60000;status.textContent='Слишком много запросов. Подождём немного.'}
+ else if(result.error?.code==='email_not_confirmed')status.textContent='Ожидаем подтверждения почты…';
+ else if(result.error?.code==='invalid_credentials'){stop();status.textContent='Не удалось войти автоматически. Войди вручную.';retry.disabled=true}
+ else status.textContent='Проверим ещё раз. Можно вернуться после подтверждения.';
+ }catch{if(!stopped)status.textContent='Нет связи. Повторим проверку.'}
+ finally{busy=false}
+ }
+ stopSignupWait=stop;
+ modal('Подтверди почту',label('Отправили письмо на '+address+'. Перейди по ссылке и вернись в эту вкладку. Вход произойдёт автоматически.'),status,retry,resend,btn('Изменить почту',()=>authForm('signup',next,address),'pclink'),btn('Войти вручную',()=>authForm('login',next,address),'pclink'));
+ dlg.addEventListener('close',closed);window.addEventListener('pagehide',stop);window.addEventListener('focus',wake);document.addEventListener('visibilitychange',wake);timer=setInterval(attempt,30000);
 }
 function authLink(){
  return btn('Выйти из аккаунта',async()=>{
@@ -599,6 +643,10 @@ sb.auth.onAuthStateChange((event,s)=>{
 });
 if(new URLSearchParams(location.search).has('recovery')&&identity){
  window.history.replaceState(null,'',location.pathname);navigatePage('account');authForm('update')
+}else if(signupArrival){
+ history.replaceState(null,'',location.pathname);
+ if(identity){navigatePage('closet');flash('Почта подтверждена. Добро пожаловать!')}
+ else modal('Вернись в приложение',label('Если ты подтвердил почту по ссылке, вернись в исходную вкладку P:CLO. Там завершится вход. Если ссылка просрочена, запроси новое письмо.'),btn('Войти здесь',()=>authForm(),'pcbtn dark'));
 }else if(new URLSearchParams(location.search).has('personal')){
  history.replaceState(null,'',location.pathname+location.hash);navigatePage('account');if(state.signed&&!state.registered)gate(()=>navigatePage('closet'))
 }
