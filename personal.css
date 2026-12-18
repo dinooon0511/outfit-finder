@@ -50,3 +50,4 @@ main>header{padding:12px 0}
 .sheetbody{margin:-22px -8px 0;padding:16px}
 .pctoast:not(:empty){bottom:105px}
 }
+.pc-change{display:flex;gap:10px;align-items:center;margin:5px 0}.pc-change img,.pc-change .pcblank{width:50px;aspect-ratio:1;flex:none;margin:0}.pcmodal .pcrow>.pcbtn{flex:1 1 140px;text-align:center}.pcmodal .pcgrid .pcbtn{min-height:44px}.pcmodal .pcgrid>.pcpanel{margin:0;padding:12px;min-width:0}.pcmodal .pcgrid>.pcpanel .pcgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pcmodal>.pcgrid:has(>.pcpanel){grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}.pcmodal .pcrow{align-items:stretch}.pcmodal .pcrow label{min-width:118px}.pcmodal .pcgrid .pcnote{overflow-wrap:anywhere}

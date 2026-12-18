@@ -3,7 +3,7 @@
 'use strict';
 const root=$('closet-page'), plan=$('pc-plan'), day=86400000;
 const types={tee:'Футболка',shirt:'Рубашка',polo:'Поло',knit:'Свитер',hoodie:'Худи',jeans:'Джинсы',trousers:'Брюки',chinos:'Чиносы',shorts:'Шорты',sneakers:'Кеды',boots:'Ботинки',derby:'Туфли дерби',loafers:'Лоферы',jacket:'Куртка',coat:'Пальто',blazer:'Пиджак',overshirt:'Рубашка верхняя'};
-const colors={white:'Белый',black:'Чёрный',gray:'Серый',navy:'Тёмно-синий',blue:'Синий',beige:'Бежевый',olive:'Оливковый',brown:'Коричневый',burgundy:'Бордовый',red:'Красный'};
+const colors={white:'Белый',black:'Чёрный',gray:'Серый',navy:'Тёмно-синий',blue:'Синий',beige:'Бежевый',olive:'Оливковый',brown:'Коричневый',burgundy:'Бордовый',red:'Красный',green:'Зелёный',yellow:'Жёлтый',orange:'Оранжевый',pink:'Розовый',purple:'Фиолетовый'};
 const box=(cls='pcrow')=>e('div',null,cls),label=t=>e('p',t,'pcnote');
 function btn(t,fn,cls='pcbtn'){const b=e('button',t,cls);b.type='button';b.onclick=fn;return b}
 function select(dict,val){const s=e('select');for(const [k,v] of Object.entries(dict))s.add(new Option(v,k));if(val)s.value=val;return s}
@@ -86,8 +86,8 @@ function photo(p){
 }
 function tile(p){
  const t=box('pctile');t.append(photo(p),e('strong',p.title||p.displayName||p.name));
- if(p.personal)t.append(label([colors[p.color_family],p.size].filter(Boolean).join(' · ')));
- else{t.append(label(shopLabel(p)+' · '+money(p.price)));appendArticle(t,p)}
+ if(p.personal)t.append(label([colors[p.color_family],p.size].filter(Boolean).join(' · ')),label('✓ В гардеробе'));
+ else{t.append(label((brandNames.get(publishedHost(shopLabel(p)))||shopLabel(p))+' · '+money(p.price)));appendArticle(t,p)}
  return t
 }
 async function add(p,old){
@@ -97,14 +97,14 @@ async function add(p,old){
  if(!old&&state.items.length>=300)return flash('Достигнут тестовый лимит 300 вещей');
  p={...p,personal:true,price:0,currency:'RUB',available:true};
  if(await save(s=>{
-  if(old){s.items=s.items.map(x=>x.url===old.url?p:x);s.looks=s.looks.filter(l=>!l.items.some(x=>x.url===old.url))}
+  if(old){s.items=s.items.map(x=>x.url===old.url?p:x);s.looks=s.looks.map(l=>({...l,items:l.items.map(x=>x.url===old.url?stripPhoto(p):x)}))}
   else s.items.unshift(p)
  })){dlg.close();flash('Вещь сохранена в гардеробе')}
 }
 function offer(node,p){
  if(!/^https:\/\//.test(p.url))return;
  const b=btn(has(p)?'В гардеробе':'+ В гардероб',()=>gate(()=>has(p)?navigatePage('closet'):add(p)),'pclink');
- b.dataset.mine=p.url;node.append(b)
+ b.dataset.mine=p.url;node.append(b,btn('Подробнее о вещи',()=>productDetail(p),'pclink'))
 }
 function total(card,o){
  const t=label('');t.dataset.balance='';
@@ -143,25 +143,30 @@ async function catalog(host){
   const data=await json('./catalogs/'+host+'.json');
   if(data.host!==host||data.blocked)return [];
   const rows=data.products.filter(p=>{try{const u=new URL(p.url);return u.protocol==='https:'&&u.hostname===host&&['confirmed','store-confirmed'].includes(p.audienceStatus)&&p.available!==false&&p.currency==='RUB'&&p.price>0&&classify(p)}catch{return false}});
-  return withVerifiedImages(rows)
+  return withVerifiedImages(rows.map(p=>({...p,catalogDate:data.generatedAt})))
  })().catch(()=>{caches.delete(host);return []}));
  return caches.get(host)
 }
 const shops=()=>Object.fromEntries([...PREPARED_HOSTS].map(h=>[h,brandNames.get(h)||h]));
 function browse(){
- let q=input('Например, джинсы или артикул','search'),shop=select({'':'Все магазины',...shops()}),list=box('pcgrid'),msg=label(''),more=btn('Ещё 24',()=>show()),seq=0,rows=[],i=0;
+ const q=input('Название или артикул','search'),shop=select({'':'Все магазины',...shops()}),cat=select({'':'Все категории',top:'Верх',bottom:'Низ',layer:'Второй слой',outer:'Верхняя одежда',shoe:'Обувь'}),color=select({'':'Все цвета',...colors}),low=input('От, ₽','number'),high=input('До, ₽','number'),sort=select({default:'По умолчанию',low:'Сначала дешевле',high:'Сначала дороже'}),list=box('pcgrid'),msg=label(''),more=btn('Ещё 24',()=>show()),filters=box();let seq=0,rows=[],i=0;
+ low.min=high.min='0';
  function show(){
-  for(let p of rows.slice(i,i+24)){let t=tile(p),link=e('a','В магазин','pclink');link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';t.append(link,btn(isFavorite(p)?'Убрать из избранного':'В избранное',ev=>{toggleFavoriteItem(p);ev.target.textContent=isFavorite(p)?'Убрать из избранного':'В избранное'}));offer(t,p);list.append(t)}
+  for(let p of rows.slice(i,i+24)){let t=tile(p);t.append(btn('Открыть вещь',()=>productDetail(p,back),'pcbtn dark'));list.append(t)}
   i+=24;more.hidden=i>=rows.length
  }
  async function search(){
-  let id=++seq;msg.textContent='Проверяем каталоги…';more.hidden=true;
-  let data=await Promise.all((shop.value?[shop.value]:[...PREPARED_HOSTS]).map(catalog));if(id!==seq)return;
-  const clean=s=>s.toLowerCase().replace(/[^а-яёa-z0-9]/gi,'');
-  rows=data.flat().filter(p=>clean([p.name,productArticle(p),shopLabel(p)].join(' ')).includes(clean(q.value)));
+  let id=++seq;msg.textContent='Загружаем каталог…';more.hidden=true;
+  const data=await Promise.all((shop.value?[shop.value]:[...PREPARED_HOSTS]).map(catalog));if(id!==seq||!list.isConnected)return;
+  const clean=s=>String(s||'').toLowerCase().replace(/[^а-яёa-z0-9]/gi,'');
+  const lo=Number(low.value||0),hi=Number(high.value||Infinity);
+  if(lo<0||hi<lo){msg.textContent='Проверь диапазон цены';list.replaceChildren();return}
+  rows=data.flat().map(p=>({...p,...classify(p)})).filter(p=>clean([p.name,productArticle(p),shopLabel(p)].join(' ')).includes(clean(q.value))&&(!cat.value||p.category===cat.value)&&(!color.value||p.color_family===color.value||p.colors?.includes(color.value))&&p.price>=lo&&p.price<=hi);
+  if(sort.value!=='default')rows.sort((a,b)=>sort.value==='low'?a.price-b.price:b.price-a.price);
   i=0;msg.textContent='Найдено '+rows.length+' · цены и наличие уточняй в магазине.'+(data.some(a=>!a.length)?' Часть каталогов недоступна.':'');list.replaceChildren();show()
  }
- q.oninput=shop.onchange=search;modal('Поиск вещей',q,shop,msg,list,more);q.focus();search()
+ filters.append(field('Магазин',shop),field('Категория',cat),field('Цвет',color),field('Цена от',low),field('Цена до',high),field('Сортировка',sort));
+ let timer;function schedule(){clearTimeout(timer);timer=setTimeout(search,180)}q.oninput=schedule;filters.onchange=search;function back(){modal('Каталог вещей',q,filters,msg,list,more);q.focus()}back();search()
 }
 function personalRow(p){
  const shorts=p.kind==='shorts';
@@ -169,6 +174,125 @@ function personalRow(p){
  if(!x)return null;
  if(shorts){x.name=p.name;x.subtype='shorts'}
  x.price=0;privateRows.add(x);return x
+}
+const styleFor=o=>o==='office'?'classic':o==='date'?'minimal':'auto';
+const personalItems=()=>state.items.map(personalRow).filter(Boolean);
+const stripPhoto=p=>p.personal?{...p,image:undefined}:p;
+const hydrate=p=>has(p)?personalRow(state.items.find(q=>q.url===p.url))||p:p;
+const cleanLook=o=>({...o,items:o.items.map(stripPhoto),looks:o.looks?.map(x=>({...x,items:x.items.map(stripPhoto)}))});
+function costOf(items){return [...new Map(items.map(p=>[p.url,p])).values()].reduce((v,p)=>v+(has(p)?0:p.price),0)}
+function workerRun(args){
+ const mine=args.mine||[],byUrl=new Map(mine.map(p=>[p.url,p]));
+ function enrich(o){return {...o,items:o.items.map(p=>byUrl.get(p.url)||p),looks:o.looks?.map(enrich)}}
+ return new Promise((ok,no)=>{
+  const w=new Worker('./personal-worker.js'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
+  w.onerror=ev=>{clearTimeout(timer);w.terminate();no(Error(ev.message||'Ошибка подбора'))};
+  w.onmessage=ev=>{clearTimeout(timer);w.terminate();let d=ev.data;d.error?no(Error(d.error)):ok({...d,options:d.options.map(enrich)})};
+  w.postMessage({...args,mine:mine.map(stripPhoto),outfit:args.outfit?cleanLook(args.outfit):undefined})
+ })
+}
+function productDetail(p,back){
+ const t=tile(p),actions=box();if(back)actions.append(btn('Назад',back,'pclink'));
+ if(Number.isFinite(Date.parse(p.catalogDate)))t.append(label('Каталог от '+date(Date.parse(p.catalogDate))));
+ t.append(label('Цена и наличие уточняются в магазине.'));
+ let a=e('a','Перейти в магазин','pcbtn');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';
+ actions.append(btn('Собрать образ с вещью',()=>anchorForm(p),'pcbtn dark'),btn('Сочетать с моим гардеробом',()=>gate(()=>recommend(p))),btn(has(p)?'В гардеробе':'+ В гардероб',()=>gate(()=>has(p)?(dlg.close(),navigatePage('closet')):add(p))),btn(isFavorite(p)?'Убрать из избранного':'В избранное',ev=>{toggleFavoriteItem(p);ev.currentTarget.textContent=isFavorite(p)?'Убрать из избранного':'В избранное'}),a);
+ modal(p.displayName||p.name,t,actions)
+}
+function anchorForm(p){
+ const host=publishedHost(shopLabel(p)),budget=input('Общий бюджет, ₽','number'),season=select({any:'Любой сезон',summer:'Лето',mid:'Весна / осень',winter:'Зима'},$('season').value),msg=label('');budget.value=Math.max(Number($('budget').value)||20000,Math.ceil(p.price));budget.min=p.price;
+ const run=btn('Подобрать в этом магазине',async()=>{
+  let cap=Number(budget.value);if(!Number.isFinite(cap)||cap<p.price){msg.textContent='Бюджет должен покрывать выбранную вещь';return}
+  run.disabled=true;msg.textContent='Подбираем…';
+  try{const rows=await catalog(host),d=await workerRun({rows:[...rows.filter(x=>x.url!==p.url),p],cap,period:season.value,locks:[p.url],preferences:prefsSnapshot()});
+   if(!d.options.length){msg.textContent='Не нашли сочетание. Попробуй изменить сезон или бюджет.';return}
+   if(!dlg.open||!run.isConnected)return;
+   switchSelectionMode('looks');resetResults();autoBrandMode=false;autoChosenHosts=[];selectedBrandHosts=new Set([host]);$('url').value='';$('season').value=season.value;$('min-budget').value='0';$('budget').value=String(cap);minimumLookFloor=0;minPriceManual=true;clearTimeout(minPriceTimer);++minPriceSerial;minPriceKey=priceContext();$('minimum-look-price').hidden=true;syncBudgetUI();refreshBrandSelection();
+   activeFilters=currentFilters();activeCatalog=[...rows.filter(x=>x.url!==p.url),p];activeContext=filterContext();activeAnchor=[p.url];activeLooks=d.options;shownLooks=d.options.slice();activeDemo=false;dlg.close();navigatePage('selection');renderActive();$('more-wrap').hidden=false;$('results').scrollIntoView({block:'start'})
+  }catch{msg.textContent='Не удалось загрузить каталог. Попробуй ещё раз.'}finally{run.disabled=false}
+ },'pcbtn dark');
+ modal('Образ с выбранной вещью',tile(p),field('Бюджет всего образа',budget),field('Сезон',season),msg,run)
+}
+async function recommend(p){
+ if(!active())return;
+ if(has(p)){dlg.close();picks=[p.url];found=[];mode='mine';requestedKind='looks';navigatePage('looks');return}
+ if(!state.items.length){modal('Сначала добавь свою вещь',label('Добавь одежду в гардероб, чтобы проверить сочетания.'),btn('Перейти в гардероб',()=>{dlg.close();navigatePage('closet')}));return}
+ const season=select({any:'Любой сезон',summer:'Лето',mid:'Весна / осень',winter:'Зима'},state.settings.season),result=box('pcgrid'),msg=label(''),go=btn('Проверить сочетания',async()=>{
+  go.disabled=true;msg.textContent='Проверяем совместимость…';result.replaceChildren();
+  try{const d=await workerRun({task:'recommend',anchor:p,mine:personalItems(),cap:p.price,period:season.value});if(!active()||!go.isConnected)return;
+   msg.textContent=d.count?(d.truncated?'Найдено не менее ':'Найдено ')+d.count+' полных сочетаний с этой покупкой. Сочетается с '+d.partners.length+' вещами из твоего гардероба.':'Полных сочетаний пока нет. Попробуй другой сезон или добавь недостающие категории.';
+   for(const o of d.options)result.append(lookView({...o,config:{cap:p.price,period:season.value,occasion:'everyday'}},false));
+  }catch{msg.textContent='Не удалось проверить сочетания.'}finally{go.disabled=false}
+ },'pcbtn dark');
+ modal('Как вещь дополнит гардероб',tile(p),field('Сезон',season),go,msg,result);go.click()
+}
+let requestedKind=null;
+function startOwned(p){picks=[p.url];found=[];mode='mine';requestedKind='looks';dlg.close();navigatePage('looks')}
+function replaceCurrent(old,next,saved){
+ if(!active())return;const key=outfitKey(old.items);
+ next={...next,daily:old.daily,capsule:old.capsule,config:next.config||old.config,locked:next.locked||old.locked||[]};
+ const idx=found.findIndex(x=>outfitKey(x.items)===key);if(idx>=0)found[idx]=next;
+ dlg.close();
+ if(saved||state.looks.some(x=>outfitKey(x.items)===key))save(s=>{s.looks=s.looks.map(x=>outfitKey(x.items)===key?cleanLook(next):x);if(s.today?.key===key)s.today.key=outfitKey(next.items)});else if(idx>=0&&!root.hidden)closet();else modal('Обновлённый образ',lookView(next));
+}
+function editPersonalLook(o,index,saved=false){
+ if(!active())return;
+ const locks=new Set(o.locked||[]),cfg=o.config||{period:state.settings.season||'any',cap:Math.max(Number(state.settings.budget)||20000,costOf(o.items)),count:o.items.length,occasion:state.settings.occasion||'everyday'};
+ const src=select({mine:'Только мои',mix:'Мои + магазин'},o.items.every(has)?'mine':'mix'),shop=select(shops(),state.settings.shop||'befree.ru'),budget=input('Бюджет','number'),msg=label(''),results=box('pcgrid');budget.value=cfg.cap;
+ const cards=box('pcgrid');
+ for(let p of o.items){const t=tile(p),b=btn(locks.has(p.url)?'✓ Закреплено':'Закрепить',()=>{locks.has(p.url)?locks.delete(p.url):locks.add(p.url);b.textContent=locks.has(p.url)?'✓ Закреплено':'Закрепить';o.locked=[...locks]});t.append(b);cards.append(t)}
+ const run=async(task,i)=>{
+  if(!active())return;let cap=src.value==='mine'?1:Number(budget.value);if(!(cap>0)){msg.textContent='Укажи бюджет';return}
+  if(task==='replace'&&locks.has(o.items[i].url)){msg.textContent='Сначала сними закрепление этой вещи';return}
+  const actions=document.querySelectorAll('.pcmodal .pc-edit-action');actions.forEach(b=>b.disabled=true);results.replaceChildren();msg.textContent='Подбираем варианты…';
+  try{
+   const mine=personalItems(),old={...o,items:o.items.map(hydrate),total:costOf(o.items)};
+   const rows=src.value==='mix'?[...(await catalog(shop.value)).filter(p=>!has(p)),...old.items.filter(p=>!has(p))]:old.items.filter(p=>!has(p)&&task==='replace');
+   const uniq=[...new Map(rows.map(p=>[p.url,p])).values()];
+   if(src.value==='mine'&&task==='replace'&&old.items.some((p,j)=>j!==i&&!has(p))){msg.textContent='В образе остаются покупки — выбери режим с магазином.';return}
+   const d=await workerRun({mine,rows:uniq,period:cfg.period,cap,count:o.items.length,occasion:cfg.occasion,locks:[...locks],caps:!!o.capsule,task,outfit:old,index:i,previous:[old]});
+   if(!active()||!results.isConnected)return;
+   msg.textContent=d.options.length?'Выбери вариант. Стоимость пересчитана.':'Нет подходящих вариантов. Измени бюджет, источник или закрепления.';
+   for(const n of d.options.slice(0,12)){let c=box('pctile');c.append(label('Докупить · '+money(costOf(n.items))),...n.items.map(x=>{const row=box('pc-change');row.append(photo(x),label((has(x)?'✓ ':'')+(x.title||x.name)));return row}),btn('Выбрать',()=>replaceCurrent(o,{...n,config:{...cfg,cap}},saved),'pcbtn dark'));results.append(c)}
+  }catch{msg.textContent='Не удалось подобрать варианты'}finally{actions.forEach(b=>b.disabled=false)}
+ };
+ const buttons=box();o.items.forEach((p,i)=>buttons.append(btn('Заменить · '+(p.title||p.name),()=>run('replace',i),'pcbtn pc-edit-action')));
+ buttons.append(btn('Пересобрать с закреплениями',()=>run('generate',0),'pcbtn dark pc-edit-action'),btn('Сохранить закрепления',()=>replaceCurrent(o,{...o,locked:[...locks]},saved)));
+ modal('Редактировать '+(o.capsule?'капсулу':'образ'),cards,field('Источник',src),field('Магазин',shop),field('Бюджет докупок',budget),buttons,msg,results);
+ if(index!=null)run('replace',index)
+}
+function savePersonal(o){if(!active())return;const key=outfitKey(o.items);if(state.looks.some(l=>outfitKey(l.items)===key))return flash('Уже сохранено');return save(s=>s.looks.unshift(cleanLook(o))).then(ok=>{if(ok)flash('Образ сохранён');return ok})}
+function completePublic(o,card){
+ const missing=o.missing?.filter(k=>!o.items.some(p=>p.category===k))||[];
+ if(!missing.length)return;
+ const target=missing[0],sourceHosts=new Set(o.items.map(p=>publishedHost(shopLabel(p)))),shop=select(Object.fromEntries(Object.entries(shops()).filter(([k])=>!sourceHosts.has(k)))),budget=input('Дополнительный бюджет, ₽','number'),result=box('pcgrid'),msg=label('');budget.value=6000;budget.min=1;
+ const run=btn('Найти недостающую вещь',async()=>{
+  let extra=Number(budget.value);if(!(extra>0))return;run.disabled=true;msg.textContent='Ищем…';result.replaceChildren();
+  try{const d=await workerRun({task:'complete',outfit:o,rows:await catalog(shop.value),period:activeFilters?.season||'any',cap:o.total+extra,preferences:activeFilters?.preferences});if(!result.isConnected)return;
+   msg.textContent=d.options.length?'Выбери подходящий вариант':'Совместимой вещи в этом бюджете не найдено.';
+   for(const n of d.options){const p=n.items.find(x=>!o.items.some(y=>y.url===x.url)),tileEl=tile(p);tileEl.append(label('Итого '+money(n.total)),btn('Добавить в образ',()=>{dlg.close();publicCopy({...n,locked:o.locked||[]})},'pcbtn dark'));result.append(tileEl)}
+  }catch{msg.textContent='Каталог недоступен'}finally{run.disabled=false}
+ },'pcbtn dark');
+ modal('Дополнить комплект',label(publicOutfitNote(o)),field('Другой магазин',shop),field('Дополнительный бюджет',budget),run,msg,result,btn('Оставить как есть',()=>dlg.close()),btn('Использовать свои вещи · Personal',()=>gate(()=>ownComplete(o))))
+}
+async function ownComplete(o){
+ if(!active())return;
+ const result=box('pcgrid'),msg=label('Проверяем твой гардероб…');modal('Дополнить из гардероба',msg,result);
+ try{
+  const d=await workerRun({task:'complete',outfit:o,mine:personalItems(),cap:Math.max(1,o.total),period:o.season||'any'});
+  if(!active()||!result.isConnected)return;msg.textContent=d.options.length?'Подходящие вещи из твоего гардероба':'В гардеробе не нашлось совместимой вещи этой категории.';
+  for(const x of d.options)result.append(lookView(x))
+ }catch{msg.textContent='Не удалось проверить гардероб'}
+}
+function publicCopy(o){const host=box();render(host,[o],false);const saveBtn=btn('Сохранить копию',()=>{if(saved.some(x=>outfitKey(x.items)===outfitKey(o.items)))return flash('Уже сохранено');try{let next=[...saved,o];finderStore.write('savedLooks',JSON.stringify(next));saved=next;renderFavorites();flash('Сохранено в избранное')}catch{flash('Не удалось сохранить')}},'pcbtn dark');modal('Обновлённый образ',host,saveBtn)}
+function sharedReplace(o,i){
+ const p=o.items[i],host=publishedHost(shopLabel(p)),shop=select(shops(),host),budget=input('Общий бюджет, ₽','number'),result=box('pcgrid'),msg=label('');budget.value=o.total||o.items.reduce((n,x)=>n+x.price,0);
+ const run=btn('Найти аналог',async()=>{let cap=Number(budget.value);if(!(cap>0))return;run.disabled=true;msg.textContent='Ищем…';result.replaceChildren();
+ try{let old={...o,items:o.items.map(classify)};if(old.items.some(x=>!x))throw Error();const rows=await catalog(shop.value),d=await workerRun({task:'replace',outfit:old,index:i,rows:[...rows,...old.items],cap,period:'any'});
+ if(!result.isConnected)return;msg.textContent=d.options.length?'Выбери аналог':'Совместимых вариантов нет.';
+ for(const n of d.options.slice(0,12)){const t=tile(n.items[i]);t.append(label('Итого '+money(n.total)),btn('Выбрать',()=>publicCopy(n),'pcbtn dark'));result.append(t)}
+ }catch{msg.textContent='Не удалось найти аналог'}finally{run.disabled=false}
+ },'pcbtn dark');modal('Заменить вещь из публикации',tile(p),field('Магазин',shop),field('Бюджет всего образа',budget),run,msg,result)
 }
 function lookView(o,saved=false){
  const card=box('pcpanel'),grid=box('pcgrid'),cost=o.items.reduce((a,x)=>a+(has(x)?0:x.price),0);
@@ -179,11 +303,13 @@ function lookView(o,saved=false){
   grid.append(t)
  }
  card.append(grid);
+ if(o.capsule){card.append(label(o.items.length+' вещей'+(o.requestedCount&&o.items.length!==o.requestedCount?' из '+o.requestedCount:'')+' · '+(o.lookCount??o.looks?.length??0)+' сочетаний'));if(o.looks?.length){let d=e('details');d.append(e('summary','Смотреть сочетания'));let page=0,items=box('pcgrid');function more(){for(const q of o.looks.slice(page,page+8)){items.append(lookView({...q,items:q.items.map(hydrate),config:o.config},false))}page+=8;next.hidden=page>=o.looks.length}let next=btn('Ещё сочетания',more);d.append(items,next);more();card.append(d)}}
  if(active()){
+  card.append(btn('Редактировать '+(o.capsule?'капсулу':'образ'),()=>editPersonalLook(o,null,saved)));
   let key=outfitKey(o.items);
   if(saved)card.append(btn('Убрать из сохранённых',()=>save(s=>s.looks=s.looks.filter(l=>outfitKey(l.items)!==key))));
-  else if(!state.looks.some(l=>outfitKey(l.items)===key))card.append(btn('Сохранить себе',()=>save(s=>s.looks.unshift({items:o.items.map(p=>{if(!p.personal)return p;let {image,...rest}=p;return rest}),capsule:o.capsule}))));
-  if(!cost&&!o.capsule)card.append(btn('Надел сегодня',()=>save(s=>{s.history.unshift({time:now(),urls:o.items.map(x=>x.url)});s.history=s.history.slice(0,180)})))
+  else if(!state.looks.some(l=>outfitKey(l.items)===key))card.append(btn('Сохранить себе',()=>savePersonal(o)));
+  if(o.items.every(has)&&!o.capsule)card.append(btn('Надел сегодня',()=>save(s=>{s.history.unshift({time:now(),urls:o.items.map(x=>x.url)});s.history=s.history.slice(0,180)})))
  }
  return card
 }
@@ -229,7 +355,7 @@ function showDeck(host){
     const chosen=state.today?.key===outfitKey(o.items)&&new Date(state.today.time).toDateString()===new Date().toDateString();
     t.prepend(btn(chosen?'✓ Выбрано на сегодня':'Выбрать на сегодня',async()=>{
     if(chosen)return;
-    if(await save(s=>{s.today={time:now(),key:outfitKey(o.items)};if(!s.looks.some(l=>outfitKey(l.items)===s.today.key))s.looks.unshift({items:o.items.map(x=>x.personal?{...x,image:undefined}:x)})})) flash('Образ дня сохранён')
+    if(await save(s=>{s.today={time:now(),key:outfitKey(o.items)};if(!s.looks.some(l=>outfitKey(l.items)===s.today.key))s.looks.unshift(cleanLook(o))})) flash('Образ дня сохранён')
    },'pcbtn dark'));host.append(t)}
    return
   }
@@ -248,12 +374,12 @@ function showDeck(host){
   function buy(){const g=box('pcgrid');for(let p of missing)g.append(capsuleProduct(p));modal('Докупить на '+money(cost),g)}
   function details(){let grid=box('pcgrid');for(let p of o.items)grid.append(tile(p));modal('Почему сочетается',label(reason),grid,actionRow())}
   for(let p of o.items){
-   let t=btn('',()=>{if(has(p))modal(p.title||p.name,tile(p));else modal('Из магазина',capsuleProduct(p))},'piece');
+   let t=btn('',()=>{if(has(p))modal(p.title||p.name,tile(p),btn('Заменить в образе',()=>editPersonalLook(o,o.items.indexOf(p))),btn('Собрать вокруг вещи',()=>startOwned(p)));else productDetail(p,()=>editPersonalLook(o,o.items.indexOf(p)))},'piece');
    t.append(photo(p),e('span',p.title||p.displayName||p.name),e('small',has(p)?'✓ Уже есть':money(p.price)));list.append(t)
   }
   function actionRow(){
    let a=box(),exists=state.looks.some(l=>outfitKey(l.items)===outfitKey(o.items));
-   a.append(btn(exists?'Сохранено ✓':'Сохранить образ',async()=>{if(exists)return;dlg.close();await save(s=>s.looks.unshift({items:o.items.map(x=>x.personal?{...x,image:undefined}:x)}))},'pcbtn dark'));
+   a.append(btn(exists?'Сохранено ✓':'Сохранить образ',async()=>{if(exists)return;dlg.close();await save(s=>s.looks.unshift(cleanLook(o)))},'pcbtn dark'));
    a.append(missing.length?btn('Что докупить',buy):btn('Надел сегодня',async()=>{dlg.close();await save(s=>s.history.unshift({time:now(),urls:o.items.map(p=>p.url)}));flash('Добавлено в историю')}));return a
   }
   function move(n){pos=Math.min(found.length-1,Math.max(0,pos+n));draw()}
@@ -264,7 +390,7 @@ function showDeck(host){
    body.append(actions,label('Влево — пропустить, вправо — в понравившиеся. В конце выбери один образ на сегодня.'));
    if(pos)body.append(btn('Назад',()=>move(-1),'pclink'))
   }
-  body.append(btn('Почему сочетается',details,'pclink'),actionRow());card.append(hero,body);host.append(card);
+  body.append(btn('Почему сочетается',details,'pclink'),btn('Редактировать образ',()=>editPersonalLook(o),'pclink'),actionRow());card.append(hero,body);host.append(card);
   card.tabIndex=0;
   let start,dx=0;
   card.onpointerdown=ev=>{if(!ev.isPrimary||ev.button!==0||ev.target.closest('button:not(.piece)'))return;start=ev.clientX;dx=0};
@@ -304,7 +430,7 @@ function closet(){
  for(const p of state.items){
   let t=tile(p);t.dataset.cat=personalRow(p)?.category;
   if(active()){
-   if(p.kind)t.append(btn('Изменить',()=>editor(p),'pclink'));
+   t.append(btn('Собрать образ',()=>startOwned(p),'pcbtn dark'));if(p.kind)t.append(btn('Изменить',()=>editor(p),'pclink'));
    t.append(btn('Удалить',()=>{if(confirm('Удалить вещь и связанные личные образы?')){found=[];save(s=>{s.items=s.items.filter(x=>x.url!==p.url);s.looks=s.looks.filter(l=>!l.items.some(x=>x.url===p.url));s.history=s.history.filter(l=>!l.urls.includes(p.url))})}},'pclink'))
   }
   grid.append(t)
@@ -315,14 +441,14 @@ function closet(){
  if(active()&&state.items.length){
   const options=box('pcpanel'),controls=box(),results=box('pcresults'),msg=label(''),cfg=state.settings;
   const source=select({mine:'Только мои',mix:'Мои вещи + магазины'},mode),season=select({any:'Любой сезон',summer:'Лето',mid:'Весна / осень',winter:'Зима'},cfg.season),shop=select(shops(),cfg.shop||'befree.ru'),budget=input('Бюджет','number'),temp=input('°C','number');budget.value=cfg.budget||20000;temp.value=cfg.temp??'';
-  const sf=field('Магазин',shop),bf=field('Докупить до, ₽',budget);
+  const sf=field('Магазин',shop),bf=field('Докупить до, ₽',budget),count=select(Object.fromEntries([6,8,10,12,15,20].map(n=>[n,n+' вещей'])),cfg.count||10);
   function switchMode(){mode=source.value;sf.hidden=bf.hidden=mode==='mine';session++;found=[];results.replaceChildren();msg.textContent='';actions.querySelectorAll('button').forEach(b=>b.disabled=false)}
   source.onchange=switchMode;sf.hidden=bf.hidden=mode==='mine';
 
   const occ=select({everyday:'На каждый день',office:'В офис',date:'На свидание'},cfg.occasion);
   const filters=e('details'),summary=e('summary'),actions=box(),pins=box('pins');
   function describe(){summary.textContent=[occ.selectedOptions[0].text,temp.value?temp.value+' °C':season.selectedOptions[0].text,mode==='mine'?'Только мои':'С покупкой'].join('  ·  ')}
-  controls.append(field('Источник',source),sf,bf,field('Повод',occ),field('Сезон',season),field('Температура, °C',temp));
+  controls.append(field('Источник',source),sf,bf,field('Повод',occ),field('Сезон',season),field('Температура, °C',temp),field('Размер капсулы',count));
   controls.onchange=()=>{describe();found=[];results.replaceChildren();session++;actions.querySelectorAll('button').forEach(b=>b.disabled=false);msg.textContent='';if(temp.value)season.value='any'};
   season.onchange=()=>temp.value='';
   function drawPins(){
@@ -347,37 +473,30 @@ function closet(){
    if(!(cap>0))return msg.textContent='Укажи бюджет больше нуля';
    const daily=kind==='day',caps=kind==='cap',c=temp.value;
    const period=c!==''?(+c<=5?'winter':+c>=23?'summer':'mid'):season.value;
-   const settings={occasion:occ.value,shop:shop.value,budget:budget.value,temp:c,season:season.value};
+   const settings={occasion:occ.value,shop:shop.value,budget:budget.value,temp:c,season:season.value,count:Number(count.value)};
    filters.open=false;results.replaceChildren();msg.textContent='Подбираем…';const ticket=++session;actions.querySelectorAll('button').forEach(b=>b.disabled=true);
    const mine=state.items.map(personalRow).filter(Boolean),rows=mix?(await catalog(shop.value)).filter(x=>!has(x)):[];
    if(ticket!==session||!active())return;
    const locks=picks.length?picks:mix?[mine[0]?.url]:[];
    try{
-    let options=await new Promise((ok,no)=>{
-     const w=new Worker('./personal-worker.js');
-     const timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
-     function stop(){clearTimeout(timer);w.terminate()}
-     w.onerror=err=>{stop();no(err)};
-     w.onmessage=ev=>{stop();ok(ev.data.map(o=>({...o,items:o.items.map(p=>p.personal?mine.find(x=>x.url===p.url):p)})))};
-     w.postMessage({occasion:occ.value,mine:mine.map(({image,...p})=>p),rows,period,cap,locks,caps})
-    });
-    if(ticket!==session||!active())return;
+    let {options}=await workerRun({occasion:occ.value,mine,rows,period,cap,locks,caps,count:Number(count.value)});
+   if(ticket!==session||!active())return;
     if(!options.length){filters.open=true;results.replaceChildren();found=[];msg.textContent='Нет сочетания. Нужны верх и низ. Проверь сезон, выбранные вещи и бюджет или добавь магазин.';return}
     if(daily){const recent=state.history.slice(0,3).flatMap(h=>h.urls);let score=o=>o.items.filter(x=>recent.includes(x.url)).length;options.sort((a,b)=>Number(b.complete)-Number(a.complete)||score(a)-score(b));options=options.map(o=>({...o,daily:true}))}
     pos=0;votes=[];found=options;await save(s=>s.settings=settings);root.scrollIntoView({block:'start'})
    }catch(ex){msg.textContent='Не удалось собрать. Проверь параметры.';console.warn(ex)}finally{actions.querySelectorAll('button').forEach(b=>b.disabled=false)}
   }
   actions.append(...[['day','Образ дня'],['looks','Варианты'],['cap','Капсула']].map(([key,title])=>btn(title,()=>run(key),key===(found[0]?.capsule?'cap':found.length&&!found[0].daily?'looks':'day')?'pcbtn dark':'pcbtn')));paint();
-  if(!found.length&&autoRun){autoRun=false;run('day')}
+  if(!found.length&&autoRun){autoRun=false;const k=requestedKind||'day';requestedKind=null;run(k)}
  }
  if(state.looks.length){
   let section=e('details');section.append(e('summary','Сохранённые образы и капсулы · '+state.looks.length));
-  for(let o of state.looks)section.append(lookView({...o,items:o.items.map(x=>state.items.find(i=>i.url===x.url)||x)},true));root.append(section)
+  for(let o of state.looks)section.append(lookView({...o,items:o.items.map(hydrate)},true));root.append(section)
  }
  if(state.history.length){let h=e('details');h.append(e('summary','История носки'));for(let r of state.history)h.append(label(date(r.time)+' · '+r.urls.map(u=>state.items.find(x=>x.url===u)).filter(Boolean).map(p=>p.title||p.name).join(', ')));root.append(h)}
 }
 function page(p){
- session++;root.hidden=!['looks','closet'].includes(p);$('nav-looks').classList.toggle('is-active',p==='looks');if(p==='looks'&&!found.length&&active()&&state.items.length){autoRun=true;if(!state.items.some(p=>personalRow(p)?.category==='bottom')||!state.items.some(p=>['top','layer'].includes(personalRow(p)?.category)))mode='mix'}$('nav-closet').classList.toggle('is-active',p==='closet');
+ session++;root.hidden=!['looks','closet'].includes(p);$('nav-looks').classList.toggle('is-active',p==='looks');if(p==='looks'&&!found.length&&active()&&state.items.length){autoRun=true;if(!requestedKind&&(!state.items.some(p=>personalRow(p)?.category==='bottom')||!state.items.some(p=>['top','layer'].includes(personalRow(p)?.category))))mode='mix'}$('nav-closet').classList.toggle('is-active',p==='closet');
  if(!root.hidden)closet();if(p==='account')profile()
 }
 $('browse').onclick=browse;
@@ -386,9 +505,9 @@ try{
  state=await load()||initial();rev=state.rev||0;
  await check()
 }catch{const warn=()=>flash('Personal требует доступ к хранилищу браузера');$('nav-closet').onclick=$('mixed').onclick=$('own').onclick=warn;warn();return}
-window.PC={page,offer,total};
+window.PC={page,offer,total,completePublic,sharedReplace};
 $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>navigatePage('looks');
-for(const [id,m] of [['own','mine'],['mixed','mix']])$(id).onclick=()=>gate(()=>{mode=m;found=[];navigatePage('closet')});
+for(const [id,m] of [['own','mine'],['mixed','mix']])$(id).onclick=()=>gate(()=>{mode=m;found=[];navigatePage('looks')});
 broadcast.onmessage=async()=>{state=await load()||initial();rev=state.rev||0;found=[];dlg.close();await check()};
 setInterval(()=>{if(expired()||last!==active()){last=active();check()}},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(expired()||last!==active()))check()});
