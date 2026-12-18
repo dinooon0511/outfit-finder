@@ -26,6 +26,7 @@ let stopSignupWait=()=>{};
 const sb=window.supabase.createClient('https://maqhxkhltckttfwhyoqn.supabase.co','sb_publishable_PI-la72WM_8vQClRljs1NQ__O4I4FRp',{auth:{storageKey:'pclo-qa-session',flowType:'pkce'}});
 let identity=null;
 const pairKey='pclo-registration-device-v1';
+document.documentElement.dataset.pcloAuthVersion='20261218-2';
 const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
 const pack=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const unpack=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
@@ -49,6 +50,7 @@ async function createPair(address){
  const publicKey=await crypto.subtle.exportKey('jwk',keys.publicKey);
  const p={secret,key,address:address.toLowerCase(),deadline:Date.now()+86400000};
  localStorage.setItem(pairKey,JSON.stringify(p));
+ if(readPair()?.secret!==secret)throw new Error('registration_storage_unavailable');
  return {p,meta:{hash,publicKey}}
 }
 async function sealSession(verifier,session,user){
@@ -112,7 +114,7 @@ if(signupArrival||authArrival.searchParams.has('pclo_confirm')){
  const {data,error}=await verifier.auth.verifyOtp({token_hash:hash,type:'email'});
  confirmed=!error&&!!data.user?.email_confirmed_at;
  if(confirmed&&data.session){
- try{transferred=await sealSession(verifier,data.session,data.user)}catch{}
+ try{transferred=await sealSession(verifier,data.session,data.user)}catch(err){console.warn('P:CLO confirmation transfer:',err?.code||err?.name||'failed')}
  if(!transferred){
  // Older registrations have no device ticket. Keep the existing browser session.
  await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
@@ -210,6 +212,7 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  if(result.error)throw result.error;
  if(signup&&!result.data.session&&result.data.user?.identities?.length){
  pass.value='';credentials.password='';
+ if(result.data.user.user_metadata?.pclo_pair?.hash!==pairing.meta.hash){forgetPair(pairing.p.secret);message.textContent='Письмо отправлено, но не удалось привязать это устройство для автоматического входа. Подтверди почту, затем войди вручную.';return}
  awaitSignup(credentials.email,next);return;
  }
  if(pairing)forgetPair(pairing.p.secret);
@@ -217,7 +220,7 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  if(!signup&&!reset&&!update){const p=readPair();if(p)forgetPair(p.secret)}
  dlg.close();await check();if(active())next();else navigatePage('account')
  }catch(err){
- message.textContent=err.status===429?'Слишком много попыток. Попробуй позже.':err.code==='invalid_credentials'?'Проверь почту и пароль.':err.code==='email_not_confirmed'?'Подтверди почту по ссылке из письма или нажми «Отправить подтверждение повторно».':err.code==='user_already_exists'?'Если аккаунт уже есть, войди или восстанови пароль.':err.code==='weak_password'?'Придумай более сложный пароль.':'Не удалось выполнить запрос. Проверь почту и подключение.'
+ message.textContent=err.message==='registration_storage_unavailable'?'Разреши сохранение данных сайта в браузере и попробуй снова.':err.status===429?'Слишком много попыток. Попробуй позже.':err.code==='invalid_credentials'?'Проверь почту и пароль.':err.code==='email_not_confirmed'?'Подтверди почту по ссылке из письма или нажми «Отправить подтверждение повторно».':err.code==='user_already_exists'?'Если аккаунт уже есть, войди или восстанови пароль.':err.code==='weak_password'?'Придумай более сложный пароль.':'Не удалось выполнить запрос. Проверь почту и подключение.'
  }finally{submit.disabled=false}
  };
  modal(signup?'Регистрация':reset?'Восстановление пароля':update?'Новый пароль':'Вход в P:CLO',f,label(notice))
@@ -719,7 +722,7 @@ $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>na
 for(const [id,m] of [['own','mine'],['mixed','mix']])$(id).onclick=()=>gate(()=>{mode=m;found=[];navigatePage('looks')});
 renderFavorites();
 await check();
- if(readPair())void claimConfirmed();
+ if(readPair()){void claimConfirmed();}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void claimConfirmed()});
  window.addEventListener('focus',()=>void claimConfirmed());
  window.addEventListener('pageshow',()=>void claimConfirmed());
