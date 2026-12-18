@@ -28,7 +28,7 @@ function options(o={}){
  if(!Number.isFinite(budget)||budget<=0||!Number.isFinite(minBudget)||minBudget<0||minBudget>budget)throw Error('Некорректный диапазон бюджета');
  return {count,season,effective:season==='any'?'mid':season,budget,minBudget,cap:Math.floor(budget*100+1e-7),floor:Math.ceil(minBudget*100-1e-7),prefs:E.normalizePreferences(o.preferences),weights:E.tasteWeights(o.taste),locked:[...new Set((Array.isArray(o.locked)?o.locked:[]).map(x=>typeof x==='string'?x:x?.url).filter(Boolean))],previous:new Set((Array.isArray(o.previous)?o.previous:[]).map(x=>typeof x==='string'?x:key(x.items||[]))),seed:Number.isInteger(o.seed)?o.seed:71,maxMs:Math.max(100,Math.min(15000,Number(o.maxMs)||3500)),limit:Math.max(1,Math.min(5,Math.floor(Number(o.limit)||3)))};
 }
-function allowed(p,o){return p&&p.available!==false&&p.currency==='RUB'&&p.price>0&&p.subtype!=='shorts'&&E.preferenceAllowed(p,o.prefs)&&E.seasonAllows(p,o.effective)&&(o.effective!=='summer'||p.category!=='layer'||p.standalone)}
+function allowed(p,o){return p&&p.available!==false&&p.currency==='RUB'&&(p.price>0||p.price===0&&p.personal===true)&&(p.subtype!=='shorts'||o.effective==='summer')&&E.preferenceAllowed(p,o.prefs)&&E.seasonAllows(p,o.effective)&&(o.effective!=='summer'||p.category!=='layer'||p.standalone)}
 function prepare(raw,o){const seen=new Set(),out=[];for(const p of (Array.isArray(raw)?raw:[]).slice(0,20000)){const x=E.classify(p);if(!allowed(x,o)||seen.has(x.url)||cents(x)>o.cap)continue;seen.add(x.url);out.push(x)}return out}
 function requirements(items,o){
  const g=group(items),n=g.top.length+g.layer.filter(p=>p.standalone).length;
