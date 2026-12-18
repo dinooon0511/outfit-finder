@@ -25,6 +25,29 @@ const signupArrival=!authArrival.searchParams.has('recovery')&&authArrival.searc
 let stopSignupWait=()=>{};
 const sb=window.supabase.createClient('https://maqhxkhltckttfwhyoqn.supabase.co','sb_publishable_PI-la72WM_8vQClRljs1NQ__O4I4FRp',{auth:{storageKey:'pclo-qa-session',flowType:'pkce'}});
 let identity=null;
+if(signupArrival||authArrival.searchParams.has('pclo_confirm')){
+ const screen=document.createElement('main');
+ screen.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;font-family:IBM Plex Mono,monospace;gap:18px';
+ const brand=document.createElement('h1');brand.textContent='P:CLO';
+ const heading=document.createElement('h2');heading.textContent='Проверяем подтверждение…';
+ const note=document.createElement('p');note.style.maxWidth='420px';
+ screen.append(brand,heading,note);document.body.append(screen);
+ let confirmed=false;
+ try{
+ const hash=authArrival.searchParams.get('token_hash');
+ if(hash&&authArrival.searchParams.has('pclo_confirm')){
+ const verifier=window.supabase.createClient('https://maqhxkhltckttfwhyoqn.supabase.co','sb_publishable_PI-la72WM_8vQClRljs1NQ__O4I4FRp',{auth:{storageKey:'pclo-confirm-only',persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ const {data,error}=await verifier.auth.verifyOtp({token_hash:hash,type:'email'});
+ confirmed=!error&&!!data.user?.email_confirmed_at;
+ }else{
+ const {data}=await sb.auth.getSession();confirmed=!!data.session?.user?.email_confirmed_at;
+ }
+ }catch{}
+ history.replaceState(null,'',location.pathname);
+ heading.textContent=confirmed?'Почта подтверждена':signupArrival?'Вернись в приложение':'Не удалось подтвердить почту';
+ note.textContent=confirmed?'Вернись в исходную вкладку P:CLO. Вход завершится автоматически. Эту вкладку можно закрыть.':signupArrival?'Вернись в исходную вкладку P:CLO, чтобы проверить подтверждение и завершить вход.':'Ссылка недействительна или уже использована. Вернись в приложение и при необходимости запроси новое письмо.';
+ return;
+}
 async function cloud(action,next){
  const {data:{session:current},error}=await sb.auth.getSession();
  if(error)throw error;
@@ -132,7 +155,7 @@ function awaitSignup(credentials,next){
  function closed(){if(!dlg.open)stop()}
  function wake(){if(!document.hidden)attempt()}
  async function attempt(){
- if(stopped||busy||document.hidden||Date.now()-lastAttempt<15000)return;
+ if(stopped||busy||document.hidden||Date.now()-lastAttempt<5000)return;
  if(Date.now()>deadline){stop();status.textContent='Время ожидания истекло. Войди после подтверждения.';retry.disabled=true;return}
  busy=true;lastAttempt=Date.now();
  try{
@@ -144,14 +167,14 @@ function awaitSignup(credentials,next){
  if(result.data?.session){stop();dlg.close();await check();if(active())next();else navigatePage('account');return}
  if(result.error?.status===429){lastAttempt=Date.now()+60000;status.textContent='Слишком много запросов. Подождём немного.'}
  else if(result.error?.code==='email_not_confirmed')status.textContent='Ожидаем подтверждения почты…';
- else if(result.error?.code==='invalid_credentials'){stop();status.textContent='Не удалось войти автоматически. Войди вручную.';retry.disabled=true}
+ else if(result.error?.code==='invalid_credentials'){status.textContent='Пока не удалось войти. Проверим снова после подтверждения.'}
  else status.textContent='Проверим ещё раз. Можно вернуться после подтверждения.';
  }catch{if(!stopped)status.textContent='Нет связи. Повторим проверку.'}
  finally{busy=false}
  }
  stopSignupWait=stop;
  modal('Подтверди почту',label('Отправили письмо на '+address+'. Перейди по ссылке и вернись в эту вкладку. Вход произойдёт автоматически.'),status,retry,resend,btn('Изменить почту',()=>authForm('signup',next,address),'pclink'),btn('Войти вручную',()=>authForm('login',next,address),'pclink'));
- dlg.addEventListener('close',closed);window.addEventListener('pagehide',stop);window.addEventListener('focus',wake);document.addEventListener('visibilitychange',wake);timer=setInterval(attempt,30000);
+ dlg.addEventListener('close',closed);window.addEventListener('pagehide',stop);window.addEventListener('focus',wake);document.addEventListener('visibilitychange',wake);timer=setInterval(attempt,15000);
 }
 function authLink(){
  return btn('Выйти из аккаунта',async()=>{
