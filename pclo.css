@@ -286,6 +286,11 @@ body .closet-count{color:var(--muted);font-size:13px}
 
 body .step-heading .step-number{display:none}
 body .photo-placeholder{background:var(--soft);color:var(--muted)}
+body .photo-loading{font-size:12px;text-align:center}
+body .photo-loading svg{display:none}
+body .photo-loading:before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #29357b26;border-top-color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){body .photo-loading:before{animation:photo-wait 900ms linear infinite}}
+@keyframes photo-wait{to{transform:rotate(1turn)}}
 #pc-plan .plan-row input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #pc-plan .data-fields button{display:block;min-width:0;text-overflow:ellipsis;padding-inline:1px}
 #pc-plan .data-fields .data-edit{display:flex}
@@ -299,7 +304,7 @@ body .measure-grid .pcnote:empty,.measure-form>.pcnote:empty{display:none}
  #pc-plan .plan-doc:last-child:before{display:none}
 }
 @media(min-width:741px){
- body[data-page=account]{--account-width:clamp(370px,46vh,505px)}
+ body[data-page=account]{--account-width:clamp(356px,calc(52vh - 68px),505px)}
  #account-page{max-width:var(--account-width)}
  body[data-page=account] main>header .main-nav{width:var(--account-width)}
 }
