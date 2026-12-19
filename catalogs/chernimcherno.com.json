@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "chernimcherno.com",
-  "generatedAt": "2026-12-18T17:43:47.220Z",
+  "generatedAt": "2026-12-19T17:02:14.137Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 272,
@@ -11,7 +11,7 @@
   "coverage": {
     "top": 75,
     "bottom": 39,
-    "layer": 28,
+    "layer": 27,
     "outer": 23,
     "shoe": 0
   },
@@ -507,22 +507,6 @@
       "price": 14500,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/belaya-rubashka-mandarin",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Красный худи \"Скетч\"",
-      "description": "Худи из футера с велюр эффектом с декоративным контрастным фигурным кантом. Двойной капюшон, накладной карман, металлическая молния и брелок с логотипом бренда. Низ изделия с регулировкой ширины на резинку и фиксаторы с изнанки.Обмеры:РазмерыOne s...",
-      "attributes": "Длина рукава: 66 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2382/938666318/DSC07801.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2382/938666318/DSC07801.jpg"
-      ],
-      "price": 16000,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/krasnyy-hudi-sketch",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
