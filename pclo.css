@@ -308,14 +308,16 @@ body .measure-grid .pcnote:empty,.measure-form>.pcnote:empty{display:none}
 }
 /* Portrait profile: size the bento grid after reserving the dock and safe areas. */
 @media (max-width:740px) and (orientation:portrait) {
+  html:has(body[data-page=account]:not(.show-plans)){overscroll-behavior-y:none;scroll-padding-bottom:0}
+  body[data-page=account]:not(.show-plans){min-height:0;padding-block:0;overscroll-behavior-y:none}
   body[data-page=account]:not(.show-plans) > main:not(.confirm-screen) {
     --edge-top:max(env(safe-area-inset-top),clamp(8px,1.65dvh,18px));
     --edge-bottom:max(env(safe-area-inset-bottom),clamp(8px,1.55dvh,14px));
-    --menu-gap:clamp(10px,1.85dvh,20px);
-    --dock:clamp(56px,min(16vw,9.5dvh),72px);
+    --menu-gap:clamp(6px,1.4dvh,15px);
+    --dock:clamp(52px,min(16vw,9.5dvh),72px);
     display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dock);
-    align-items:stretch;row-gap:var(--menu-gap);height:100vh;height:100dvh;
-    min-height:calc(392px + var(--edge-top) + var(--edge-bottom) + var(--menu-gap) + var(--dock));
+    align-items:stretch;row-gap:var(--menu-gap);box-sizing:border-box;height:100vh;height:var(--profile-height,100dvh);
+    min-height:calc(352px + var(--edge-top) + var(--edge-bottom) + var(--menu-gap) + var(--dock));
     padding-block:var(--edge-top) var(--edge-bottom);
   }
   body[data-page=account]:not(.show-plans) main>header .main-nav {grid-row:2;position:static;transform:none;justify-self:center}
@@ -367,3 +369,14 @@ body .style-fields select{width:100%;min-width:0;padding:0 9px;font-size:clamp(1
 .look-reason summary{font-weight:600;cursor:pointer;padding:6px 0}
 .look-reason p{margin:2px 0 8px}
 @media(max-width:365px){.style-fields{grid-template-columns:1fr}}
+
+@container profile (max-height:460px) {
+ .profile-layout{gap:5px;grid-template-rows:1.08fr 1fr 1fr}
+ .profile-top .profile-avatar{width:clamp(31px,calc(28cqh - 68px),58px)}
+ #pc-plan .profile-actions button,#pc-plan .membership-cta,#pc-plan .style-pick{min-height:32px;height:32px}
+ .data-card .signature{display:none}
+ .data-fields{margin-top:auto}
+ .personal-card{gap:2cqw;padding-block:4px}
+ #pc-plan .personal-choice p{font-size:12px}
+ #pc-plan .data-fields button{height:21px}
+}
