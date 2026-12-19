@@ -15,7 +15,7 @@ function matchColor(value){
  return colorPatterns.find(([,pattern])=>pattern.test(text))?.[0];
 }
 function inspectProduct(p){if(!p||typeof p!=='object')return {reason:'Некорректная запись'};const n=String(p.name||'').toLowerCase().replaceAll('ё','е'),desc=String(p.description||'').toLowerCase().replaceAll('ё','е'),url=String(p.url||'').toLowerCase();if(/(?:^|[^а-яa-z])(?:сумк[а-я]*|барсетк[а-я]*|рюкзак[а-я]*|кошелек|кошель[а-я]*|клатч[а-я]*|ремень|ремни|пояс(?:-баска)?|шарф[а-я]*|платок|шапк[а-я]*|кепк[а-я]*|панам[а-я]*|bag|bags|backpack|wallet|belt|scarf|cap)(?=$|[^а-яa-z])/iu.test(n)&&! /^(?:брюки|джинсы|куртка|пальто|рубашка|футболка|пиджак|свитер|худи|джемпер|кардиган)(?:\s|$)/iu.test(n))return {reason:'Аксессуар, не одежда'};let slug='', sections='';
-try{const parts=decodeURIComponent(new URL(url).pathname).split('/').filter(Boolean);slug=(parts.pop()||'').replace(/[_-]/g,' ');sections=parts.reverse().join(' ')}catch{}const explicit=['top','layer','outer','bottom','shoe'].includes(p.category)?p.category:null;const type=explicit||primaryType(n)||match(TYPES,n)||match(TYPES,String(p.productCategory||p.category||'').toLowerCase())||match(TYPES,slug)||match(TYPES,sections);const color=p.color_family||matchColor(p.color)||matchColor(Array.isArray(p.colors)?p.colors.join(' / '):'')||matchColor(n)||matchColor(slug)||matchColor(desc.match(/(?:цвет|colou?r)\s*[:–-]\s*([^.;,\n]{1,60})/i)?.[1])||matchColor(String(p.attributes||'').match(/(?:^|;\s*)(?:цвет|colou?r)\s*:\s*([^;]{1,80})/iu)?.[1]);if(p.available===false)return {reason:'Нет в наличии'};if(String(p.currency||'RUB').toUpperCase()!=='RUB')return {reason:'Другая валюта'};if(!type||!['top','layer','outer','bottom','shoe'].includes(type))return {reason:'Не распознана категория или не одежда'};if(/шорт|shorts/i.test(n)||p.subtype==='shorts')return {reason:'Шорты'};return {type,color:color||'unknown'}}
+try{const parts=decodeURIComponent(new URL(url).pathname).split('/').filter(Boolean);slug=(parts.pop()||'').replace(/[_-]/g,' ');sections=parts.reverse().join(' ')}catch{}const explicit=['top','layer','outer','bottom','shoe'].includes(p.category)?p.category:null;const type=explicit||primaryType(n)||match(TYPES,n)||match(TYPES,String(p.productCategory||p.category||'').toLowerCase())||match(TYPES,slug)||match(TYPES,sections);const color=p.color_family||matchColor(p.color)||matchColor(Array.isArray(p.colors)?p.colors.join(' / '):'')||variantColours(p)[0]||matchColor(n)||matchColor(slug)||matchColor(desc.match(/(?:цвет|colou?r)\s*[:–-]\s*([^.;,\n]{1,60})/i)?.[1])||matchColor(String(p.attributes||'').match(/(?:^|;\s*)(?:цвет|colou?r)\s*:\s*([^;]{1,80})/iu)?.[1]);if(p.available===false)return {reason:'Нет в наличии'};if(String(p.currency||'RUB').toUpperCase()!=='RUB')return {reason:'Другая валюта'};if(!type||!['top','layer','outer','bottom','shoe'].includes(type))return {reason:'Не распознана категория или не одежда'};if(/шорт|shorts/i.test(n)||p.subtype==='shorts')return {reason:'Шорты'};return {type,color:color||'unknown'}}
 // Extract only traits supported by product text or structured fields; unknown is not a negative.
 // Text-only style passport. Unknown traits remain unknown; never infer measurements from a model's size.
 function stylePassport(p,cat,sub){
@@ -68,11 +68,21 @@ const no_overlayer=(cat==="top"||cat==="layer")&&(unusualStructure&&(designerBra
 const designer_statement=designerBrand&& (no_overlayer||/(?:брюки-гибрид|эффектн[а-я]*\s+архитектур|россып[а-я]*\s+микрокристалл|из двух видов ткани|авторск[а-я]*\s+принт|контрастн[а-я]*\s+(?:фигурн[а-я]*\s+кант|полос)|двуцветн[а-я]*\s+контрастн[а-я]*\s+кант)/iu.test(construction));
 return {fit,leg_shape,length,material_family,texture,weight,neckline,sleeve_length,rise,pockets,pattern,structure,warmth,closure,standalone,athletic_bottom,athletic_top,no_overlayer,designer_statement,...stylePassport(p,cat,sub)};
 }
+// LIMÉ encodes the selected colour variant after the article ID. Ignore links to other variants.
+const limeColours={cernyi:'black',chernyi:'black',belyi:'white',molocnyi:'white',kremovyi:'white',seryi:'gray',koricnevyi:'brown',tabacnyi:'brown',bezevyi:'beige',sinii:'blue',goluboi:'blue',indigo:'blue',zelenyi:'green',olivkovyi:'olive',xaki:'olive',krasnyi:'red',vinnyi:'red',granatovyi:'red',rozovyi:'pink',purpurnyi:'purple',fioletovyi:'purple',zeltyi:'yellow',oranzevyi:'orange',terrakotovyi:'orange'};
+function variantColours(p){
+ if(p.color||p.colors?.length||p.color_family&&p.color_family!=='unknown'||!/^https?:\/\/(?:www\.)?limestore\.com\//i.test(p.url))return [];
+ const suffix=String(p.url).split(/[?#]/)[0].split('/').filter(Boolean).pop()?.toLowerCase().match(/^[0-9_-]+_([a-z_]+)$/)?.[1];
+ if(!suffix)return [];
+ if(suffix==='cvet_slonovoi_kosti')return ['white'];
+ if(/^(?:temno|cernilnyi)_sinii(?:_|$)/.test(suffix))return ['navy'];
+ return [...new Set(suffix.split('_').map(k=>Object.hasOwn(limeColours,k)?limeColours[k]:null).filter(Boolean))]
+}
 function productColors(p,fallback){
 // Multiple colours are counted only from an explicit colour field, not arbitrary product descriptions.
 const raw=Array.isArray(p.colors)?p.colors.join(" / "):String(p.color||"");const found=new Set();
 for(const part of raw.split(/[/,;|+]|(?:\s+(?:и|and)\s+)|\s*[-–]\s*(?=бел|черн|красн|син|зелен|желт|black|white|red|blue|green)/iu)){const c=matchColor(part);if(c)found.add(c)}
-if(fallback&&fallback!=='unknown')found.add(fallback);return [...found]
+for(const c of variantColours(p))found.add(c);if(fallback&&fallback!=='unknown')found.add(fallback);return [...found]
 }
 // Exclude only explicitly narrow/tapered jeans, not ordinary trousers.
 function narrowJeans(p){
@@ -283,8 +293,8 @@ function guide(p){
  const tailoring=/чинос|чинoс|chino|защип|со складк|стрелк|костюмн|шерст|классическ/.test(t);
  const dress=['blazer','tailored','leather_shoe','coat'].includes(sub)||/со стрелк|костюмн|делов[а-я]+ (?:рубаш|брюк)|двубортн|оксфорды|смокинг/.test(t);
  const print=p.print_scale==='bold'||p.pattern==='print'||/граффит|крупн[а-я]* логотип|контрастн[а-я]* вышивк|тай.дай|камуфляж|tie.dye/.test(t);
- const loud=print||p.designer_statement||p.accent_level==='high'||p.color_tone==='vivid'||p.surface_profile==='shine'||/рван[а-я]* джинс|стразы|пайетк|деконструк|неонов/.test(t);
- const accent=loud||p.accent_level==='medium'||!['unknown','blue'].includes(p.color_family)&&!PALETTE_BASE.has(p.color_family);
+ const loud=print||/mnogocvetnyi|raznocvetnyi|разноцветн|многоцветн/.test(t+' '+String(p.url).split(/[?#]/)[0])||p.designer_statement||p.accent_level==='high'||p.color_tone==='vivid'||p.surface_profile==='shine'||/рван[а-я]* джинс|стразы|пайетк|деконструк|неонов/.test(t);
+ const accent=loud||p.accent_level==='medium'||(p.colors?.length?p.colors:[p.color_family]).some(c=>!['unknown','blue'].includes(c)&&!PALETTE_BASE.has(c));
  const street=sports||work||p.fit_profile==='oversize'||p.shoe_shape==='chunky'||print||/бомбер|варсити|багги|скейт|boxy|baggy/.test(t);
  const basic=['tee','longsleeve','polo','denim','shirt','sneaker','jumper','cardigan','sweater','turtleneck'].includes(sub)||/чинос|чиносы|chino/.test(t);
  const fitted=p.fit_profile==='fitted'||p.fit==='fitted';

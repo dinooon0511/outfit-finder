@@ -64,3 +64,10 @@ test('Catalog, budget, locks, capsule pairs and replacement',()=>{
  assert.equal(c.actualCount,10);assert.ok(c.minUsage>=2&&c.reach>=.65&&c.reach<=1);
  assert.ok(c.looks.every(o=>o.complete));assert.equal(c.lookCount,C.enumerateCapsuleLooks(c.items,opts).lookCount)
 })
+test('LIMÉ selected variant and explicit exclusion',()=>{
+ const p=item('Рубашка в полоску',{color:'',url:'https://limestore.com/ru_ru/product/38240-4395_578_961_krasnyi_belyi'});
+ assert.deepEqual(p.colors,['red','white']);
+ assert.equal(E.preferenceAllowed(p,E.normalizePreferences({excluded:['red']})),false);
+ assert.equal(item('Брюки',{color:'',url:'https://limestore.com/ru_ru/product/1_004_temno_sinii'}).color_family,'navy');
+ assert.equal(item('Брюки',{color:'бежевый',url:'https://limestore.com/ru_ru/product/1_004_temno_sinii'}).color_family,'beige')
+})

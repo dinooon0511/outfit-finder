@@ -1,4 +1,4 @@
-importScripts('./engine.js?v=stylist1','./capsule-engine.js?v=stylist1');
+importScripts('./engine.js?v=stylist2','./capsule-engine.js?v=stylist2');
 self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[],caps=false,occasion='everyday',count=10,task='generate',outfit,index,anchor,preferences,previous=[]}})=>{
  try{
  setStylistProfile(fitProfile);
