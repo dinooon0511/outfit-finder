@@ -307,6 +307,29 @@ function accessDescription(compact=false){
  }
  return (active()?'Доступ до ':'Доступ закончился ')+date(state.until)+'.\nБез продления удалим вещи, фото, образы, историю и настройки '+date(state.until+14*day)+'. Аккаунт и локальное избранное останутся.'
 }
+function trialTime(){
+ const seconds=Math.max(0,Math.ceil((Number(state.until)-now())/1000));
+ if(!Number.isFinite(seconds))return '—';
+ const d=Math.floor(seconds/86400),h=Math.floor(seconds/3600)%24,m=Math.floor(seconds/60)%60,z=seconds%60;
+ const pad=n=>String(n).padStart(2,'0');
+ return (d?d+' д ':'')+pad(h)+':'+pad(m)+':'+pad(z)
+}
+function membershipStatus(){
+ if(online&&state.registered&&state.trial&&active()){
+  const wrap=box('trial-wrap'),title=e('span','До конца пробного периода','trial-label'),timer=e('strong',trialTime(),'trial-timer');
+  timer.setAttribute('role','timer');
+  timer.setAttribute('aria-label','Оставшееся время пробного периода');
+  wrap.append(title,timer,e('small','Данные хранятся ещё 14 дней после окончания.','trial-retention'));
+  return wrap
+ }
+ return e('p',!online?accessDescription(true):!state.registered?'Собирай образы бесплатно. 7 дней PRO без карты.':active()?'Доступ до '+new Date(state.until).toLocaleDateString('ru-RU')+'. Данные хранятся ещё 14 дней после окончания.':grace()?'Данные PRO хранятся до '+date(state.until+14*day)+'.':'Срок хранения истёк. Аккаунт сохранён.','membership-copy')
+}
+function tickTrial(){
+ const timer=plan.querySelector('.trial-timer');
+ if(timer)timer.textContent=trialTime()
+}
+setInterval(()=>{if(!document.hidden)tickTrial()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickTrial()});
 function accountMenu(){
  const actions=box('profile-menu');
  if(identity)actions.append(label(identity.email));
@@ -330,15 +353,15 @@ function editData(focus='name'){
  const pick=btn('Выбрать фото',()=>file.click()),remove=btn('Убрать фото',()=>{photoData='';file.value='';avatarBox.lastChild.src='./brand/mini.webp';remove.hidden=true},'pclink');
  let photoData=user.photo||'';remove.hidden=!photoData;
  const top=box('user-photo');top.append(avatarBox,pick,remove,file);form.append(top);
- for(const [key,title,ph] of [['name','Имя','Как тебя называть?'],['gender','Пол'],['height','Рост, см','190'],['weight','Вес, кг','78'],['top','Размер верха','M / 48'],['bottom','Размер низа','M / 46'],['shoes','Размер обуви','45']]){
- const x=key==='gender'?select({'':'Не указан',male:'Мужской',female:'Женский'},user[key]):input(ph);
- x.value=user[key]||'';x.maxLength=key==='name'?48:10;
+ for(const [key,title,ph] of [['name','Имя','Как тебя называть?'],['gender','Пол'],['age','Возраст','25'],['height','Рост, см','190'],['weight','Вес, кг','78'],['top','Размер верха','M / 48'],['bottom','Размер низа','M / 46'],['shoes','Размер обуви','45']]){
+ const x=key==='gender'?select({'':'Не указан',male:'Мужской',female:'Женский'},user[key]):input(ph,key==='age'?'number':'text');
+ x.value=user[key]||'';if(key==='age'){x.min='1';x.max='120';x.step='1';x.inputMode='numeric'}else x.maxLength=key==='name'?48:10;
  if(['height','weight','shoes'].includes(key))x.inputMode='decimal';
  fields[key]=x;grid.append(field(title,x))
  }
  const submit=btn('Сохранить',null,'pcbtn dark');submit.type='submit';
  file.onchange=async()=>{if(!file.files[0])return;submit.disabled=true;pick.disabled=true;try{photoData=await compress(file.files[0]);avatarBox.lastChild.src=photoData;remove.hidden=false;err.textContent=''}catch(ex){err.textContent=ex.message}finally{submit.disabled=false;pick.disabled=false}};
- form.onsubmit=async ev=>{ev.preventDefault();submit.disabled=true;try{const profile={photo:photoData};for(const [k,v] of Object.entries(fields))profile[k]=v.value.trim();
+ form.onsubmit=async ev=>{ev.preventDefault();submit.disabled=true;try{const profile={...user,photo:photoData};for(const [k,v] of Object.entries(fields))profile[k]=v.value.trim();
  if(await save(s=>s.settings.profile=profile)){dlg.close();flash('Профиль обновлён')}else err.textContent='Проверь соединение и свободное место.'}finally{submit.disabled=false}};
  form.append(grid,err,submit);modal('Мои данные',form);if(focus!=='none')fields[focus]?.focus()
 }
@@ -356,12 +379,12 @@ function profile(){
  const menu=iconButton('menu','Настройки',accountMenu,'profile-menu-icon');
  const title=e('h1',displayName());title.tabIndex=-1;
  const status=!online?'Нет связи':active()?(state.trial?'PRO · пробный период':'PRO'):grace()?'Light · только просмотр':'Light';
- top.append(bell,menu,avatar(),title,e('p','Статус: '+status));
+ const identityBlock=box('profile-identity');identityBlock.append(avatar(),title,e('p','Статус: '+status));top.append(bell,menu,identityBlock);
  actions.append(btn(!online?'Подключиться':identity?'Редактировать':'Войти',()=>!online?check():identity?editData():authForm('login',()=>navigatePage('account')),'white-action'),btn('Пригласить друга',invite,'line-action'));
  top.append(actions);
  const promote=btn(active()&&!state.trial?'Продлить PRO':'Перейти на PRO',()=>showPlans(),'membership-cta');
  promote.append(e('span','399 ₽/мес'));
- card.append(avatar(true),e('strong',displayName()),e('p',accessDescription(true)),promote);
+ card.append(avatar(true),e('strong',displayName(),'membership-name'),membershipStatus(),promote);
  const wardrobe=btn('',()=>navigatePage('closet'),'wardrobe-peek');
  if(active()&&state.items.length){
  const grid=box('preview-grid');state.items.slice(0,6).forEach(x=>grid.append(photo(x)));wardrobe.append(grid)
@@ -373,14 +396,15 @@ function profile(){
  const personal=box('personal-card'),choice=box('personal-choice'),data=box('data-card'),user=person();
  const style=btn(styleNames[profileDirection()],chooseStyle,'style-pick');style.append(asset('dropdown.svg'));
  choice.append(e('small','Персонализация'),e('p','Настрой свои параметры для удобного поиска'),style);
- const gender=btn('Пол: '+({male:'мужской',female:'женский'}[user.gender]||'не указан'),()=>editData('gender'),'gender');gender.append(asset('down.svg'));
+ const validAge=Number.isInteger(Number(user.age))&&Number(user.age)>=1&&Number(user.age)<=120;
+ const age=btn('Возраст: '+(validAge?user.age:'не указан'),()=>editData('age'),'gender age-field');age.append(asset('down.svg'));
  const stats=box('data-fields');
  for(const [key,unit,desc] of [['height',' cm','Рост'],['top','','Размер верха'],['shoes','','Размер обуви'],['weight',' kg','Вес'],['bottom','','Размер низа']]){
  const v=user[key]?user[key]+unit:({height:'Рост',weight:'Вес',top:'Верх',bottom:'Низ',shoes:'Обувь'})[key];
  const b=btn(v,()=>editData(key),'data-field');b.setAttribute('aria-label',desc+' · '+v);stats.append(b)
  }
  stats.append(iconButton('edit','Изменить параметры',()=>editData('none'),'data-edit'));
- data.append(e('h2','Мои данные'),gender,brandLogo(),stats);personal.append(choice,data);
+ data.append(e('h2','Мои данные'),age,brandLogo(),stats);personal.append(choice,data);
  main.append(top,pair,personal);plan.replaceChildren(main)
 }
 function renderPlans(){

@@ -354,7 +354,7 @@ body .measure-grid .pcnote:empty,.measure-form>.pcnote:empty{display:none}
   #pc-plan .data-fields button {height:22px}
 }
 @container profile (max-height:525px) {
-  .membership .mini,.membership strong {display:none}
+  .membership .mini,.membership .membership-name {display:none}
   .profile-top {padding-block:1cqh}
   .profile-top .profile-avatar {width:clamp(38px,calc(24cqh - 55px),62px)}
   #pc-plan .personal-choice p {font-size:13px;line-height:1.25}
@@ -380,3 +380,88 @@ body .style-fields select{width:100%;min-width:0;padding:0 9px;font-size:clamp(1
  #pc-plan .personal-choice p{font-size:12px}
  #pc-plan .data-fields button{height:21px}
 }
+
+/* P:CLO v17 — shared vector icons, viewport-aware profile, selection tiles. */
+body .main-nav .nav-link svg.nav-icon {
+ display:block;width:clamp(23px,6.4vw,28px)!important;height:clamp(23px,6.4vw,28px)!important;
+ flex:none;filter:none!important;mask:none!important;-webkit-mask:none!important;
+ color:inherit;background:none;shape-rendering:geometricPrecision;
+}
+#pc-plan .profile-top {gap:clamp(8px,2cqw,14px);padding-block:clamp(12px,3.1cqw,17px)}
+#pc-plan .profile-identity {display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;min-width:0;width:100%;gap:3px}
+#pc-plan .profile-top .profile-identity h1 {margin:2px 0 0;line-height:1.2}
+#pc-plan .profile-identity p {text-align:center;line-height:1.2}
+#pc-plan .profile-actions {padding:0;margin:0;flex:none}
+#pc-plan .profile-top :is(.profile-bell,.profile-menu-icon) {
+ top:clamp(10px,3.1cqw,16px);width:clamp(32px,11.07cqw,56px);background:#fafafc;overflow:hidden;isolation:isolate;
+}
+#pc-plan .profile-bell {left:4.2cqw}
+#pc-plan .profile-menu-icon {right:4.2cqw}
+#pc-plan .profile-top :is(.profile-bell,.profile-menu-icon)::after {
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ box-shadow:inset -2.4px 4.4px 5px #00000035,inset 1px -1px 2px #ffffffb0;
+}
+#pc-plan .membership .trial-wrap {display:grid;gap:3px;justify-items:center;align-content:center;align-self:stretch;min-width:0;margin:5px 0}
+#pc-plan .trial-label {font-size:clamp(10px,2.6cqw,13px);font-weight:500;line-height:1.2;color:#29357b}
+#pc-plan .membership .trial-timer {font-size:clamp(16px,4.25cqw,22px);font-weight:650;line-height:1.16;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--blue);display:block}
+#pc-plan .membership .trial-retention {font-size:clamp(9px,2.1cqw,11px);color:var(--muted);line-height:1.25}
+#pc-plan .age-field {min-height:22px;max-width:100%;text-align:left}
+@container profile (min-height:1px) {
+ #pc-plan .profile-top {padding-block:clamp(8px,1.85cqh,14px);gap:clamp(5px,1.5cqh,11px)}
+ #pc-plan .profile-identity {gap:2px}
+ #pc-plan .profile-identity p {font-size:clamp(11px,2.6cqw,13px)}
+ #pc-plan .profile-top .profile-avatar {width:clamp(32px,min(31.36cqw,calc(32cqh - 105px)),145px)}
+ #pc-plan .profile-top :is(.profile-bell,.profile-menu-icon) {width:clamp(32px,min(11.07cqw,8cqh),56px);top:clamp(8px,1.85cqh,14px)}
+ #pc-plan .membership .trial-wrap {margin:2px 0;gap:2px}
+ #pc-plan .membership:has(.trial-wrap) {padding-block:clamp(4px,1cqh,8px);justify-content:space-between}
+ #pc-plan .membership:has(.trial-wrap) .mini {display:none}
+ #pc-plan .membership:has(.trial-wrap) .membership-name {display:none}
+}
+@container profile (max-height:470px) {
+ #pc-plan .profile-top {padding-block:6px;gap:4px}
+ #pc-plan .profile-top .profile-avatar {width:clamp(28px,calc(26cqh - 62px),52px)}
+ #pc-plan .profile-top .profile-identity h1 {font-size:14px}
+ #pc-plan .trial-label {font-size:10px}
+ #pc-plan .membership .trial-timer {font-size:16px}
+ #pc-plan .membership .trial-retention {font-size:9px;line-height:1.1}
+ #pc-plan .age-field {min-height:16px}
+}
+
+/* Independent bento cards preserve the original input IDs and event handlers. */
+body .workspace>.selection-settings.panel {background:transparent;border:0;box-shadow:none;padding:0;display:grid;gap:12px;min-width:0;align-content:start}
+body .selection-settings .selection-block {background:var(--white);box-shadow:var(--card);border:0;border-radius:19px;padding:15px;min-width:0;margin:0}
+body .selection-settings .selection-block[hidden],body .selection-settings [hidden]{display:none!important}
+body .selection-settings .mode-card {background:var(--blue);color:#fff;padding:16px}
+body .selection-settings .mode-card h3 {margin:0 0 12px;color:#fff;font-size:18px;font-weight:650;letter-spacing:-.035em}
+body .selection-settings .mode-card .selection-mode {background:#ffffff16;border:1px solid #ffffff20;box-shadow:inset -2px 3px 4px #10163e40;padding:4px}
+body .selection-settings .mode-card .selection-mode button {color:#fff;box-shadow:none;min-height:43px}
+body .selection-settings .mode-card .selection-mode button.selected {color:var(--blue);background:#fff;box-shadow:0 2px 6px #0a143348}
+body .selection-settings .mode-card #mode-hint {color:#f0f0fa;margin:10px 0 0;line-height:1.35;font-size:12px}
+body .selection-settings .step-heading {margin:0 0 12px}
+body .selection-settings .step-heading :is(label,b) {font-weight:650;font-size:17px;color:var(--blue)}
+body .selection-settings .store-mode {margin:0 0 12px}
+body .selection-settings .store-mode label {font-size:13px;line-height:1.4}
+body .selection-settings .store-entry .brand-picker {min-height:46px;border-radius:14px;font-weight:600;box-shadow:inset 1px 1px 4px #161d4618}
+body .selection-settings #store-count {font-size:12px;margin:8px 0 0;color:var(--muted)}
+body .selection-settings .budget-row {gap:10px}
+body .selection-settings .budget-row label {font-size:12px;font-weight:600;color:var(--action)}
+body .selection-settings .budget-scale {font-size:11px}
+body .selection-settings .style-fields {margin:0;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body .selection-settings .style-card {padding:13px 12px;gap:9px;font-size:14px;color:var(--blue);font-weight:650;align-content:start}
+body .selection-settings .style-card select {font-weight:500;font-size:clamp(12px,3.2vw,14px)}
+body .selection-settings .style-fields small {margin:0 4px}
+body .selection-settings .preference-card {padding:0;background:#edecf1}
+body .selection-settings .preference-card summary {padding:13px;min-height:60px}
+body .selection-settings .preference-card .prefs-content {padding:0 14px 14px}
+body .selection-settings #generate {margin:2px 0 0;width:100%;min-height:52px;font-size:15px;box-shadow:var(--well)}
+body .selection-settings #selection-message:empty {display:none}
+@media(max-width:350px) {
+ body .workspace>.selection-settings.panel {gap:10px}
+ body .selection-settings .selection-block {padding:13px}
+ body .selection-settings .style-fields {gap:10px;grid-template-columns:1fr}
+ body .selection-settings .preference-card {padding:0}
+}
+#selection-page .selection-settings .mode-card .selection-mode button.selected,
+#selection-page .selection-settings .mode-card .selection-mode button.selected:hover:not(:disabled) {background:#fff!important;color:var(--blue)!important;box-shadow:0 2px 6px #0a143348!important}
+#selection-page .selection-settings .store-entry .brand-picker:not(:disabled) {background:var(--soft)!important;color:var(--blue)!important;box-shadow:inset 1px 1px 4px #161d4618!important}
+#selection-page .selection-settings .store-entry .brand-picker:hover:not(:disabled) {background:#e2e4ee!important}
