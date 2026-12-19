@@ -166,7 +166,13 @@ async function save(change){
  if(!active()||!online){flash('Проверь подключение и доступ PRO');await check();return false}
  const next=structuredClone(state);change(next);return request('save',next)
 }
+function localFit(){
+ if(!active())return {};
+ const {height,weight,top,bottom,shoes}=person();return {height,weight,top,bottom,shoes}
+}
+function profileDirection(){return active()&&Object.hasOwn(styleDirections,state.settings?.direction)?state.settings.direction:'auto'}
 function refresh(){
+ setStylistProfile(localFit());renderStyleFields();
  session++;last=active();picks=picks.filter(u=>state.items.some(p=>p.url===u));
  if(!active()){found=[];votes=[];pos=0};
  if(!root.hidden)closet();profile();
@@ -265,7 +271,7 @@ let planView=false,period='year';
 const accountTools=document.querySelector('.account-panel');accountTools.hidden=true;
 const person=()=>state.settings?.profile||{};
 const displayName=()=>person().name||identity?.user_metadata?.full_name||identity?.email?.split('@')[0]||'Гость';
-const styleNames={everyday:'Классический повседневный',office:'Деловой',date:'На свидание'};
+const styleNames=styleDirections;
 function asset(name,cls=''){
  const i=e('img',null,cls);i.alt='';i.src='./brand/'+name;return i
 }
@@ -339,7 +345,7 @@ function editData(focus='name'){
 function chooseStyle(){
  if(!active())return state.signed?showPlans():authForm('signup',()=>navigatePage('account'));
  const group=box('profile-menu');
- for(const [val,title] of Object.entries(styleNames))group.append(btn(title,async()=>{if(await save(s=>s.settings.occasion=val)){dlg.close();found=[];flash('Сохранено для подбора образов')}},(state.settings.occasion||'everyday')===val?'pcbtn dark':'pcbtn'));
+ for(const [val,title] of Object.entries(styleNames))group.append(btn(title,async()=>{if(await save(s=>s.settings.direction=val)){dlg.close();found=[];preferences.direction='auto';preferences.ignoreProfile=false;savePreferences();flash('Сохранено для подбора образов')}},profileDirection()===val?'pcbtn dark':'pcbtn'));
  modal('Стиль образов',group)
 }
 function profile(){
@@ -365,7 +371,7 @@ function profile(){
  }
  wardrobe.append(e('span',active()&&!state.items.length?'Добавить вещи':'Твой гардероб','wardrobe-tag'));pair.append(card,wardrobe);
  const personal=box('personal-card'),choice=box('personal-choice'),data=box('data-card'),user=person();
- const style=btn(styleNames[state.settings?.occasion]||styleNames.everyday,chooseStyle,'style-pick');style.append(asset('dropdown.svg'));
+ const style=btn(styleNames[profileDirection()],chooseStyle,'style-pick');style.append(asset('dropdown.svg'));
  choice.append(e('small','Персонализация'),e('p','Настрой свои параметры для удобного поиска'),style);
  const gender=btn('Пол: '+({male:'мужской',female:'женский'}[user.gender]||'не указан'),()=>editData('gender'),'gender');gender.append(asset('down.svg'));
  const stats=box('data-fields');
@@ -517,10 +523,10 @@ function workerRun(args){
  const mine=args.mine||[],byUrl=new Map(mine.map(p=>[p.url,p]));
  function enrich(o){return {...o,items:o.items.map(p=>byUrl.get(p.url)||p),looks:o.looks?.map(enrich)}}
  return new Promise((ok,no)=>{
-  const w=new Worker('./personal-worker.js'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
+  const w=new Worker('./personal-worker.js?v=stylist1'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
   w.onerror=ev=>{clearTimeout(timer);w.terminate();no(Error(ev.message||'Ошибка подбора'))};
   w.onmessage=ev=>{clearTimeout(timer);w.terminate();let d=ev.data;d.error?no(Error(d.error)):ok({...d,options:d.options.map(enrich)})};
-  w.postMessage({...args,mine:mine.map(stripPhoto),outfit:args.outfit?cleanLook(args.outfit):undefined})
+  w.postMessage({...args,fitProfile:localFit(),preferences:args.preferences||{direction:profileDirection()},mine:mine.map(stripPhoto),outfit:args.outfit?cleanLook(args.outfit):undefined})
  })
 }
 function productDetail(p,back){
@@ -826,7 +832,7 @@ function closet(){
    try{
     let {options}=await workerRun({occasion:occ.value,mine,rows,period,cap,locks,caps,count:Number(count.value)});
    if(ticket!==session||!active())return;
-    if(!options.length){filters.open=true;results.replaceChildren();found=[];msg.textContent='Нет сочетания. Нужны верх и низ. Проверь сезон, выбранные вещи и бюджет или добавь магазин.';return}
+    if(!options.length){filters.open=true;results.replaceChildren();found=[];msg.textContent='Нет сочетания. Нужны верх и низ. Проверь стиль в профиле, сезон, выбранные вещи и бюджет или добавь магазин.';return}
     if(daily){const recent=state.history.slice(0,3).flatMap(h=>h.urls);let score=o=>o.items.filter(x=>recent.includes(x.url)).length;options.sort((a,b)=>Number(b.complete)-Number(a.complete)||score(a)-score(b));options=options.map(o=>({...o,daily:true}))}
     pos=0;votes=[];found=options;await save(s=>s.settings={...s.settings,...settings});root.scrollIntoView({block:'start'})
    }catch(ex){msg.textContent='Не удалось собрать. Проверь параметры.';console.warn(ex)}finally{actions.querySelectorAll('button').forEach(b=>b.disabled=false)}
@@ -848,7 +854,7 @@ function page(p){
 }
 $('about-app').onclick=()=>modal('О P:CLO',label('Бесплатно подбирай образы из магазинов, собирай капсулы и делись ими. Избранное остаётся в этом браузере.'),label('В PRO можно добавить свои вещи и выбирать образы дня. Первые 7 дней после регистрации — бесплатно, без карты.'),label(notice),btn('Открыть профиль',()=>{dlg.close();navigatePage('account')},'pcbtn dark'));
 $('browse').onclick=browse;
-window.PC={page,offer,total,completePublic,sharedReplace};
+window.PC={fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace};
 $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>navigatePage('looks');
 for(const [id,m] of [['own','mine'],['mixed','mix']])$(id).onclick=()=>gate(()=>{mode=m;found=[];navigatePage('looks')});
 renderFavorites();

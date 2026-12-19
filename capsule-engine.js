@@ -1,7 +1,7 @@
 /* Capsule engine v1: exact enumeration within a bounded heuristic search. */
 (function(root,factory){
  if(typeof module!=='undefined'&&module.exports)module.exports=factory(require('./engine.js'));
- else root.CapsuleEngine=factory({classify,evaluate,seasonAllows,outfitDetails,seasonalMinimums,preferenceAllowed,preferenceWeight,normalizePreferences,tasteWeights,tasteAdjustment,productStore,outfitKey,generate});
+ else root.CapsuleEngine=factory({guide,capsuleBase,classify,evaluate,seasonAllows,outfitDetails,seasonalMinimums,preferenceAllowed,preferenceWeight,normalizePreferences,tasteWeights,tasteAdjustment,productStore,outfitKey,generate});
 })(typeof globalThis!=='undefined'?globalThis:this,function(E){
 'use strict';
 const CATS=['top','bottom','layer','outer','shoe'],SIZES=[6,8,10,12,15,20];
@@ -100,11 +100,22 @@ function inspect(items,o,cache,requested=o.count){
  const stats=enumerate(items,o,cache),q=capsuleQuotas(items.length>=6?Math.min(20,items.length):6,o.season),g=group(items);
  const quotaPenalty=CATS.reduce((n,c)=>n+Math.abs(g[c].length-q[c]),0),similarityPenalty=capsuleDiversity(items),outerVariety=new Set(g.outer.map(outerKind)).size,outerGoal=o.effective==='summer'?0:items.length>=10?2:1,outerBonus=Math.min(outerGoal,g.outer.length)*5+Math.min(outerGoal,outerVariety)*4;
  const repeats=items.length-new Set(items.map(model)).size,accents=items.filter(p=>p.designer_statement||p.accent_level==='high'||p.print_scale==='bold').length;
- const preference=items.reduce((n,p)=>n+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs),0)/Math.max(1,items.length);
- const valid=unique.size===items.length&&locked&&total>=o.floor&&total<=o.cap&&requirements(items,o)&&stats.minUsage>=2;
+ const preference=items.reduce((n,p)=>n+E.capsuleBase(p)+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs),0)/Math.max(1,items.length);
+ // Count distinct pairings that occur in accepted complete looks, not permutations of shoes.
+ const links=new Map(items.map(p=>[p.url,new Set()]));
+ for(const look of stats.looks){
+  const bottom=look.items.find(p=>p.category==='bottom');
+  for(const p of look.items)if(p!==bottom)links.get(p.url).add(bottom.url)
+ }
+ const widths=items.filter(p=>p.category!=='bottom').map(p=>links.get(p.url).size);
+ const reach=widths.reduce((n,v)=>n+v,0)/Math.max(1,widths.length*g.bottom.length);
+ const statements=items.filter(p=>E.guide(p).loud).length;
+ const valid=statements<=1&&reach>=.65&&unique.size===items.length&&locked&&total>=o.floor&&total<=o.cap&&requirements(items,o)&&stats.minUsage>=2;
  const complete=valid&&items.length===requested;
- const score=stats.mean*.36+stats.lower*.24+Math.log1p(stats.lookCount)*9+Math.log1p(stats.basePairs)*8+stats.partnerCoverage*14+stats.coverage*20+brands.length*4+preference*.45-quotaPenalty*2-Math.max(0,palette.length-5)*7-Math.max(0,accents-Math.ceil(items.length*.25))*6-repeats*5-similarityPenalty*1.35+outerBonus;
- return {...stats,similarityPenalty,items,total:total/100,requestedCount:requested,actualCount:items.length,complete,valid,lookCountExact:true,palette,brands,locked:o.locked.slice(),score,status:complete?'ok':valid?'partial':'no_match',reason:complete?null:valid?'smaller_capsule':null,season:o.season,effectiveSeason:o.effective}
+ const focal=items.filter(p=>E.guide(p).accent).length;
+ const focusBonus=['accent','bold'].includes(o.prefs.expression)&&focal===1?22:0;
+ const score=focusBonus-Math.max(0,focal-1)*9+reach*45+Math.min(...widths,2)*6+stats.mean*.36+stats.lower*.24+Math.log1p(stats.lookCount)*9+Math.log1p(stats.basePairs)*8+stats.partnerCoverage*14+stats.coverage*20+brands.length+preference*1.4-quotaPenalty*2-Math.max(0,palette.length-5)*7-Math.max(0,accents-Math.ceil(items.length*.25))*6-repeats*5-similarityPenalty*1.35+outerBonus;
+ return {...stats,reach,similarityPenalty,items,total:total/100,requestedCount:requested,actualCount:items.length,complete,valid,lookCountExact:true,palette,brands,locked:o.locked.slice(),score,status:complete?'ok':valid?'partial':'no_match',reason:complete?null:valid?'smaller_capsule':null,season:o.season,effectiveSeason:o.effective}
 }
 function empty(o,reason){return {status:'no_match',reason,requestedCount:o.count,actualCount:0,complete:false,items:[],total:0,looks:[],lookCount:0,lookCountExact:true,usageByUrl:{},palette:[],locked:o.locked.slice(),season:o.season,effectiveSeason:o.effective}}
 function generateCapsules(raw,opts={}){
@@ -112,7 +123,8 @@ function generateCapsules(raw,opts={}){
  if(locks.some(p=>!p)||locks.length>o.count||new Set(locks.map(modelColor)).size!==locks.length||sum(locks)>o.cap)return {capsules:[],fallback:null,...empty(o,'locked_conflict')};
  const g=group(all),cache=new Map(),best=[],seen=new Set(),random=()=>((o.seed=Math.imul(o.seed,1664525)+1013904223|0)>>>0)/4294967296;
  // Build category pools with cheap, preferred, and per-brand representatives; no single large store monopolizes them.
- const pref=p=>E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs);
+ const wantAccent=['accent','bold'].includes(o.prefs.expression);
+ const pref=p=>(wantAccent&&E.guide(p).accent?E.guide(p).loud?19:10:0)+E.capsuleBase(p)+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs);
  const pools={};
  for(const c of CATS){
   const rows=g[c].slice(),hosts=[...new Set(rows.map(E.productStore))],sorted=rows.slice().sort((a,b)=>cents(a)-cents(b)),fav=rows.slice().sort((a,b)=>pref(b)-pref(a)||cents(a)-cents(b)),selected=new Map();
@@ -146,7 +158,7 @@ function generateCapsules(raw,opts={}){
   slots.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
   if(attempt%3===1)slots.reverse();
   for(let i=0;i<slots.length;i++){
-   const c=slots[i],remaining=slots.slice(i+1),choices=pools[c].filter(p=>!used.has(modelColor(p)));
+   const c=slots[i],remaining=slots.slice(i+1),choices=pools[c].filter(p=>!used.has(modelColor(p))&&(!E.guide(p).accent||!items.some(x=>E.guide(x).accent)||attempt%4===3));
    const cheapestRemaining=remaining.reduce((v,k)=>v+Math.min(...pools[k].filter(p=>!used.has(modelColor(p))).map(cents)),0);
    const affordable=choices.filter(p=>sum(items)+cents(p)+cheapestRemaining<=o.cap);
    if(!affordable.length)return null;
@@ -157,7 +169,7 @@ function generateCapsules(raw,opts={}){
     const compatible=other.filter(x=>new Set([...known(x),...known(p)]).size<=3).length;
     const novelty=5-same.reduce((n,x)=>n+similarity(x,p)*1.4,0);
     const priceTerm=attempt%4===0?-cents(p)/Math.max(1,o.cap)*40:attempt%4===1?-Math.abs(cents(p)-target)/Math.max(1,o.cap)*25:0;
-    return {p,v:pref(p)*.5+compatible*.8+novelty+(hosts.has(E.productStore(p))?0:6)+(known(p).every(x=>palette.has(x))?3:0)+(o.effective==='winter'&&c==='shoe'&&p.subtype==='boot'?5:0)+(c==='layer'&&warm(p)?4:0)+priceTerm+random()*(attempt%4===0?5:18)}
+    return {p,v:pref(p)*.85+compatible*.8+novelty+(hosts.has(E.productStore(p))?0:2)+(known(p).every(x=>palette.has(x))?3:0)+(o.effective==='winter'&&c==='shoe'&&p.subtype==='boot'?5:0)+(c==='layer'&&warm(p)?4:0)+priceTerm+random()*(attempt%4===0?5:12)}
    }).sort((a,b)=>b.v-a.v);
    const pick=ranked[Math.floor(random()*Math.min(attempt%4===0?2:6,ranked.length))].p;items.push(pick);used.add(modelColor(pick))
   }return items

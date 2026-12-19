@@ -1,6 +1,7 @@
-importScripts('./engine.js','./capsule-engine.js');
-self.onmessage=({data:{mine=[],rows=[],period='any',cap=20000,locks=[],caps=false,occasion='everyday',count=10,task='generate',outfit,index,anchor,preferences,previous=[]}})=>{
+importScripts('./engine.js?v=stylist1','./capsule-engine.js?v=stylist1');
+self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[],caps=false,occasion='everyday',count=10,task='generate',outfit,index,anchor,preferences,previous=[]}})=>{
  try{
+ setStylistProfile(fitProfile);
  for(const p of mine)privateRows.add(p);
  const pool=mine.concat(rows),style=occasion==='office'?'classic':occasion==='date'?'minimal':'auto';
  const cfg={count,season:period,budget:cap,locked:locks,maxMs:2500,limit:1,preferences,previous};
@@ -27,7 +28,7 @@ self.onmessage=({data:{mine=[],rows=[],period='any',cap=20000,locks=[],caps=fals
    const old=outfit.items.map(p=>classify(p)||p),missing=outfit.missing||['shoe'];
    const group=Object.fromEntries(['top','layer','outer','bottom','shoe'].map(k=>[k,pool.map(classify).filter(p=>p&&p.category===k&&seasonAllows(p,period))]));
    const category=missing.find(k=>!old.some(p=>p.category===k));
-   if(category)options=(group[category]||[]).map(p=>evaluate(old.concat(p),'auto',period,cap,preferences)).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,12).map(o=>outfitDetails(o,seasonalMinimums(group,period),period,cap));
+   if(category)options=(group[category]||[]).map(p=>evaluate(old.concat(p),'auto',period,cap,preferences)).filter(Boolean).sort((a,b)=>b.styleScore-a.styleScore).slice(0,12).map(o=>outfitDetails(o,seasonalMinimums(group,period),period,cap));
  }else if(caps){
    const r=CapsuleEngine.generateCapsules(pool,cfg);options=r.capsules.length?r.capsules:r.fallback?.items?.length?[r.fallback]:[];
  }else options=generate(pool,style,cap,period,previous,locks,0,preferences);

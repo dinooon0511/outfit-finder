@@ -269,7 +269,6 @@ body .closet-count{color:var(--muted);font-size:13px}
  body .pcmodal .pcrow label{min-width:0}
  body .pcmodal .pcgrid .pctile>.pcbtn{font-size:13px}
  body .footer{padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:6px}
- body .profile-pair{min-height:58.2cqw}
 }
 @media(max-width:360px){
  body .pcbar #browse{padding-inline:10px}
@@ -307,3 +306,64 @@ body .measure-grid .pcnote:empty,.measure-form>.pcnote:empty{display:none}
  body[data-page=account] #account-page{max-width:var(--account-width)}
  body[data-page=account] main>header .main-nav{width:var(--account-width)}
 }
+/* Portrait profile: size the bento grid after reserving the dock and safe areas. */
+@media (max-width:740px) and (orientation:portrait) {
+  body[data-page=account]:not(.show-plans) > main:not(.confirm-screen) {
+    --edge-top:max(env(safe-area-inset-top),clamp(8px,1.65dvh,18px));
+    --edge-bottom:max(env(safe-area-inset-bottom),clamp(8px,1.55dvh,14px));
+    --menu-gap:clamp(10px,1.85dvh,20px);
+    --dock:clamp(56px,min(16vw,9.5dvh),72px);
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dock);
+    align-items:stretch;row-gap:var(--menu-gap);height:100vh;height:100dvh;
+    min-height:calc(392px + var(--edge-top) + var(--edge-bottom) + var(--menu-gap) + var(--dock));
+    padding-block:var(--edge-top) var(--edge-bottom);
+  }
+  body[data-page=account]:not(.show-plans) main>header .main-nav {grid-row:2;position:static;transform:none;justify-self:center}
+  body[data-page=account]:not(.show-plans) #account-page {grid-row:1;width:100%;min-height:0;margin:0 auto}
+  body[data-page=account]:not(.show-plans) #pc-plan {height:100%;container:profile / size}
+}
+@container profile (min-height:1px) {
+  .profile-layout {height:100%;padding-block:0;grid-template-rows:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.91fr);gap:clamp(6px,1.2cqh,12px)}
+  .profile-top,.profile-pair,.data-card {min-height:0}
+  .profile-top > *,.membership > *,.data-card > * {flex-shrink:0}
+  .profile-top {justify-content:space-between;padding-block:min(3.1cqw,1.75cqh) min(4.86cqw,2cqh)}
+  .profile-top .profile-avatar {width:clamp(48px,calc(33cqh - 110px),31.36cqw)}
+  #pc-plan .profile-top h1 {margin-top:auto;line-height:1.23}
+  .profile-actions {padding-top:0}
+  #pc-plan .profile-actions button {height:clamp(35px,5.6cqh,44px)}
+  .membership {justify-content:space-evenly;padding:min(3cqw,1.6cqh) 2.75cqw}
+  .membership .mini {width:min(14.17cqw,7.5cqh)}
+  #pc-plan .membership p {margin:auto 0;max-width:100%;line-height:1.28;text-wrap:pretty;font-size:clamp(10px,min(2.85cqw,1.7cqh),13px)}
+  #pc-plan .membership-cta,#pc-plan .style-pick {min-height:clamp(34px,5.3cqh,46px);margin-top:0}
+  .personal-card {margin-top:0;padding-block:min(2cqw,1.1cqh)}
+  .personal-choice {padding-block:min(2.2cqw,1.25cqh) min(1.3cqw,.7cqh)}
+  #pc-plan .personal-choice p {margin:auto 0}
+  .data-card {padding-block:min(4.67cqw,1.95cqh) min(2.36cqw,1cqh)}
+  .data-card .signature {position:static;width:100%;margin:auto 0;height:min(6.9cqw,4.3cqh);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .data-card .signature img {width:min(52.91cqw,34cqh);max-width:none;flex:none}
+  .data-fields {margin-top:0}
+}
+@container profile (max-height:585px) {
+  .profile-top {padding-block:1.35cqh}
+  #pc-plan .profile-top h1 {font-size:clamp(14px,3.8cqw,17px)}
+  .membership {padding-block:1.1cqh}
+  .membership .mini {width:clamp(28px,calc(18cqh - 60px),45px)}
+  .data-card {padding-block:1.35cqh .9cqh}
+  #pc-plan .data-fields button {height:22px}
+}
+@container profile (max-height:525px) {
+  .membership .mini,.membership strong {display:none}
+  .profile-top {padding-block:1cqh}
+  .profile-top .profile-avatar {width:clamp(38px,calc(24cqh - 55px),62px)}
+  #pc-plan .personal-choice p {font-size:13px;line-height:1.25}
+  #pc-plan .data-card h2 {font-size:14px;line-height:1.2}
+}
+
+.style-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.style-fields label{display:grid;gap:6px;min-width:0;font-size:13px;font-weight:600;color:var(--blue)}
+body .style-fields select{width:100%;min-width:0;padding:0 9px;font-size:clamp(12px,3.35vw,14px);height:46px;color:var(--blue);font-weight:550}
+.style-fields small{grid-column:1/-1;font-size:12px;line-height:1.45}
+.look-reason,.pair-note{margin:6px 0 12px;color:var(--blue);font-size:13px;line-height:1.5}
+.look-reason summary{font-weight:600;cursor:pointer;padding:6px 0}
+.look-reason p{margin:2px 0 8px}
+@media(max-width:365px){.style-fields{grid-template-columns:1fr}}
