@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "outlaw.ru",
-  "generatedAt": "2026-12-20T04:59:24.059Z",
+  "generatedAt": "2026-12-20T17:20:28.062Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 108,
