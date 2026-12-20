@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "thepuh.ru",
-  "generatedAt": "2026-12-19T05:08:05.954Z",
+  "generatedAt": "2026-12-20T04:56:04.362Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 79,
@@ -10,9 +10,9 @@
   "partial": false,
   "coverage": {
     "top": 15,
-    "bottom": 27,
-    "layer": 6,
-    "outer": 19,
+    "bottom": 26,
+    "layer": 8,
+    "outer": 18,
     "shoe": 0
   },
   "products": [
@@ -164,21 +164,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Серый утепленный бомбер с нагрудными карманами",
-      "description": "Короткий серый бомбер с воротником-стойкой и нагрудными карманами на молнии. Модель объемного спортивного кроя утеплена натуральным пухом и пером. \r\n\r\n\r\n Температурный режим: от +5С до -15С",
+      "name": "Черный утепленный бомбер с нагрудными карманами",
+      "description": "Короткий черный бомбер с воротником-стойкой и нагрудными карманами на молнии. Модель объемного спортивного кроя утеплена натуральным пухом и пером. \r\n\r\n\r\n Температурный режим: от +5С до -15С",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/623/a114y6bq5vnnww1viov9q75fll71rowc.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/20a/gc2tomn15h0wv1o2i5fenung59w6olo4.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/623/a114y6bq5vnnww1viov9q75fll71rowc.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/84c/16t0l14tjcl9qa467jwwv28r8y6368nz.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/70b/646f42symult6lwleyi1t1jy40huysya.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fd6/n3g5au1z7i8rqintuouvvzu39qajtvnd.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/f5f/pyxm0hu5gea37obe1zkbokq3at17frue.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/29e/4fm9ugr96y01u91tf5rewp0oyzxdfow8.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/20a/gc2tomn15h0wv1o2i5fenung59w6olo4.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/51f/0yn302redb3qxcokycqiu80rslm0143g.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/2e1/os7dalsispl2bfnaii8s8hxn07ddmmne.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c7c/t9kzz5wn9zr6jns32dfr1l40s515p1jx.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c8f/p63uig4k8zzfiyg3dskfyyyc1x6n6aci.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/535/v2ci8ostgsz4zt7e5xqwqfsfjnhqsu3v.webp"
       ],
       "price": 14500,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/21115/",
+      "url": "https://thepuh.ru/man/product/21110/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -248,21 +248,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Черный короткий пуховик с напылением",
-      "description": "Короткий черный пуховик с декоративным напылением, имитирующим потертости. Модель застегивается на молнию, утеплена натуральным пухом и дополнена дополнительным карманом на локте. \r\n\r\n\r\n Температурный режим: от +5С до -15С",
+      "name": "Серый утепленный бомбер с нагрудными карманами",
+      "description": "Короткий серый бомбер с воротником-стойкой и нагрудными карманами на молнии. Модель объемного спортивного кроя утеплена натуральным пухом и пером. \r\n\r\n\r\n Температурный режим: от +5С до -15С",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/608/fashdgo4m7vs54mm69dwcolsa7mkle0o.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/623/a114y6bq5vnnww1viov9q75fll71rowc.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/608/fashdgo4m7vs54mm69dwcolsa7mkle0o.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/943/v9udran79wr81mppvnmij46nwlrnrcbr.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/f33/1ubh9xctbk5j6206j4wql96q4djgakrk.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/407/iar2sc1tdq4h651088339d3lldo1q887.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/354/e7v1act5fl7mvtpd3860cofo5far9mem.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/99e/cw8kh98gaijcaqvnrabghp64jqgm1wd5.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/623/a114y6bq5vnnww1viov9q75fll71rowc.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/84c/16t0l14tjcl9qa467jwwv28r8y6368nz.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/70b/646f42symult6lwleyi1t1jy40huysya.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fd6/n3g5au1z7i8rqintuouvvzu39qajtvnd.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/f5f/pyxm0hu5gea37obe1zkbokq3at17frue.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/29e/4fm9ugr96y01u91tf5rewp0oyzxdfow8.webp"
       ],
       "price": 14500,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/21210/",
+      "url": "https://thepuh.ru/man/product/21115/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -332,21 +332,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Светло-бежевый короткий пуховик с напылением",
-      "description": "Короткий светло-бежевый пуховик с декоративным напылением, имитирующим потертости. Модель застегивается на молнию, утеплена натуральным пухом и дополнена дополнительным карманом на локте. \r\n\r\n\r\n Температурный режим: от +5С до -15С",
+      "name": "Утепленный черный бомбер с отложным воротником",
+      "description": "Короткая черная куртка-бомбер с отложным воротником. Модель дополнена декоративной молнией спереди, имитирующей карман, и утеплена натуральным пухом и пером. \r\n\r\n\r\n Температурный режим: от +5С до -15С",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/9e2/jwfejeo47pdhdn7qysy1s1a8j1hhfl4c.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/bee/fisjkyo3bywwbxcpjnrv8f82esqogsms.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/9e2/jwfejeo47pdhdn7qysy1s1a8j1hhfl4c.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/4ca/qwiwzbd54khvw4kfl1534lj7e8wmjtcg.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/31c/pbmki65lz0qwpko4qmi9igtifc0co86u.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/63b/8c1ahrydxhp1a1ntgq572sejmzwvo4qg.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/3ef/g5g2cnc3riu082d6ikr7rm3d7n6jl1z7.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/caa/albx02dltz4kq8sdutn4i3t5dlynmtpu.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/bee/fisjkyo3bywwbxcpjnrv8f82esqogsms.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/256/ro4jw8n79aos6zgaby0bz5psn5h00132.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/577/sy8qasxpnprdvt288d28346540b9z72w.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/67f/xog16l4du0e5z29ly5nx92r0r1nhbf1l.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/85d/2qfsbc02z0a9q1obwjq1qchpshcvsymy.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/dc6/ew9ehbktzdtljv0xlmkobr0kvvt7vfpb.webp"
       ],
       "price": 14500,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/21215/",
+      "url": "https://thepuh.ru/man/product/21248/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -416,21 +416,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Утепленный черный бомбер с отложным воротником",
-      "description": "Короткая черная куртка-бомбер с отложным воротником. Модель дополнена декоративной молнией спереди, имитирующей карман, и утеплена натуральным пухом и пером. \r\n\r\n\r\n Температурный режим: от +5С до -15С",
+      "name": "Утепленный зеленый бомбер с отложным воротником",
+      "description": "Короткая зеленая куртка-бомбер с отложным воротником. Модель дополнена декоративной молнией спереди, имитирующей карман, и утеплена натуральным пухом и пером. \r\n\r\n\r\n Температурный режим: от +5С до -15С",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/bee/fisjkyo3bywwbxcpjnrv8f82esqogsms.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1f1/mgij1qmx8n4vl8tj0itak3ngwrqm7h93.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/bee/fisjkyo3bywwbxcpjnrv8f82esqogsms.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/256/ro4jw8n79aos6zgaby0bz5psn5h00132.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/577/sy8qasxpnprdvt288d28346540b9z72w.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/67f/xog16l4du0e5z29ly5nx92r0r1nhbf1l.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/85d/2qfsbc02z0a9q1obwjq1qchpshcvsymy.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/dc6/ew9ehbktzdtljv0xlmkobr0kvvt7vfpb.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1f1/mgij1qmx8n4vl8tj0itak3ngwrqm7h93.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/bb6/o1ui22t5hj2yxtla3mdo61d84tbcn4ao.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/e25/q2gpq4dzb3zw2365jv0y4zj3xf2tbv7k.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/f6a/wt59bsfya6tleqd88tl94vzno7t10yv4.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/300/ngkx4lmrb3ceyh9ur25oecd8p1msgdh8.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/ff2/ceox4vvuikk83lp74yxtivx7jud22hw6.webp"
       ],
       "price": 14500,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/21248/",
+      "url": "https://thepuh.ru/man/product/21253/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -500,21 +500,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Утепленный зеленый бомбер с отложным воротником",
-      "description": "Короткая зеленая куртка-бомбер с отложным воротником. Модель дополнена декоративной молнией спереди, имитирующей карман, и утеплена натуральным пухом и пером. \r\n\r\n\r\n Температурный режим: от +5С до -15С",
+      "name": "Графитовый короткий пуховик с фигурными швами",
+      "description": "Короткий пуховик темно-серого цвета с фигурной прострочкой. Модель выполнена из плотного текстиля, декорирована репсовой лентой на спине и утеплена натуральным пухом. \r\n\r\n\r\n Температурный режим: от 0С до -25С",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1f1/mgij1qmx8n4vl8tj0itak3ngwrqm7h93.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/907/08cjqndtom3h8zun6w6zzpjhzpla2ir3.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1f1/mgij1qmx8n4vl8tj0itak3ngwrqm7h93.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/bb6/o1ui22t5hj2yxtla3mdo61d84tbcn4ao.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/e25/q2gpq4dzb3zw2365jv0y4zj3xf2tbv7k.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/f6a/wt59bsfya6tleqd88tl94vzno7t10yv4.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/300/ngkx4lmrb3ceyh9ur25oecd8p1msgdh8.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/ff2/ceox4vvuikk83lp74yxtivx7jud22hw6.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/907/08cjqndtom3h8zun6w6zzpjhzpla2ir3.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/925/rrxdpr6ri1cc9yg9m09imwfccntnw0lu.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/dce/1snzw3ocn7l37z7j397ycomyesgex5h0.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/057/a5a1g93hcu2foc1333fkcjptme2t9ma4.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/7fb/cdm2u4vvo7z6ffxo7k6pm4ef2ujghxz3.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fb5/q150wxemm3rtg09xfo4x1q00sddu347c.webp"
       ],
       "price": 14500,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/21253/",
+      "url": "https://thepuh.ru/man/product/21258/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -584,21 +584,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Графитовый короткий пуховик с фигурными швами",
-      "description": "Короткий пуховик темно-серого цвета с фигурной прострочкой. Модель выполнена из плотного текстиля, декорирована репсовой лентой на спине и утеплена натуральным пухом. \r\n\r\n\r\n Температурный режим: от 0С до -25С",
+      "name": "Утепленный коричневый бомбер из вареного денима",
+      "description": "Объемный бомбер на молнии выполнен из шоколадного денима с эффектом варки. Модель утеплена гусиным пухом и декорирована стегаными клапанами и карманами на молниях спереди. ",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/907/08cjqndtom3h8zun6w6zzpjhzpla2ir3.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fa1/gyqnzchqwvp3q7rzhch9cfvragygoo18.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/907/08cjqndtom3h8zun6w6zzpjhzpla2ir3.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/925/rrxdpr6ri1cc9yg9m09imwfccntnw0lu.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/dce/1snzw3ocn7l37z7j397ycomyesgex5h0.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/057/a5a1g93hcu2foc1333fkcjptme2t9ma4.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/7fb/cdm2u4vvo7z6ffxo7k6pm4ef2ujghxz3.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fb5/q150wxemm3rtg09xfo4x1q00sddu347c.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fa1/gyqnzchqwvp3q7rzhch9cfvragygoo18.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/f9c/z4lh60gz17ip6xqy1idps74vkf7ckdyr.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/268/osqge3r162fj53mgcbwqra3pmi4seulk.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1f0/bquuo95unjf3f3ftop8v5e1301e8rzay.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/70b/w92cvafynicr7geh3anf2yhpntyygfpm.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/b72/dc050r6a440kbbx5odrg7xdkxwzfxem0.webp"
       ],
       "price": 14500,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/21258/",
+      "url": "https://thepuh.ru/man/product/23484/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -641,27 +641,6 @@
       "price": 12000,
       "currency": "RUB",
       "url": "https://thepuh.ru/man/product/54205/",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Утепленный коричневый бомбер из вареного денима",
-      "description": "Объемный бомбер на молнии выполнен из шоколадного денима с эффектом варки. Модель утеплена гусиным пухом и декорирована стегаными клапанами и карманами на молниях спереди. ",
-      "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fa1/gyqnzchqwvp3q7rzhch9cfvragygoo18.webp",
-      "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fa1/gyqnzchqwvp3q7rzhch9cfvragygoo18.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/f9c/z4lh60gz17ip6xqy1idps74vkf7ckdyr.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/268/osqge3r162fj53mgcbwqra3pmi4seulk.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1f0/bquuo95unjf3f3ftop8v5e1301e8rzay.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/70b/w92cvafynicr7geh3anf2yhpntyygfpm.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/b72/dc050r6a440kbbx5odrg7xdkxwzfxem0.webp"
-      ],
-      "price": 14500,
-      "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/23484/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -878,21 +857,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Светло-серые джинсы The Puh SIG",
-      "description": "Светло-серые джинсы свободного кроя. Модель выполнена из плотного денима в мягком сером оттенке и дополнена защипами, которые добавляют объём и комфортную посадку. Универсальный вариант для повседневного гардероба, который легко сочетается с рубашками, поло и лёгким верхом в натуральной палитре.",
+      "name": "Широкие коричневые брюки THE PUH с поясом",
+      "description": "Коричневые брюки свободного кроя с поясом. Глубокий оттенок и мягкая посадка создают расслабленный силуэт. Универсальная база для образов с рубашками, джемперами и трикотажем в спокойной палитре.",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/161/wrhyou54o9pdpelt82k7hwmuylvgpm9e.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/93a/4oy8wnkd18pzjifyjf05bz3004sck0g5.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/161/wrhyou54o9pdpelt82k7hwmuylvgpm9e.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/fa4/3vpzkikm3momck36cw6tz5tnc7mcebff.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/0f7/s5071vheemdar1ji344el9bjstjx9917.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/40a/p9py010iii4ud55qyqplso49bvsoxrps.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/60b/1e2g1r6oxp7uhmjq48a905uge7rwhq9k.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c15/is6lv8fgzopju3seeewayis3knxjjw2r.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/93a/4oy8wnkd18pzjifyjf05bz3004sck0g5.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/8a3/j3vss1z55uaf6mlevlxr9g8x2tw01wej.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/33a/i0wrdk2xew2wnngj0pmss3nv0dc5jt11.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/b3a/45zgao914nxcu1o997xraqgvbtagb67c.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/76a/pzq0ldpjxpt2jlmhmtzr7n84ff36mos7.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/e5d/2p2gja3mx4d1d4iio0af25loz9ypb8gy.webp"
       ],
-      "price": 11000,
+      "price": 12000,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/50827/",
+      "url": "https://thepuh.ru/man/product/50948/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -941,6 +920,27 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "Оливковый  пуховик",
+      "description": "Мужской пуховик на молнии и кнопках с воротником-стойкой, обеспечивающим дополнительную защиту от ветра. Натуральный наполнитель из пуха и пера дарит лёгкость и комфортное тепло. Модель дополнена боковыми карманами на молнии, манжетами на липучках и регулируемой кулиской по низу изделия, позволяющей корректировать объём и посадку.",
+      "attributes": "",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c18/e8v8j8lnpovpcx4fal0kghk51smq6ekp.webp",
+      "imageAlternatives": [
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c18/e8v8j8lnpovpcx4fal0kghk51smq6ekp.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/ab9/p7l802iqwe73pagh0ag244aw40ltytf6.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/59e/65s2tu41rdbhn3a8l27n1psm7i3b8q7c.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/79d/xiyn2qk24haf5fma1cyvx4xk6kwaz1x3.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/82d/z44fr0xw9eodaawmflr88r4jjfaizdsp.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/453/yt9hv0ampnogec2hx74mm4pvqgdxt6st.webp"
+      ],
+      "price": 21000,
+      "currency": "RUB",
+      "url": "https://thepuh.ru/man/product/51034/",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "Светло-бежевые широкие льняные брюки SIG",
       "description": "Светло-бежевые широкие брюки выполнены из натурального льна. Модель на комфортной резинке с контрастной кулиской. Модель дополнена пуговичной застежкой по низу для изменения силуэта при желании.",
       "attributes": "",
@@ -962,21 +962,21 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Широкие коричневые брюки THE PUH с поясом",
-      "description": "Коричневые брюки свободного кроя с поясом. Глубокий оттенок и мягкая посадка создают расслабленный силуэт. Универсальная база для образов с рубашками, джемперами и трикотажем в спокойной палитре.",
+      "name": "Белый шерстяной джемпер Slower",
+      "description": "Молочный джемпер с V-образным вырезом. Лёгкая мягкая вязка, аккуратная линия плеч и комфортная посадка создают чистый и универсальный силуэт. Светлый оттенок освежает образ и легко сочетается с классическими брюками и повседневной базой.",
       "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/93a/4oy8wnkd18pzjifyjf05bz3004sck0g5.webp",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/caa/0cf370ud0gqqy9livpvsti0ftpsp829p.webp",
       "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/93a/4oy8wnkd18pzjifyjf05bz3004sck0g5.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/8a3/j3vss1z55uaf6mlevlxr9g8x2tw01wej.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/33a/i0wrdk2xew2wnngj0pmss3nv0dc5jt11.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/b3a/45zgao914nxcu1o997xraqgvbtagb67c.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/76a/pzq0ldpjxpt2jlmhmtzr7n84ff36mos7.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/e5d/2p2gja3mx4d1d4iio0af25loz9ypb8gy.webp"
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/caa/0cf370ud0gqqy9livpvsti0ftpsp829p.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/400/s3m5uqeg8tj1rs80ipfb3ovknjlx4hwe.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/a46/k6epldbgu4y2kt38lsf32b01g1btw1yd.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/bb3/8uvh5encdse4ui40s7gx3si10f8r4lqk.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c4a/rfst8afkpaz47tf2byr19tc74rvq3ogd.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/77c/w6oa4uhzuxiyx837zvcnpycowef103pz.webp"
       ],
-      "price": 12000,
+      "price": 14000,
       "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/50948/",
+      "url": "https://thepuh.ru/man/product/51117/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1004,27 +1004,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Оливковый  пуховик",
-      "description": "Мужской пуховик на молнии и кнопках с воротником-стойкой, обеспечивающим дополнительную защиту от ветра. Натуральный наполнитель из пуха и пера дарит лёгкость и комфортное тепло. Модель дополнена боковыми карманами на молнии, манжетами на липучках и регулируемой кулиской по низу изделия, позволяющей корректировать объём и посадку.",
-      "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c18/e8v8j8lnpovpcx4fal0kghk51smq6ekp.webp",
-      "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c18/e8v8j8lnpovpcx4fal0kghk51smq6ekp.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/ab9/p7l802iqwe73pagh0ag244aw40ltytf6.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/59e/65s2tu41rdbhn3a8l27n1psm7i3b8q7c.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/79d/xiyn2qk24haf5fma1cyvx4xk6kwaz1x3.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/82d/z44fr0xw9eodaawmflr88r4jjfaizdsp.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/453/yt9hv0ampnogec2hx74mm4pvqgdxt6st.webp"
-      ],
-      "price": 21000,
-      "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/51034/",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Коричневые брюки DOT ",
       "description": "Мужские брюки из плотного фактурного хлопка — стильная интерпретация классической модели в современном исполнении. Свободный крой и выразительные защипы спереди создают элегантный силуэт и обеспечивают свободу движений. Эластичная вставка сзади на поясе отвечает за комфортную посадку. Универсальная модель, которая легко вписывается как в повседневные образы, так и в более собранные классические комплекты.",
       "attributes": "",
@@ -1040,27 +1019,6 @@
       "price": 12500,
       "currency": "RUB",
       "url": "https://thepuh.ru/man/product/54189/",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Белый шерстяной джемпер Slower",
-      "description": "Молочный джемпер с V-образным вырезом. Лёгкая мягкая вязка, аккуратная линия плеч и комфортная посадка создают чистый и универсальный силуэт. Светлый оттенок освежает образ и легко сочетается с классическими брюками и повседневной базой.",
-      "attributes": "",
-      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/caa/0cf370ud0gqqy9livpvsti0ftpsp829p.webp",
-      "imageAlternatives": [
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/caa/0cf370ud0gqqy9livpvsti0ftpsp829p.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/400/s3m5uqeg8tj1rs80ipfb3ovknjlx4hwe.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/a46/k6epldbgu4y2kt38lsf32b01g1btw1yd.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/bb3/8uvh5encdse4ui40s7gx3si10f8r4lqk.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/c4a/rfst8afkpaz47tf2byr19tc74rvq3ogd.webp",
-        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/77c/w6oa4uhzuxiyx837zvcnpycowef103pz.webp"
-      ],
-      "price": 14000,
-      "currency": "RUB",
-      "url": "https://thepuh.ru/man/product/51117/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1109,6 +1067,27 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "Бежевый вязаный джемпер на молнии LAINE",
+      "description": "Мужской джемпер с воротником-стойкой и двойной молнией. Лаконичный дизайн и мягкий, приятный к телу материал обеспечивают комфорт в повседневной носке, а застёжка на две молнии позволяет варьировать посадку и создавать стильные образы.",
+      "attributes": "",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/577/3013mc7z7m35kr7u612cgnqi1788h3pq.webp",
+      "imageAlternatives": [
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/577/3013mc7z7m35kr7u612cgnqi1788h3pq.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/974/a9yhzikutwj21kbuay5itgvaazqv8h41.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/9a7/y84wezij6knx1wdmfu05r3l2mjuq4fcc.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/1e3/2ylpb84utbjn8qxey2c59wh4kqjv6chk.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/647/e9dn1v4t2tehpb813zdwzjnpf9y9baws.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/4a5/okn4xpdk1yjicpwq4sr6b92kqdb5154m.webp"
+      ],
+      "price": 13500,
+      "currency": "RUB",
+      "url": "https://thepuh.ru/man/product/52896/",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "Черные брюки Laine 26",
       "description": "Мужские брюки черного цвета свободного кроя. Две аккуратные вытачки спереди формируют выразительный силуэт и придают модели дополнительный объём. Элегантная посадка и комфортная ширина делают брюки универсальной основой современного гардероба.",
       "attributes": "",
@@ -1124,6 +1103,27 @@
       "price": 12500,
       "currency": "RUB",
       "url": "https://thepuh.ru/man/product/55528/",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Бежевый свитер крупной вязки QWE",
+      "description": "Незаменимый айтем осенне-зимнего сезона - шерстяной свитер крупной вязки в стиле фильма Брат. Модель бежевого цвета с открытым отложным воротником-апаш выполнена в объемном гранжевом крое.",
+      "attributes": "",
+      "image": "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/08a/d6e5fjgc7z8gyqtvyj2vm80p8aey2czx.webp",
+      "imageAlternatives": [
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/08a/d6e5fjgc7z8gyqtvyj2vm80p8aey2czx.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/29d/vpyk7757v1f5eu3gsd11ns6qrmzcmdwz.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/226/uv4ltge9dejhi0zjmb7r0zqtegux9jfp.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/981/0iet1xl359y0svaruqn32k5s4n98gfve.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/3ea/i88kgzlpoo27nfmuxe24rhg5h094ydtu.webp",
+        "https://thepuh.ru/upload/dev2fun.imagecompress/webp/iblock/6c1/40b8zg4axpc5z6dgbi5ts00dbchsm520.webp"
+      ],
+      "price": 10500,
+      "currency": "RUB",
+      "url": "https://thepuh.ru/man/product/53631/",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
