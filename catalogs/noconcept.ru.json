@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "host": "noconcept.ru",
-  "generatedAt": "2026-12-21T21:09:42.311Z",
+  "generatedAt": "2026-12-22T19:22:32.183Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 290,
-  "scanned": 290,
+  "discovered": 289,
+  "scanned": 289,
   "failed": 0,
   "partial": false,
   "coverage": {
     "top": 22,
     "bottom": 52,
-    "layer": 119,
+    "layer": 118,
     "outer": 50,
     "shoe": 0
   },
@@ -1536,18 +1536,6 @@
       "currency": "RUB",
       "url": "https://noconcept.ru/shop/men/6088",
       "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november004-ce2f5cf648.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Зип-худи homely",
-      "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "молочный",
-      "price": 17000,
-      "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6089",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november013-28245c66c5.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"

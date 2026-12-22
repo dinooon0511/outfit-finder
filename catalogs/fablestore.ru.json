@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "host": "fablestore.ru",
-  "generatedAt": "2026-12-21T21:04:02.263Z",
+  "generatedAt": "2026-12-22T19:24:32.970Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 134,
-  "scanned": 118,
+  "discovered": 135,
+  "scanned": 119,
   "failed": 16,
   "partial": false,
   "coverage": {
     "top": 34,
     "bottom": 25,
-    "layer": 18,
+    "layer": 17,
     "outer": 18,
     "shoe": 0
   },
@@ -192,7 +192,7 @@
     },
     {
       "name": "Пуховик FABLE UNIFORM (Khaki)",
-      "price": 37990,
+      "price": 30392,
       "currency": "RUB",
       "color": "хаки",
       "image": "https://fablestore.ru/upload/iblock/a39/67fp42bb6m7gme2qx7lc80gpcra6wykl/fable7369-kopiya.jpg",
@@ -205,7 +205,7 @@
     },
     {
       "name": "Пуховик FABLE UNIFORM (Grey)",
-      "price": 37990,
+      "price": 30392,
       "currency": "RUB",
       "color": "серый",
       "image": "https://fablestore.ru/upload/iblock/891/2c99f4m43j6avwci7zu83h9sfqq6xllf/fable7946-kopiya.jpg",
@@ -232,7 +232,7 @@
     },
     {
       "name": "Брюки FABLE CANVAS NEW (Black)",
-      "price": 17900,
+      "price": 14320,
       "currency": "RUB",
       "color": "черный",
       "image": "https://fablestore.ru/upload/iblock/2b0/tf0rjvq5t0o4ged1wwshiisvpjpym0kc/fable3.jpg",
@@ -245,7 +245,7 @@
     },
     {
       "name": "Брюки FABLE CANVAS NEW (Dark blue)",
-      "price": 17900,
+      "price": 14320,
       "currency": "RUB",
       "color": "темно-синий",
       "image": "https://fablestore.ru/upload/iblock/7bc/0yg6ogv1x64qynixtjajt17n872wit48/fable4.jpg",
@@ -284,7 +284,7 @@
     },
     {
       "name": "Брюки FABLE UNIFORM (Black)",
-      "price": 10990,
+      "price": 8792,
       "currency": "RUB",
       "color": "черный",
       "image": "https://fablestore.ru/upload/iblock/38f/ggdpcf92yk9cc2rtjuxhhz6tf9lwed0l/8-_1_.jpg",
@@ -466,7 +466,7 @@
     },
     {
       "name": "Брюки FABLE UNIFORM (Grey Melange)",
-      "price": 10990,
+      "price": 8792,
       "currency": "RUB",
       "color": "серый",
       "image": "https://fablestore.ru/upload/iblock/d0e/j2unjk0dswvf3xhkdl7qq3ipvgx1f8on.jpg",
@@ -561,7 +561,7 @@
     },
     {
       "name": "Пуховик FABLE UNIFORM (Dark Blue)",
-      "price": 37990,
+      "price": 30392,
       "currency": "RUB",
       "color": "темно-синий",
       "image": "https://fablestore.ru/upload/iblock/f7d/wrise0oqyv8hamle936tn1rgps32hj72/fable6985-kopiya-2.jpg",
@@ -574,7 +574,7 @@
     },
     {
       "name": "Пуховик FABLE UNIFORM (Burgundy)",
-      "price": 37990,
+      "price": 30392,
       "currency": "RUB",
       "color": "бордовый",
       "image": "https://fablestore.ru/upload/iblock/1b5/fnoa4mv6kuzviztnhfma22lvb51231yj/fable7991-kopiya.jpg",
@@ -707,7 +707,7 @@
     },
     {
       "name": "Худи zip FABLE UNIFORM NEW (Black)",
-      "price": 12900,
+      "price": 10320,
       "currency": "RUB",
       "color": "черный",
       "image": "https://fablestore.ru/upload/iblock/dbb/8hqo3mg50zf1lhdxvgz3j0xwsv0brn3w/74wwj1bjz5362w25vo26y2jwme26ccab.jpg",
@@ -721,7 +721,7 @@
     },
     {
       "name": "Худи zip FABLE UNIFORM (Grey Melange)",
-      "price": 13990,
+      "price": 11192,
       "currency": "RUB",
       "color": "серый",
       "image": "https://fablestore.ru/upload/iblock/722/20i06qaa2lql3ggr6hn10belqoyumnti.jpg",
@@ -734,30 +734,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Лонгслив FABLE FS32 (White)",
-      "price": 6320,
-      "currency": "RUB",
-      "color": "белый",
-      "image": "https://fablestore.ru/upload/iblock/d2e/iydee6egga3oxs57qu3d0lsi6ljz2g3d.jpg",
-      "url": "https://fablestore.ru/catalog/man/longsleeves/longsliv_fs32_white/",
-      "audience": "male",
-      "available": null,
-      "description": "Лонгслив FABLE FS32 (White) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Пиджак FABLE KLASSIC (Grey)",
-      "price": 12250,
+      "name": "Футболка FABLE UNIFORM NEW (Grey Melange)",
+      "price": 5500,
       "currency": "RUB",
       "color": "серый",
-      "image": "https://fablestore.ru/upload/iblock/e81/b1f0i8guu3ao5v1dwwctn80dkvpc7byd.jpg",
-      "url": "https://fablestore.ru/catalog/man/blazers/pidzhak_klassic_grey/",
+      "image": "https://fablestore.ru/upload/iblock/47f/811ch8b4grpkkq3ylcv0rkxrsls4shgp.jpg",
+      "url": "https://fablestore.ru/catalog/man/t-shirts/futbolka_uniform_new_grey_melange/",
       "audience": "male",
       "available": null,
-      "description": "Пиджак FABLE KLASSIC (Grey) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "description": "Футболка FABLE UNIFORM NEW (Grey Melange) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
-      "attributes": "Длина рукава: 61",
       "audienceStatus": "store-confirmed"
     },
     {
@@ -770,6 +756,19 @@
       "audience": "male",
       "available": null,
       "description": "Лонгслив FABLE LA NUIT (Beige) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лонгслив FABLE FS32 (White)",
+      "price": 6320,
+      "currency": "RUB",
+      "color": "белый",
+      "image": "https://fablestore.ru/upload/iblock/d2e/iydee6egga3oxs57qu3d0lsi6ljz2g3d.jpg",
+      "url": "https://fablestore.ru/catalog/man/longsleeves/longsliv_fs32_white/",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив FABLE FS32 (White) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
       "audienceStatus": "store-confirmed"
     },
@@ -883,7 +882,7 @@
     },
     {
       "name": "Джинсы FABLE DIRTY BLUE",
-      "price": 12900,
+      "price": 10320,
       "currency": "RUB",
       "color": "темно-синий",
       "image": "https://fablestore.ru/upload/iblock/5fd/vg9yn1cn0wv3a0dvrfcy1vb3jlytbpfc/f5476489_vosstanovleno-_2_.jpg",
@@ -896,7 +895,7 @@
     },
     {
       "name": "Джинсы FABLE LOOSE (Grey)",
-      "price": 12900,
+      "price": 10320,
       "currency": "RUB",
       "color": "серый",
       "image": "https://fablestore.ru/upload/iblock/5e1/teyc4vrnesn8fcfaec6nqdscdel25hir/dzh_100-_1_.jpg",
@@ -963,7 +962,7 @@
     },
     {
       "name": "Пуховик FABLE UNIFORM (Beige)",
-      "price": 37990,
+      "price": 30392,
       "currency": "RUB",
       "color": "бежевый",
       "image": "https://fablestore.ru/upload/iblock/e0a/5x0xpxbkeh2oi9kpxd1n9qfoq537bphx/fable7576-kopiya.jpg",
@@ -1194,7 +1193,7 @@
     },
     {
       "name": "Футболка FABLE UNIFORM (Black)",
-      "price": 5990,
+      "price": 4792,
       "currency": "RUB",
       "color": "черный",
       "image": "https://fablestore.ru/upload/iblock/c86/ybf3c2rbcn66ofqwc8oo3hvf90623myt.jpg",
@@ -1207,21 +1206,8 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Футболка FABLE UNIFORM NEW (Grey Melange)",
-      "price": 5500,
-      "currency": "RUB",
-      "color": "серый",
-      "image": "https://fablestore.ru/upload/iblock/47f/811ch8b4grpkkq3ylcv0rkxrsls4shgp.jpg",
-      "url": "https://fablestore.ru/catalog/man/t-shirts/futbolka_uniform_new_grey_melange/",
-      "audience": "male",
-      "available": null,
-      "description": "Футболка FABLE UNIFORM NEW (Grey Melange) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Футболка FABLE UNIFORM (Grey Melange)",
-      "price": 5990,
+      "price": 4792,
       "currency": "RUB",
       "color": "серый",
       "image": "https://fablestore.ru/upload/iblock/ca1/js324cwcayeyow42iczjo1cbtl5z1fda.jpg",
