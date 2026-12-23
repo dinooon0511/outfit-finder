@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "chernimcherno.com",
-  "generatedAt": "2026-12-19T17:02:14.137Z",
+  "generatedAt": "2026-12-23T05:56:49.719Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 272,
@@ -9,10 +9,10 @@
   "failed": 0,
   "partial": false,
   "coverage": {
-    "top": 75,
-    "bottom": 39,
-    "layer": 27,
-    "outer": 23,
+    "top": 76,
+    "bottom": 40,
+    "layer": 25,
+    "outer": 21,
     "shoe": 0
   },
   "products": [
@@ -113,38 +113,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Кофейный свитер \"Приятный\"",
-      "description": "Свитер свободного кроя выполнен из мягкой, приятной к телу ткани плотной вязки. Круглый вырез горловины, длинные рукава со спущенной линией плеча. Горловина, манжеты и нижний край в рубчик. На груди вышит аккуратный брендинг.Обмеры:РазмерыOne size...",
-      "attributes": "Длина рукава: 58 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/3313/2340588785/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801094_1.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/3313/2340588785/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801094_1.jpg"
-      ],
-      "price": 14700,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/bezhevyy-sviter-priyatnyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Бомбер \"Мишка\"",
-      "description": "Бомбер из искусственного меха тёмно-коричневого оттенка с мягким переливом. Прямой силуэт с акцентированной линией плеч и мягким заужением к талии. Рельефные швы спереди формируют посадку и структуру изделия. Два кармана спереди и один внутри. Обм...",
-      "attributes": "Длина рукава: 59 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5345/2595706081/cherno0570.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5345/2595706081/cherno0570.jpg"
-      ],
-      "price": 33300,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/bomber-mishka",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Базовая майка мужская",
       "description": "Майка из плотного трикотажа в рубчик с одним швом на спинке. Состав:95% хлопок, 5% эластан  РАЗМЕР S СООТВЕТСТВУЕТ СТАНДАРТНОМУ РАЗМЕРУ S, РАЗМЕР M СООТВЕТСТВУЕТ СТАНДАРТНОМУ РАЗМЕРУ M, Размер L соответствует стандартному размеру L, Размер XL соот...",
       "attributes": "",
@@ -155,22 +123,6 @@
       "price": 5000,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/bazovaya-mayka",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Бордовый анорак \"Прайм\"",
-      "description": "Анорак из мягкого хлопкового трикотажа с авторским принтом. Высокий воротник-стойка на молнии. Обмеры:РазмерыSMОбхват груди140 см146 смДлина плеча26 см27 смДлина рукава60 см61 смВысота стойки8 см8 смДлина изделия68 см70 смСостав: 100% хлопокУход: ...",
-      "attributes": "Длина рукава: 60 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2705/3480382097/DSC00517.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2705/3480382097/DSC00517.jpg"
-      ],
-      "price": 14800,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/bordovyy-anorak-praym",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -465,22 +417,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Черная куртка \"Глянец\"",
-      "description": "Узкая куртка на подплечиках из плотного хлопка с покрытием, центральная молния, воротник-стойка. Два боковых кармана на молнии, нагрудный карман. Рукава заканчиваются молнией. Один внутренний накладной карман.Обмеры:РазмерыSMLОбхват груди108 см112...",
-      "attributes": "Длина рукава: 67 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/433/3425354161/IMG_1141.JPG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/433/3425354161/IMG_1141.JPG"
-      ],
-      "price": 26500,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernaya-kurtka-glyanets",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Брюки \"Двойной агент\" с красной вставкой",
       "description": "Брюки из двух видов ткани. Перед со складкой и карманами в швах, боковая деталь, как шорты, из атласной ткани с окантовками.Обмеры:РазмерыSMLОбхват талии82 см86 см88 смОбхват бедер114 см116 см120 смДлина изделия110 см110 см110 см Состав: 54% полиэ...",
       "attributes": "",
@@ -571,6 +507,22 @@
       "price": 14700,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/krasnyy-sviter-napadayuschiy",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Черное пальто \"Объятие\"",
+      "description": "Длинное свободное пальто из шерсти с высоким воротником стойкой.  Застёжка на петли и пуговицы. Перед с двумя прорезными карманами с листочкой. Рукав реглан с плечевой накладкой, низ рукава заканчивается фиксированными складками и патой. Спинка со...",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6865/3456891601/IMG_1090.JPG",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6865/3456891601/IMG_1090.JPG"
+      ],
+      "price": 55000,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/chernoe-palto-obyatie",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -770,8 +722,8 @@
     },
     {
       "name": "Молочная футболка \"Good enough?\"",
-      "description": "Футболка с авторским принтом приталенного кроя.Состав: 95% хлопок, 5% эластанУход: стирка до 30 градусов, отбеливание запрещено, перед стиркой обязательно вывернуть наизнанку",
-      "attributes": "",
+      "description": "Футболка с авторским принтом приталенного кроя.Обмеры:РазмерыSMLОбхват груди86 см90 см94 смОбхват талии84 см88 см92 смДлина плеча14 см14 см15 смДлина рукава18 см18 см19 смДлина изделия60 см60 см62 смСостав: 95% хлопок, 5% эластанУход: стирка до 30...",
+      "attributes": "Длина рукава: 18 см",
       "image": "https://cdn.insales-shop.ru/images/products/1/4801/3481989825/DSC00717.jpg",
       "imageAlternatives": [
         "https://cdn.insales-shop.ru/images/products/1/4801/3481989825/DSC00717.jpg"
@@ -955,6 +907,22 @@
       "price": 16500,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/bryuki-vernite-leto-s-chernymi-vstavkami",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Черная футболка \"Искал такую\"",
+      "description": "Футболка slim-fit из тактильно приятного материала. Круглый вырез. Брендированная киперная лента внутри на горловине. Обмеры:РазмерыSMLОбхват груди80 см84 см88 смДлина плеча12 см12,5 см13 смДлина рукава19,5 см20 см20 смДлина изделия62 см63 см63 см...",
+      "attributes": "Длина рукава: 19,5 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/2987/1014385579/IMG_8462.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/2987/1014385579/IMG_8462.jpg"
+      ],
+      "price": 5800,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/chernaya-futbolka-iskal-takuyu",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1233,6 +1201,22 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "Черный пиджак \"Денди\"",
+      "description": "Однобортный пиджак из смесовой ткани с содержанием шерсти, с уплотненным плечевым поясом на подплечниках. Формодержащая деталь на переде для визуально более эффектного приталивания. На переде два кармана с клапаном, два внутренних кармана с листоч...",
+      "attributes": "Длина рукава: 64 см; Длина рукава: 66 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/4841/3482489577/DSC01094.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/4841/3482489577/DSC01094.jpg"
+      ],
+      "price": 39900,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/chernyy-pidzhak-dendi",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "Черные брюки \"Галстук-бабочка\"",
       "description": "Широкие прямые брюки из костюмной ткани с имитацией гульфика, c эффектом длинных брюк с заложенной складкой по низу изделия. Пояс притачной со шлевками, сзади на резинке. В комплекте идет пояс имитирующий галстук-бабочку. У изделия есть два карман...",
       "attributes": "",
@@ -1265,16 +1249,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Черный пиджак \"Денди\"",
-      "description": "Однобортный пиджак из смесовой ткани с содержанием шерсти, с уплотненным плечевым поясом на подплечниках. Формодержащая деталь на переде для визуально более эффектного приталивания. На переде два кармана с клапаном, два внутренних кармана с листоч...",
-      "attributes": "Длина рукава: 64 см; Длина рукава: 66 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4841/3482489577/DSC01094.jpg",
+      "name": "Черный пиджак \"Фата-моргана\"",
+      "description": "Укороченный пиджак из костюмной ткани c имитацией манишки, украшенной складками. Есть внутренний карман на пуговице. Изделие застегивается на три брендированные пуговицы.Обмеры:РазмерыSMОбхват груди120 см124 смДлина плеча14,5 см15 смДлина рукава69...",
+      "attributes": "Длина рукава: 69 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5831/943371975/DSC08014.jpg",
       "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4841/3482489577/DSC01094.jpg"
+        "https://cdn.insales-shop.ru/images/products/1/5831/943371975/DSC08014.jpg"
       ],
-      "price": 39900,
+      "price": 38500,
       "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernyy-pidzhak-dendi",
+      "url": "https://chernimcherno.com/product/chernyy-pidzhak-fata-morgana",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1291,22 +1275,6 @@
       "price": 15500,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/chernye-bryuki-hrustal",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Черный пиджак \"Фата-моргана\"",
-      "description": "Укороченный пиджак из костюмной ткани c имитацией манишки, украшенной складками. Есть внутренний карман на пуговице. Изделие застегивается на три брендированные пуговицы.Обмеры:РазмерыSMОбхват груди120 см124 смДлина плеча14,5 см15 смДлина рукава69...",
-      "attributes": "Длина рукава: 69 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5831/943371975/DSC08014.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5831/943371975/DSC08014.jpg"
-      ],
-      "price": 38500,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernyy-pidzhak-fata-morgana",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1330,8 +1298,8 @@
     },
     {
       "name": "Черная рубашка \"Иней\"",
-      "description": "Фактурная рубашка прилегающего кроя из смесовой ткани. Заостренный отложной воротник, длинные рукава с манжетами, застёжка на пуговицы в тон. Декоративный пришивной патч на нижней планке.Состав: 90% вискоза, 10% нейлонУход: рекомендуется химчистка",
-      "attributes": "",
+      "description": "Фактурная рубашка прилегающего кроя из смесовой ткани. Заостренный отложной воротник, длинные рукава с манжетами, застёжка на пуговицы в тон. Декоративный пришивной патч на нижней планке.Обмеры:РазмерыS-MM-LОбхват груди106 см112 смДлина плеча17 см...",
+      "attributes": "Длина рукава: 64 см",
       "image": "https://cdn.insales-shop.ru/images/products/1/5481/3482490217/DSC01602.jpg",
       "imageAlternatives": [
         "https://cdn.insales-shop.ru/images/products/1/5481/3482490217/DSC01602.jpg"
@@ -1345,16 +1313,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Черный пиджак \"Гусарский\"",
-      "description": "Пиджак двубортный укороченный из смесовой ткани. На левом рукаве фирменная бирка бренда.Обмеры:РазмерыSMLОбхват груди112 см116 см120 смДлина плеча18 см18 см18 смДлина рукава65 см65 см65 смДлина изделия55 см55 см55 см Состав: Верх: 54% полиэстер, 2...",
+      "name": "Черный пиджак \"Хрусталь\"",
+      "description": "Пиджак двубортный укороченный из смесовой костюмной ткани с россыпью микрокристаллов. На левом рукаве фирменная бирка бренда.Обмеры:РазмерыSMLОбхват груди112 см116 см120 смДлина плеча18 см18 см18 смДлина рукава65 см65 см65 смДлина изделия55 см55 с...",
       "attributes": "Длина рукава: 65 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/6681/3354253849/DSC02305.JPG",
+      "image": "https://cdn.insales-shop.ru/images/products/1/7801/3482492537/DSC01675.jpg",
       "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/6681/3354253849/DSC02305.JPG"
+        "https://cdn.insales-shop.ru/images/products/1/7801/3482492537/DSC01675.jpg"
       ],
-      "price": 34900,
+      "price": 29900,
       "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernyy-pidzhak-gusarskiy",
+      "url": "https://chernimcherno.com/product/chernyy-pidzhak-hrustal",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1393,16 +1361,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Черный пиджак \"Хрусталь\"",
-      "description": "Пиджак двубортный укороченный из смесовой костюмной ткани с россыпью микрокристаллов. На левом рукаве фирменная бирка бренда.Обмеры:РазмерыSMLОбхват груди112 см116 см120 смДлина плеча18 см18 см18 смДлина рукава65 см65 см65 смДлина изделия55 см55 с...",
-      "attributes": "Длина рукава: 65 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7801/3482492537/DSC01675.jpg",
+      "name": "Черный пиджак \"Лаконичный\"",
+      "description": "Пиджак из смесовый ткани с центральной застежкой на петли и три брендированные пуговицы. Два кармана с дизайнерской листочкой. Спинка укороченная с расстроченной широкой резинкой.Обмеры:РазмерыSMОбхват груди120 см126 смОбхват талии110 см116 смДлин...",
+      "attributes": "Длина рукава: 69 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5057/2341860289/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801374.jpg",
       "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7801/3482492537/DSC01675.jpg"
+        "https://cdn.insales-shop.ru/images/products/1/5057/2341860289/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801374.jpg"
       ],
-      "price": 29900,
+      "price": 32000,
       "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernyy-pidzhak-hrustal",
+      "url": "https://chernimcherno.com/product/chernyy-pidzhak-lakonichnyy",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1441,22 +1409,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Черный пиджак \"Лаконичный\"",
-      "description": "Пиджак из смесовый ткани с центральной застежкой на петли и три брендированные пуговицы. Два кармана с дизайнерской листочкой. Спинка укороченная с расстроченной широкой резинкой.Обмеры:РазмерыSMОбхват груди120 см126 смОбхват талии110 см116 смДлин...",
-      "attributes": "Длина рукава: 69 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5057/2341860289/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801374.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5057/2341860289/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801374.jpg"
-      ],
-      "price": 32000,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernyy-pidzhak-lakonichnyy",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Черная рубашка-оригами",
       "description": "Рубашка из смесовый ткани с глубокими складками по переду и широким отлетным лампасом по рукавам. Скрытая застежка с отстрочкой в форме гульфика. Укороченный перед. Обмеры:РазмерыOne size (Рост 168 - 178)One size (Рост 178 - 188)Обхват груди132 см...",
       "attributes": "Длина рукава: 77 см",
@@ -1467,6 +1419,38 @@
       "price": 13300,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/chernaya-rubashka-origami",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Черный пиджак \"Оригами\"",
+      "description": "Пиджак из смесовой костюмной ткани на две петли и пуговицы. Два прорезных кармана с клапаном на переде. Спинка с двумя шлицами.  Уплотненная линия плечей для выразительности силуэта.Обмеры:РазмерыSMLОбхват груди114 см120 см126 смДлина плеча17 см18...",
+      "attributes": "Длина рукава: 70 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/4377/2341712153/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801296.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/4377/2341712153/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801296.jpg"
+      ],
+      "price": 33300,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/chernyy-pidzhak-origami",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Черные брюки \"Под прицелом\"",
+      "description": "Брюки из экокожи на хлопковой подкладке с накладным гульфиком в форме &laquo;ствола&raquo;. Застёжка на металлическую молнию. Брюки 5 карманов, брендированный хольнитены. Внутрення частичная подкладка из тонкого приятного трикотажа.Обмеры:РазмерыS...",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/7217/3011066929/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F5382.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/7217/3011066929/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F5382.jpg"
+      ],
+      "price": 19500,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/chernye-bryuki-pod-pritselom",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1489,16 +1473,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Черный пиджак \"Оригами\"",
-      "description": "Пиджак из смесовой костюмной ткани на две петли и пуговицы. Два прорезных кармана с клапаном на переде. Спинка с двумя шлицами.  Уплотненная линия плечей для выразительности силуэта.Обмеры:РазмерыSMLОбхват груди114 см120 см126 смДлина плеча17 см18...",
-      "attributes": "Длина рукава: 70 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4377/2341712153/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801296.jpg",
+      "name": "Черный пиджак \"Прямолинейный\"",
+      "description": "Пиджак из джерси на подплечниках с дизайнерскими фигурными отстроченными линиями, застёжка на три глазковые петли и пуговицы в тон. Два прорезных кармана с клапаном на переде.Обмеры:РазмерыSMОбхват груди112 см116 смДлина плеча16 см17 смДлина рукав...",
+      "attributes": "Длина рукава: 67 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/769/2122932993/DSC02903.jpg",
       "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4377/2341712153/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801296.jpg"
+        "https://cdn.insales-shop.ru/images/products/1/769/2122932993/DSC02903.jpg"
       ],
-      "price": 33300,
+      "price": 32000,
       "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernyy-pidzhak-origami",
+      "url": "https://chernimcherno.com/product/chernyy-pidzhak-pryamolineynyy-2",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1537,38 +1521,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Черный пиджак \"Прямолинейный\"",
-      "description": "Пиджак из джерси на подплечниках с дизайнерскими фигурными отстроченными линиями, застёжка на три глазковые петли и пуговицы в тон. Два прорезных кармана с клапаном на переде.Обмеры:РазмерыSMОбхват груди112 см116 смДлина плеча16 см17 смДлина рукав...",
-      "attributes": "Длина рукава: 67 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/769/2122932993/DSC02903.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/769/2122932993/DSC02903.jpg"
-      ],
-      "price": 32000,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernyy-pidzhak-pryamolineynyy-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Черная жаккардовая рубашка \"Драма\"",
-      "description": "Объемная рубашка из жаккардовой ткани с узором-перьями. Прямой силуэт, спущенная линия плеча, отложной воротник, V-образный вырез, объемные рукава. Удлиненные манжеты украшены драпировками и акцентными пуговицами.Обмеры:РазмерыSMОбхват груди118 см...",
-      "attributes": "Длина рукава: 67 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/3023/945441743/DSC07284.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/3023/945441743/DSC07284.jpg"
-      ],
-      "price": 10900,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernaya-zhakkardovaya-rubashka-drama",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Черные брюки с накладными карманами",
       "description": "Брюки наизнанку с карманами наружу из черной ткани с двумя глубокими складками на поясе, уплотнённым поясом и шелковыми окантовками внутри. Смесовая немнущаяся ткань комфортна в эксплуатации. Разработанная  гравировка в форме баскетбольного мяча с...",
       "attributes": "",
@@ -1579,22 +1531,6 @@
       "price": 17300,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/chernye-bryuki-s-nakladnymi-karmanami",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Черные брюки \"Себастьян\"",
-      "description": "Брюки со &laquo;стрелками&raquo; из смесовый ткани. Вышитые длинные стрелы металлизированной нитью. Два боковых кармана, задний карман.Обмеры:РазмерыSMLОбхват талии82 см86 см90 смОбхват бедер94 см98 см102 смДлина изделия112 см112 см113 см Состав: ...",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2537/2740546025/DSC01221.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2537/2740546025/DSC01221.jpg"
-      ],
-      "price": 20200,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernye-bryuki-sebastyan",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1633,6 +1569,38 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "Черные брюки \"Себастьян\"",
+      "description": "Брюки со &laquo;стрелками&raquo; из смесовый ткани. Вышитые длинные стрелы металлизированной нитью. Два боковых кармана, задний карман.Обмеры:РазмерыSMLОбхват талии82 см86 см90 смОбхват бедер94 см98 см102 смДлина изделия112 см112 см113 см Состав: ...",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/2537/2740546025/DSC01221.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/2537/2740546025/DSC01221.jpg"
+      ],
+      "price": 20200,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/chernye-bryuki-sebastyan",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Чёрно-белый лонгслив \"Интерференция\"",
+      "description": "Плотно облегающий лонгслив, подчёркивающий фигуру благодаря контрастным линиям в пряже.Обмеры:РазмерыSMLОбхват груди64 см68 см72 смДлина рукава от горловины77 см78 см80 смДлина изделия60 см60 см61 см  Состав: 83% вискоза, 17% полиэстер  Уход: реко...",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6569/3292486057/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F3191.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6569/3292486057/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F3191.jpg"
+      ],
+      "price": 12900,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/chyorno-belyy-longsliv-interferentsiya",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "Голубые джинсы \"Лето\"",
       "description": "Плотные хлопковые джинсы из денима (475 г/м&sup2;) с фирменными усиленными кнопками на местах крепления карманов. Большой логотип на заднем кармане и кожаная брендированная шлёвка. Обмеры:РазмерыXSSMLОбхват талии84 см88 см92 см96 смОбхват бедер104...",
       "attributes": "",
@@ -1643,22 +1611,6 @@
       "price": 14500,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/golubye-dzhinsy-leto",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Голубые джинсы \"Осьминог\"",
-      "description": "Джинсы с двуцветными контрастными кантами. Пять карманов. Фирменные кнопки на местах крепления карманов и кожаная брендированная шлёвка.Обмеры:РазмерыSMLОбхват талии81 см86 см91 смОбхват бедер114 см118 см122 смДлина изделия110 см112 см113 см Соста...",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/6033/3161249681/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801642.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/6033/3161249681/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801642.jpg"
-      ],
-      "price": 14900,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/golubye-dzhinsy-osminog",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1697,6 +1649,22 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "Голубые джинсы \"Осьминог\"",
+      "description": "Джинсы с двуцветными контрастными кантами. Пять карманов. Фирменные кнопки на местах крепления карманов и кожаная брендированная шлёвка.Обмеры:РазмерыSMLОбхват талии81 см86 см91 смОбхват бедер114 см118 см122 смДлина изделия110 см112 см113 см Соста...",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6033/3161249681/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801642.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6033/3161249681/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801642.jpg"
+      ],
+      "price": 14900,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/golubye-dzhinsy-osminog",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "Худи \"Скетч\" джинсового цвета",
       "description": "Худи из футера с велюр эффектом с декоративным контрастным фигурным кантом. Двойной капюшон, накладной карман, металлическая молния и брелок с логотипом бренда. Низ изделия с регулировкой ширины на резинку и фиксаторы с изнанки.Обмеры:РазмерыOne s...",
       "attributes": "Длина рукава: 66 см",
@@ -1707,22 +1675,6 @@
       "price": 16000,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/hudi-sketch-dzhinsovogo-tsveta",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Коричневые брюки \"Джаз\"",
-      "description": "Брюки из смесовой ткани с эффектной архитектурой складок на переде. Два боковых кармана и один задний.  Низ брюк со спинки с двумя складками для возможности регулирования длины.Обмеры:РазмерыSMLОбхват талии82 см86 см90 смОбхват бедер108 см112 см11...",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5489/3277763953/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F2352.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5489/3277763953/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F2352.jpg"
-      ],
-      "price": 14800,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/korichnevye-bryuki-dzhaz",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1761,16 +1713,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Коричневые брюки \"Под прицелом\"",
-      "description": "Брюки из экокожи на хлопковой подкладке с накладным гульфиком в форме &laquo;ствола&raquo;. Застёжка на металлическую молнию. Брюки 5 карманов, брендированный хольнитены. Внутрення частичная подкладка из тонкого приятного трикотажа.Обмеры:РазмерыS...",
+      "name": "Коричневые брюки \"Джаз\"",
+      "description": "Брюки из смесовой ткани с эффектной архитектурой складок на переде. Два боковых кармана и один задний.  Низ брюк со спинки с двумя складками для возможности регулирования длины.Обмеры:РазмерыSMLОбхват талии82 см86 см90 смОбхват бедер108 см112 см11...",
       "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/6145/3011098625/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F5373.jpg",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5489/3277763953/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F2352.jpg",
       "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/6145/3011098625/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F5373.jpg"
+        "https://cdn.insales-shop.ru/images/products/1/5489/3277763953/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F2352.jpg"
       ],
-      "price": 19500,
+      "price": 14800,
       "currency": "RUB",
-      "url": "https://chernimcherno.com/product/korichnevye-bryuki-pod-pritselom",
+      "url": "https://chernimcherno.com/product/korichnevye-bryuki-dzhaz",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1787,6 +1739,22 @@
       "price": 12000,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/golubaya-rubashka-amalfi",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Коричневые брюки \"Под прицелом\"",
+      "description": "Брюки из экокожи на хлопковой подкладке с накладным гульфиком в форме &laquo;ствола&raquo;. Застёжка на металлическую молнию. Брюки 5 карманов, брендированный хольнитены. Внутрення частичная подкладка из тонкого приятного трикотажа.Обмеры:РазмерыS...",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/6145/3011098625/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F5373.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/6145/3011098625/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F5373.jpg"
+      ],
+      "price": 19500,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/korichnevye-bryuki-pod-pritselom",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1825,22 +1793,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Молочные брюки \"Джаз\"",
-      "description": "Брюки из смесовой ткани с эффектной архитектурой складок на переде. Два боковых кармана и один задний. Низ брюк со спинки с двумя складками для возможности регулирования длины. Обмеры:РазмерыSMLОбхват талии82 см86 см90 смОбхват бедер108 см112 см11...",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5817/3011081913/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F6435.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5817/3011081913/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F6435.jpg"
-      ],
-      "price": 14800,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/molochnye-bryuki-dzhaz",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Голубая рубашка \"Матадор\"",
       "description": "Рубашка &laquo;Матадор&raquo; из хлопка в светлую полоску, с укреплённой линией плеч и декоративными фигурными кантами. Скрытая застёжка на петли и пуговицы.Обмеры:РазмерыOne sizeОбхват груди134 смДлина плеча22 смДлина рукава65 смДлина полочки77 с...",
       "attributes": "Длина рукава: 65 см",
@@ -1857,16 +1809,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Молочные брюки \"Оригами\"",
-      "description": "Брюки из смесовой костюмной ткани с боковой глубокой односторонней складкой. Два боковых кармана, один задний карман в форме &laquo;кораблика&raquo;. По низу брюк складка фиксируется на петлю и пуговицу.Обмеры:РазмерыSMLОбхват талии82 см86 см90 см...",
+      "name": "Молочные брюки \"Джаз\"",
+      "description": "Брюки из смесовой ткани с эффектной архитектурой складок на переде. Два боковых кармана и один задний. Низ брюк со спинки с двумя складками для возможности регулирования длины. Обмеры:РазмерыSMLОбхват талии82 см86 см90 смОбхват бедер108 см112 см11...",
       "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2961/2341710737/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801238.jpg",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5817/3011081913/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F6435.jpg",
       "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2961/2341710737/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801238.jpg"
+        "https://cdn.insales-shop.ru/images/products/1/5817/3011081913/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F6435.jpg"
       ],
-      "price": 17500,
+      "price": 14800,
       "currency": "RUB",
-      "url": "https://chernimcherno.com/product/molochnye-bryuki-origami",
+      "url": "https://chernimcherno.com/product/molochnye-bryuki-dzhaz",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1889,16 +1841,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Серые брюки \"Денди\"",
-      "description": "Брюки из шерстяной ткани с рисунком &laquo;елочка&raquo;. По две складки на переде, два боковых кармана, два задних кармана. Металлический брендинг &laquo;заяц&raquo; на спинке. Низ с широкой подгибкой для носки с подворотом.Обмеры:РазмерыSMLОбхва...",
+      "name": "Молочные брюки \"Оригами\"",
+      "description": "Брюки из смесовой костюмной ткани с боковой глубокой односторонней складкой. Два боковых кармана, один задний карман в форме &laquo;кораблика&raquo;. По низу брюк складка фиксируется на петлю и пуговицу.Обмеры:РазмерыSMLОбхват талии82 см86 см90 см...",
       "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/3353/3460836633/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F3602.jpg",
+      "image": "https://cdn.insales-shop.ru/images/products/1/2961/2341710737/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801238.jpg",
       "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/3353/3460836633/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F3602.jpg"
+        "https://cdn.insales-shop.ru/images/products/1/2961/2341710737/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B4%D1%801238.jpg"
       ],
-      "price": 24900,
+      "price": 17500,
       "currency": "RUB",
-      "url": "https://chernimcherno.com/product/serye-bryuki-dendi",
+      "url": "https://chernimcherno.com/product/molochnye-bryuki-origami",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1915,6 +1867,22 @@
       "price": 24900,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/golubaya-shelkovaya-rubashka-bye-bye",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Серые брюки \"Денди\"",
+      "description": "Брюки из шерстяной ткани с рисунком &laquo;елочка&raquo;. По две складки на переде, два боковых кармана, два задних кармана. Металлический брендинг &laquo;заяц&raquo; на спинке. Низ с широкой подгибкой для носки с подворотом.Обмеры:РазмерыSMLОбхва...",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/3353/3460836633/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F3602.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/3353/3460836633/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F3602.jpg"
+      ],
+      "price": 24900,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/serye-bryuki-dendi",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -1969,25 +1937,9 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Атласные брюки металлик",
-      "description": "Брюки из немнущейся ткани с атласной поверхностью, с тремя глубокими складками на поясе, двумя боковыми карманами, уплотнённым поясом и шелковыми окантовками внутри.  Обмеры:РазмерыXSSMLДлина пояса79 см83 см89 см95 смДлина брюк110 см110 см110 см11...",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7553/1677704577/IMG_8503.JPG",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7553/1677704577/IMG_8503.JPG"
-      ],
-      "price": 13800,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/shelkovye-bryuki-metallik",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Бронзовая рубашка \"Иней\"",
-      "description": "Фактурная рубашка прилегающего кроя из смесовой ткани. Заостренный отложной воротник, длинные рукава с манжетами, застёжка на пуговицы в тон. Декоративный пришивной патч на нижней планке.Состав: 90% вискоза, 10% нейлонУход: рекомендуется химчистка",
-      "attributes": "",
+      "description": "Фактурная рубашка прилегающего кроя из смесовой ткани. Заостренный отложной воротник, длинные рукава с манжетами, застёжка на пуговицы в тон. Декоративный пришивной патч на нижней планке.Обмеры:РазмерыS-MM-LОбхват груди106 см112 смДлина плеча17 см...",
+      "attributes": "Длина рукава: 64 см",
       "image": "https://cdn.insales-shop.ru/images/products/1/3841/3482488577/DSC01296.jpg",
       "imageAlternatives": [
         "https://cdn.insales-shop.ru/images/products/1/3841/3482488577/DSC01296.jpg"
@@ -2011,6 +1963,22 @@
       "price": 6800,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/krasnaya-mayka-spasenie",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Атласные брюки металлик",
+      "description": "Брюки из немнущейся ткани с атласной поверхностью, с тремя глубокими складками на поясе, двумя боковыми карманами, уплотнённым поясом и шелковыми окантовками внутри.  Обмеры:РазмерыXSSMLДлина пояса79 см83 см89 см95 смДлина брюк110 см110 см110 см11...",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/7553/1677704577/IMG_8503.JPG",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/7553/1677704577/IMG_8503.JPG"
+      ],
+      "price": 13800,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/shelkovye-bryuki-metallik",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -2066,8 +2034,8 @@
     },
     {
       "name": "Черная футболка \"Bye Bye\"",
-      "description": "Футболка с авторским принтом приталенного кроя. Принт напечатан светоотражающей краской.Состав: 95% хлопок, 5% эластанУход: стирка до 30 градусов, отбеливание запрещено, перед стиркой обязательно вывернуть наизнанку",
-      "attributes": "",
+      "description": "Футболка с авторским принтом приталенного кроя. Принт напечатан светоотражающей краской.Обмеры:РазмерыSMLОбхват груди86 см90 см94 смОбхват талии84 см88 см92 смДлина плеча14 см14 см15 смДлина рукава18 см18 см19 смДлина изделия60 см60 см62 смСостав:...",
+      "attributes": "Длина рукава: 18 см",
       "image": "https://cdn.insales-shop.ru/images/products/1/5433/3481990457/DSC00778.jpg",
       "imageAlternatives": [
         "https://cdn.insales-shop.ru/images/products/1/5433/3481990457/DSC00778.jpg"
@@ -2098,8 +2066,8 @@
     },
     {
       "name": "Молочная футболка \"Прайм\"",
-      "description": "Футболка с авторским принтом приталенного кроя.Состав: 95% хлопок, 5% эластанУход: стирка до 30 градусов, отбеливание запрещено, перед стиркой обязательно вывернуть наизнанку",
-      "attributes": "",
+      "description": "Футболка с авторским принтом приталенного кроя.Обмеры:РазмерыSMLОбхват груди86 см90 см94 смОбхват талии84 см88 см92 смДлина плеча14 см14 см15 смДлина рукава18 см18 см19 смДлина изделия60 см60 см62 смСостав: 95% хлопок, 5% эластанУход: стирка до 30...",
+      "attributes": "Длина рукава: 18 см",
       "image": "https://cdn.insales-shop.ru/images/products/1/7625/3481992649/DSC00623.jpg",
       "imageAlternatives": [
         "https://cdn.insales-shop.ru/images/products/1/7625/3481992649/DSC00623.jpg"
@@ -2129,9 +2097,25 @@
       "audienceStatus": "store-confirmed"
     },
     {
+      "name": "Молочная футболка \"Your Dessert\"",
+      "description": "Футболка с авторским принтом приталенного кроя.Обмеры:РазмерыSMLОбхват груди86 см90 см94 смОбхват талии84 см88 см92 смДлина плеча14 см14 см15 смДлина рукава18 см18 см19 смДлина изделия60 см60 см62 смСостав: 95% хлопок, 5% эластанУход: стирка до 30...",
+      "attributes": "Длина рукава: 18 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5337/3489854681/DSC01396.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/5337/3489854681/DSC01396.jpg"
+      ],
+      "price": 7700,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/molochnaya-futbolka-your-dessert",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
       "name": "Молочная рубашка \"Иней\"",
-      "description": "Фактурная рубашка прилегающего кроя из смесовой ткани. Заостренный отложной воротник, длинные рукава с манжетами, застёжка на пуговицы в тон. Декоративный пришивной патч на нижней планке.Состав: 90% вискоза, 10% нейлонУход: рекомендуется химчистка",
-      "attributes": "",
+      "description": "Фактурная рубашка прилегающего кроя из смесовой ткани. Заостренный отложной воротник, длинные рукава с манжетами, застёжка на пуговицы в тон. Декоративный пришивной патч на нижней планке.Обмеры:РазмерыS-MM-LОбхват груди106 см112 смДлина плеча17 см...",
+      "attributes": "Длина рукава: 64 см",
       "image": "https://cdn.insales-shop.ru/images/products/1/6329/3480377529/DSC00198.jpg",
       "imageAlternatives": [
         "https://cdn.insales-shop.ru/images/products/1/6329/3480377529/DSC00198.jpg"
@@ -2139,22 +2123,6 @@
       "price": 14500,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/molochnaya-rubashka-iney",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Молочная шелковая рубашка \"Bye Bye\"",
-      "description": "Рубашка из шелка свободного силуэта с принтом. Уплотненные воротник и манжеты. Пуговицы с деликатным блеском в тон. Принт напечатан глиттерными красками.Состав: 100% шёлкУход: рекомендуется химчистка",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5057/3480376257/DSC00065.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5057/3480376257/DSC00065.jpg"
-      ],
-      "price": 24900,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/molochnaya-shelkovaya-rubashka-bye-bye",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -2171,6 +2139,22 @@
       "price": 33300,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/molochnyy-pidzhak-origami",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Молочная шелковая рубашка \"Bye Bye\"",
+      "description": "Рубашка из шелка свободного силуэта с принтом. Уплотненные воротник и манжеты. Пуговицы с деликатным блеском в тон. Принт напечатан глиттерными красками.Состав: 100% шёлкУход: рекомендуется химчистка",
+      "attributes": "",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5057/3480376257/DSC00065.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/5057/3480376257/DSC00065.jpg"
+      ],
+      "price": 24900,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/molochnaya-shelkovaya-rubashka-bye-bye",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -2257,22 +2241,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Черная рубашка \"Скетч\"",
-      "description": "Рубашка из фактурной ткани с белыми кантами . Фигурная линия борта и кармана создают эффект ожившей картинки. Скрытая застёжка, уплотнённый воротник и манжеты. Обмеры:РазмерыOne sizeОбхват груди144 смДлина плеча21 смДлина рукава65 смДлина изделия7...",
-      "attributes": "Длина рукава: 65 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5210/840602714/IMG_4055.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5210/840602714/IMG_4055.jpg"
-      ],
-      "price": 14300,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/rubashka-sketch-2",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Пиджак черный \"На выход\"",
       "description": "Однобортный пиджак на две пуговицы . Спинка с хлястиком на три петли и две пуговицы с возможностью регулировки по талии. Изогнутая форма рукава с контрастной подкладкой в полоску.Рост модели на фото: 194 смНа модели размер МОбмеры 168-178:РазмерыS...",
       "attributes": "Длина рукава: 66 см; Длина рукава: 71 см",
@@ -2289,16 +2257,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Рубашка \"Ягуар\"",
-      "description": "Рубашка свободная из панбархата (черные пятна из бархата) с воротником-стойкой и манжетами из отделочной ткани с блеском.Обмеры:РазмерыSMОбхват груди112 см118 смДлина плеча17 см18 смДлина рукава68 см68 смДлина изделия72 см72 см Состав: 100% полиэс...",
-      "attributes": "Длина рукава: 68 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5873/3375838961/1I7A3380.jpg",
+      "name": "Черная рубашка \"Скетч\"",
+      "description": "Рубашка из фактурной ткани с белыми кантами . Фигурная линия борта и кармана создают эффект ожившей картинки. Скрытая застёжка, уплотнённый воротник и манжеты. Обмеры:РазмерыOne sizeОбхват груди144 смДлина плеча21 смДлина рукава65 смДлина изделия7...",
+      "attributes": "Длина рукава: 65 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5210/840602714/IMG_4055.jpg",
       "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5873/3375838961/1I7A3380.jpg"
+        "https://cdn.insales-shop.ru/images/products/1/5210/840602714/IMG_4055.jpg"
       ],
-      "price": 14900,
+      "price": 14300,
       "currency": "RUB",
-      "url": "https://chernimcherno.com/product/rubashka-yaguar",
+      "url": "https://chernimcherno.com/product/rubashka-sketch-2",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -2321,16 +2289,16 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Серая футболка без рукавов \"I'm just a kid\"",
-      "description": "Футболка без рукавов из мягкого трикотажа с велюровым эффектом. Стирать изделие с принтом обязательно вывернутым наизнанку.Обмеры:РазмерыSMLОбхват груди92 см96 см100 смДлина плеча18 см19 см19 смДлина изделия65 см65 см65 см  Состав: 95% хлопок, 5% ...",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/2569/3208186377/DSC08272.jpg",
+      "name": "Рубашка \"Ягуар\"",
+      "description": "Рубашка свободная из панбархата (черные пятна из бархата) с воротником-стойкой и манжетами из отделочной ткани с блеском.Обмеры:РазмерыSMОбхват груди112 см118 смДлина плеча17 см18 смДлина рукава68 см68 смДлина изделия72 см72 см Состав: 100% полиэс...",
+      "attributes": "Длина рукава: 68 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/5873/3375838961/1I7A3380.jpg",
       "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/2569/3208186377/DSC08272.jpg"
+        "https://cdn.insales-shop.ru/images/products/1/5873/3375838961/1I7A3380.jpg"
       ],
-      "price": 6500,
+      "price": 14900,
       "currency": "RUB",
-      "url": "https://chernimcherno.com/product/seraya-futbolka-bez-rukavov-im-just-a-kid",
+      "url": "https://chernimcherno.com/product/rubashka-yaguar",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
@@ -2370,8 +2338,8 @@
     },
     {
       "name": "Серая футболка \"Прайм\"",
-      "description": "Футболка с авторским принтом приталенного кроя.Состав: 95% хлопок, 5% эластанУход: стирка до 30 градусов, отбеливание запрещено, перед стиркой обязательно вывернуть наизнанку",
-      "attributes": "",
+      "description": "Футболка с авторским принтом приталенного кроя.Обмеры:РазмерыSMLОбхват груди86 см90 см94 смОбхват талии84 см88 см92 смДлина плеча14 см14 см15 смДлина рукава18 см18 см19 смДлина изделия60 см60 см62 смСостав: 95% хлопок, 5% эластанУход: стирка до 30...",
+      "attributes": "Длина рукава: 18 см",
       "image": "https://cdn.insales-shop.ru/images/products/1/6041/3481991065/DSC00803.jpg",
       "imageAlternatives": [
         "https://cdn.insales-shop.ru/images/products/1/6041/3481991065/DSC00803.jpg"
@@ -2529,22 +2497,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Темно-синяя футболка \"Good enough?\"",
-      "description": "Футболка с авторским принтом приталенного кроя.Состав: 95% хлопок, 5% эластанУход: стирка до 30 градусов, отбеливание запрещено, перед стиркой обязательно вывернуть наизнанку",
-      "attributes": "",
-      "image": "https://cdn.insales-shop.ru/images/products/1/4425/3485798729/DSC00762.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/4425/3485798729/DSC00762.jpg"
-      ],
-      "price": 6500,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/temno-sinyaya-futbolka-good-enough",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Розовая майка \"Cherry Cola Nights\"",
       "description": "Облегающая майка из плотного трикотажа с контрастным принтом и контрастными вставками. Размеры соответствуют стандартным размерам.Обмеры:РазмерыSMLОбхват груди76 см80 см84 смОбхват талии75 см79 см83 смДлина изделия56 см58 см60 см Состав: 100% хлоп...",
       "attributes": "",
@@ -2555,6 +2507,22 @@
       "price": 6500,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/rozovaya-mayka-cherry-cola-nights",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Темно-синяя футболка \"Good enough?\"",
+      "description": "Футболка с авторским принтом приталенного кроя.Обмеры:РазмерыSMLОбхват груди86 см90 см94 смОбхват талии84 см88 см92 смДлина плеча14 см14 см15 смДлина рукава18 см18 см19 смДлина изделия60 см60 см62 смСостав: 95% хлопок, 5% эластанУход: стирка до 30...",
+      "attributes": "Длина рукава: 18 см",
+      "image": "https://cdn.insales-shop.ru/images/products/1/4425/3485798729/DSC00762.jpg",
+      "imageAlternatives": [
+        "https://cdn.insales-shop.ru/images/products/1/4425/3485798729/DSC00762.jpg"
+      ],
+      "price": 6500,
+      "currency": "RUB",
+      "url": "https://chernimcherno.com/product/temno-sinyaya-futbolka-good-enough",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
