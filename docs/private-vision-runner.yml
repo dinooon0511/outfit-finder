@@ -1,0 +1,73 @@
+# Copy this file to .github/workflows/private-catalog-vision.yml in an
+# OWNER-PRIVATE runner repository. Never copy a private feed to a public repo.
+name: Private P:CLO catalog vision
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "New products to analyse (0 = full catalog)"
+        required: true
+        default: "30"
+        type: string
+  push:
+    paths:
+      - 'input/catalog.json'
+permissions:
+  contents: read
+concurrency:
+  group: private-catalog-vision
+  cancel-in-progress: false
+jobs:
+  analyze:
+    # Fail closed. Do not fetch any catalog/photos or produce artifacts in
+    # a public repository. Private repository visibility must also be verified
+    # before uploading the input in the first place.
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install local vision dependencies
+        run: pip install -r scripts/requirements-product-vision.txt
+      - name: Download versioned CPU models
+        run: |
+          mkdir -p "$RUNNER_TEMP/vision-models" "$RUNNER_TEMP/vision-output"
+          chmod 700 "$RUNNER_TEMP/vision-output"
+          curl -fL --retry 2 --max-time 90 'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite' -o "$RUNNER_TEMP/vision-models/efficientdet.tflite"
+          curl -fL --retry 2 --max-time 90 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task' -o "$RUNNER_TEMP/vision-models/pose_landmarker_lite.task"
+          echo "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a  $RUNNER_TEMP/vision-models/pose_landmarker_lite.task" | sha256sum -c -
+      - name: Validate sanitized input
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          x=json.loads(pathlib.Path('input/catalog.json').read_text())
+          assert x['products'] and x.get('host')=='www.sela.ru'
+          for p in x['products']:
+              assert 'affiliateUrl' not in p and 'erid=' not in str(p)
+              assert p['url'].startswith('https://www.sela.ru/')
+          PY
+      - name: Analyze product photos
+        env:
+          REQUESTED_LIMIT: ${{ inputs.limit || '30' }}
+        run: |
+          case "$REQUESTED_LIMIT" in
+            ''|*[!0-9]*) echo "Invalid limit"; exit 1;;
+          esac
+          python scripts/product_vision.py --input input/catalog.json --output-dir "$RUNNER_TEMP/vision-output" --model-dir "$RUNNER_TEMP/vision-models" --limit "$REQUESTED_LIMIT"
+      - name: Retrieve private metadata only
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-vision-output
+          path: |
+            ${{ runner.temp }}/vision-output/*-vision-report.json
+            ${{ runner.temp }}/vision-output/*-vision-enriched.json
+            ${{ runner.temp }}/vision-output/*-vision-cache.json
+          if-no-files-found: warn
+          retention-days: 3
