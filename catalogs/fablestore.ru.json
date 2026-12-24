@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "host": "fablestore.ru",
-  "generatedAt": "2026-12-22T19:24:32.970Z",
+  "generatedAt": "2026-12-24T06:00:21.146Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 135,
-  "scanned": 119,
+  "discovered": 134,
+  "scanned": 118,
   "failed": 16,
   "partial": false,
   "coverage": {
     "top": 34,
     "bottom": 25,
-    "layer": 17,
+    "layer": 16,
     "outer": 18,
     "shoe": 0
   },
@@ -720,42 +720,15 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Худи zip FABLE UNIFORM (Grey Melange)",
-      "price": 11192,
+      "name": "Лонгслив FABLE FS32 (Grey)",
+      "price": 6320,
       "currency": "RUB",
       "color": "серый",
-      "image": "https://fablestore.ru/upload/iblock/722/20i06qaa2lql3ggr6hn10belqoyumnti.jpg",
-      "url": "https://fablestore.ru/catalog/man/khudi/khudi_zip_uniform_grey_melange/",
+      "image": "https://fablestore.ru/upload/iblock/8d8/0dp1vtwxv0xfi1o42txcamogus1j0oob.jpg",
+      "url": "https://fablestore.ru/catalog/man/longsleeves/longsliv_fs32_grey/",
       "audience": "male",
       "available": null,
-      "description": "Худи zip FABLE UNIFORM (Grey Melange) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "attributes": "Длина рукава: 53",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Футболка FABLE UNIFORM NEW (Grey Melange)",
-      "price": 5500,
-      "currency": "RUB",
-      "color": "серый",
-      "image": "https://fablestore.ru/upload/iblock/47f/811ch8b4grpkkq3ylcv0rkxrsls4shgp.jpg",
-      "url": "https://fablestore.ru/catalog/man/t-shirts/futbolka_uniform_new_grey_melange/",
-      "audience": "male",
-      "available": null,
-      "description": "Футболка FABLE UNIFORM NEW (Grey Melange) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Лонгслив FABLE LA NUIT (Beige)",
-      "price": 6930,
-      "currency": "RUB",
-      "color": "бежевый",
-      "image": "https://fablestore.ru/upload/iblock/c2f/muzau91orsa6q8j9jkhtbej63q7r2b1y/IMG_0967.JPG",
-      "url": "https://fablestore.ru/catalog/man/drop-004/longsliv_fable_la_nuit_beige/",
-      "audience": "male",
-      "available": null,
-      "description": "Лонгслив FABLE LA NUIT (Beige) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "description": "Лонгслив FABLE FS32 (Grey) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
       "audienceStatus": "store-confirmed"
     },
@@ -769,6 +742,19 @@
       "audience": "male",
       "available": null,
       "description": "Лонгслив FABLE FS32 (White) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лонгслив FABLE LA NUIT (Beige)",
+      "price": 6930,
+      "currency": "RUB",
+      "color": "бежевый",
+      "image": "https://fablestore.ru/upload/iblock/c2f/muzau91orsa6q8j9jkhtbej63q7r2b1y/IMG_0967.JPG",
+      "url": "https://fablestore.ru/catalog/man/drop-004/longsliv_fable_la_nuit_beige/",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив FABLE LA NUIT (Beige) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
       "audienceStatus": "store-confirmed"
     },
@@ -800,21 +786,8 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Лонгслив FABLE FS32 (Grey)",
-      "price": 6320,
-      "currency": "RUB",
-      "color": "серый",
-      "image": "https://fablestore.ru/upload/iblock/8d8/0dp1vtwxv0xfi1o42txcamogus1j0oob.jpg",
-      "url": "https://fablestore.ru/catalog/man/longsleeves/longsliv_fs32_grey/",
-      "audience": "male",
-      "available": null,
-      "description": "Лонгслив FABLE FS32 (Grey) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Куртка FABLE RACE (Grey)",
-      "price": 12495,
+      "price": 17493,
       "currency": "RUB",
       "color": "серый",
       "image": "https://fablestore.ru/upload/iblock/7db/rok5o2eki2ancl5p3eepx02wvc0nu7yt.jpg",
@@ -828,7 +801,7 @@
     },
     {
       "name": "Куртка FABLE RACE (Dark blue)",
-      "price": 12495,
+      "price": 17493,
       "currency": "RUB",
       "color": "темно-синий",
       "image": "https://fablestore.ru/upload/iblock/e5a/18cd80b30w00eeno6i54pvnwlww51u3k.jpg",
@@ -868,7 +841,7 @@
     },
     {
       "name": "Куртка FABLE RACE (Black)",
-      "price": 24990,
+      "price": 17493,
       "currency": "RUB",
       "color": "черный",
       "image": "https://fablestore.ru/upload/iblock/a6a/oi29e1ik34vqj6k0brig2xwucsc9p1om.jpg",
@@ -1203,6 +1176,19 @@
       "description": "Футболка FABLE UNIFORM (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
       "attributes": "Длина рукава: 19",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка FABLE UNIFORM NEW (Grey Melange)",
+      "price": 5500,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://fablestore.ru/upload/iblock/47f/811ch8b4grpkkq3ylcv0rkxrsls4shgp.jpg",
+      "url": "https://fablestore.ru/catalog/man/t-shirts/futbolka_uniform_new_grey_melange/",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка FABLE UNIFORM NEW (Grey Melange) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
       "audienceStatus": "store-confirmed"
     },
     {
