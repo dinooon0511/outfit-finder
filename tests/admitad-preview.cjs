@@ -30,4 +30,14 @@ const engine = require('../engine.js');
   const looks = engine.generate(result.products,'auto',20000,'summer');
   assert(looks.length>0 && looks.every(x=>x.total<=20000));
   console.log('Prepared catalog adapter verified:',result.products.length,'products;',looks.length,'summer looks');
+  const rejected = new Map();
+  for (const p of actual.products) {
+    if (engine.classify(p)) continue;
+    const reason = engine.inspectProduct(p).reason || 'Style exclusion (narrow/tapered jeans)';
+    rejected.set(reason, (rejected.get(reason) || 0) + 1);
+  }
+  console.log('Engine exclusions:', JSON.stringify(Object.fromEntries(rejected)));
+  const classified = actual.products.map(p => engine.classify(p)).filter(Boolean);
+  console.log('Known engine colours:', classified.filter(p => p.color_family !== 'unknown').length, '/', classified.length);
+
 })().catch(err=>{console.error(err.message);process.exitCode=1;});
