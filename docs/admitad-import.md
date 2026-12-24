@@ -23,3 +23,15 @@ Open http://127.0.0.1:8765 and select SELA. Use only a local test browser, do no
 - Add scheduled refresh (e.g. six-hour interval) on an existing private server/CI runner with HTTPS feed URL secret, last-known-good retention, age/coverage alarms, and explicit stale publication policy. Never publish an empty feed; review major coverage changes. The pilot refuses feeds over 72 hours old and requires positive prices. The source date has no timezone; confirm it before production automation.
 - FABLE, GATE31, KANZLER: add independently verified host/tracking/category profiles, not blind defaults. GATE31 needs a full male feed; FABLE is empty, KANZLER stale. Profile extensions can reuse parsing, deduplication, and export logic.
 - No changes to authentication, personal data, production Worker, or live Pages assets are required for this pilot. No cron or automatic public publish is enabled yet.
+
+## Colour enrichment
+
+Every import writes a private `sela-color-review.json` with numeric suffix groups and up to four distinct-model examples per code. The suffix is matched to the actual model field; it is not assumed to be a colour. The current feed has no colour parameters. Ask SELA for its official colour-code dictionary, or use individually reviewed product mappings. Never assign a code's colour from one sample, especially for prints/multicolour.
+
+A private reviewed dictionary can be supplied on every refresh with `--color-map /private/path/colors.json`. Example schema below is synthetic, not actual SELA colours:
+
+```json
+{"store":"sela","codes":{"123":{"family":"black","source":"brand-confirmed"}},"products":{}}
+```
+
+Per-product direct URL overrides with source `product-reviewed` or `brand-confirmed` take priority over code mappings; native feed colour takes priority over both. Unmapped and uncertain products stay unknown. A code map requires a brand-confirmed correspondence, not an image guess. The dictionary and review file stay outside git and are not deployed. Valid family values match the engine's existing palette. For photo inference, use category-aware garment isolation and multiple images; it is a separate unimplemented enrichment step, not a confirmed code dictionary.
