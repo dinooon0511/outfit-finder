@@ -53,6 +53,30 @@ class ImportTests(unittest.TestCase):
             self.assertIsNone(a.url_pair(link,PROFILE))
         self.assertIsNone(a.url_pair('https://kpwfp.com/g/example/?ulp=https://www.sela.ru/eshop/men/a',PROFILE))
 
+    def test_color_enrichment_requires_verified_evidence(self):
+        def row(code, model='SL123'):
+            return dict(name='Shirt', model=model, color=None,
+                        url=f'https://www.sela.ru/eshop/men/shirt/{model}_{code}/',
+                        image='https://cdn.example.test/shirt.jpg')
+        rows = [row('50'), row('50', 'SL124'), row('99'), row('1')]
+        rows[3]['color'] = 'white'
+        snap = dict(host='www.sela.ru', products=rows)
+        report = a.enrich_colors(snap)
+        self.assertEqual(report['counts'], {'unknown_color': 3, 'feed_color': 1})
+        self.assertEqual(report['groups'][0]['products'], 2)
+        self.assertNotIn('color_family', rows[0])
+        mapping = {'store': 'sela',
+                   'codes': {'50': {'family': 'black', 'source': 'brand-confirmed'}},
+                   'products': {rows[1]['url']: {'family': 'navy', 'source': 'product-reviewed'}}}
+        report = a.enrich_colors(snap, mapping)
+        self.assertEqual(report['counts'], {'mapped_color': 2, 'unknown_color': 1, 'feed_color': 1})
+        self.assertEqual(rows[0]['color_family'], 'black')
+        self.assertEqual(rows[1]['color_family'], 'navy')
+        self.assertNotIn('color_family', rows[2])
+        self.assertEqual(rows[3]['color'], 'white')
+        with self.assertRaises(ValueError):
+            a.enrich_colors(snap, {'store':'sela', 'codes':{'50':{'family':'black','source':'guessed'}}})
+
     def test_refuse_repository_output(self):
         with self.assertRaises(ValueError):
             a.private_dir(a.ROOT/'catalogs')
