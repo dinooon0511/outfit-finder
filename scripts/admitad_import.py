@@ -274,7 +274,7 @@ def private_dir(value):
     return directory
 
 
-def build_preview(snapshot, directory):
+def build_preview(snapshot, directory, vision_report=None):
     # Local-only preview; never put the feed into the deployable dist/ directory.
     subprocess.run([sys.executable, str(ROOT / 'scripts/build_pages.py')], cwd=ROOT, check=True)
     dest = directory / 'preview'
@@ -285,6 +285,23 @@ def build_preview(snapshot, directory):
     # Preserve the actual affiliate links exclusively in the private source snapshot.
     preview = {**snapshot, 'products': [{k: v for k, v in p.items() if k != 'affiliateUrl'} for p in snapshot['products']]}
     atomic_json(dest / 'catalogs' / (snapshot['host'] + '.json'), preview)
+    if vision_report is not None:
+        # The private enriched catalog already contains the chosen original
+        # gallery photo. Prevent older public overlays from overriding it.
+        host = snapshot['host']
+        products = {p['url']: p for p in preview['products']}
+        photos = {}
+        for url, p in products.items():
+            decision = vision_report.get('products', {}).get(url, {})
+            preferred = decision.get('preferred')
+            photos[url] = {'original': p.get('image'),
+                           'preferred': preferred if preferred == p.get('image') else None,
+                           'gallery': p.get('imageAlternatives', []),
+                           'status': decision.get('photoState', 'original-retained')}
+        atomic_json(dest / 'catalog-photo-preferences' / (host + '.json'),
+                    {'schema': 1, 'host': host, 'photos': photos})
+        atomic_json(dest / 'catalog-visual' / (host + '.json'),
+                    {'schema': 1, 'host': host, 'profiles': {}})
     counts_path = dest / 'catalog-counts.json'
     counts = json.loads(counts_path.read_text(encoding='utf8'))
     counts['counts'][snapshot['host']] = len(snapshot['products'])
@@ -300,6 +317,10 @@ def main():
     parser.add_argument('--file', type=Path, help='Use previously downloaded XML instead of fetching')
     parser.add_argument('--output-dir', required=True, help='Private directory outside git')
     parser.add_argument('--color-map', type=Path, help='Private, reviewed colour dictionary JSON')
+    parser.add_argument('--vision-model-dir', type=Path, help='Run private CPU photo analysis using two installed models')
+    parser.add_argument('--vision-image-host', action='append', default=[], help='Explicitly approved additional image CDN')
+    parser.add_argument('--vision-limit', type=int, default=0, help='Limit new photo analyses; 0 = full catalog')
+    parser.add_argument('--vision-max-images', type=int, default=12)
     parser.add_argument('--preview', action='store_true', help='Build isolated local preview with direct links only')
     args = parser.parse_args()
     directory = private_dir(args.output_dir)
@@ -326,8 +347,20 @@ def main():
     atomic_json(directory / (args.store + '.json'), snapshot)
     atomic_json(directory / (args.store + '-report.json'), report)
     print(json.dumps(report, ensure_ascii=False))
+    vision_report = None
+    if args.vision_model_dir:
+        # Only the optional enrichment step needs the CV dependencies. Keep
+        # the source snapshot intact and keep the enriched copy outside git.
+        from product_vision import LocalVision, run_snapshot
+        detector = LocalVision(args.vision_model_dir)
+        try:
+            snapshot, vision_report = run_snapshot(snapshot, directory, detector,
+                args.vision_image_host, args.vision_max_images, args.vision_limit)
+            print(json.dumps({'vision': {k:v for k,v in vision_report.items() if k != 'products'}}, ensure_ascii=False))
+        finally:
+            detector.close()
     if args.preview:
-        dest = build_preview(snapshot, directory)
+        dest = build_preview(snapshot, directory, vision_report)
         print(f'Local preview: python3 -m http.server 8765 --bind 127.0.0.1 --directory {dest}')
 
 
