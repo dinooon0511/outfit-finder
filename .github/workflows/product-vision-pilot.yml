@@ -1,0 +1,45 @@
+name: P:CLO private product vision pilot tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/admitad-sela-pilot]
+    paths:
+      - 'scripts/product_vision.py'
+      - 'scripts/requirements-product-vision.txt'
+      - 'tests/test-product-vision.py'
+      - '.github/workflows/product-vision-pilot.yml'
+  pull_request:
+    paths:
+      - 'scripts/product_vision.py'
+      - 'scripts/requirements-product-vision.txt'
+      - 'tests/test-product-vision.py'
+      - '.github/workflows/product-vision-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r scripts/requirements-product-vision.txt
+      - name: Download versioned models and public test fixture
+        run: |
+          mkdir -p "$RUNNER_TEMP/pclo-vision"
+          curl -fL --retry 2 --max-time 90 'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite' -o "$RUNNER_TEMP/pclo-vision/efficientdet.tflite"
+          curl -fL --retry 2 --max-time 90 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task' -o "$RUNNER_TEMP/pclo-vision/pose_landmarker_lite.task"
+          echo "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a  $RUNNER_TEMP/pclo-vision/pose_landmarker_lite.task" | sha256sum -c -
+          curl -fL --retry 2 --max-time 90 'https://storage.googleapis.com/mediapipe-assets/pose.jpg' -o "$RUNNER_TEMP/pclo-vision/pose.jpg"
+      - name: Unit tests and real model smoke test
+        run: |
+          PCLO_VISION_MODELS="$RUNNER_TEMP/pclo-vision" PCLO_VISION_PERSON_SAMPLE="$RUNNER_TEMP/pclo-vision/pose.jpg" python tests/test-product-vision.py
+          python tests/test-admitad-import.py
+          node tests/pages-release.test.mjs
+      - name: Prove that tests did not modify public catalogs
+        run: git diff --exit-code -- catalogs catalog-images catalog-photo-preferences catalog-visual
