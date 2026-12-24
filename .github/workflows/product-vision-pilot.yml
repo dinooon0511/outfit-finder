@@ -40,6 +40,8 @@ jobs:
         run: |
           PCLO_VISION_MODELS="$RUNNER_TEMP/pclo-vision" PCLO_VISION_PERSON_SAMPLE="$RUNNER_TEMP/pclo-vision/pose.jpg" python tests/test-product-vision.py
           python tests/test-admitad-import.py
+          python scripts/build_pages.py
           node tests/pages-release.test.mjs
       - name: Prove that tests did not modify public catalogs
+        if: always()
         run: git diff --exit-code -- catalogs catalog-images catalog-photo-preferences catalog-visual
