@@ -15,7 +15,14 @@ async function sweep(env,t){
 }
 async function handle(req,env,ctx){
  const u=new URL(req.url),t=Date.now(),action=u.pathname.slice(5);
- if(!u.pathname.startsWith('/api/'))return env.ASSETS?env.ASSETS.fetch(req):new Response('Not found',{status:404});
+ if(!u.pathname.startsWith('/api/')){
+  const asset=env.ASSETS?await env.ASSETS.fetch(req):new Response('Not found',{status:404});
+  if(['/','/index.html','/personal.js'].includes(u.pathname)||asset.headers.get('content-type')?.includes('text/html')){
+   const headers=new Headers(asset.headers);headers.set('Cache-Control','no-store, max-age=0, must-revalidate');
+   return new Response(asset.body,{status:asset.status,statusText:asset.statusText,headers});
+  }
+  return asset;
+ }
  const {DB,BUCKET}=env,q=(sql,...args)=>DB.prepare(sql).bind(...args);
  if(action==='maintenance'&&req.method==='POST'&&req.headers.get('X-Pclo')==='1'){
   const lock=await q('INSERT INTO maintenance VALUES (1,?,0) ON CONFLICT(id) DO UPDATE SET started=excluded.started WHERE started<?',t,t-300000).run();
