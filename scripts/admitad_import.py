@@ -180,6 +180,76 @@ def import_feed(raw, profile, now=None):
     return snapshot, report
 
 
+# Numeric suffixes are candidates for a store-specific colour dictionary, not
+# colour evidence on their own. Keep the dictionary private and explicitly reviewed.
+COLOR_FAMILIES = {'black', 'white', 'gray', 'brown', 'beige', 'navy', 'blue',
+                  'olive', 'green', 'red', 'yellow', 'pink', 'purple', 'orange'}
+
+
+def sela_color_code(row):
+    model = row.get('model')
+    if not isinstance(model, str) or not re.fullmatch(r'[A-Za-z0-9-]+', model):
+        return None
+    u = require_https(row.get('url'), {'www.sela.ru'})
+    if not u or not u.path.startswith('/eshop/men/'):
+        return None
+    slug = u.path.rstrip('/').rsplit('/', 1)[-1]
+    match = re.fullmatch(re.escape(model) + r'_(\d+)', slug, re.I)
+    return match.group(1) if match else None
+
+
+def enrich_colors(snapshot, mapping=None):
+    if snapshot['host'] != 'www.sela.ru':
+        raise ValueError('Colour profile is not verified for this merchant')
+    mapping = mapping if mapping is not None else {'store': 'sela', 'codes': {}, 'products': {}}
+    if not isinstance(mapping, dict) or mapping.get('store') != 'sela':
+        raise ValueError('Colour map belongs to another merchant')
+    codes, overrides = mapping.get('codes', {}), mapping.get('products', {})
+    for entries, key_check, allowed in (
+        (codes, lambda k: bool(re.fullmatch(r'\d+', k)), {'brand-confirmed'}),
+        (overrides, lambda k: bool(require_https(k, {'www.sela.ru'})), {'brand-confirmed', 'product-reviewed'}),
+    ):
+        if not isinstance(entries, dict):
+            raise ValueError('Invalid colour map')
+        for key, entry in entries.items():
+            if (not key_check(key) or not isinstance(entry, dict)
+                    or entry.get('family') not in COLOR_FAMILIES
+                    or entry.get('source') not in allowed):
+                raise ValueError('Invalid or unverified colour mapping')
+    groups = collections.defaultdict(list)
+    counts = collections.Counter()
+    for row in snapshot['products']:
+        code = sela_color_code(row)
+        if code:
+            groups[code].append(row)
+        # Rebuild from source every import. Native feed colour has precedence.
+        if row.get('color'):
+            counts['feed_color'] += 1
+            continue
+        entry = overrides.get(row['url']) or codes.get(code)
+        if entry:
+            row['color_family'] = entry['family']
+            row['colorSource'] = 'admitad-' + entry['source']
+            counts['mapped_color'] += 1
+        else:
+            counts['unknown_color'] += 1
+    review = []
+    for code, rows in sorted(groups.items(), key=lambda item: (-len(item[1]), item[0])):
+        # Multiple different models per code, rather than one SKU repeated.
+        samples = []
+        seen = set()
+        for row in rows:
+            if row['model'] in seen:
+                continue
+            seen.add(row['model'])
+            samples.append({k: row[k] for k in ('name', 'url', 'image', 'model')})
+            if len(samples) == 4:
+                break
+        review.append({'code': code, 'products': len(rows), 'samples': samples,
+                       'confirmedFamily': codes.get(code, {}).get('family')})
+    return {'counts': dict(counts), 'groups': review}
+
+
 def atomic_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf8', dir=path.parent, delete=False) as f:
@@ -229,6 +299,7 @@ def main():
     parser.add_argument('--store', required=True, choices=PROFILES)
     parser.add_argument('--file', type=Path, help='Use previously downloaded XML instead of fetching')
     parser.add_argument('--output-dir', required=True, help='Private directory outside git')
+    parser.add_argument('--color-map', type=Path, help='Private, reviewed colour dictionary JSON')
     parser.add_argument('--preview', action='store_true', help='Build isolated local preview with direct links only')
     args = parser.parse_args()
     directory = private_dir(args.output_dir)
@@ -242,6 +313,16 @@ def main():
             raise ValueError('Set the private feed URL environment variable (HTTPS)')
         raw = fetch_feed(url)
     snapshot, report = import_feed(raw, PROFILES[args.store])
+    mapping = None
+    if args.color_map:
+        map_path = args.color_map.resolve()
+        if ROOT in map_path.parents or map_path.stat().st_size > 1_000_000:
+            raise ValueError('Colour map must be private and under 1 MB')
+        mapping = json.loads(map_path.read_text(encoding='utf8'))
+    colors = enrich_colors(snapshot, mapping)
+    report['colors'] = colors['counts']
+    report['colorCodeGroups'] = len(colors['groups'])
+    atomic_json(directory / (args.store + '-color-review.json'), colors)
     atomic_json(directory / (args.store + '.json'), snapshot)
     atomic_json(directory / (args.store + '-report.json'), report)
     print(json.dumps(report, ensure_ascii=False))
