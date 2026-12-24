@@ -214,7 +214,7 @@ let image;for(const m of html.matchAll(/<meta\b[^>]*>/gi)){if(!/\b(?:property|na
 return [{name:name.slice(0,200)+" "+color,description:title.slice(0,300),color,price,currency:"RUB",url:base,image,available:null,source:"Visible product HTML"}]}
 
 
-const APP_ORIGINS=new Set([ORIGIN,"https://outfit-finder-9pu.pages.dev"]);
+const APP_ORIGINS=new Set([ORIGIN,"https://outfit-finder-9pu.pages.dev","https://pclo-wardrobe-preview-9pu.luxeecho16.chatgpt.site","https://pclo.pages.dev"]);
 const STAGE_EVENTS=new Set(["visit","page_view","generate_start","generate_success","generate_empty","save_look","save_capsule","save_item","share_created","share_open","product_click","collection_open","brand_selected","campaign_click"]);
 const STAGE_CHANNELS=new Set(["instagram","threads","telegram","pinterest","direct","other"]);
 async function stageSchema(db){await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS marketing_daily (day TEXT NOT NULL,event TEXT NOT NULL,detail TEXT NOT NULL DEFAULT '',n INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(day,event,detail))"),db.prepare("CREATE TABLE IF NOT EXISTS marketing_activity (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL,event TEXT NOT NULL,detail TEXT NOT NULL)"),db.prepare("CREATE INDEX IF NOT EXISTS marketing_activity_ts ON marketing_activity(ts)"),db.prepare("CREATE TABLE IF NOT EXISTS marketing_collections (id TEXT PRIMARY KEY,title TEXT NOT NULL,description TEXT NOT NULL,kind TEXT NOT NULL,payload TEXT NOT NULL,created INTEGER NOT NULL)")])}
