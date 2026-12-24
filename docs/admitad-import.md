@@ -35,3 +35,13 @@ A private reviewed dictionary can be supplied on every refresh with `--color-map
 ```
 
 Per-product direct URL overrides with source `product-reviewed` or `brand-confirmed` take priority over code mappings; native feed colour takes priority over both. Unmapped and uncertain products stay unknown. A code map requires a brand-confirmed correspondence, not an image guess. The dictionary and review file stay outside git and are not deployed. Valid family values match the engine's existing palette. For photo inference, use category-aware garment isolation and multiple images; it is a separate unimplemented enrichment step, not a confirmed code dictionary.
+
+## Optional automatic vision pass
+
+The universal CPU module is documented in [product-vision.md](product-vision.md).
+Pass `--vision-model-dir /private/models` to an import to run gallery choice and
+colour enrichment after confirmed colour mapping. Use `--vision-limit 10` for a
+pilot or omit the limit for the full incremental batch. The original source
+snapshot is retained, and the enriched snapshot/cache/review stay private.
+The preview uses the new image and colour data with direct links only; no
+production deployment or scheduled job is enabled.
