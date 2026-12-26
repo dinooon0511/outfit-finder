@@ -121,7 +121,7 @@ main>header{padding:12px 0}
  .looks-home>.looks-purchase[hidden]+.looks-settings{grid-column:1/-1}
  .looks-mode-card{padding:18px}
  .looks-day-card{padding:12px;gap:12px}
- .looks-day-photo{max-height:360px;aspect-ratio:2/1}
+ .looks-day-photo{max-height:clamp(145px,calc(100vh - 610px),300px);aspect-ratio:2/1}
 }
 @media(max-width:360px){
  .looks-mode-card,.looks-surface{padding:12px}
