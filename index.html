@@ -92,10 +92,7 @@
 #results .brand-result button,.piece-popup button{cursor:pointer;transition:background .16s,box-shadow .16s}
 #results .brand-result button:disabled,.piece-popup button:disabled{cursor:default;opacity:.5}
 #results .brand-result :focus-visible,.piece-popup button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
-.result-index,.result-chips,.result-tools,.result-note,.result-locks,.result-locks>div:first-child{display:flex;align-items:center}
-.result-index{font-weight:600;gap:4px;font-size:12px;margin:2px 4px 11px}
-.result-index i{background:#e5e2df;width:17px;height:3px;border-radius:4px}
-.result-index i:first-child{margin-left:10px}.result-index .current{background:currentColor}
+.result-chips,.result-tools,.result-note,.result-locks,.result-locks>div:first-child{display:flex;align-items:center}
 #results .brand-result .lookhead{display:flex;justify-content:space-between;margin:0 4px;align-items:end;gap:4px;flex-wrap:wrap}
 #results .brand-result .lookhead :is(h2,strong){display:block;font-size:clamp(20px,6.1cqi,28px);line-height:1.25;color:inherit;font-weight:750;margin:0;letter-spacing:-.05em}
 #results .brand-result .lookhead div:last-child{text-align:right;font-size:12px;color:#625f5c;margin-left:auto}
@@ -112,12 +109,12 @@
 #results .items .piece-fixed{box-shadow:inset 0 0 0 2px #26211e;background:#f6eee4}
 #results .look-piece .piece-face{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;height:auto;min-height:0;margin:0;padding:0 0 10px;background:transparent;border:none;text-align:left;box-shadow:none;color:inherit;white-space:normal;border-radius:inherit}
 #results .look-piece .piece-face:focus-visible{outline-offset:-3px}
-#results .look-piece .product-media{cursor:pointer;height:clamp(120px,39cqi,217px);width:calc(100% - 14px);margin:0 7px 6px;padding:0;aspect-ratio:auto;background:transparent;border-radius:12px;overflow:hidden;mix-blend-mode:multiply}
+#results .look-piece .product-media{cursor:pointer;height:auto;width:calc(100% - 14px);margin:0 7px 6px;padding:0;aspect-ratio:3/4;background:transparent;border-radius:12px;overflow:hidden;mix-blend-mode:multiply}
 #results .look-piece .product-media img{width:100%;height:100%;max-height:none;object-fit:contain;margin:0;background:transparent;border-radius:0}
 #results .piece-name{font-size:clamp(12px,3.8cqi,15px);line-height:1.25;padding:0 11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550;display:block}
 #results .look-piece strong{margin:3px 11px 0;line-height:1.3;font-size:clamp(14px,4.2cqi,17px);font-weight:750;color:inherit}
 #results .piece-menu,#results .piece-lock{position:absolute;top:7px;right:7px;border-radius:50%;border:0;width:36px;height:36px;min-height:0;display:grid;place-items:center;background:#fffdfbee;color:#231f1c;box-shadow:0 3px 10px #21150712;padding:0;z-index:2}
-#results .piece-lock{right:auto;left:7px;background:#27221f;color:white;pointer-events:none}
+#results .piece-lock{right:auto;left:7px;background:#27221f;color:white;cursor:pointer;pointer-events:auto}
 #results .brand-result svg,.piece-popup svg{width:20px;height:20px;flex:none}
 body .piece-popup{position:fixed;z-index:2147483640;padding:6px;max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;width:min(237px,calc(100vw - 20px));background:#fffaf6;border-radius:19px;border:1px solid #2e201410;box-shadow:0 10px 38px #25180733,0 1px 5px #2518070a}
 body .piece-popup button,#results .result-add,#results .undo-item{background:transparent;box-shadow:none;border:0;padding:0;color:inherit;font-size:13px;min-height:0}
@@ -152,12 +149,6 @@ body .piece-popup button:last-child{color:#943827}
 #results .look-piece:has(.piece-face:focus-visible){outline:2px solid var(--blue)}
 #results .piece-menu:after{content:'';position:absolute;inset:-4px}
 #results .result-tools .look-share{flex:none}
-@container(max-width:499px){#results .items:has(.look-piece:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
-#results .items:has(.look-piece:nth-child(5)) .look-piece{grid-column:span 3}
-#results .items:has(.look-piece:nth-child(5)) .look-piece:nth-child(n+3){grid-column:span 2}
-#results .items:has(.look-piece:nth-child(5)) .look-piece:nth-child(n+3) .product-media{height:32cqi}}
-@container(max-width:345px){#results .items:has(.look-piece:nth-child(5)) .look-piece:nth-child(n+3) :is(.piece-lock,.piece-menu){width:29px;height:29px;top:4px}
-#results .items:has(.look-piece:nth-child(5)) .look-piece:nth-child(n+3) strong{font-size:12px;margin-inline:6px}}
 #results .look-piece .piece-name{font-size:clamp(12px,3.7cqi,14px);padding-inline:9px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance;overflow-wrap:anywhere}
 #results .look-piece strong{margin-inline:9px}
 #results .items .look-piece{display:flex;flex-direction:column}
@@ -167,6 +158,35 @@ body .piece-popup button:last-child{color:#943827}
 @container(min-width:500px){#results .look-piece .product-media{height:auto;aspect-ratio:3/4;max-height:215px}}
 #results .brand-result{scroll-margin-bottom:calc(var(--dock) + var(--safe) + 20px)}
 #results .brand-result button{scroll-margin-block:14px calc(var(--dock) + var(--safe) + 14px)}
+/* Keep each garment equally legible on a phone, including the fifth item. */
+@container(max-width:499px){
+ #results .brand-result .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #results .brand-result .look-piece:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 8px)/2);justify-self:center}
+ #results .look-piece .product-media{width:calc(100% - 10px);margin:0 5px 7px;aspect-ratio:3/4;max-height:none}
+ #results .look-piece .piece-name{font-size:13px;min-height:1.25em}
+ #results .look-piece strong{font-size:15px}
+ #results .piece-menu,#results .piece-lock{width:38px;height:38px;top:7px;right:7px}
+ #results .piece-lock{right:auto;left:7px}
+ #results .piece-lock:after{content:'';position:absolute;inset:-4px}
+}
+@media(max-width:600px){
+ #results .brand-result{padding:10px;border-radius:20px;margin-bottom:16px}
+ #results .brand-result .lookhead{margin-inline:2px}
+ #results .brand-result .lookhead div:last-child{font-size:11px}
+ #results .result-chips{margin:8px 2px 11px}
+ #results .result-tools{gap:8px}
+ #results .result-tools button{height:46px;width:46px}
+ #results .result-tools button:first-child{width:auto;min-width:0}
+ #results .result-locks{gap:8px;padding:9px}
+}
+@container(max-width:290px){
+ #results .result-locks{flex-wrap:wrap}
+ #results .result-locks>div:nth-child(2){min-width:95px}
+ #results .result-change{margin-left:auto}
+ #results .result-change span{display:inline}
+}
+@media(hover:hover){#results .piece-lock:hover{background:#453b33}}
+
 </style></head><body data-page="selection"><main><header><div class="brand"><div class="signature" role="img" aria-label="P:CLO"><img alt="" src="./brand/logo.png"></div></div><nav class="main-nav" aria-label="Разделы"><button type="button" class="nav-link is-active" id="nav-selection" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 3.5h8a2 2 0 0 1 1.4.6l7.1 7.1a2 2 0 0 1 0 2.8l-6 6a2 2 0 0 1-2.8 0l-7.1-7.1a2 2 0 0 1-.6-1.4z"/><circle cx="8" cy="8" r="1.25" fill="currentColor" stroke="none"/></svg>Магазины</button><button class="nav-link" id="nav-closet"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.4 21.1V4.1A1.6 1.6 0 0 1 6 2.5h12a1.6 1.6 0 0 1 1.6 1.6v17M4.4 18.6h15.2M4.4 12h15.2M12 2.5V12M12 6.9h7.6M10.8 15.3h2.4"/></svg>Гардероб</button><button class="nav-link" id="nav-looks"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.7 6.1a2.3 2.3 0 1 1 3.6 1.9L12 9.1v1.4"/><path d="M12 10.5 2.9 16a1.9 1.9 0 0 0 1 3.5h16.2a1.9 1.9 0 0 0 1-3.5L12 10.5Z"/></svg>Образы</button><button type="button" class="nav-link" id="nav-favorites"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.2 3.4H6.1A2.1 2.1 0 0 0 4 5.5v13.6a1.3 1.3 0 0 0 1.8 1.2l5-2.2 5 2.2a1.3 1.3 0 0 0 1.8-1.2v-6.4M15.5 6.6l2.1 2.1 4-4"/></svg>Избранное<span id="favorite-nav-count" hidden></span></button><button type="button" class="nav-link" id="nav-account"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1"/><circle cx="12" cy="8.8" r="2.8"/><path d="M5.5 18.35a7.8 7.8 0 0 1 13 0"/></svg>Профиль</button></nav></header><section id="closet-page" hidden></section><div id="selection-page"><section class="hero"><div><div class="eyebrow">Магазины</div><h1>Что <span>купить?</span></h1></div><div class="signature" role="img" aria-label="P:CLO"><img alt="" src="./brand/logo.png"></div><div class="hero-copy"><p>Выбери магазины и бюджет. Мы подберём вещи, которые сочетаются между собой.</p><div class="steps-note"><span>Магазины</span> → <span>Бюджет</span> → <span>Образы</span></div></div></section><div class="pcbar"><button id="browse">Название или артикул</button><button id="mixed" hidden>Мои вещи + магазины</button><button id="own" hidden>Только мои</button><button class="nav-link" id="nav-collections">Подборки</button></div><div class="workspace"><div class="panel selection-settings"><h2 class="panel-heading">Настрой подбор</h2><section class="selection-block mode-card" aria-label="Что собрать"><h3>Что собрать?</h3><div class="selection-mode" role="group" aria-label="Режим подбора"><button type="button" id="mode-looks" aria-pressed="true" class="selected">Образы</button><button type="button" id="mode-capsule" aria-pressed="false">Капсула</button></div><p id="mode-hint" class="field-help">5 готовых сочетаний из выбранных магазинов.</p></section><div class="form-step selection-block shop-card"><div class="step-heading"><span class="step-number">01</span><label for="url">Магазины</label></div><div class="store-mode"><label for="auto-brands"><input type="checkbox" id="auto-brands"> Подобрать бренды автоматически</label></div><div id="manual-store-fields"><div class="store-entry"><textarea id="url" rows="2" placeholder="Вставь ссылку на магазин"></textarea><button type="button" id="brand-picker" class="brand-picker" aria-haspopup="dialog"><span class="brand-picker-symbol" aria-hidden="true">☷</span><span>Выбрать бренды</span></button></div><div id="selected-brands" class="selected-brands"></div><p id="store-count" class="field-help" role="status">0 из 3 магазинов</p><p class="field-help">До трёх магазинов в одном подборе.</p></div><p id="auto-store-hint" class="field-help" hidden>Подберём до 3 подходящих брендов из нашей базы.</p></div><div id="capsule-count-field" class="form-step selection-block count-card" hidden><div class="step-heading"><span class="step-number">02</span><label for="capsule-count">Количество вещей</label><output id="capsule-count-value" for="capsule-count">12</output></div><input id="capsule-count" type="range" min="6" max="20" value="12" step="1" aria-label="Количество вещей в капсуле"><div class="capsule-count-scale"><span>6</span><span>12</span><span>20</span></div><p id="capsule-count-hint" class="field-help">Базовая капсула</p></div><div class="form-step selection-block budget-card"><div class="step-heading"><span class="step-number" id="budget-step-number">02</span><b>Бюджет и сезон</b></div><p id="budget-mode-hint" class="field-help" hidden>Общая стоимость всех вещей капсулы.</p><p id="minimum-look-price" class="field-help" role="status" hidden></p><div class="budget-row"><div><label for="min-budget">От</label><div class="budget-input-wrap"><input id="min-budget" type="number" inputmode="numeric" min="0" step="1" value="0"><span aria-hidden="true">₽</span></div></div><div><label for="budget">До</label><div class="budget-input-wrap"><input id="budget" type="number" inputmode="numeric" min="1" step="1" value="20000"><span aria-hidden="true">₽</span></div></div><div class="budget-slider-field"><div id="budget-track" class="budget-track"><div class="budget-rail"><div id="budget-fill" class="budget-fill"></div></div><input id="budget-low-range" type="range" min="0" max="100000" step="500" value="0" aria-label="Минимальный бюджет"><input id="budget-high-range" type="range" min="0" max="100000" step="500" value="20000" aria-label="Максимальный бюджет"></div><div class="budget-scale"><span>0 ₽</span><span id="budget-scale-max">100 000 ₽</span></div><p id="budget-error" class="budget-error" role="status" hidden></p></div><div class="season-field"><label for="season">Сезон</label><select id="season"><option value="any">Любой</option><option value="summer">Лето</option><option value="mid">Весна / осень</option><option value="winter">Зима</option></select></div></div><label class="shoe-toggle-row" for="include-shoes"><span><strong>Включить обувь</strong><small>Учитывать обувь в образах, капсулах и бюджете</small></span><input id="include-shoes" type="checkbox" role="switch" checked></label></div><div class="style-fields"><label class="selection-block style-card">Стиль<select id="look-direction"></select></label><label class="selection-block style-card">Характер<select id="look-expression"></select></label><small id="profile-fit-hint" hidden></small></div><details id="preferences" class="preferences selection-block preference-card"><summary><span class="prefs-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="15" cy="12" r="2" fill="#fff"/><circle cx="10" cy="18" r="2" fill="#fff"/></svg></span><span class="prefs-summary-text"><strong>Мои предпочтения</strong><small id="prefs-summary">Необязательно</small></span><svg class="prefs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="prefs-content"><fieldset><legend>Посадка одежды</legend><div id="fit-options" class="fit-options" role="group" aria-label="Посадка одежды"></div></fieldset><fieldset><legend>Любимые цвета</legend><p class="prefs-help">Будем чаще включать их в образы.</p><div id="preferred-colors" class="prefs-palette" role="group" aria-label="Любимые цвета"></div></fieldset><fieldset><legend>Цвета, которые не ношу</legend><p class="prefs-help">Исключим эти цвета из подбора. Вещи без указанного цвета тоже пропустим.</p><div id="excluded-colors" class="prefs-palette" role="group" aria-label="Исключённые цвета"></div></fieldset><button type="button" id="prefs-reset" class="prefs-reset">Сбросить предпочтения</button><div class="taste-settings"><label class="taste-switch-row" for="taste-enabled"><span><strong>Учитывать мои действия</strong><small>Подбор постепенно адаптируется к твоему вкусу.</small></span><input id="taste-enabled" type="checkbox" checked></label><p class="prefs-help" id="taste-status" role="status">История появится после твоих действий.</p><button type="button" class="taste-reset" id="taste-reset">Очистить историю подбора</button></div></div></details><button id="generate" class="primary">Собрать 5 образов</button><section id="loading-card" class="loading-card" hidden><div class="loading-kicker">ПЕРСОНАЛЬНЫЙ ПОДБОР</div><div class="loading-head"><span id="loading-title" class="loading-title" role="status" aria-live="polite">Смотрим ассортимент</span><span id="loading-percent" class="loading-percent" aria-hidden="true">0%</span></div><div id="loading-track" class="loading-track" role="progressbar" aria-label="Прогресс подбора" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loading-fill" class="loading-fill"></div></div><p id="loading-note" class="loading-note">Ищем вещи под твои предпочтения и бюджет</p></section><p id="selection-message" class="selection-message" role="status"></p></div><div class="result-column"><div class="result-heading"><h2 id="result-title">Твои образы</h2><span id="result-caption">До 5 сочетаний</span></div><section id="results" aria-live="polite"></section><div class="empty-state"><div class="editorial-look" aria-hidden="true"><img alt="" src="./basics/52.webp"><img alt="" src="./basics/0.webp"><img alt="" src="./basics/94.webp"><img alt="" src="./basics/128.webp"></div><h3 id="empty-title">Здесь появятся твои образы</h3><p>Задай параметры и начни подбор.</p></div><div id="more-wrap" hidden><button id="more" class="primary">Подобрать ещё 5 образов</button><p id="more-status" class="small" role="status"></p></div></div></div></div><section id="favorites-page" hidden><div class="favorites-heading"><div class="eyebrow">ЛИЧНАЯ КОЛЛЕКЦИЯ</div><h1>Избранное</h1><p class="small">Все вещи, образы и капсулы, которые тебе понравились.</p></div><div class="favorite-tabs" role="group" aria-label="Категории избранного"><button id="fav-items-tab" type="button" aria-pressed="true">Вещи <span id="fav-items-count">0</span></button><button id="fav-looks-tab" type="button" aria-pressed="false">Образы <span id="fav-looks-count">0</span></button><button id="fav-capsules-tab" type="button" aria-pressed="false">Капсулы <span id="fav-capsules-count">0</span></button></div><p id="favorites-status" class="small" role="status"></p><section id="favorite-items-panel"><div id="favorite-items"></div></section><section id="favorite-looks-panel" hidden><div id="saved"></div></section><section id="favorite-capsules-panel" hidden><div id="saved-capsules"></div></section><p class="small favorites-note">Сохранено в этом браузере. Цены и наличие уточняй в магазине.</p></section><section id="account-page" hidden class="account-page"><div class="account-intro"><div class="eyebrow">P:CLO / Free и Personal</div><h1>Твой <span>профиль.</span></h1><p>Избранное на устройстве хранится на устройстве. Войди, чтобы открыть свой гардероб на любом телефоне.</p></div><div id="pc-plan"></div><div class="panel account-panel"><h2 id="account-title" class="panel-heading">Избранное на устройстве</h2><p id="account-copy" class="small">Вещи, образы и капсулы из избранного.</p><form id="account-form" hidden><div id="account-email-field"><label for="account-email">Электронная почта</label><input id="account-email" type="email" autocomplete="email" maxlength="254" required></div><div id="account-password-field"><label for="account-password">Пароль</label><input id="account-password" type="password" autocomplete="current-password" minlength="6" maxlength="128" required></div><button id="account-submit" class="primary" type="submit" disabled>Войти</button></form><div id="account-links" class="account-links" hidden><button id="account-switch" type="button">Создать аккаунт</button><button id="account-forgot" type="button">Забыли пароль?</button></div><div id="account-member" hidden><p id="account-user-email" class="account-email"></p><p>Твои вещи, образы, капсулы и предпочтения сохраняются в личном кабинете.</p><p id="sync-status" role="status" aria-live="polite">Загрузка данных аккаунта…</p><div class="account-sync-actions"><button id="sync-now" type="button">Синхронизировать</button><button id="sync-guest" type="button" hidden>Перенести данные из браузера</button></div><button id="account-logout" type="button" class="primary">Выйти из аккаунта</button></div><p id="account-status" role="status" aria-live="polite"></p><div class="account-sync-actions"><button id="sync-export" type="button">Скачать резервную копию</button><button id="sync-import" type="button">Восстановить из копии</button><input id="sync-file" type="file" accept=".json,application/json" hidden></div><p id="sync-transfer-status" role="status" class="small"></p><div class="form-step"><h3>Статистика использования</h3><p class="small">С твоего разрешения мы считаем визиты и действия в приложении без сохранения имени, почты или идентификатора пользователя.</p><label><input id="marketing-consent" type="checkbox"> Разрешить обезличенную аналитику</label></div></div></section><section id="shared-page" class="shared-page" hidden><div class="eyebrow">P:CLO</div><h1>Готовый <span>образ.</span></h1><p>Цены на момент публикации. Наличие уточняй в магазине.</p><p id="shared-message" role="status"></p><div id="shared-results"></div><button id="shared-back" type="button" class="save">Собрать свой образ</button></section><section id="collections-page" class="public-collections" hidden><div class="eyebrow">P:CLO / Редакция</div><h1>Готовые <span>подборки.</span></h1><p>Образы и капсулы из реальных вещей. Выбирай идеи, сохраняй и переходи в магазины.</p><p id="collections-status" role="status"></p><div id="collections-grid" class="collection-grid"></div><div id="collection-detail"></div></section><footer class="footer"><span>P:CLO</span><span>Тестовая версия</span><button id="about-app" type="button">О приложении</button></footer></main><dialog id="brands-dialog" class="brands-dialog" aria-labelledby="brands-title"><div class="brands-head"><div class="replace-handle" aria-hidden="true"></div><div class="eyebrow">Магазины</div><div class="brands-title-row"><h2 id="brands-title">Выбери магазины</h2><button type="button" id="brands-close" class="brands-close" aria-label="Закрыть">×</button></div><p class="small">Количество вещей в сохранённой базе, до фильтрации по бюджету и стилю.</p><div class="brand-search-wrap"><input id="brand-search" type="search" placeholder="Найти бренд" aria-label="Поиск бренда" autocomplete="off"></div><div class="brands-column-label"><span>Бренд</span><span>Вещей</span></div></div><div id="brand-list" class="brand-list"></div><div class="brands-footer"><div id="brands-limit" role="status" class="small"></div><button type="button" id="brands-apply" class="primary">Применить</button></div></dialog><script src="./affiliate-links.js?v=1"></script><script src="./image-engine.js?v=3"></script><script src="./engine.js?v=stylist24-neck1"></script><script src="./capsule-engine.js?v=stylist24-neck1"></script><script src="./auto-brands.js?v=smart146"></script><script src="./worker-config.js"></script><script src="./account-sync.js?v=smart150"></script><script>
 const finderStore=FinderSync.create(localStorage,{status:msg=>{const node=document.getElementById("sync-status");if(node)node.textContent=msg;const button=document.getElementById('sync-guest');if(button&&typeof finderStore!=='undefined')button.disabled=!!finderStore.scope()&&!finderStore.cloudReady()},refresh:(data,changed)=>applyAccountData(data,changed),canRefresh:()=>!busy&&!document.querySelector("dialog[open]")});
 const $=id=>document.getElementById(id),e=(tag,txt,cls)=>{let x=document.createElement(tag);if(txt!=null)x.textContent=txt;if(cls)x.className=cls;return x},money=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:2}).format(n);let products=[],demo=false,style='auto',saved=[],busy=false,activeLooks=[],shownLooks=[],activeFilters=null,activeCatalog=[],activeDemo=false,activeContext='';try{saved=JSON.parse(finderStore.read('savedLooks')||'[]');if(!Array.isArray(saved))saved=[]}catch{}
@@ -674,7 +694,7 @@ function appendShareActions(card,o,isShared){const actions=e('div',null,'share-a
 if(isShared){const save=e('button','Сохранить себе','save');save.type='button';const already=()=>saved.some(x=>x?.items&&outfitKey(x.items)===outfitKey(o.items));const paint=()=>{save.disabled=already();save.textContent=save.disabled?'Сохранено':'Сохранить себе'};paint();save.onclick=()=>{if(already())return;try{const next=[...saved,sharedNormalize(o)];finderStore.write('savedLooks',JSON.stringify(next));saved=next;trackMarketing('save_look');renderFavorites();updateFavoriteCounts();paint();msg.textContent='Образ добавлен в избранное.'}catch{msg.textContent='Не удалось сохранить образ. Проверь свободное место в браузере.'}};const check=e('button','Проверить ссылки','save');check.type='button';check.onclick=async()=>{check.disabled=true;msg.textContent='Проверяем страницы…';try{await Promise.all(o.items.map(async(p,i)=>{const label=card.querySelector('[data-shared-availability="'+i+'"]');if(!label)return;try{const r=await fetch(p.url,{method:'HEAD',credentials:'omit',cache:'no-store',signal:requestTimeout(8000)});if(r.status===404||r.status===410){label.textContent='Страница товара недоступна';label.parentElement.classList.add('shared-unavailable')}else if(r.ok){label.textContent='Страница доступна, наличие уточни в магазине';label.parentElement.classList.remove('shared-unavailable')}else label.textContent='Не удалось проверить — открой магазин'}catch{label.textContent='Не удалось проверить — открой магазин'}}));msg.textContent='Проверка завершена. Доступность страницы не гарантирует наличие товара.'}finally{check.disabled=false}};actions.append(save,check)}card.append(actions,msg)}
 async function openSharedHash(){if(!/^#(?:look|l|s)=/.test(location.hash))return;const hash=location.hash,root=$('shared-results'),msg=$('shared-message');root.replaceChildren();navigatePage('shared');msg.textContent='Открываем образ…';try{const o=await resolveShareHash(hash);o.items=await withVerifiedImages(o.items);if(location.hash!==hash)return;msg.textContent='';trackMarketing('share_open',marketingCampaign());render(root,[o],false)}catch{if(location.hash!==hash)return;msg.textContent='Не удалось открыть образ. Ссылка повреждена или браузер устарел. Ты можешь собрать новый образ.'}}
 
-function saveResultButton(o){let b=e('button','Сохранить','save');const already=saved.some(x=>x?.items&&outfitKey(x.items)===outfitKey(o.items));if(already){b.textContent='Сохранено';b.disabled=true}b.onclick=()=>{if(b.disabled||saved.some(x=>x?.items&&outfitKey(x.items)===outfitKey(o.items)))return;try{const next=[...saved,o];finderStore.write('savedLooks',JSON.stringify(next));saved=next;trackMarketing('save_look');recordTaste('save:'+outfitKey(o.items),[{items:o.items,weight:5}],o.demo);render($('saved'),saved,false);updateFavoriteCounts();b.textContent='Сохранено';b.disabled=true}catch{status('Не удалось сохранить образ',true)}};return b}
+function saveResultButton(o,current=()=>o){let b=e('button','Сохранить','save');const already=saved.some(x=>x?.items&&outfitKey(x.items)===outfitKey(o.items));if(already){b.textContent='Сохранено';b.disabled=true}b.onclick=()=>{const o=current();if(b.disabled||saved.some(x=>x?.items&&outfitKey(x.items)===outfitKey(o.items)))return;try{const next=[...saved,o];finderStore.write('savedLooks',JSON.stringify(next));saved=next;trackMarketing('save_look');recordTaste('save:'+outfitKey(o.items),[{items:o.items,weight:5}],o.demo);render($('saved'),saved,false);updateFavoriteCounts();b.textContent='Сохранено';b.disabled=true}catch{status('Не удалось сохранить образ',true)}};return b}
 // Brand results only. Keep the saved, shared and capsule views independent.
 const lookPrice = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₽';
 const lookPlural = (n,one,few,many) => n+' '+(n%100>=11&&n%100<=14?many:n%10===1?one:n%10>=2&&n%10<=4?few:many);
@@ -736,7 +756,7 @@ function pieceCaption(name){
  return type.index===0&&pair.length<=15&&!/ (из|в|с|со|на|под|по|для|без|и|от|к)$/i.test(pair)?pair:base
 }
 function resultPiece(card,o,i,p,j){
- const name=p.displayName||p.name,locked=o.locked?.includes(p.url),item=e('div',null,'item look-piece'+(locked?' piece-fixed':''));
+ const name=p.displayName||p.name,item=e('div',null,'item look-piece');
  const offers=e('div');window.PC?.offer(offers,p);
  const detail=offers.querySelector('button:not([data-mine])');
  const face=e(detail?'button':'a',null,'piece-face');
@@ -747,6 +767,8 @@ function resultPiece(card,o,i,p,j){
  if(!detail)PCLOAffiliate.disclose(item,p);
  const menu=lookButton('Действия · '+name,'dots',()=>{
   if(menu.getAttribute('aria-expanded')==='true')return;
+  const o=activeLooks[i];if(!o||o.items[j]?.url!==p.url)return;
+  const locked=o.locked?.includes(p.url);
   const live=e('div');window.PC?.offer(live,p);
   const mine=live.querySelector('[data-mine]'),fav=isFavorite(p);
   const entries=[
@@ -759,8 +781,17 @@ function resultPiece(card,o,i,p,j){
   resultMenu(menu,entries)
  },'piece-menu',true);
  menu.setAttribute('aria-expanded','false');item.append(face,menu);
- if(locked){const badge=e('span',null,'piece-lock');badge.append(outfitControlIcon('lock'));badge.setAttribute('role','img');badge.setAttribute('aria-label','Вещь закреплена');item.append(badge)}
+ paintResultLock(item,!!o.locked?.includes(p.url),i,p.url);
  return item
+}
+function paintResultLock(item,locked,i,url){
+ item.classList.toggle('piece-fixed',locked);
+ const badge=item.querySelector('.piece-lock');
+ if(locked&&!badge){
+  const unlock=lookButton('Снять закрепление','lock',()=>toggleLock(i,url),'piece-lock',true);
+  unlock.setAttribute('aria-label','Снять закрепление вещи');
+  item.append(unlock)
+ }else if(!locked&&badge)badge.remove()
 }
 function resultStatus(card,o,i){
  const missing=(o.missing||[]).filter(k=>k!=='shoe'||(activeFilters.preferences?.includeShoes!==false&&o.includeShoes!==false));
@@ -768,22 +799,24 @@ function resultStatus(card,o,i){
  const note=partial?publicOutfitNote({...o,complete:false,missing}):'Все ключевые категории подобраны';
  copy.append(e('strong',prior?'Образ изменён':partial?'Неполный образ':'Образ полный'),e('span',prior&&!partial?'Вещь удалена из образа':note));
  box.append(outfitControlIcon('info'),copy);
- if(prior)box.append(lookButton('Отменить',null,()=>editResult(i,o,prior),'undo-item'));
+ if(prior)box.append(lookButton('Отменить',null,()=>{const current=activeLooks[i],previous=lookEdits.get(current);if(previous)editResult(i,current,previous)},'undo-item'));
  else if(!partial){const check=e('span',null,'result-check');check.append(rebuildIcon('check'));box.append(check)}
  if(partial&&window.PC)copy.append(lookButton('Дополнить комплект',null,()=>window.PC.completePublic({...o,missing},card),'result-add'));
  card.append(box)
 }
 function resultLocks(card,o,i){
- const fixed=o.items.filter(p=>o.locked?.includes(p.url));if(!fixed.length)return;
+ const previous=card.querySelector('.result-locks');
+ const fixed=o.items.filter(p=>o.locked?.includes(p.url));if(!fixed.length){previous?.remove();return}
  const all=fixed.length===o.items.length,bar=e('div',null,'result-locks'),pics=e('div'),copy=e('div');
  for(const p of fixed){const thumb=productMedia(p,false,true);thumb.title=p.displayName||p.name;pics.append(thumb)}
  copy.append(e('strong',fixed.length===1?'Закреплённая вещь':'Закреплено · '+fixed.length),e('span',all?'Сними одно закрепление':fixed.map(p=>pieceCaption(p.displayName||p.name)).join(' · ')));
  const change=lookButton('Заменить','swap',()=>rebuildLocked(card,i),'result-change');
  change.setAttribute('aria-label','Заменить образ с закреплёнными вещами');change.disabled=all;
- bar.append(pics,copy,change);card.append(bar)
+ bar.append(pics,copy,change);
+ if(previous)previous.replaceWith(bar);else{const tools=card.querySelector('.result-tools');if(tools)tools.before(bar);else card.append(bar)}
 }
-function resultFooter(card,o){
- const save=saveResultButton(o);
+function resultFooter(card,o,i){
+ const save=saveResultButton(o,()=>activeLooks[i]||o);
  function paint(){
   const label=save.disabled?'Образ сохранён':'Сохранить образ';
   save.title=label;save.setAttribute('aria-label',label);save.replaceChildren(outfitControlIcon('heart'))
@@ -798,12 +831,11 @@ function resultFooter(card,o){
 }
 function renderBrandResult(o,i,count){
  const card=e('article',null,'look brand-result'),head=e('div',null,'lookhead'),left=e('div'),right=e('div');
- const number=String(i+1).padStart(2,'0'),progress=e('div','Образ '+number+' из '+count,'result-index');
- if(count<=10)for(let k=0;k<count;k++)progress.append(e('i',null,i===k?'current':''));
+ const number=String(i+1).padStart(2,'0');
  const brands=new Set(o.items.map(shopLabel).filter(Boolean));
  const stats=[lookPlural(o.items.length,'вещь','вещи','вещей'),lookPlural(brands.size,'бренд','бренда','брендов')];
  right.append(e('span',stats.join(' · ')),e('strong',lookPrice(o.total)));
- left.append(e('h2','Образ '+number));head.append(left,right);card.append(progress,head);
+ left.append(e('h2','Образ '+number));head.append(left,right);card.append(head);
  const chips=e('div',null,'result-chips'),season={winter:'Зима',summer:'Лето',mid:'Весна / осень'}[o.season||activeFilters.season];
  const direction=activeFilters.preferences?.direction;if(direction&&direction!=='auto'&&styleDirections[direction])chips.append(e('span',styleDirections[direction]));
  if(season)chips.append(e('span',season));
@@ -813,7 +845,7 @@ function renderBrandResult(o,i,count){
  chips.append(more);card.append(chips);window.PC?.total(card,o);
  const grid=e('div',null,'items');grid.style.setProperty('--pieces',Math.min(5,o.items.length));
  o.items.forEach((p,j)=>grid.append(resultPiece(card,o,i,p,j)));card.append(grid);
- resultStatus(card,o,i);resultLocks(card,o,i);resultFooter(card,o);return card
+ resultStatus(card,o,i);resultLocks(card,o,i);resultFooter(card,o,i);return card
 }
 function render(target,arr,allowSave){
  if(target.id==='results'&&allowSave&&activeFilters&&arr.length&&arr.every(o=>!o.demo)){
@@ -1012,7 +1044,19 @@ if(!options.length){body.append(e('p','В загруженном каталог�
 body.append(e('p','Подходящих вариантов: '+options.length,'replace-count'));const grid=e('div',null,'replacement-options');body.append(grid);let offset=0;const next=e('button','Показать ещё варианты','save');
 function addOptions(){for(const opt of options.slice(offset,offset+6)){const p=opt.product,box=e('div',null,'item'),media=productMedia(p,activeDemo);box.append(media);const a=e(activeDemo?'span':'a',p.displayName||p.name,'product-name');a.title=p.displayName||p.name;if(!activeDemo&&/^https?:\/\//.test(p.url)){PCLOAffiliate.setLink(a,p)}box.append(a,e('strong',money(p.price),'product-price'),e('p',activeDemo?'Демо':shopLabel(p),'product-shop'));if(!activeDemo)PCLOAffiliate.disclose(box,p);const total=e('div','Итого за образ','product-total');total.append(e('strong',money(opt.outfit.total)));box.append(total);const choose=e('button','Выбрать','choose-replacement');choose.type='button';choose.onclick=()=>{if(busy||!contextValid()||activeLooks[index]!==current)return;const updated={...opt.outfit,demo:activeDemo,locked:[...(current.locked||[])]};tasteIds.set(updated,lookTasteId(current));recordTaste('swap:'+lookTasteId(current)+':'+(++tasteSequence),[{items:[selected],weight:-1},{items:[p],weight:4}],activeDemo);activeLooks[index]=updated;shownLooks.push(updated);closeSheet(dialog);renderActive();$('more').disabled=false;$('more-status').textContent='Вещь заменена. Стоимость образа: '+money(updated.total);const replacementCard=$('results').querySelectorAll('.look')[index];const replacementButton=replacementCard?.querySelectorAll('.items > .item')[itemIndex]?.querySelector('.piece-menu,.item-swap');replacementButton?.focus({preventScroll:true});const oldToast=document.querySelector('.replacement-toast');oldToast?.remove();const toast=e('div','Вещь заменена · '+money(updated.total),'replacement-toast');toast.setAttribute('role','status');document.body.append(toast);setTimeout(()=>toast.remove(),3000)};box.append(choose);grid.append(box)}offset+=6;next.hidden=offset>=options.length}
 next.onclick=addOptions;body.append(next);addOptions()}
-function toggleLock(index,url){if(busy||!contextValid())return;const o=activeLooks[index];if(!o||!o.items.some(p=>p.url===url))return;const ids=new Set(o.locked||[]);if(activeAnchor.includes(url)&&ids.has(url)){activeAnchor=activeAnchor.filter(x=>x!==url)}const eventId='lock:'+lookTasteId(o)+':'+url;const item=o.items.find(p=>p.url===url);if(ids.has(url)){ids.delete(url);recordTaste(eventId,null,o.demo)}else{ids.add(url);recordTaste(eventId,[{items:[item],weight:3}],o.demo)}const updated={...o,locked:[...ids]};if(lookEdits.has(o))lookEdits.set(updated,{...lookEdits.get(o),locked:updated.locked});tasteIds.set(updated,lookTasteId(o));activeLooks[index]=updated;const itemIndex=o.items.findIndex(p=>p.url===url);renderActive();$('results').querySelectorAll('.look')[index]?.querySelectorAll('.items > .item')[itemIndex]?.querySelector('.piece-menu,.item-pin')?.focus({preventScroll:true})}
+function toggleLock(index,url){if(busy||!contextValid())return;const o=activeLooks[index];if(!o||!o.items.some(p=>p.url===url))return;const ids=new Set(o.locked||[]);if(activeAnchor.includes(url)&&ids.has(url)){activeAnchor=activeAnchor.filter(x=>x!==url)}const eventId='lock:'+lookTasteId(o)+':'+url;const item=o.items.find(p=>p.url===url);if(ids.has(url)){ids.delete(url);recordTaste(eventId,null,o.demo)}else{ids.add(url);recordTaste(eventId,[{items:[item],weight:3}],o.demo)}const updated={...o,locked:[...ids]};if(lookEdits.has(o))lookEdits.set(updated,{...lookEdits.get(o),locked:updated.locked});tasteIds.set(updated,lookTasteId(o));activeLooks[index]=updated;const itemIndex=o.items.findIndex(p=>p.url===url);
+ const card=$('results').querySelectorAll('.look')[index];
+ if(card?.classList.contains('brand-result')){
+  const tile=card.querySelectorAll('.look-piece')[itemIndex];
+  if(tile){
+   // Keep the entire grid and loaded photos mounted; update just the clicked tile and its summary.
+   const focusedBadge=tile.querySelector('.piece-lock')===document.activeElement;
+   paintResultLock(tile,ids.has(url),index,url);resultLocks(card,updated,index);
+   if(focusedBadge&&!ids.has(url))tile.querySelector('.piece-menu')?.focus({preventScroll:true});
+   return
+  }
+ }
+ renderActive();$('results').querySelectorAll('.look')[index]?.querySelectorAll('.items > .item')[itemIndex]?.querySelector('.piece-menu,.item-pin')?.focus({preventScroll:true})}
 function outfitControlIcon(kind){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('aria-hidden','true');
  const paths={dots:'M5 12h.01M12 12h.01M19 12h.01',plus:'M12 5v14M5 12h14M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',info:'M12 11v6M12 7v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',list:'M4 5h1m4 0h12M4 12h1m4 0h12M4 19h1m4 0h12',share:'M12 16V3m-5 5 5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z',swap:'M20 7H4m4-4L4 7l4 4M4 17h16m-4-4 4 4-4 4',lock:'M8 10V7a4 4 0 0 1 8 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z',unlock:'M8 10V7a4 4 0 0 1 7.5-2M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z'};
