@@ -547,7 +547,7 @@ function workerRun(args){
  const mine=args.mine||[],byUrl=new Map(mine.map(p=>[p.url,p]));
  function enrich(o){return {...o,items:o.items.map(p=>byUrl.get(p.url)||p),looks:o.looks?.map(enrich)}}
  return new Promise((ok,no)=>{
-  const w=new Worker('./personal-worker.js?v=stylist2'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
+  const w=new Worker('./personal-worker.js?v=stylist24-neck1'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
   w.onerror=ev=>{clearTimeout(timer);w.terminate();no(Error(ev.message||'Ошибка подбора'))};
   w.onmessage=ev=>{clearTimeout(timer);w.terminate();let d=ev.data;d.error?no(Error(d.error)):ok({...d,options:d.options.map(enrich)})};
   w.postMessage({...args,fitProfile:localFit(),preferences:args.preferences||{direction:profileDirection()},mine:mine.map(stripPhoto),outfit:args.outfit?cleanLook(args.outfit):undefined})
@@ -557,9 +557,9 @@ function productDetail(p,back){
  const t=tile(p),actions=box();if(back)actions.append(btn('Назад',back,'pclink'));
  if(Number.isFinite(Date.parse(p.catalogDate)))t.append(label('Каталог от '+date(Date.parse(p.catalogDate))));
  t.append(label('Цена и наличие уточняются в магазине.'));
- let a=e('a','Перейти в магазин','pcbtn');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';
+ let a=e('a','Перейти в магазин','pcbtn');if(window.PCLOAffiliate)PCLOAffiliate.setLink(a,p);else{a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';}
  actions.append(btn('Собрать образ с вещью',()=>anchorForm(p),'pcbtn dark'),btn('Сочетать с моим гардеробом',()=>gate(()=>recommend(p))),btn(has(p)?'В гардеробе':'+ В гардероб',()=>gate(()=>has(p)?(dlg.close(),navigatePage('closet')):add(p))),btn(isFavorite(p)?'Убрать из избранного':'В избранное',ev=>{toggleFavoriteItem(p);ev.currentTarget.textContent=isFavorite(p)?'Убрать из избранного':'В избранное'}),a);
- modal(p.displayName||p.name,t,actions)
+ window.PCLOAffiliate?.disclose(t,p);modal(p.displayName||p.name,t,actions)
 }
 function anchorForm(p){
  const host=publishedHost(shopLabel(p)),budget=input('Общий бюджет, ₽','number'),season=select({any:'Любой сезон',summer:'Лето',mid:'Весна / осень',winter:'Зима'},$('season').value),msg=label('');budget.value=Math.max(Number($('budget').value)||20000,Math.ceil(p.price));budget.min=p.price;
@@ -661,7 +661,7 @@ function lookView(o,saved=false){
  card.append(e('h3',o.capsule?'Моя капсула':o.daily?'Образ дня':'Комплект'),label(cost?'Осталось докупить · '+money(cost):'Всё есть в гардеробе'));
  for(const p of o.items){
   let t=tile(p);
-  if(!has(p)){let a=e('a','В магазин','pclink');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';t.append(a);if(active())offer(t,p)}
+  if(!has(p)){let a=e('a','В магазин','pclink');if(window.PCLOAffiliate)PCLOAffiliate.setLink(a,p);else{a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';}t.append(a);window.PCLOAffiliate?.disclose(t,p);if(active())offer(t,p)}
   grid.append(t)
  }
  card.append(grid);
