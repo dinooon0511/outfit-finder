@@ -874,8 +874,19 @@ function weatherEditor(onChange){
 
 /* Dedicated daily dialog: local deck state survives the wardrobe refresh on saving. */
 const dailyDialog=e('dialog',null,'daily-dialog');dailyDialog.setAttribute('aria-label','Образ дня');document.body.append(dailyDialog);
+// Consistent outline icons for the P:CLO daily outfit controls.
+function dailyIcon(kind){
+ const paths={heart:'M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z',close:'M6 6l12 12M18 6 6 18',left:'M19 12H5m7-7-7 7 7 7',right:'M5 12h14m-7-7 7 7-7 7',back:'M9 5 2 12l7 7M3 12h10a7 7 0 0 1 7 7'};
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ for(const [key,value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(key,value);
+ path.setAttribute('d',paths[kind]);svg.append(path);return svg
+}
+function dailyBadge(kind,text,cls){
+ const badge=box('daily-swipe-badge '+cls),symbol=box('daily-badge-symbol');
+ symbol.append(dailyIcon(kind));badge.append(symbol,e('span',text));badge.setAttribute('aria-hidden','true');return badge
+}
 function dailyModal(content){
- const head=box('daily-dialog-head'),close=btn('×',()=>dailyDialog.close(),'daily-close');close.setAttribute('aria-label','Закрыть');
+ const head=box('daily-dialog-head'),close=btn('',()=>dailyDialog.close(),'daily-close');close.append(dailyIcon('close'));close.setAttribute('aria-label','Закрыть');
  head.append(e('h2','Образ дня'),close);dailyDialog.replaceChildren(head,content);
  if(!dailyDialog.open)dailyDialog.showModal();
 }
@@ -910,8 +921,7 @@ function showDailyDeck(options,weather){
    return el
   }
   const next=options[index+1]?makeCard(options[index+1],true):null;
-  const card=makeCard(o),likeBadge=e('span','♡ Нравится','daily-swipe-badge daily-like-badge'),noBadge=e('span','× Не нравится','daily-swipe-badge daily-no-badge');
-  likeBadge.setAttribute('aria-hidden','true');noBadge.setAttribute('aria-hidden','true');
+  const card=makeCard(o),likeBadge=dailyBadge('heart','Нравится','daily-like-badge'),noBadge=dailyBadge('close','Не нравится','daily-no-badge');
   card.append(likeBadge,noBadge);card.tabIndex=0;card.setAttribute('aria-label','Образ. Смахни вправо, если нравится, или влево, если не нравится.');
   if(next)stage.append(next);stage.append(card);
   let gesture=null,x=0,y=0,velocity=0,lastX=0,lastTime=0;
@@ -997,8 +1007,10 @@ function showDailyDeck(options,weather){
   stage.addEventListener('contextmenu',ev=>ev.preventDefault());
   stage.addEventListener('dragstart',ev=>ev.preventDefault());
   card.addEventListener('keydown',ev=>{if(['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();vote(ev.key==='ArrowRight')}});
-  const actions=box('daily-vote-actions'),no=btn('×  Не нравится',()=>vote(false),'daily-vote-no'),yes=btn('♡  Нравится',()=>vote(true),'daily-vote-yes');actions.append(no,yes);
-  const hint=e('p','Влево — пропустить · вправо — нравится','daily-swipe-hint'),previous=btn('Предыдущий образ',back,'pclink');
+  const actions=box('daily-vote-actions'),no=btn('',()=>vote(false),'daily-vote-no'),yes=btn('',()=>vote(true),'daily-vote-yes');
+  no.append(dailyIcon('close'),e('span','Не нравится'));yes.append(dailyIcon('heart'),e('span','Нравится'));actions.append(no,yes);
+  const hint=box('daily-swipe-hint'),previous=btn('',back,'pclink daily-previous');
+  hint.append(dailyIcon('left'),e('span','Смахни карточку для выбора'),dailyIcon('right'));previous.append(dailyIcon('back'),e('span','Предыдущий образ'));
   host.append(progress,stage,actions,hint);if(index)host.append(previous);
  }
  draw()
