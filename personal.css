@@ -324,3 +324,12 @@ body .main-nav #nav-looks.is-active svg.nav-icon path{fill:none!important;stroke
  .personal-look-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:360px){#closet-page .personal-look-card{padding:10px}.personal-look-caption{padding:7px}.personal-look-heading h2{font-size:19px}.personal-look-price strong{font-size:16px}.looks-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Keep the source heading legible on the navy mode surface. */
+#closet-page .looks-mode-card h2.looks-section-title{color:#fff!important;font-size:15px;font-weight:600;line-height:1.35;margin:5px 0 0}
+@media(min-width:741px){
+ #closet-page .looks-home[data-look-kind="looks"] .looks-anchors .looks-pins{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;column-gap:20px}
+ #closet-page .looks-home[data-look-kind="looks"] .looks-anchors .looks-pins-head,
+ #closet-page .looks-home[data-look-kind="looks"] .looks-anchors .looks-anchor-hint{grid-column:1/-1}
+ #closet-page .looks-home[data-look-kind="looks"] .looks-anchors .looks-pin-line{max-width:none}
+ #closet-page .looks-home[data-look-kind="looks"] .looks-anchors button.looks-choose-pins{align-self:center}
+}
