@@ -566,3 +566,93 @@ body button.rebuild-close {
   border-radius: 50%;
   line-height: 1;
 }
+
+/* Wardrobe — mobile-first collection, with the same navy and cool-neutral cards as P:CLO. */
+body #closet-page .wardrobe-home{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:0 0 16px;min-width:0}
+.wardrobe-hero{display:grid;gap:14px;padding:20px 18px 17px;border-radius:22px;background:var(--blue,#29337e);color:white;box-shadow:0 3px 12px #242b5314}
+.wardrobe-hero-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+body #closet-page .wardrobe-hero h2{color:white;font-size:clamp(25px,6.6vw,36px);font-weight:650;letter-spacing:-.045em;line-height:1.12;margin:0}
+.wardrobe-count{color:#e0e3f7;font-size:12px;line-height:1.35;align-self:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wardrobe-progress{width:100%;height:4px;display:block;appearance:none;-webkit-appearance:none;border:0;border-radius:5px;background:#ffffff30;overflow:hidden}
+.wardrobe-progress::-webkit-progress-bar{background:#ffffff30;border-radius:5px}
+.wardrobe-progress::-webkit-progress-value{background:#fff;border-radius:5px}
+.wardrobe-progress::-moz-progress-bar{background:#fff;border-radius:5px}
+body #closet-page button.wardrobe-add{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;width:100%;padding:10px 12px;background:white;color:var(--blue);border:0;border-radius:14px;box-shadow:none;font-size:15px;font-weight:650}
+.wardrobe-add svg,.wardrobe-source svg,.wardrobe-compose svg,.wardrobe-upload-button svg,.wardrobe-modal-primary svg{width:20px;height:20px;flex:none}
+.wardrobe-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+body #closet-page button.wardrobe-source{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:10px 9px;border-radius:15px;background:var(--white,#fafafc);color:var(--blue);border:1px solid #e5e6ee;box-shadow:0 2px 6px #262d5010;font-size:13px;font-weight:600;min-width:0;text-align:center}
+.wardrobe-source span{min-width:0}
+.wardrobe-toolbar{display:grid;gap:10px;min-width:0;padding:4px 0 0}
+.wardrobe-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px}
+body #closet-page .wardrobe-section-heading h3{margin:0;color:var(--blue);font-size:21px;font-weight:650;letter-spacing:-.035em}
+.wardrobe-result-count,.wardrobe-catalog-status{font-size:12px;color:var(--muted,#62657a);margin:0}
+.wardrobe-search{display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:46px;padding:0 12px;background:#fff;border:1px solid #e2e3ec;border-radius:15px;color:var(--blue);box-shadow:0 2px 6px #22244a08}
+.wardrobe-search svg{width:20px;height:20px;flex:none}
+body #closet-page .wardrobe-search input,body .pcmodal.pc-wardrobe-sheet .wardrobe-search input{appearance:none;min-width:0;flex:1;background:transparent;border:0;border-radius:0;padding:10px 0;box-shadow:none;margin:0;font-size:16px;outline:none;color:var(--ink);height:auto}
+.wardrobe-search:focus-within{outline:2px solid #323e8566;outline-offset:1px}
+.wardrobe-categories{display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:2px 1px 5px}
+.wardrobe-categories::-webkit-scrollbar{display:none}
+body #closet-page button.wardrobe-category{flex:0 0 auto;min-height:39px;padding:8px 13px;border:1px solid #e2e2eb;border-radius:12px;background:#fff;color:var(--blue);font-size:12px;font-weight:550;white-space:nowrap;box-shadow:none}
+body #closet-page button.wardrobe-category[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+body .wardrobe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch;min-width:0}
+body .wardrobe-card{display:flex;flex-direction:column;min-width:0;min-height:0;padding:6px;background:var(--white,#fafafc);border:1px solid #e6e6ed;border-radius:18px;box-shadow:0 2px 7px #252c5310}
+.wardrobe-media{position:relative;min-width:0}
+body .wardrobe-card button.wardrobe-picture{display:grid;place-items:center;aspect-ratio:4/4.5;width:100%;height:auto;min-width:0;min-height:0;max-height:none;overflow:hidden;background:#eeedf2;border:0;border-radius:13px;box-shadow:none;padding:0}
+body .wardrobe-card .wardrobe-picture img,body .wardrobe-card .wardrobe-picture .pcblank{display:block;width:100%;height:100%;min-height:0;max-height:100%;margin:0;aspect-ratio:auto;object-fit:contain;background:transparent;border:0;border-radius:0}
+body .wardrobe-card .wardrobe-picture .pcblank{display:grid;place-items:center;text-align:center;padding:8px;font-size:12px}
+body button.wardrobe-circle,body .pcmodal.pc-wardrobe-sheet button.wardrobe-circle{--wardrobe-icon-size:38px;display:grid;place-items:center;width:var(--wardrobe-icon-size);height:var(--wardrobe-icon-size);min-width:var(--wardrobe-icon-size);max-width:var(--wardrobe-icon-size);min-height:var(--wardrobe-icon-size);max-height:var(--wardrobe-icon-size);aspect-ratio:1;flex:none;box-sizing:border-box;padding:0;border:0;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 2px 8px #15204614;line-height:1}
+.wardrobe-circle svg{width:20px;height:20px;display:block}
+.wardrobe-circle>span:empty{display:none}
+.wardrobe-more{position:absolute;top:7px;right:7px}
+body .wardrobe-card button.wardrobe-item-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;flex:1;gap:4px;padding:9px 5px 8px;border:0;background:transparent;color:var(--ink,#181b2b);text-align:left;min-width:0;min-height:0;box-shadow:none;border-radius:6px}
+.wardrobe-item-info strong{font-size:13px;font-weight:600;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.wardrobe-item-info small{color:var(--muted,#62657a);font-size:11px;line-height:1.3}
+.wardrobe-item-info b{color:var(--blue);font-size:14px;line-height:1.35}
+body .wardrobe-card button.wardrobe-compose{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;min-height:43px;width:100%;background:#e8eaf5;color:var(--blue);border:0;border-radius:11px;box-shadow:none;font-size:12px;font-weight:650;line-height:1.2}
+.wardrobe-compose svg{width:17px;height:17px}
+body .wardrobe-card button.wardrobe-compose:disabled{opacity:.65;color:var(--blue);cursor:default}
+.wardrobe-empty,.wardrobe-guest{display:grid;justify-items:center;gap:10px;text-align:center;padding:24px 18px;background:var(--white);border-radius:20px;border:1px solid #e5e6ed;color:var(--blue)}
+.wardrobe-empty>svg{width:36px;height:36px}
+.wardrobe-empty strong{font-size:17px}
+.wardrobe-empty p,.wardrobe-guest p,.wardrobe-readonly{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.wardrobe-guest .pcsample{width:100%;margin:0}
+body button.wardrobe-modal-primary,body .pcmodal.pc-wardrobe-sheet button.wardrobe-modal-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:10px 13px;background:var(--blue);color:#fff;border:0;border-radius:14px;font-size:14px;font-weight:650;box-shadow:none}
+body button.wardrobe-secondary{display:flex;align-items:center;justify-content:center;min-height:44px;background:transparent;border:0;color:var(--blue);font-size:13px;font-weight:600;box-shadow:none}
+body dialog.pcmodal.pc-wardrobe-sheet{padding:16px;max-width:min(780px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 26px);height:auto;overflow:auto;background:var(--white,#fafafc);border-radius:23px}
+body dialog.pcmodal.pc-wardrobe-sheet:has(.wardrobe-catalog-grid){height:fit-content}
+.wardrobe-modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 12px;border-bottom:1px solid #e3e3ed}
+body .pcmodal.pc-wardrobe-sheet .wardrobe-modal-header h2{font-size:21px;line-height:1.2;color:var(--blue);font-weight:650;letter-spacing:-.035em;overflow-wrap:anywhere}
+.wardrobe-item-actions{display:grid;gap:0}
+body .pcmodal.pc-wardrobe-sheet .wardrobe-item-actions button.product-sheet-action{padding:10px 1px;border-bottom:1px solid #e7e7ef}
+body .pcmodal.pc-wardrobe-sheet .wardrobe-item-actions button.product-sheet-action:last-child{border-bottom:0}
+.wardrobe-delete .product-action-copy strong,.wardrobe-delete .product-action-icon{color:#9e3f4a}
+.wardrobe-editor-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wardrobe-wide{grid-column:1/-1}
+body .pcmodal.pc-wardrobe-sheet .upload-area{display:grid;justify-items:center;gap:9px;padding:17px;background:#eeedf3;border:1px dashed #b6bad3;border-radius:17px}
+body .pcmodal.pc-wardrobe-sheet .upload-area img{display:block;width:100%;max-height:200px;height:auto;object-fit:contain;border-radius:10px}
+body .pcmodal.pc-wardrobe-sheet button.wardrobe-upload-button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:white;border:0;color:var(--blue);border-radius:12px;padding:8px 16px;font-weight:650;box-shadow:none}
+.wardrobe-editor-form label{color:var(--blue);font-weight:550}
+body .pcmodal.pc-wardrobe-sheet .wardrobe-editor-form :is(input,select){min-height:46px;padding:10px;background:#eeedf3;border:1px solid #e0e1e9;border-radius:12px;box-shadow:none}
+.wardrobe-catalog-tools{display:grid;grid-template-columns:1fr;gap:8px}
+.wardrobe-catalog-legal{font-size:9px;color:var(--muted);overflow-wrap:anywhere}
+.wardrobe-base-preview{display:grid;gap:8px;color:var(--muted);text-align:center}
+.wardrobe-base-preview img,.wardrobe-base-preview .pcblank{width:100%;height:clamp(180px,40dvh,350px);object-fit:contain;background:#eeedf3;border-radius:14px}
+@media(min-width:741px){
+ body #closet-page .wardrobe-home{gap:17px}
+ .wardrobe-hero{padding:24px;grid-template-columns:minmax(0,1fr) minmax(200px,270px);align-items:center}
+ .wardrobe-hero-heading{grid-column:1;grid-row:1;justify-content:flex-start;gap:14px}
+ .wardrobe-progress{grid-column:1;grid-row:2}
+ body #closet-page button.wardrobe-add{grid-column:2;grid-row:1/span 2}
+ body .wardrobe-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+ .wardrobe-catalog-tools{grid-template-columns:1.4fr 1fr}
+}
+@media(min-width:1000px){body #closet-page .wardrobe-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:740px){
+ body dialog.pcmodal.pc-wardrobe-sheet{inset:auto 0 0;margin:0 auto;width:100%;max-width:100%;max-height:88dvh;border-radius:22px 22px 0 0;padding:16px 14px max(16px,env(safe-area-inset-bottom))}
+}
+@media(max-width:350px){
+ .wardrobe-hero{padding:16px 13px;gap:11px}.wardrobe-hero-heading{gap:5px}
+ body #closet-page button.wardrobe-source{font-size:12px}
+ body .wardrobe-card button.wardrobe-compose{font-size:11px;gap:3px}
+ .wardrobe-compose svg{width:15px;height:15px}
+}
