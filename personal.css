@@ -525,3 +525,44 @@ body .pcmodal .collection-secondary{display:flex;align-items:center;justify-cont
  .collection-combination-host .collection-grid>.collection-item:nth-child(even) .collection-item-menu-list{left:auto;right:4px}
 }
 @media(max-width:360px){.collection-rebuild-thumbs img{width:28px;height:34px}.collection-item .personal-look-caption{padding:7px}.collection-edit-bar{grid-template-columns:1fr 1fr}.collection-edit-bar .product-sheet-primary{font-size:12px}}
+
+/* Circular icon controls must not inherit the global rectangular button min-height. */
+#closet-page button.looks-shop-remove {
+  --icon-diameter: 40px;
+}
+body .collection-item button.collection-pin,
+body .collection-item .collection-item-menu > summary {
+  --icon-diameter: 36px;
+}
+body :is(.collection-card,.personal-favorite-card) button.personal-look-icon {
+  --icon-diameter: 45px;
+}
+body .pcmodal:is(.pc-product-sheet,.pc-buy-sheet,.pc-capsule-sheet,.pc-shop-sheet) button.product-sheet-icon,
+body .pcmodal button.daily-close {
+  --icon-diameter: 44px;
+}
+body button.rebuild-close {
+  --icon-diameter: 40px;
+}
+#closet-page button.looks-shop-remove,
+body .collection-item button.collection-pin,
+body .collection-item .collection-item-menu > summary,
+body :is(.collection-card,.personal-favorite-card) button.personal-look-icon,
+body .pcmodal:is(.pc-product-sheet,.pc-buy-sheet,.pc-capsule-sheet,.pc-shop-sheet) button.product-sheet-icon,
+body .pcmodal button.daily-close,
+body button.rebuild-close {
+  box-sizing: border-box;
+  width: var(--icon-diameter);
+  min-width: var(--icon-diameter);
+  max-width: var(--icon-diameter);
+  height: var(--icon-diameter);
+  min-height: var(--icon-diameter);
+  max-height: var(--icon-diameter);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  line-height: 1;
+}
