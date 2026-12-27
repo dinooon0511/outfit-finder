@@ -425,3 +425,6 @@ body .pcmodal .purchase-item-actions .purchase-item-add{width:40px;height:42px;b
  .product-sheet-info{display:grid;gap:5px}
  .product-sheet-price,.product-sheet-owned{margin-top:0;text-align:left;justify-self:start}
 }
+/* A fixed dialog with top and bottom insets stretches when its height is auto.
+   Fit the content instead, retaining the viewport cap and scroll for long lists. */
+body dialog.pcmodal:is(.pc-product-sheet,.pc-buy-sheet)[open]{height:fit-content}
