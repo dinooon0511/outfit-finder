@@ -744,3 +744,20 @@ body .pcmodal.pc-catalog-sheet button.store-catalog-action:disabled{opacity:.7;c
  body .pcmodal.pc-catalog-sheet .store-catalog-sort select{font-size:12px}
  .store-catalog-info strong{font-size:12px}
 }
+
+/* Daily outfits: tap a garment for its details; keep the existing swipe layout. */
+body button.daily-piece-button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;min-width:0;min-height:0;width:100%;margin:0;padding:9px 7px 10px;background:var(--soft,#eeedf2);border:1px solid transparent;border-radius:17px;box-shadow:none;text-align:center;cursor:pointer}
+body button.daily-piece-button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+body .daily-card-stage button.daily-piece-button{cursor:grab}
+body .daily-card-stage:active button.daily-piece-button{cursor:grabbing}
+.daily-piece-button img,.daily-piece-button span{pointer-events:none}
+.daily-result-actions{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:9px}
+body .daily-result-actions button.daily-choose{width:100%;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;background:var(--action);color:white;border:0;border-radius:100px;font-size:14px;font-weight:650;box-shadow:none}
+body button.daily-favorite{--daily-heart-size:48px;box-sizing:border-box;display:grid;place-items:center;flex:none;width:var(--daily-heart-size);min-width:var(--daily-heart-size);max-width:var(--daily-heart-size);height:var(--daily-heart-size);min-height:var(--daily-heart-size);max-height:var(--daily-heart-size);aspect-ratio:1;padding:0;margin:0;border:1px solid #e1e2eb;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 2px 6px #17204410;cursor:pointer}
+.daily-favorite svg{width:22px;height:22px;display:block}
+body button.daily-favorite[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.daily-favorite[aria-pressed=true] svg{fill:currentColor}
+body button.daily-favorite:disabled{opacity:.55;cursor:default}
+body button.daily-favorite:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+body .looks-chosen-head button.daily-favorite{--daily-heart-size:40px}
+.looks-chosen-head .daily-favorite svg{width:20px;height:20px}

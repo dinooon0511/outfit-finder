@@ -657,7 +657,8 @@ function productDetail(p,back,opts={}){
  info.append(headline,owned?e('strong','В гардеробе','product-sheet-owned'):e('strong',productPrice(p),'product-sheet-price'));
  const spec=e('details',null,'product-sheet-spec'),summary=e('summary','Информация о вещи'),rows=box('product-sheet-spec-rows');
  function specRow(key,val){if(!val)return;const row=box('product-sheet-spec-row');row.append(e('span',key),e('strong',String(val)));rows.append(row)}
- specRow('Артикул',owned?'':productArticle(p));specRow('Цвет',colors[p.color_family]);specRow('Размер',p.size);
+ specRow('Артикул',owned&&!opts.expandedSpec?'':productArticle(p));specRow('Цвет',colors[p.color_family]);specRow('Размер',p.size);
+ if(opts.expandedSpec){specRow('Категория',types[p.kind]||({top:'Верх',bottom:'Низ',layer:'Второй слой',outer:'Верхняя одежда',shoe:'Обувь'})[personalRow(p)?.category]);if(owned&&/^https:\/\//.test(p.url)&&!p.url.startsWith('https://wardrobe.invalid/'))specRow('Бренд',productBrand(p));spec.open=true}
  if(!owned&&Number.isFinite(Date.parse(p.catalogDate)))specRow('Обновлено',date(Date.parse(p.catalogDate)));
  if(rows.childElementCount){spec.append(summary,rows)}
  if(owned){
@@ -729,7 +730,7 @@ function replaceCurrent(old,next,saved){
  next={...next,daily:old.daily,capsule:old.capsule,config:next.config||old.config,locked:next.locked||old.locked||[]};
  const idx=found.findIndex(x=>outfitKey(x.items)===key);if(idx>=0)found[idx]=next;
  dlg.close();
- if(saved||state.looks.some(x=>outfitKey(x.items)===key))save(s=>{s.looks=s.looks.map(x=>outfitKey(x.items)===key?cleanLook(next):x);if(s.today?.key===key)s.today.key=outfitKey(next.items)});else if(idx>=0&&!root.hidden)closet();else modal('Обновлённый образ',lookView(next));
+ if(saved||state.looks.some(x=>outfitKey(x.items)===key))save(s=>{s.looks=s.looks.map(x=>outfitKey(x.items)===key?cleanLook(next):x);updateDailySelection(s,key,next)});else if(idx>=0&&!root.hidden)closet();else modal('Обновлённый образ',lookView(next));
 }
 function collectionWithout(o,url){
  const items=o.items.filter(p=>p.url!==url),locked=(o.locked||[]).filter(u=>u!==url);
@@ -780,6 +781,10 @@ function editPersonalLook(o,index,saved=false){
  if(index!=null)run('replace',index)
 }
 
+function dailySelection(s=state){return s.today?.look||s.looks.find(l=>outfitKey(l.items)===s.today?.key)||null}
+function updateDailySelection(s,key,next){if(s.today?.key===key)s.today={...s.today,key:outfitKey(next.items),look:cleanLook(next)}}
+function removePersonalFavorite(s,key){if(s.today?.key===key&&!s.today.look){const old=s.looks.find(l=>outfitKey(l.items)===key);if(old)s.today.look=cleanLook(old)}s.looks=s.looks.filter(l=>outfitKey(l.items)!==key)}
+function chooseDailySelection(s,o){s.today={time:now(),key:outfitKey(o.items),look:cleanLook(o)}}
 function savePersonal(o){if(!active())return;const key=outfitKey(o.items);if(state.looks.some(l=>outfitKey(l.items)===key))return flash('Уже сохранено');return save(s=>s.looks.unshift(cleanLook(o))).then(ok=>{if(ok)flash(o.capsule?'Капсула сохранена':'Образ сохранён');return ok})}
 function completePublic(o,card){
  const missing=o.missing?.filter(k=>!o.items.some(p=>p.category===k))||[];
@@ -848,7 +853,7 @@ function lookView(o,saved=false,opts={}){
   const wasSaved=saved||already;
   function change(next){
    const old=o,oldKey=outfitKey(old.items),ix=found.findIndex(x=>outfitKey(x.items)===oldKey);
-   if(wasSaved){const y=window.scrollY;void save(s=>{s.looks=s.looks.map(l=>outfitKey(l.items)===oldKey?cleanLook(next):l);if(s.today?.key===oldKey)s.today.key=outfitKey(next.items)}).then(ok=>{if(!ok)return;if(ix>=0)found[ix]=next;o=next;draw();if(ix>=0&&!root.hidden){closet();window.scrollTo({top:y,behavior:'instant'})}})}
+   if(wasSaved){const y=window.scrollY;void save(s=>{s.looks=s.looks.map(l=>outfitKey(l.items)===oldKey?cleanLook(next):l);updateDailySelection(s,oldKey,next)}).then(ok=>{if(!ok)return;if(ix>=0)found[ix]=next;o=next;draw();if(ix>=0&&!root.hidden){closet();window.scrollTo({top:y,behavior:'instant'})}})}
    else{if(ix>=0)found[ix]=next;o=next;draw()}
   }
   for(const [i,p] of o.items.entries()){
@@ -863,7 +868,7 @@ function lookView(o,saved=false,opts={}){
    const lockedItems=o.items.filter(p=>(o.locked||[]).includes(p.url));
    if(lockedItems.length){const rebuild=btn('',()=>editPersonalLook(o,null,saved),'collection-rebuild');const thumbs=box('collection-rebuild-thumbs');for(const p of lockedItems.slice(0,3))thumbs.append(photo(p));const text=box('collection-rebuild-copy');text.append(e('strong','Закреплено: '+lockedItems.length),e('span','Пересобрать или заменить вещи'));rebuild.append(thumbs,text,lookUIIcon('swap'));card.append(rebuild)}
    const footer=box('personal-look-actions'),primary=btn(missing.length?'Что докупить':o.capsule?'Смотреть сочетания':'Надел сегодня',missing.length?()=>showPurchaseSheet(o.items,p=>editPersonalLook(o,o.items.indexOf(p),saved)):o.capsule?()=>showCapsuleCombinations(o,0,opts.back):async()=>{if(await save(s=>{s.history.unshift({time:now(),urls:o.items.map(x=>x.url)});s.history=s.history.slice(0,180)}))flash('Добавлено в историю')},'personal-look-primary');
-   primary.prepend(lookUIIcon(missing.length?'bag':o.capsule?'hanger':'check'));if(o.capsule&&!missing.length&&!o.looks?.length)primary.disabled=true;const heart=productIconButton('heart',already?'Убрать из избранного':'Сохранить '+(o.capsule?'капсулу':'образ'),async()=>{if(already){if(confirm('Убрать из избранного?'))await save(s=>s.looks=s.looks.filter(l=>outfitKey(l.items)!==key))}else await savePersonal(o);draw()},'personal-look-icon personal-look-save'+(already?' is-saved':''));
+   primary.prepend(lookUIIcon(missing.length?'bag':o.capsule?'hanger':'check'));if(o.capsule&&!missing.length&&!o.looks?.length)primary.disabled=true;const heart=productIconButton('heart',already?'Убрать из избранного':'Сохранить '+(o.capsule?'капсулу':'образ'),async()=>{if(already){if(confirm('Убрать из избранного?'))await save(s=>removePersonalFavorite(s,key))}else await savePersonal(o);draw()},'personal-look-icon personal-look-save'+(already?' is-saved':''));
    heart.setAttribute('aria-pressed',String(already));const more=productIconButton('edit','Редактировать '+(o.capsule?'капсулу':'образ'),()=>editPersonalLook(o,null,saved),'personal-look-icon');footer.append(primary,heart,more);card.append(footer)
   }
  }
@@ -877,7 +882,7 @@ function personalFavorites(kind,target){
  for(const o of arr){
   const card=box('personal-favorite-card'),header=box('personal-look-header'),copy=box('personal-look-heading');
   copy.append(e('h2',o.capsule?'Моя капсула':o.daily?'Образ дня':'Мой образ'),e('small',o.items.length+' вещей'+(o.capsule?' · '+(o.lookCount??o.looks?.length??0)+' сочетаний':'')));
-  const remove=productIconButton('close','Убрать из избранного',()=>{if(confirm('Убрать из избранного?'))save(s=>s.looks=s.looks.filter(l=>outfitKey(l.items)!==outfitKey(o.items)))},'personal-look-icon');remove.disabled=!active();header.append(copy,remove);const preview=box('personal-favorite-preview');
+  const remove=productIconButton('close','Убрать из избранного',()=>{if(confirm('Убрать из избранного?'))save(s=>removePersonalFavorite(s,outfitKey(o.items)))},'personal-look-icon');remove.disabled=!active();header.append(copy,remove);const preview=box('personal-favorite-preview');
   for(const p of o.items.slice(0,4))preview.append(photo(hydrate(p)));
   let content;function open(){content ||= lookView({...o,items:o.items.map(hydrate)},true,{back:open});modal(o.capsule?'Моя капсула':'Мой образ',content);dlg.classList.add('pc-capsule-sheet');productSheetHeader(o.capsule?'Моя капсула':'Мой образ')}
   card.append(header,preview,btn('Открыть '+(o.capsule?'капсулу':'образ'),open,'personal-look-primary'));target.append(card)
@@ -1129,8 +1134,23 @@ function dailyModal(content){
  head.append(e('h2','Образ дня'),close);dailyDialog.replaceChildren(head,content);
  if(!dailyDialog.open)dailyDialog.showModal();
 }
-function dailyPieces(o){
- const grid=box('daily-pieces');for(const p of o.items){const card=box('daily-piece'),img=photo(p);img.draggable=false;card.append(img,e('span',p.title||p.displayName||p.name));grid.append(card)}return grid
+function dailyItemDetail(p){const owned=state.items.find(x=>x.url===p.url)||p;productDetail(owned,undefined,{owned:true,readOnly:true,expandedSpec:true})}
+function dailyPieces(o,open=null,manualTap=false){
+ const grid=box('daily-pieces');for(const p of o.items){
+  const card=open?btn('',ev=>{if(!manualTap||!ev||ev.detail===0)open(p)},'daily-piece daily-piece-button'):box('daily-piece');
+  const img=photo(p);img.draggable=false;card.append(img,e('span',p.title||p.displayName||p.name));
+  if(open){card.setAttribute('aria-label','Подробнее: '+(p.title||p.displayName||p.name));if(manualTap)card.dailyTap=()=>open(p)}
+  grid.append(card)
+ }return grid
+}
+function dailyFavoriteButton(o,canAct=()=>true,onBusy=()=>{}){
+ let busy=false;const key=outfitKey(o.items),saved=()=>state.looks.some(l=>outfitKey(l.items)===key);
+ const heart=btn('',async()=>{if(busy||!active()||!canAct())return;busy=true;heart.disabled=true;onBusy(true);
+  const was=saved();try{const ok=await save(s=>{if(was)removePersonalFavorite(s,key);else if(!s.looks.some(l=>outfitKey(l.items)===key))s.looks.unshift(cleanLook(o))});if(ok){flash(was?'Образ удалён из избранного':'Образ сохранён в избранное');}}finally{busy=false;onBusy(false);paint()}
+ },'daily-favorite');
+ heart.append(dailyIcon('heart'));
+ function paint(){const yes=saved();heart.setAttribute('aria-pressed',String(yes));heart.setAttribute('aria-label',yes?'Убрать образ из избранного':'Сохранить образ в избранное');heart.title=yes?'Убрать из избранного':'В избранное';heart.disabled=busy||!active()}
+ paint();return heart
 }
 function showDailyDeck(options,weather){
  let index=0,liked=[],locked=false,frame=0;
@@ -1145,21 +1165,21 @@ function showDailyDeck(options,weather){
    const restart=btn(liked.length?'Посмотреть заново':'Посмотреть образы заново',()=>{if(locked)return;index=0;liked=[];draw()},liked.length?'daily-summary-link':'pcbtn dark daily-summary-restart');
    const previous=btn('Вернуться к оценке',back,'daily-summary-link');previous.prepend(dailyIcon('back'));
    if(!liked.length){summary.append(restart,previous);host.append(summary);return}
-   const picker=box('daily-liked-picker'),panel=box('daily-result'),actions=box('daily-summary-actions');let selected=0;
+   const picker=box('daily-liked-picker'),panel=box('daily-result'),actions=box('daily-summary-actions');let selected=0,favorite=null;
    const tabs=liked.map((o,i)=>{
     const tab=btn('',()=>{if(locked)return;selected=i;renderChoice()},'daily-liked-tab'),thumb=box('daily-liked-thumb');
     for(const p of o.items.slice(0,4)){const img=photo(p);img.draggable=false;thumb.append(img)}
     tab.append(thumb,e('span','Образ '+(i+1)));tab.setAttribute('aria-label','Показать понравившийся образ '+(i+1));return tab
    });
    const choose=btn('Выбрать на сегодня',async()=>{
-    if(locked)return;locked=true;choose.disabled=restart.disabled=previous.disabled=true;tabs.forEach(t=>t.disabled=true);
+    if(locked)return;locked=true;choose.disabled=restart.disabled=previous.disabled=true;if(favorite)favorite.disabled=true;tabs.forEach(t=>t.disabled=true);
     const o=liked[selected];
-    const ok=await save(s=>{s.today={time:now(),key:outfitKey(o.items)};if(!s.looks.some(l=>outfitKey(l.items)===s.today.key))s.looks.unshift(cleanLook(o))});
-    if(ok){dailyDialog.close();flash('Образ дня выбран')}else{locked=false;choose.disabled=restart.disabled=previous.disabled=false;tabs.forEach(t=>t.disabled=false)}
+    const ok=await save(s=>chooseDailySelection(s,o));
+    if(ok){dailyDialog.close();flash('Образ дня выбран')}else{locked=false;choose.disabled=restart.disabled=previous.disabled=false;if(favorite)favorite.disabled=false;tabs.forEach(t=>t.disabled=false)}
    },'pcbtn dark daily-choose');choose.prepend(dailyIcon('check'));
    function renderChoice(){
     tabs.forEach((t,i)=>{t.setAttribute('aria-pressed',String(i===selected))});
-    panel.replaceChildren(dailyPieces(liked[selected]),choose)
+    const footer=box('daily-result-actions');favorite=dailyFavoriteButton(liked[selected],()=>!locked,busy=>{locked=busy;choose.disabled=restart.disabled=previous.disabled=busy;tabs.forEach(t=>t.disabled=busy)});footer.append(choose,favorite);panel.replaceChildren(dailyPieces(liked[selected],p=>{if(!locked)dailyItemDetail(p)}),footer)
    }
    if(liked.length>1){picker.setAttribute('aria-label','Понравившиеся образы');picker.append(...tabs);summary.append(picker)}
    renderChoice();actions.append(previous,restart);summary.append(panel,actions);host.append(summary);return
@@ -1171,7 +1191,7 @@ function showDailyDeck(options,weather){
   function makeCard(outfit,preview=false){
    const el=box(preview?'daily-swipe-card daily-next-card':'daily-swipe-card'),info=box('daily-swipe-info');
    info.append(e('strong','На каждый день'),e('small',[weather.city,weather.temp!==''?((+weather.temp>0?'+':'')+weather.temp+'°C'):''].filter(Boolean).join(' · ')));
-   el.append(info,dailyPieces(outfit));
+   el.append(info,dailyPieces(outfit,preview?null:p=>{if(!locked)dailyItemDetail(p)},true));
    if(preview)el.setAttribute('aria-hidden','true');
    return el
   }
@@ -1205,15 +1225,15 @@ function showDailyDeck(options,weather){
    card.style.transform='translate3d(0,0,0) rotate(0deg)';likeBadge.style.opacity=noBadge.style.opacity='0';
    if(next){next.style.transition=card.style.transition;next.style.transform='';next.style.opacity=''}
   }
-  function begin(source,id,px,py){
+  function begin(source,id,px,py,target){
    if(locked||gesture)return;
-   gesture={source,id,x:px,y:py};x=y=velocity=0;lastX=px;lastTime=performance.now();card.style.transition='none';if(next)next.style.transition='none'
+   gesture={source,id,x:px,y:py,tap:target?.closest?.('.daily-piece-button'),maxMove:0};x=y=velocity=0;lastX=px;lastTime=performance.now();card.style.transition='none';if(next)next.style.transition='none'
   }
   function move(source,id,px,py){
    if(!gesture||gesture.source!==source||gesture.id!==id||locked)return;
    const t=performance.now(),dt=t-lastTime;
    if(dt>0)velocity=(px-lastX)/dt;lastX=px;lastTime=t;
-   x=px-gesture.x;y=clamp((py-gesture.y)*.45,-80,80);
+   x=px-gesture.x;y=clamp((py-gesture.y)*.45,-80,80);gesture.maxMove=Math.max(gesture.maxMove,Math.hypot(x,py-gesture.y));
    if(!frame)frame=requestAnimationFrame(paintDrag)
   }
   function end(source,id,px,py){
@@ -1221,7 +1241,7 @@ function showDailyDeck(options,weather){
    const dx=px-gesture.x,dy=py-gesture.y,threshold=clamp(card.clientWidth*.20,48,88);
    // Slow drags and quick flicks are both accepted; vertical motion alone never votes.
    const fast=Math.abs(dx)>=32&&Math.abs(velocity)>=.42&&Math.sign(dx)===Math.sign(velocity)&&performance.now()-lastTime<110;
-   if(Math.abs(dx)>Math.abs(dy)*.8&&(Math.abs(dx)>=threshold||fast)){x=dx;y=clamp(dy*.45,-80,80);stopFrame();paintDrag();vote(dx>0)}else reset()
+   if(Math.abs(dx)>Math.abs(dy)*.8&&(Math.abs(dx)>=threshold||fast)){x=dx;y=clamp(dy*.45,-80,80);stopFrame();paintDrag();vote(dx>0)}else{const tap=Math.max(gesture.maxMove,Math.hypot(dx,dy))<=9?gesture.tap:null;reset();if(tap?.dailyTap)tap.dailyTap()}
   }
   function cancel(source,id){if(gesture&&gesture.source===source&&(id==null||gesture.id===id)&&!locked)reset()}
   const touchById=(list,id)=>Array.from(list).find(t=>t.identifier===id);
@@ -1233,7 +1253,7 @@ function showDailyDeck(options,weather){
    if(ev.cancelable)ev.preventDefault();
    // A touchstart can follow pointerdown on hybrid devices. There is only one owner.
    if(gesture?.source==='pointer')reset();
-   begin('touch',t.identifier,t.clientX,t.clientY)
+   begin('touch',t.identifier,t.clientX,t.clientY,ev.target)
   },{passive:false});
   stage.addEventListener('touchmove',ev=>{
    if(gesture?.source!=='touch')return;
@@ -1252,7 +1272,7 @@ function showDailyDeck(options,weather){
   stage.addEventListener('pointerdown',ev=>{
    if(locked||gesture||ev.isPrimary===false||ev.button!==0)return;
    if(ev.pointerType==='touch'&&'ontouchstart' in window)return;
-   if(ev.cancelable)ev.preventDefault();begin('pointer',ev.pointerId,ev.clientX,ev.clientY);
+   if(ev.cancelable)ev.preventDefault();begin('pointer',ev.pointerId,ev.clientX,ev.clientY,ev.target);
    try{stage.setPointerCapture(ev.pointerId)}catch{}
   });
   stage.addEventListener('pointermove',ev=>move('pointer',ev.pointerId,ev.clientX,ev.clientY));
@@ -1312,10 +1332,10 @@ function renderLookHome(host,grid){
   const before=weather;try{const next=await fetchDailyWeather(before);if(!weatherButton.isConnected||weather!==before)return;weather=storeWeather(next);drawWeather()}catch{if(weather===before&&weatherButton.isConnected){weather=storeWeather({...before,temp:'',updated:0});drawWeather();temperature.textContent='—';weatherButton.title='Погода недоступна. Нажми, чтобы обновить.'}}
  }
  drawWeather();
- const today=state.today&&new Date(state.today.time).toDateString()===new Date().toDateString()?state.looks.find(o=>outfitKey(o.items)===state.today.key):null;
- const chosen=today?{...today,items:today.items.map(hydrate)}:null;
+ const today=state.today&&new Date(state.today.time).toDateString()===new Date().toDateString()?dailySelection(state):null;
+ const chosen=today&&today.items.every(has)?{...today,items:today.items.map(hydrate)}:null;
  const dayPhoto=chosen?box('looks-chosen'):asset('looks-day.webp','looks-day-photo');
- if(chosen){const heading=box('looks-chosen-head'),tick=box('looks-chosen-tick');tick.append(dailyIcon('check'));heading.append(e('h2','Твой образ на сегодня'),tick);dayPhoto.append(heading,dailyPieces(chosen))}
+ if(chosen){const heading=box('looks-chosen-head');heading.append(e('h2','Твой образ на сегодня'),dailyFavoriteButton(chosen));dayPhoto.append(heading,dailyPieces(chosen,dailyItemDetail))}
  else{dayPhoto.alt='Вдохновение для образа дня';dayPhoto.decoding='async'}
  const dailyLabel=chosen?'Выбрать образ дня заново':'Подобрать образы дня';
  const dailyGo=btn(dailyLabel,()=>run('day'),'looks-submit looks-daily-submit');
@@ -1480,7 +1500,7 @@ function wardrobeModal(title,...nodes){
 }
 function removeWardrobeItem(p){
  if(!active()||!confirm('Удалить вещь и связанные личные образы?'))return;
- dlg.close();found=[];return save(s=>{s.items=s.items.filter(x=>x.url!==p.url);s.looks=s.looks.filter(l=>!l.items.some(x=>x.url===p.url));s.history=s.history.filter(l=>!l.urls.includes(p.url))});
+ dlg.close();found=[];return save(s=>{if(dailySelection(s)?.items.some(x=>x.url===p.url))s.today=null;s.items=s.items.filter(x=>x.url!==p.url);s.looks=s.looks.filter(l=>!l.items.some(x=>x.url===p.url));s.history=s.history.filter(l=>!l.urls.includes(p.url))});
 }
 function wardrobeDetail(p){
  const opts={owned:true,readOnly:!active()};
