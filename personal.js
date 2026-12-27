@@ -9,7 +9,7 @@ function select(dict,val){const s=e('select');for(const [k,v] of Object.entries(
 function field(t,input){const l=e('label',t);l.append(input);return l}
 function input(ph,type='text'){let a=e('input');a.type=type;a.placeholder=ph;return a}
 const dlg=e('dialog',null,'pcmodal');document.body.append(dlg);
-function modal(title,...nodes){dlg.classList.remove('pc-product-sheet','pc-buy-sheet','pc-capsule-sheet','pc-shop-sheet','pc-wardrobe-sheet');dlg.removeAttribute('aria-labelledby');if(dlg.contains(accountTools)){accountTools.hidden=true;$('account-page').append(accountTools)}let head=box();head.append(e('h2',title),btn('Закрыть',()=>dlg.close(),'pclink'));dlg.replaceChildren(head,...nodes);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function modal(title,...nodes){dlg.classList.remove('pc-product-sheet','pc-buy-sheet','pc-capsule-sheet','pc-shop-sheet','pc-wardrobe-sheet','pc-catalog-sheet');dlg.removeAttribute('aria-labelledby');if(dlg.contains(accountTools)){accountTools.hidden=true;$('account-page').append(accountTools)}let head=box();head.append(e('h2',title),btn('Закрыть',()=>dlg.close(),'pclink'));dlg.replaceChildren(head,...nodes);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 const toast=e('div',null,'pctoast');toast.role='status';document.body.append(toast);
 function flash(t){toast.textContent=t;clearTimeout(flash.timer);flash.timer=setTimeout(()=>toast.textContent='',3200)}
 const initial=()=>({today:null,until:0,items:[],looks:[],history:[],settings:{},shift:0});
@@ -447,16 +447,16 @@ function tile(p){
  else{t.append(label((brandNames.get(publishedHost(shopLabel(p)))||shopLabel(p))+' · '+money(p.price)));appendArticle(t,p)}
  return t
 }
-async function add(p,old,keepResults=false){
+async function add(p,old,keepResults=false,keepOpen=false){
  if(!keepResults)found=[];
- if(!active())return gate(()=>add(p,old));
+ if(!active())return gate(()=>add(p,old,keepResults,keepOpen));
  if(!old&&has(p)){navigatePage('closet');return}
  if(!old&&state.items.length>=300)return flash('Достигнут тестовый лимит 300 вещей');
  p={...p,personal:true,price:0,currency:'RUB',available:true};
  if(await save(s=>{
   if(old){s.items=s.items.map(x=>x.url===old.url?p:x);s.looks=s.looks.map(l=>({...l,items:l.items.map(x=>x.url===old.url?stripPhoto(p):x)}))}
   else s.items.unshift(p)
- })){dlg.close();flash('Вещь сохранена в гардеробе')}
+ })){if(!keepOpen)dlg.close();flash('Вещь сохранена в гардеробе');return true}return false
 }
 function offer(node,p){
  if(!/^https:\/\//.test(p.url))return;
@@ -510,28 +510,90 @@ async function catalog(host){
  return caches.get(host)
 }
 const shops=()=>Object.fromEntries([...PREPARED_HOSTS].map(h=>[h,brandNames.get(h)||h]));
+function storeCatalogCard(p,wardrobe,open){
+ const card=e('article',null,'store-catalog-card'),media=box('store-catalog-media'),picture=btn('',()=>open(p),'store-catalog-picture');picture.setAttribute('aria-label','Подробнее: '+productTitle(p));picture.append(photo(p));
+ const fav=productFavorite(p);fav.classList.add('store-catalog-fav');media.append(picture,fav);
+ const info=btn('',()=>open(p),'store-catalog-info');info.append(e('small',productBrand(p)),e('strong',productTitle(p)),e('b',productPrice(p)));
+ card.append(media,info);
+ if(wardrobe){
+  const action=wardrobeButton('plus','В гардероб',async()=>{
+   if(action.disabled)return;action.disabled=true;action.replaceChildren(e('span','Добавляем…'));
+   try{await add(p,undefined,false,true)}finally{paint()}
+  },'store-catalog-action');
+  function paint(){const owned=has(p);action.disabled=owned;action.replaceChildren(lookUIIcon(owned?'check':'plus'),e('span',owned?'В гардеробе':'В гардероб'));action.setAttribute('aria-label',owned?'Уже в гардеробе':('Добавить в гардероб: '+productTitle(p)))}
+  paint();card.append(action)
+ }else card.append(wardrobeButton('external','Подробнее',()=>open(p),'store-catalog-action'));
+ const legal=box('store-catalog-legal');window.PCLOAffiliate?.disclose(legal,p);if(legal.childElementCount)card.append(legal);
+ return card
+}
 function browse(wardrobe=false){
  wardrobe=wardrobe===true;
- const q=input('Название или артикул','search'),shop=select({'':'Все магазины',...shops()}),cat=select({'':'Все категории',top:'Верх',bottom:'Низ',layer:'Второй слой',outer:'Верхняя одежда',shoe:'Обувь'}),color=select({'':'Все цвета',...colors}),low=input('От, ₽','number'),high=input('До, ₽','number'),sort=select({default:'По умолчанию',low:'Сначала дешевле',high:'Сначала дороже'}),list=box('pcgrid'),msg=label(''),more=btn('Ещё 24',()=>show()),filters=box();let seq=0,rows=[],i=0;
- low.min=high.min='0';
- function show(){
-  for(let p of rows.slice(i,i+24)){if(wardrobe)list.append(wardrobeCatalogCard(p,false,back));else{let t=tile(p);t.append(btn('Открыть вещь',()=>productDetail(p,back),'pcbtn dark'));list.append(t)}}
-  i+=24;more.hidden=i>=rows.length
- }
- async function search(){
-  let id=++seq;msg.textContent='Загружаем каталог…';more.hidden=true;
-  const data=await Promise.all((shop.value?[shop.value]:[...PREPARED_HOSTS]).map(catalog));if(id!==seq||!list.isConnected)return;
-  const clean=s=>String(s||'').toLowerCase().replace(/[^а-яёa-z0-9]/gi,'');
+ const categories={'':'Все',top:'Верх',bottom:'Низ',layer:'Второй слой',outer:'Верхняя одежда',shoe:'Обувь'};
+ const q=input('Название или артикул','search'),shop=select({'':'Все магазины',...shops()}),color=select({'':'Все цвета',...colors}),low=input('От, ₽','number'),high=input('До, ₽','number'),sort=select({default:'По умолчанию',low:'Сначала дешевле',high:'Сначала дороже'});
+ const shell=box('store-catalog-shell'),sticky=box('store-catalog-sticky'),tools=box('store-catalog-toolbar'),tabs=box('store-catalog-categories'),filterPanel=box('store-catalog-filters'),filterFields=box('store-catalog-fields'),actions=box('store-catalog-filter-actions'),appliedBar=box('store-catalog-applied'),header=box('store-catalog-results-heading'),list=box('store-catalog-grid'),count=e('strong','Загрузка…'),status=e('p','','store-catalog-status'),empty=box('store-catalog-empty'),more=btn('Показать ещё',()=>show(),'store-catalog-more');
+ const clean=v=>String(v||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/gi,'');
+ const indexed=new Map();let seq=0,rows=[],i=0,category='',applied={shop:'',color:'',low:'',high:''},timer=0,savedScroll=0,loading=false,filterOpen=false;const pageSize=24;
+ low.min=high.min='0';low.step=high.step='1';low.inputMode=high.inputMode='numeric';
+ q.setAttribute('aria-label','Название или артикул');sort.setAttribute('aria-label','Сортировка');count.setAttribute('aria-live','polite');status.setAttribute('role','status');
+ const searchWrap=wardrobeSearch(q);searchWrap.classList.add('store-catalog-search');const clear=productIconButton('close','Очистить поиск',()=>{q.value='';clear.hidden=true;schedule(true)},'store-catalog-clear');clear.hidden=true;searchWrap.append(clear);
+ const filterToggle=wardrobeButton('filter','Фильтры',()=>setFilterOpen(!filterOpen),'store-catalog-filter-toggle');filterToggle.setAttribute('aria-controls','store-catalog-filter-panel');
+ const sortWrap=box('store-catalog-sort');sortWrap.append(lookUIIcon('sort'),sort);
+ tools.append(filterToggle,sortWrap);sticky.append(searchWrap,tools);
+ tabs.setAttribute('aria-label','Категории товаров');
+ for(const [key,name] of Object.entries(categories)){const tab=btn(name,()=>{category=key;paintTabs();schedule(true)},'store-catalog-category');tab.dataset.category=key;tabs.append(tab)}
+ function paintTabs(){for(const tab of tabs.children)tab.setAttribute('aria-pressed',String(tab.dataset.category===category))}
+ paintTabs();
+ const filterHeading=box('store-catalog-filter-heading');filterHeading.append(e('h3','Уточнить подборку'),btn('Сбросить',()=>{shop.value=color.value=low.value=high.value='';applyFilters()},'store-catalog-reset'));
+ const budget=box('store-catalog-budget');budget.append(field('От, ₽',low),field('До, ₽',high));
+ const budgetWrap=box('store-catalog-budget-wrap');budgetWrap.append(e('strong','Цена, ₽'),budget);
+ filterFields.append(field('Магазин',shop),field('Цвет',color),budgetWrap);const err=e('p','','store-catalog-error');err.setAttribute('role','alert');err.hidden=true;
+ actions.append(btn('Показать товары',applyFilters,'store-catalog-apply'));filterPanel.append(filterHeading,filterFields,err,actions);filterPanel.id='store-catalog-filter-panel';filterPanel.hidden=true;
+ const note=e('span','Цена и наличие уточняются в магазине.','store-catalog-note');header.append(count,note);
+ shell.append(sticky,tabs,filterPanel,appliedBar,header,status,list,empty,more);empty.hidden=true;more.hidden=true;
+ function syncInputs(){shop.value=applied.shop;color.value=applied.color;low.value=applied.low;high.value=applied.high}
+ function setFilterOpen(open){filterOpen=open;if(open){syncInputs();err.hidden=true}filterPanel.hidden=!open;filterToggle.setAttribute('aria-expanded',String(open))}
+ function applyFilters(){
   const lo=Number(low.value||0),hi=Number(high.value||Infinity);
-  if(lo<0||hi<lo){msg.textContent='Проверь диапазон цены';list.replaceChildren();return}
-  rows=data.flat().map(p=>({...p,...classify(p)})).filter(p=>clean([p.name,productArticle(p),shopLabel(p)].join(' ')).includes(clean(q.value))&&(!cat.value||p.category===cat.value)&&(!color.value||p.color_family===color.value||p.colors?.includes(color.value))&&p.price>=lo&&p.price<=hi);
-  if(sort.value!=='default')rows.sort((a,b)=>sort.value==='low'?a.price-b.price:b.price-a.price);
-  i=0;msg.textContent='Найдено '+rows.length+' · цены и наличие уточняй в магазине.'+(data.some(a=>!a.length)?' Часть каталогов недоступна.':'');list.replaceChildren();show()
+  if(low.validity?.badInput||high.validity?.badInput||lo<0||hi<lo){err.textContent='Укажи корректный диапазон цены.';err.hidden=false;return}
+  applied={shop:shop.value,color:color.value,low:low.value,high:high.value};setFilterOpen(false);paintApplied();schedule(true)
  }
- filters.append(field('Магазин',shop),field('Категория',cat),field('Цвет',color),field('Цена от',low),field('Цена до',high),field('Сортировка',sort));
- const fold=e('details',null,'pcfilters'),title=e('summary','Фильтры');fold.append(title,filters);fold.open=innerWidth>740;
- filters.addEventListener('change',()=>{let n=[shop,cat,color,low,high,sort].filter(x=>x.value&&x.value!=='default').length;title.textContent=n?'Фильтры · '+n:'Фильтры'});
- q.setAttribute('aria-label','Название или артикул');let timer;function schedule(){clearTimeout(timer);timer=setTimeout(search,180)}q.oninput=schedule;filters.onchange=search;function back(){if(wardrobe){list.classList.add('wardrobe-grid','wardrobe-catalog-grid');more.classList.add('wardrobe-modal-primary');wardrobeModal('Из магазина',wardrobeSearch(q),fold,msg,list,more)}else modal('Каталог вещей',q,fold,msg,list,more);if(innerWidth>740)q.focus()}back();search()
+ function paintApplied(){
+  const n=Number(!!applied.shop)+Number(!!applied.color)+Number(!!(applied.low||applied.high));
+  filterToggle.replaceChildren(lookUIIcon('filter'),e('span','Фильтры'));if(n)filterToggle.append(e('b',String(n),'store-catalog-filter-count'));filterToggle.classList.toggle('has-filters',n>0);
+  appliedBar.replaceChildren();function chip(text,reset){const b=wardrobeButton('close',text,()=>{reset();syncInputs();paintApplied();schedule(true)},'store-catalog-filter-chip');b.setAttribute('aria-label','Убрать фильтр: '+text);appliedBar.append(b)}
+  if(applied.shop)chip(shops()[applied.shop]||applied.shop,()=>applied.shop='');
+  if(applied.color)chip(colors[applied.color]||applied.color,()=>applied.color='');
+  if(applied.low||applied.high){const fmt=v=>Number(v).toLocaleString('ru-RU');const text=applied.low&&applied.high?fmt(applied.low)+'–'+fmt(applied.high)+' ₽':applied.low?'От '+fmt(applied.low)+' ₽':'До '+fmt(applied.high)+' ₽';chip(text,()=>{applied.low=applied.high=''})}
+  appliedBar.hidden=!n
+ }
+ paintApplied();setFilterOpen(false);
+ function schedule(now=false){clearTimeout(timer);loading=true;const ticket=++seq;const run=()=>{timer=0;return search(ticket)};if(now)void run();else {timer=setTimeout(run,120)}}
+ async function indexHost(host){
+  if(indexed.has(host))return indexed.get(host);
+  const data=await catalog(host);
+  const result=data.map(p=>{const row={...p,...classify(p)};return {p:row,key:clean([row.name,row.title,row.displayName,productArticle(row),shopLabel(row)].filter(Boolean).join(' '))}});
+  if(result.length)indexed.set(host,result);return result
+ }
+ async function search(ticket){
+  loading=true;list.setAttribute('aria-busy','true');status.textContent='Загружаем каталог…';status.hidden=false;more.hidden=true;empty.hidden=true;
+  const hosts=applied.shop?[applied.shop]:[...PREPARED_HOSTS];
+  try{
+   const data=await Promise.all(hosts.map(indexHost));if(ticket!==seq||!list.isConnected)return;
+   const lo=Number(applied.low||0),hi=Number(applied.high||Infinity),query=clean(q.value);
+   rows=data.flat().filter(({p,key})=>key.includes(query)&&(!category||p.category===category)&&(!applied.color||p.color_family===applied.color||p.colors?.includes(applied.color))&&p.price>=lo&&p.price<=hi).map(x=>x.p);
+   if(sort.value!=='default')rows.sort((a,b)=>sort.value==='low'?a.price-b.price:b.price-a.price);
+   i=0;count.textContent=rows.length.toLocaleString('ru-RU')+' '+(rows.length%100>=11&&rows.length%100<=14?'товаров':rows.length%10===1?'товар':rows.length%10>=2&&rows.length%10<=4?'товара':'товаров');
+   const missing=data.some(a=>!a.length);status.textContent=missing?'Часть каталогов сейчас недоступна.':'';status.hidden=!missing;list.replaceChildren();show();
+   empty.hidden=rows.length>0;
+   if(!rows.length){empty.replaceChildren(lookUIIcon('search'),e('strong','Ничего не найдено'),e('p','Попробуй изменить запрос или фильтры.'),btn('Сбросить всё',()=>{q.value='';clear.hidden=true;category='';sort.value='default';applied={shop:'',color:'',low:'',high:''};syncInputs();setFilterOpen(false);paintApplied();paintTabs();schedule(true)},'store-catalog-apply'))}
+  }catch{if(ticket===seq&&list.isConnected){status.textContent='Не удалось загрузить каталог. Попробуй ещё раз.';status.hidden=false;list.replaceChildren();count.textContent='Каталог недоступен';empty.hidden=false;empty.replaceChildren(btn('Повторить',()=>schedule(true),'store-catalog-apply'))}}
+  finally{if(ticket===seq){loading=false;list.setAttribute('aria-busy','false')}}
+ }
+ function show(){for(const p of rows.slice(i,i+pageSize))list.append(storeCatalogCard(p,wardrobe,open));i+=pageSize;more.hidden=i>=rows.length;if(!more.hidden)more.textContent='Показать ещё · '+Math.min(pageSize,rows.length-i)}
+ function open(p){savedScroll=dlg.scrollTop;++seq;clearTimeout(timer);productDetail(p,back)}
+ q.oninput=()=>{clear.hidden=!q.value;schedule()};sort.onchange=()=>schedule(true);
+ function back(){wardrobeModal(wardrobe?'Из магазина':'Каталог вещей',shell);dlg.classList.add('pc-catalog-sheet');dlg.scrollTop=savedScroll;if(loading||!i)schedule(true);else{const visible=rows.slice(0,i);list.replaceChildren(...visible.map(p=>storeCatalogCard(p,wardrobe,open)));dlg.scrollTop=savedScroll}}
+ back()
 }
 function personalRow(p){
  const shorts=p.kind==='shorts';
@@ -899,7 +961,7 @@ function showDeck(host){
 function lookUIIcon(kind){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
- svg.innerHTML=({camera:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1.5-3h5L16 6"/><circle cx="12" cy="13" r="3.5"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',trash:'<path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6M10 10v7m4-7v7"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',edit:'<path d="m15 5 4 4M5 19l4-1L20 7a2.8 2.8 0 0 0-4-4L5 14l-1 5Z"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',external:'<path d="M13 5h6v6M19 5l-9 9"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',hanger:'<path d="M9.7 6.1a2.3 2.3 0 1 1 3.6 1.9L12 9.1v1.4M12 10.5 2.9 16a1.9 1.9 0 0 0 1 3.5h16.2a1.9 1.9 0 0 0 1-3.5L12 10.5Z"/>',wardrobe:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M9 10v3M15 10v3"/>',swap:'<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>',chevron:'<path d="m15 6-6 6 6 6"/>',heart:'<path d="M20.8 9.5c0 4.1-8.8 9.5-8.8 9.5S3.2 13.6 3.2 9.5a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7Z"/>',more:'<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',bag:'<path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',check:'<path d="m5 12 4 4 10-10"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',plus:'<path d="M12 5v14M5 12h14"/>'})[kind]||'';
+ svg.innerHTML=({filter:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="white"/><circle cx="15" cy="17" r="2.5" fill="white"/>',sort:'<path d="M8 5v14m-4-4 4 4 4-4m4-10h4m-4 5h4m-4 5h4"/>',camera:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1.5-3h5L16 6"/><circle cx="12" cy="13" r="3.5"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',trash:'<path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6M10 10v7m4-7v7"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',edit:'<path d="m15 5 4 4M5 19l4-1L20 7a2.8 2.8 0 0 0-4-4L5 14l-1 5Z"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',external:'<path d="M13 5h6v6M19 5l-9 9"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',hanger:'<path d="M9.7 6.1a2.3 2.3 0 1 1 3.6 1.9L12 9.1v1.4M12 10.5 2.9 16a1.9 1.9 0 0 0 1 3.5h16.2a1.9 1.9 0 0 0 1-3.5L12 10.5Z"/>',wardrobe:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M9 10v3M15 10v3"/>',swap:'<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>',chevron:'<path d="m15 6-6 6 6 6"/>',heart:'<path d="M20.8 9.5c0 4.1-8.8 9.5-8.8 9.5S3.2 13.6 3.2 9.5a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7Z"/>',more:'<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',bag:'<path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',check:'<path d="m5 12 4 4 10-10"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',plus:'<path d="M12 5v14M5 12h14"/>'})[kind]||'';
  return svg
 }
 
