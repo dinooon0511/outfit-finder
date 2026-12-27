@@ -510,15 +510,15 @@ async function catalog(host){
  return caches.get(host)
 }
 const shops=()=>Object.fromEntries([...PREPARED_HOSTS].map(h=>[h,brandNames.get(h)||h]));
-function storeCatalogCard(p,wardrobe,open){
- const card=e('article',null,'store-catalog-card'),media=box('store-catalog-media'),picture=btn('',()=>open(p),'store-catalog-picture');picture.setAttribute('aria-label','Подробнее: '+productTitle(p));picture.append(photo(p));
+function storeCatalogCard(p,wardrobe,open,opts={}){
+ const card=e('article',null,'store-catalog-card'),media=box('store-catalog-media'),picture=btn('',()=>open(p),'store-catalog-picture');picture.setAttribute('aria-label','Подробнее: '+productTitle(p));picture.append(opts.favorite?productMedia(p,false):photo(p));
  const fav=productFavorite(p);fav.classList.add('store-catalog-fav');media.append(picture,fav);
  const info=btn('',()=>open(p),'store-catalog-info');info.append(e('small',productBrand(p)),e('strong',productTitle(p)),e('b',productPrice(p)));
  card.append(media,info);
  if(wardrobe){
   const action=wardrobeButton('plus','В гардероб',async()=>{
    if(action.disabled)return;action.disabled=true;action.replaceChildren(e('span','Добавляем…'));
-   try{await add(p,undefined,false,true)}finally{paint()}
+   try{await add(p,undefined,false,!opts.favorite)}finally{paint()}
   },'store-catalog-action');
   function paint(){const owned=has(p);action.disabled=owned;action.replaceChildren(lookUIIcon(owned?'check':'plus'),e('span',owned?'В гардеробе':'В гардероб'));action.setAttribute('aria-label',owned?'Уже в гардеробе':('Добавить в гардероб: '+productTitle(p)))}
   paint();card.append(action)
@@ -526,6 +526,7 @@ function storeCatalogCard(p,wardrobe,open){
  const legal=box('store-catalog-legal');window.PCLOAffiliate?.disclose(legal,p);if(legal.childElementCount)card.append(legal);
  return card
 }
+function favoriteItemCard(p){return storeCatalogCard(p,true,item=>productDetail(item,undefined,{favoriteMedia:true}),{favorite:true})}
 function browse(wardrobe=false){
  wardrobe=wardrobe===true;
  const categories={'':'Все',top:'Верх',bottom:'Низ',layer:'Второй слой',outer:'Верхняя одежда',shoe:'Обувь'};
@@ -650,7 +651,7 @@ function productAction(kind,title,fn,sub){
 }
 function productDetail(p,back,opts={}){
  const owned=!!opts.owned,body=box('product-sheet-body'),hero=box('product-sheet-photo'),info=box('product-sheet-info'),headline=box('product-sheet-title'),actions=box('product-sheet-actions'),footer=box('product-sheet-footer');
- const img=photo(p);if(img.tagName==='IMG')img.loading='eager';hero.append(img);
+ const img=opts.favoriteMedia?productMedia(p,false):photo(p);if(img.tagName==='IMG')img.loading='eager';hero.append(img);
  if(owned)headline.append(e('small','Мой гардероб','product-sheet-brand'));
  else headline.append(e('small',productBrand(p),'product-sheet-brand'));
  headline.append(e('h3',productTitle(p)));
@@ -1571,7 +1572,7 @@ function page(p){
 }
 $('about-app').onclick=()=>modal('О P:CLO',label('Бесплатно подбирай образы из магазинов, собирай капсулы и делись ими. Избранное остаётся в этом браузере.'),label('В PRO можно добавить свои вещи и выбирать образы дня. Первые 7 дней после регистрации — бесплатно, без карты.'),label(notice),btn('Открыть профиль',()=>{dlg.close();navigatePage('account')},'pcbtn dark'));
 $('browse').onclick=browse;
-window.PC={fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount};
+window.PC={fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount,favoriteItemCard};
 $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>navigatePage('looks');
 for(const [id,m] of [['own','mine'],['mixed','mix']])$(id).onclick=()=>gate(()=>{mode=m;found=[];requestedKind='looks';navigatePage('looks')});
 renderFavorites();
