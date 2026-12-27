@@ -1585,7 +1585,7 @@ function page(p){
  if(!root.hidden)closet();if(p==='account')profile()
 }
 $('about-app').onclick=()=>modal('О P:CLO',label('Бесплатно подбирай образы из магазинов, собирай капсулы и делись ими. Избранное остаётся в этом браузере.'),label('В PRO можно добавить свои вещи и выбирать образы дня. Первые 7 дней после регистрации — бесплатно, без карты.'),label(notice),btn('Открыть профиль',()=>{dlg.close();navigatePage('account')},'pcbtn dark'));
-$('browse').onclick=browse;
+
 window.PC={fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount,favoriteItemCard,favoriteFeedback:flash};
 $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>navigatePage('looks');
 for(const [id,m] of [['own','mine'],['mixed','mix']])$(id).onclick=()=>gate(()=>{mode=m;found=[];requestedKind='looks';navigatePage('looks')});
