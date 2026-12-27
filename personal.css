@@ -774,3 +774,14 @@ body #favorites-page button.store-catalog-fav[aria-pressed=true] svg{fill:curren
 body #favorites-page button.store-catalog-fav:focus-visible,body #favorites-page button.store-catalog-picture:focus-visible,body #favorites-page button.store-catalog-info:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 @media(min-width:741px){body #favorites-page .favorite-store-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}}
 @media(min-width:1000px){body #favorites-page .favorite-store-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Compact ad marking: readable visible label and clickable sponsored retailer link. */
+body .product-ad-compact{display:block;color:#575c70;font-size:12px!important;font-weight:450;line-height:1.4;margin:5px 0 2px;padding:0;min-width:0;overflow-wrap:normal;word-break:normal;text-align:left}
+body .product-ad-compact a{display:inline;color:var(--blue,#323e85);font:inherit;text-decoration:underline;text-underline-offset:2px;white-space:normal;overflow-wrap:normal}
+body .product-ad-compact a:focus-visible{outline:2px solid var(--blue,#323e85);outline-offset:2px;border-radius:2px}
+.store-catalog-legal{margin:5px 2px 2px;padding:4px 2px 0}
+body .store-catalog-legal .product-ad-compact{margin:0!important;overflow-wrap:normal}
+body .collection-item>.product-ad-compact{margin:0 9px 9px;padding-top:0}
+body #results .look-piece>.product-ad-compact{padding:0 8px 7px;margin:0}
+body .purchase-item-legal .product-ad-compact,body .wardrobe-catalog-legal .product-ad-compact{margin:0}
+@media(max-width:360px){body .product-ad-compact{font-size:11.5px!important}}

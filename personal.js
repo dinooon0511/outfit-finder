@@ -686,7 +686,7 @@ function productDetail(p,back,opts={}){
   const primary=productLink(p,'Перейти в магазин','product-sheet-primary');primary.append(lookUIIcon('external'));footer.append(primary,productFavorite(p));
  }
  body.append(hero,info);if(actions.childElementCount)body.append(actions);if(rows.childElementCount)body.append(spec);
- if(!owned){const legal=box('product-sheet-legal');legal.append(e('p','Цена и наличие уточняются в магазине.'));window.PCLOAffiliate?.disclose(legal,p);body.append(legal)}
+ if(!owned){const legal=box('product-sheet-legal');legal.append(e('p','Цена и наличие уточняются в магазине.'));window.PCLOAffiliate?.disclose(legal,p,{full:true});body.append(legal)}
  modal('О вещи',body,footer);dlg.classList.add('pc-product-sheet');productSheetHeader('О вещи',back);
 }
 function showPurchaseSheet(items,replace){
@@ -836,6 +836,7 @@ function collectionItem(p,o,opts={}){
  const owned=has(p),locked=(o.locked||[]).includes(p.url),wrap=box('collection-item'+(locked?' personal-look-locked':'')),picture=box('personal-look-picture'),caption=box('personal-look-caption'),t=btn('',()=>opts.editor?opts.lock?.():productDetail(p,opts.back,{owned,replace:opts.disabled||locked?undefined:opts.replace}),'personal-look-item');
  if(opts.editor)t.setAttribute('aria-label',(locked?'Открепить ':'Закрепить ')+productTitle(p));
  picture.append(photo(p));caption.append(e('span',productTitle(p)),e('strong',owned?'✓ В гардеробе':productPrice(p),owned?'owned-label':'purchase-label'));t.append(picture,caption);wrap.append(t);
+ if(!owned)window.PCLOAffiliate?.disclose(wrap,p);
  if(locked){const pin=productIconButton('lock','Снять закрепление',opts.lock||(()=>{}),'collection-pin');pin.disabled=!!opts.disabled||!opts.lock;wrap.append(pin)}
  if(opts.lock||opts.replace||opts.remove){
   const details=e('details',null,'collection-item-menu'),trigger=e('summary');trigger.setAttribute('aria-label','Действия: '+productTitle(p));trigger.append(lookUIIcon('more'));
