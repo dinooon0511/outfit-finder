@@ -139,15 +139,17 @@ async function cloud(action,next){
  if(err)return new Response(null,{status:status>=400?status:503});
  return Response.json(data)
 }
-async function request(action='state',next){
- if(pending){if(action!=='state')flash('Синхронизация ещё идёт. Повтори действие через секунду.');return false}
+let requestQueue=Promise.resolve();
+function enqueueRequest(task){const job=requestQueue.then(task,task);requestQueue=job.catch(()=>false);return job}
+function request(action='state',next){return enqueueRequest(()=>requestNow(action,next))}
+async function requestNow(action='state',next,quietConflict=false){
  pending=true;
  const write=action!=='state';
  try{
   const r=await cloud(action,next);
   if(!r.ok){
    if(r.status===413){flash('Превышен лимит 12 МБ. Уменьши размер фото.');return false}
-   if(write&&[401,403,409].includes(r.status)){flash('Доступ или данные изменились. Обновляю гардероб.');pending=false;await request();return false}
+   if(write&&[401,403,409].includes(r.status)){if(!quietConflict||r.status!==409)flash('Доступ или данные изменились. Обновляю гардероб.');pending=false;await requestNow();return r.status===409&&quietConflict?'conflict':false}
    throw Error()
   }
   const {data,...info}=await r.json();
@@ -163,8 +165,19 @@ async function request(action='state',next){
 }
 const check=()=>request();
 async function save(change){
- if(!active()||!online){flash('Проверь подключение и доступ PRO');await check();return false}
- const next=structuredClone(state);change(next);return request('save',next)
+ const owner=state.owner;
+ return enqueueRequest(async()=>{
+  if(!owner||state.owner!==owner)return false;
+  if(!online)await requestNow();
+  if(!active()||!online||state.owner!==owner){flash('Проверь подключение и доступ PRO');return false}
+  for(let attempt=0;attempt<2;attempt++){
+   const next=structuredClone(state);change(next);
+   const result=await requestNow('save',next,attempt===0);
+   if(result!=='conflict')return result;
+   if(state.owner!==owner||!active()||!online)return false;
+  }
+  return false
+ })
 }
 function localFit(){
  if(!active())return {};
@@ -455,7 +468,7 @@ async function add(p,old,keepResults=false,keepOpen=false){
  p={...p,personal:true,price:0,currency:'RUB',available:true};
  if(await save(s=>{
   if(old){s.items=s.items.map(x=>x.url===old.url?p:x);s.looks=s.looks.map(l=>({...l,items:l.items.map(x=>x.url===old.url?stripPhoto(p):x)}))}
-  else s.items.unshift(p)
+  else if(!s.items.some(x=>x.url===p.url))s.items.unshift(p)
  })){if(!keepOpen)dlg.close();flash('Вещь сохранена в гардеробе');return true}return false
 }
 function offer(node,p){
@@ -786,7 +799,7 @@ function dailySelection(s=state){return s.today?.look||s.looks.find(l=>outfitKey
 function updateDailySelection(s,key,next){if(s.today?.key===key)s.today={...s.today,key:outfitKey(next.items),look:cleanLook(next)}}
 function removePersonalFavorite(s,key){if(s.today?.key===key&&!s.today.look){const old=s.looks.find(l=>outfitKey(l.items)===key);if(old)s.today.look=cleanLook(old)}s.looks=s.looks.filter(l=>outfitKey(l.items)!==key)}
 function chooseDailySelection(s,o){s.today={time:now(),key:outfitKey(o.items),look:cleanLook(o)}}
-function savePersonal(o){if(!active())return;const key=outfitKey(o.items);if(state.looks.some(l=>outfitKey(l.items)===key))return flash('Уже сохранено');return save(s=>s.looks.unshift(cleanLook(o))).then(ok=>{if(ok)flash(o.capsule?'Капсула сохранена':'Образ сохранён');return ok})}
+function savePersonal(o){if(!active())return;const key=outfitKey(o.items);if(state.looks.some(l=>outfitKey(l.items)===key))return flash('Уже сохранено');return save(s=>{if(!s.looks.some(l=>outfitKey(l.items)===key&&!!l.capsule===!!o.capsule))s.looks.unshift(cleanLook(o))}).then(ok=>{if(ok)flash(o.capsule?'Капсула сохранена':'Образ сохранён');return ok})}
 function completePublic(o,card){
  const missing=o.missing?.filter(k=>!o.items.some(p=>p.category===k))||[];
  if(!missing.length)return;
@@ -1572,7 +1585,7 @@ function page(p){
 }
 $('about-app').onclick=()=>modal('О P:CLO',label('Бесплатно подбирай образы из магазинов, собирай капсулы и делись ими. Избранное остаётся в этом браузере.'),label('В PRO можно добавить свои вещи и выбирать образы дня. Первые 7 дней после регистрации — бесплатно, без карты.'),label(notice),btn('Открыть профиль',()=>{dlg.close();navigatePage('account')},'pcbtn dark'));
 $('browse').onclick=browse;
-window.PC={fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount,favoriteItemCard};
+window.PC={fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount,favoriteItemCard,favoriteFeedback:flash};
 $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>navigatePage('looks');
 for(const [id,m] of [['own','mine'],['mixed','mix']])$(id).onclick=()=>gate(()=>{mode=m;found=[];requestedKind='looks';navigatePage('looks')});
 renderFavorites();

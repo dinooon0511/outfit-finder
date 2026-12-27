@@ -11,7 +11,7 @@ const spec={
 const keys=Object.keys(spec), clone=x=>JSON.parse(JSON.stringify(x)), obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x), same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const empty=k=>spec[k].single?null:[];
 const validProduct=p=>obj(p)&&typeof p.url==='string'&&/^https?:\/\//i.test(p.url)&&p.url.length<=4096&&typeof p.name==='string'&&Number.isFinite(p.price)&&p.price>=0;
-const validLook=x=>obj(x)&&Array.isArray(x.items)&&x.items.length>=2&&x.items.length<=5&&x.items.every(validProduct)&&Number.isFinite(x.total);
+const validLook=x=>obj(x)&&Array.isArray(x.items)&&x.items.length>=1&&x.items.length<=20&&x.items.every(validProduct)&&Number.isFinite(x.total);
 const validCapsule=x=>obj(x)&&x.schema===1&&typeof x.id==='string'&&Array.isArray(x.items)&&x.items.length>=6&&x.items.length<=20&&x.items.every(validProduct)&&obj(x.filters)&&Array.isArray(x.stores)&&x.stores.length>=1&&x.stores.length<=3&&x.stores.every(u=>typeof u==='string'&&/^https?:\/\//i.test(u))&&Number.isFinite(x.total)&&Number.isFinite(x.lookCount)&&(!x.hosts||Array.isArray(x.hosts));
 function validate(k,v){
  if(v===null&&spec[k].single)return v;
@@ -43,14 +43,15 @@ function create(storage,options={}){
  const prefix='finder-account-v1:',makeRev=()=>globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random();
  function load(uid){const raw=storage.getItem(prefix+uid);if(!raw)return {data:{},ops:{}};const x=JSON.parse(raw);if(!obj(x.data)||!obj(x.ops))throw Error('Кэш аккаунта повреждён');return x}
  function save(uid,x){storage.setItem(prefix+uid,JSON.stringify(x))}
- function guest(){const out={};for(const k of keys){const raw=storage.getItem(k);out[k]=raw===null?empty(k):validate(k,JSON.parse(raw))}return out}
+ const invalidGuest=new Set();
+ function guest(){const out={};for(const k of keys){try{const raw=storage.getItem(k);out[k]=raw===null?empty(k):validate(k,JSON.parse(raw));invalidGuest.delete(k)}catch{invalidGuest.add(k);out[k]=empty(k)}}return out}
  function readData(uid){const data=uid?load(uid).data:guest();return Object.fromEntries(keys.map(k=>[k,data[k]??empty(k)]))}
  function read(k){if(!keys.includes(k))throw Error('Unknown storage key');const v=view[k]??empty(k);return v===null?null:JSON.stringify(v)}
  function write(k,raw){
   if(blocked)throw Error('Аккаунт переключается');
   if(!keys.includes(k))throw Error('Unknown storage key');
   const next=validate(k,JSON.parse(raw)),before=view[k]??empty(k);
-  if(!scope){storage.setItem(k,JSON.stringify(next));view[k]=next;return}
+  if(!scope){if(invalidGuest.has(k))throw Error('Сохранённые данные повреждены. Исходная копия не изменена.');storage.setItem(k,JSON.stringify(next));view[k]=next;return}
   const cache=load(scope),delta=changes(k,before,next);
   if(!delta.length){view[k]=next;return}
   cache.data[k]=overlay(k,cache.data[k]??empty(k),delta);
@@ -69,7 +70,7 @@ function create(storage,options={}){
    const cache=load(scope);
    for(const k of keys){const delta=changes(k,view[k]??empty(k),next[k]),ops=new Map((cache.ops[k]||[]).map(x=>[x.id,x]));cache.data[k]=overlay(k,cache.data[k]??empty(k),delta);for(const d of delta)ops.set(d.id,{...d,rev:makeRev()});cache.ops[k]=[...ops.values()]}
    save(scope,cache);view=readData(scope);schedule();
-  }else{for(const k of keys)if(next[k]!==null)storage.setItem(k,JSON.stringify(next[k]));view=next}
+  }else{if(invalidGuest.size)throw Error('Локальные данные повреждены. Сначала сохрани исходную копию.');for(const k of keys)if(next[k]!==null)storage.setItem(k,JSON.stringify(next[k]));view=next}
   refresh(snapshot(),false);return snapshot();
  }
  function hasGuest(){try{if(scope&&load(scope).guestImported)return false;const d=guest();return keys.some(k=>spec[k].single?d[k]!=null:d[k].length>0)}catch{return false}}
