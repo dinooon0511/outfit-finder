@@ -134,3 +134,51 @@ main>header{padding:12px 0}
 .looks-home button.looks-chip{max-width:100%;min-height:44px;overflow-wrap:anywhere}
 .looks-home button.looks-segment:focus-visible{outline-color:#fff;outline-offset:1px}
 @media(prefers-reduced-motion:reduce){.looks-home button{transition:none}}
+
+/* Daily weather: an understated inline control, not a second primary action. */
+#closet-page .looks-home button.looks-weather{background:transparent;box-shadow:none;color:var(--blue);min-height:44px;padding:4px 8px;border-radius:10px;text-align:left}
+.looks-weather-city{gap:7px}.looks-weather-city span{font-size:clamp(13px,3.8vw,16px);font-weight:550}
+.looks-weather-city svg{width:18px;height:18px}.looks-weather-city .weather-chevron{font-size:15px;opacity:.65}
+.looks-weather-degree strong{font-size:clamp(18px,5vw,25px);font-weight:600;letter-spacing:-.04em}
+.weather-city-list{display:grid;gap:6px;max-height:40dvh;overflow-y:auto;overscroll-behavior:contain}
+.pcmodal .weather-city-choice{display:grid;gap:4px;text-align:left;min-height:48px;width:100%;padding:10px 12px;border:0;border-radius:12px;background:var(--soft);color:var(--blue);font:inherit;cursor:pointer}
+.weather-city-choice strong{font-size:15px}.weather-city-choice small{font-size:12px;color:var(--muted)}
+.weather-gps{width:100%;min-height:44px}.weather-credit{display:block;color:var(--muted);font-size:11px;text-align:right}
+.weather-manual:empty,.weather-city-list:empty{display:none}
+.weather-manual{display:grid;gap:8px}
+.daily-dialog{position:fixed;inset:0 auto auto 50%;transform:translateX(-50%);margin:0;top:max(14px,env(safe-area-inset-top));width:min(96vw,540px);max-width:96vw;max-height:calc(100dvh - 28px);border:0;border-radius:26px;padding:16px;background:var(--paper);color:var(--blue);box-shadow:0 12px 60px #10163845;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.daily-dialog::backdrop{background:#1216328c;backdrop-filter:blur(5px)}
+body:has(.daily-dialog[open]){overflow:hidden}
+.daily-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.daily-dialog-head h2{margin:0;font-size:23px;font-weight:650;color:var(--blue)}
+.daily-close{min-width:44px;min-height:44px;border:0;border-radius:50%;background:white;color:var(--blue);font:400 28px/1 Manrope,sans-serif;cursor:pointer}
+.daily-deck-host{display:grid;gap:10px}.daily-progress{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:600}
+.daily-progress-track{display:flex;gap:4px;flex:1}.daily-progress-track i{height:4px;flex:1;border-radius:8px;background:#d6d7e3}.daily-progress-track i.on{background:var(--blue)}
+.daily-card-stage{overflow:hidden;padding:4px 1px 5px;min-width:0}
+.daily-swipe-card{position:relative;padding:12px;background:var(--white);border-radius:20px;box-shadow:var(--card);touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;transform-origin:50% 65%;cursor:grab}
+.daily-swipe-card:active{cursor:grabbing}.daily-swipe-card img{pointer-events:none;-webkit-user-drag:none}
+.daily-swipe-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 3px 12px}
+.daily-swipe-info strong{font-size:17px;font-weight:650}.daily-swipe-info small{color:var(--muted);font-size:12px;text-align:right}
+.daily-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.daily-piece{display:flex;flex-direction:column;gap:5px;min-width:0;border-radius:14px;background:var(--soft);padding:7px;overflow:hidden;text-align:center}
+.daily-piece img,.daily-piece .pcblank{display:block;width:100%;height:clamp(76px,15dvh,142px);object-fit:contain;object-position:center;background:transparent;margin:0}
+.daily-piece span{font-size:12px;line-height:1.2;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.daily-pieces:has(>.daily-piece:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.daily-swipe-badge{position:absolute;top:24px;right:18px;padding:8px 13px;border:2px solid #33764a;background:#fff;color:#33764a;font-size:15px;font-weight:700;border-radius:12px;opacity:0;pointer-events:none;transform:rotate(8deg)}
+.daily-swipe-badge.no{right:auto;left:18px;transform:rotate(-8deg);border-color:#9c4a4b;color:#9c4a4b}
+.daily-vote-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.daily-vote-actions button{border:0;cursor:pointer;border-radius:24px;min-height:48px;padding:9px 5px;font:550 14px/1.2 Manrope,sans-serif;color:var(--blue);background:var(--soft)}
+.daily-vote-actions .daily-vote-yes{background:var(--action);color:white}.daily-vote-actions button:disabled{opacity:.55}
+.daily-swipe-hint{margin:0;text-align:center;color:var(--muted);font-size:11px}
+.daily-summary{display:grid;gap:12px}.daily-summary h3{margin:0;font-size:19px;color:var(--blue)}
+.daily-result{display:grid;gap:10px;background:var(--white);border-radius:18px;padding:10px}
+.daily-loading{min-height:220px;display:grid;place-content:center;justify-items:center;gap:12px}
+.daily-spinner{border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;width:30px;height:30px;animation:daily-spin .8s linear infinite}
+@keyframes daily-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+ .daily-dialog{inset:0;transform:none;width:100%;max-width:none;height:100dvh;max-height:100dvh;border-radius:0;padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+ .daily-dialog-head{margin-bottom:8px}
+ .daily-piece img,.daily-piece .pcblank{height:clamp(75px,16dvh,136px)}
+}
+@media(max-height:650px){.daily-piece img,.daily-piece .pcblank{height:clamp(56px,12dvh,90px)}}
+@media(prefers-reduced-motion:reduce){.daily-spinner{animation:none}}
