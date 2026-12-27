@@ -901,43 +901,105 @@ function showDailyDeck(options,weather){
   const o=options[index],progress=box('daily-progress'),track=box('daily-progress-track');
   progress.append(e('span',String(index+1).padStart(2,'0')+' / '+String(options.length).padStart(2,'0')));
   options.forEach((_,i)=>track.append(e('i',null,i<=index?'on':'')));progress.append(track);
-  const card=box('daily-swipe-card'),status=box('daily-swipe-badge'),info=box('daily-swipe-info');status.setAttribute('aria-hidden','true');
-  info.append(e('strong','На каждый день'),e('small',[weather.city,weather.temp!==''?((+weather.temp>0?'+':'')+weather.temp+'°C'):''].filter(Boolean).join(' · ')));
-  card.append(info,dailyPieces(o),status);card.tabIndex=0;
-  let start=null,x=0,axis='',lastX=0,lastTime=0,velocity=0;
-  function paintDrag(){
-   frame=0;card.style.transform='translate3d('+x+'px,0,0) rotate('+Math.max(-12,Math.min(12,x/20))+'deg)';
-   status.textContent=x>=0?'Нравится':'Не нравится';status.classList.toggle('no',x<0);status.style.opacity=String(Math.min(1,Math.abs(x)/70))
+  const stage=box('daily-card-stage');
+  function makeCard(outfit,preview=false){
+   const el=box(preview?'daily-swipe-card daily-next-card':'daily-swipe-card'),info=box('daily-swipe-info');
+   info.append(e('strong','На каждый день'),e('small',[weather.city,weather.temp!==''?((+weather.temp>0?'+':'')+weather.temp+'°C'):''].filter(Boolean).join(' · ')));
+   el.append(info,dailyPieces(outfit));
+   if(preview)el.setAttribute('aria-hidden','true');
+   return el
   }
+  const next=options[index+1]?makeCard(options[index+1],true):null;
+  const card=makeCard(o),likeBadge=e('span','♡ Нравится','daily-swipe-badge daily-like-badge'),noBadge=e('span','× Не нравится','daily-swipe-badge daily-no-badge');
+  likeBadge.setAttribute('aria-hidden','true');noBadge.setAttribute('aria-hidden','true');
+  card.append(likeBadge,noBadge);card.tabIndex=0;card.setAttribute('aria-label','Образ. Смахни вправо, если нравится, или влево, если не нравится.');
+  if(next)stage.append(next);stage.append(card);
+  let gesture=null,x=0,y=0,velocity=0,lastX=0,lastTime=0;
+  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+  function paintDrag(){
+   frame=0;const rotation=clamp(x/13,-23,23),amount=clamp((Math.abs(x)-8)/70,0,1);
+   card.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+rotation+'deg)';
+   likeBadge.style.opacity=x>0?String(amount):'0';noBadge.style.opacity=x<0?String(amount):'0';
+   if(next){const t=clamp(Math.abs(x)/170,0,1);next.style.transform='translate3d(0,'+(8*(1-t))+'px,0) scale('+(.955+.045*t)+')';next.style.opacity=String(.72+.28*t)}
+  }
+  function stopFrame(){if(frame)cancelAnimationFrame(frame);frame=0}
   function vote(like){
-   if(locked||!dailyDialog.open)return;locked=true;start=null;cancelAnimationFrame(frame);frame=0;
-   no.disabled=yes.disabled=true;card.style.transition=reduced()?'none':'transform 200ms ease-out, opacity 200ms ease-out';card.style.transform='translate3d('+(like?1:-1)*Math.max(500,card.clientWidth*1.35)+'px,0,0) rotate('+(like?14:-14)+'deg)';card.style.opacity='0';
-   setTimeout(()=>{if(!dailyDialog.open||!card.isConnected)return;if(like)liked.push(o);index++;draw()},reduced()?0:205)
+   if(locked||!dailyDialog.open||!card.isConnected)return;
+   locked=true;gesture=null;stopFrame();no.disabled=yes.disabled=true;previous.disabled=true;
+   // Animate the entire foreground card away while the next card becomes visible.
+   const dir=like?1:-1,duration=reduced()?0:290,distance=Math.max(560,(dailyDialog.clientWidth||card.clientWidth)+card.clientWidth*.55);
+   likeBadge.style.opacity=like?'1':'0';noBadge.style.opacity=like?'0':'1';
+   card.style.transition=duration?'transform 290ms cubic-bezier(.18,.72,.26,1), opacity 290ms ease-in':'none';
+   card.style.transform='translate3d('+dir*distance+'px,'+clamp(y,-60,60)+'px,0) rotate('+dir*27+'deg)';card.style.opacity='0';
+   if(next){next.style.transition=duration?'transform 290ms ease-out, opacity 290ms ease-out':'none';next.style.transform='translate3d(0,0,0) scale(1)';next.style.opacity='1'}
+   setTimeout(()=>{if(!dailyDialog.open||!stage.isConnected)return;if(like)liked.push(o);index++;draw()},duration+20)
   }
   function reset(){
-   start=null;axis='';x=0;cancelAnimationFrame(frame);frame=0;card.style.transition=reduced()?'none':'transform 150ms ease-out';card.style.transform='';status.style.opacity='0'
+   gesture=null;stopFrame();x=y=0;
+   card.style.transition=reduced()?'none':'transform 220ms cubic-bezier(.2,.8,.25,1)';
+   card.style.transform='translate3d(0,0,0) rotate(0deg)';likeBadge.style.opacity=noBadge.style.opacity='0';
+   if(next){next.style.transition=card.style.transition;next.style.transform='';next.style.opacity=''}
   }
-  card.addEventListener('pointerdown',ev=>{
-   if(locked||!ev.isPrimary||ev.button!==0)return;start={id:ev.pointerId,x:ev.clientX,y:ev.clientY};axis='';x=0;lastX=ev.clientX;lastTime=performance.now();velocity=0;card.style.transition='none'
+  function begin(source,id,px,py){
+   if(locked||gesture)return;
+   gesture={source,id,x:px,y:py};x=y=velocity=0;lastX=px;lastTime=performance.now();card.style.transition='none';if(next)next.style.transition='none'
+  }
+  function move(source,id,px,py){
+   if(!gesture||gesture.source!==source||gesture.id!==id||locked)return;
+   const t=performance.now(),dt=t-lastTime;
+   if(dt>0)velocity=(px-lastX)/dt;lastX=px;lastTime=t;
+   x=px-gesture.x;y=clamp((py-gesture.y)*.45,-80,80);
+   if(!frame)frame=requestAnimationFrame(paintDrag)
+  }
+  function end(source,id,px,py){
+   if(!gesture||gesture.source!==source||gesture.id!==id||locked)return;
+   const dx=px-gesture.x,dy=py-gesture.y,threshold=clamp(card.clientWidth*.20,48,88);
+   // Slow drags and quick flicks are both accepted; vertical motion alone never votes.
+   const fast=Math.abs(dx)>=32&&Math.abs(velocity)>=.42&&Math.sign(dx)===Math.sign(velocity)&&performance.now()-lastTime<110;
+   if(Math.abs(dx)>Math.abs(dy)*.8&&(Math.abs(dx)>=threshold||fast)){x=dx;y=clamp(dy*.45,-80,80);stopFrame();paintDrag();vote(dx>0)}else reset()
+  }
+  function cancel(source,id){if(gesture&&gesture.source===source&&(id==null||gesture.id===id)&&!locked)reset()}
+  const touchById=(list,id)=>Array.from(list).find(t=>t.identifier===id);
+  // Safari / Telegram WebKit: use native touch events, with non-passive listeners
+  // on the stable stage. Browser scroll/selection must not take over a card drag.
+  stage.addEventListener('touchstart',ev=>{
+   if(locked||ev.touches.length!==1){cancel('touch');return}
+   const t=ev.changedTouches[0];if(!t)return;
+   if(ev.cancelable)ev.preventDefault();
+   // A touchstart can follow pointerdown on hybrid devices. There is only one owner.
+   if(gesture?.source==='pointer')reset();
+   begin('touch',t.identifier,t.clientX,t.clientY)
+  },{passive:false});
+  stage.addEventListener('touchmove',ev=>{
+   if(gesture?.source!=='touch')return;
+   if(ev.cancelable)ev.preventDefault();
+   if(ev.touches.length!==1){cancel('touch');return}
+   const t=touchById(ev.touches,gesture.id);if(t)move('touch',t.identifier,t.clientX,t.clientY)
+  },{passive:false});
+  stage.addEventListener('touchend',ev=>{
+   if(gesture?.source!=='touch')return;
+   const t=touchById(ev.changedTouches,gesture.id);if(!t)return;
+   if(ev.cancelable)ev.preventDefault();end('touch',t.identifier,t.clientX,t.clientY)
+  },{passive:false});
+  stage.addEventListener('touchcancel',()=>cancel('touch'),{passive:true});
+  // Mouse, pen, and pointer-only touch devices. Capture on the stationary stage
+  // immediately, so movement is retained when the foreground card leaves it.
+  stage.addEventListener('pointerdown',ev=>{
+   if(locked||gesture||ev.isPrimary===false||ev.button!==0)return;
+   if(ev.pointerType==='touch'&&'ontouchstart' in window)return;
+   if(ev.cancelable)ev.preventDefault();begin('pointer',ev.pointerId,ev.clientX,ev.clientY);
+   try{stage.setPointerCapture(ev.pointerId)}catch{}
   });
-  card.addEventListener('pointermove',ev=>{
-   if(!start||start.id!==ev.pointerId||locked)return;
-   const dx=ev.clientX-start.x,dy=ev.clientY-start.y;
-   if(!axis){if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;if(Math.abs(dy)>Math.abs(dx)){reset();return}axis='x';try{card.setPointerCapture(ev.pointerId)}catch{}}
-   const t=performance.now();if(t-lastTime>0)velocity=(ev.clientX-lastX)/(t-lastTime);lastX=ev.clientX;lastTime=t;x=dx;if(!frame)frame=requestAnimationFrame(paintDrag)
-  });
-  card.addEventListener('pointerup',ev=>{
-   if(!start||start.id!==ev.pointerId||locked)return;
-   const dx=ev.clientX-start.x,threshold=Math.min(100,Math.max(54,card.clientWidth*.22));
-   if(axis==='x'&&(Math.abs(dx)>=threshold||(Math.abs(dx)>30&&Math.abs(velocity)>.55&&performance.now()-lastTime<100)))vote(dx>0);else reset()
-  });
-  card.addEventListener('pointercancel',()=>{if(!locked)reset()});
-  card.addEventListener('lostpointercapture',()=>{if(start&&!locked)reset()});
-  card.addEventListener('pointerleave',()=>{if(start&&!axis&&!locked)reset()});
+  stage.addEventListener('pointermove',ev=>move('pointer',ev.pointerId,ev.clientX,ev.clientY));
+  stage.addEventListener('pointerup',ev=>end('pointer',ev.pointerId,ev.clientX,ev.clientY));
+  stage.addEventListener('pointercancel',ev=>cancel('pointer',ev.pointerId));
+  stage.addEventListener('lostpointercapture',ev=>cancel('pointer',ev.pointerId));
+  stage.addEventListener('contextmenu',ev=>ev.preventDefault());
+  stage.addEventListener('dragstart',ev=>ev.preventDefault());
   card.addEventListener('keydown',ev=>{if(['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();vote(ev.key==='ArrowRight')}});
   const actions=box('daily-vote-actions'),no=btn('×  Не нравится',()=>vote(false),'daily-vote-no'),yes=btn('♡  Нравится',()=>vote(true),'daily-vote-yes');actions.append(no,yes);
-  const hint=e('p','Влево — пропустить · вправо — нравится','daily-swipe-hint');
-  host.append(progress,box('daily-card-stage'),actions,hint);host.children[1].append(card);if(index)host.append(btn('Предыдущий образ',back,'pclink'));
+  const hint=e('p','Влево — пропустить · вправо — нравится','daily-swipe-hint'),previous=btn('Предыдущий образ',back,'pclink');
+  host.append(progress,stage,actions,hint);if(index)host.append(previous);
  }
  draw()
 }

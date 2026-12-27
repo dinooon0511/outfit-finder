@@ -154,8 +154,11 @@ body:has(.daily-dialog[open]){overflow:hidden}
 .daily-close{min-width:44px;min-height:44px;border:0;border-radius:50%;background:white;color:var(--blue);font:400 28px/1 Manrope,sans-serif;cursor:pointer}
 .daily-deck-host{display:grid;gap:10px}.daily-progress{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:600}
 .daily-progress-track{display:flex;gap:4px;flex:1}.daily-progress-track i{height:4px;flex:1;border-radius:8px;background:#d6d7e3}.daily-progress-track i.on{background:var(--blue)}
-.daily-card-stage{overflow:hidden;padding:4px 1px 5px;min-width:0}
-.daily-swipe-card{position:relative;padding:12px;background:var(--white);border-radius:20px;box-shadow:var(--card);touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;transform-origin:50% 65%;cursor:grab}
+.daily-card-stage{position:relative;isolation:isolate;overflow:visible;padding:4px 1px 10px;min-width:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.daily-card-stage *{touch-action:none;-webkit-touch-callout:none}
+.daily-card-stage>.daily-swipe-card:not(.daily-next-card){z-index:2}
+.daily-card-stage>.daily-next-card{position:absolute;inset:4px 1px 10px;z-index:1;pointer-events:none;transform:translate3d(0,8px,0) scale(.955);opacity:.72;overflow:hidden}
+.daily-swipe-card{position:relative;padding:12px;background:var(--white);border-radius:20px;box-shadow:var(--card);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform,opacity;transform-origin:50% 65%;cursor:grab}
 .daily-swipe-card:active{cursor:grabbing}.daily-swipe-card img{pointer-events:none;-webkit-user-drag:none}
 .daily-swipe-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 3px 12px}
 .daily-swipe-info strong{font-size:17px;font-weight:650}.daily-swipe-info small{color:var(--muted);font-size:12px;text-align:right}
@@ -164,8 +167,9 @@ body:has(.daily-dialog[open]){overflow:hidden}
 .daily-piece img,.daily-piece .pcblank{display:block;width:100%;height:clamp(76px,15dvh,142px);object-fit:contain;object-position:center;background:transparent;margin:0}
 .daily-piece span{font-size:12px;line-height:1.2;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .daily-pieces:has(>.daily-piece:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
-.daily-swipe-badge{position:absolute;top:24px;right:18px;padding:8px 13px;border:2px solid #33764a;background:#fff;color:#33764a;font-size:15px;font-weight:700;border-radius:12px;opacity:0;pointer-events:none;transform:rotate(8deg)}
-.daily-swipe-badge.no{right:auto;left:18px;transform:rotate(-8deg);border-color:#9c4a4b;color:#9c4a4b}
+.daily-swipe-badge{position:absolute;z-index:4;top:48px;padding:9px 13px;border:2px solid currentColor;background:#fff;font-size:clamp(15px,4.2vw,20px);line-height:1.15;font-weight:750;border-radius:13px;opacity:0;pointer-events:none;white-space:nowrap;box-shadow:0 3px 14px #0002}
+.daily-like-badge{left:12px;color:#287947;transform:rotate(-9deg)}
+.daily-no-badge{right:12px;color:#b2474c;transform:rotate(9deg)}
 .daily-vote-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .daily-vote-actions button{border:0;cursor:pointer;border-radius:24px;min-height:48px;padding:9px 5px;font:550 14px/1.2 Manrope,sans-serif;color:var(--blue);background:var(--soft)}
 .daily-vote-actions .daily-vote-yes{background:var(--action);color:white}.daily-vote-actions button:disabled{opacity:.55}
