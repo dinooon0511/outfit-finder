@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "humanist.clothing",
-  "generatedAt": "2026-12-25T05:59:18.126Z",
+  "generatedAt": "2026-12-27T18:07:05.333Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 99,
@@ -10,8 +10,8 @@
   "partial": false,
   "coverage": {
     "top": 17,
-    "bottom": 11,
-    "layer": 18,
+    "bottom": 10,
+    "layer": 19,
     "outer": 11,
     "shoe": 0
   },
@@ -755,14 +755,14 @@
       "attributes": "",
       "productCategory": "верхняя одежда",
       "color": "графит",
-      "image": "https://avatars.mds.yandex.net/get-yastore/23033463/mf8xd9bgql42gzkh7qblkmlmbztx9tgd/orig",
+      "image": "https://avatars.mds.yandex.net/get-yastore/23155092/rcdnf94mm8bn8rb698lqxt9x6hv9q9ms/orig",
       "imageAlternatives": [
-        "https://avatars.mds.yandex.net/get-yastore/23033463/mf8xd9bgql42gzkh7qblkmlmbztx9tgd/orig",
-        "https://avatars.mds.yandex.net/get-yastore/23033463/mwjr5d7mct6mc849vhqf4nlxf2vv5578/orig",
-        "https://avatars.mds.yandex.net/get-yastore/23033463/rv2gchqz4xhmr942d96k7pmprsrbn58l/orig",
-        "https://avatars.mds.yandex.net/get-yastore/19797748/k72jtk6l9c2tzbkf7j2b9nx6kgxsj9qb/orig",
-        "https://avatars.mds.yandex.net/get-yastore/19797748/x9gsv76h2w27xr22dzntr6fjvzdw7ll7/orig",
-        "https://avatars.mds.yandex.net/get-yastore/22365994/98mdtfq5mps78jchdvbnthv9fjqdtgxp/orig"
+        "https://avatars.mds.yandex.net/get-yastore/23155092/rcdnf94mm8bn8rb698lqxt9x6hv9q9ms/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23551740/nrzlhz7bg5pnmclvpdvsj6xt24clqr7t/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23033463/f25c7plbp6vtjkxhrxxgctfxmkjvbdcp/orig",
+        "https://avatars.mds.yandex.net/get-yastore/19797748/t2j4s42wblb8bmwh2s8nj42qnsvmdc5f/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23155092/9k5gbc7j8rpr6z68rqxx7f78q95v8mmj/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23033463/h4d92r8kcfsmrdgvqmztz7fcpsn64rpq/orig"
       ],
       "price": 35900,
       "currency": "RUB",
@@ -865,42 +865,18 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Брюки с разрезом Origami",
-      "description": "Многогранные и раскрывающиеся, как одноимённый вид японского искусства, где через линии и складки происходит превращение: плоскости – в объём, а простого – в сложное. Эту философию мы попробовали применить к тому, что носим ежедневно.\nПродумывая форму, воспользовались любимым приёмом и сделали брюки трансформирующимся – по желанию, поводу и настроению. В результате, они так же легко преобразуются из офисных в прогулочные и тусовочные, как бумажный журавлик – в прыгающую лягушку.\nПояс с ассиметричным вырезом декорирован цепями. Для удобной посадки предусмотрена возможность регулировки объёма талии. Левая внешняя сторона брюк скрывает вертикальный ряд кнопок: их можно расстегнуть почти полностью, оголить ногу, добавить динамики силуэту и дерзости образу. Всё для свободы самовыражения, исследования, проб и экспериментов. Узнавайте себя, преобразовывайте и решайте сами, насколько вы сегодня открыты.",
-      "attributes": "",
-      "productCategory": "костюмы и комплекты",
-      "color": "черный",
-      "image": "https://avatars.mds.yandex.net/get-yastore/23033463/prpslqnkxccdc4mxfc26cj7ckh6sz97p/orig",
-      "imageAlternatives": [
-        "https://avatars.mds.yandex.net/get-yastore/23033463/prpslqnkxccdc4mxfc26cj7ckh6sz97p/orig",
-        "https://avatars.mds.yandex.net/get-yastore/19797748/cbt5qhvcfmbfdtmfvl6jq9ctvhkwnbxq/orig",
-        "https://avatars.mds.yandex.net/get-yastore/19797748/trznhjc7d2bkkb8xkfzbhv6sxmmcznc6/orig",
-        "https://avatars.mds.yandex.net/get-yastore/19797748/x6l8mvf4j4grn9lcszc2j9v72b927prp/orig",
-        "https://avatars.mds.yandex.net/get-yastore/22365994/qw92k2qbrq9xzzzjkcc97rnr9n9w7zjn/orig",
-        "https://avatars.mds.yandex.net/get-yastore/19797748/2rbst6h9z8xglxnxs9z6ltl6nr4lwd8l/orig"
-      ],
-      "price": 9730,
-      "currency": "RUB",
-      "url": "https://humanist.clothing/products/bryki-s-razrezom-origami-humanist-chernyiy-l-100023",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Лонгслив укороченный",
       "description": "Незаменимая базовая вещь, прекрасна сама по себе и в качестве первого слоя многосоставного комплекта. Какие преимущества в пользу выбора? А мы расскажем.\nСвободный крой и укороченная модель отвечают за актуальность и расслабленность образа. Необработанные края и горловина добавляют дерзких акцентов и бунтарского характера. Разнообразие цветов позволяет выбрать вариант, дружественный настроению. Многие уже успели раскрыть преимущества лонга, и вы, возможно, тоже. Иначе как ещё объяснить, почему возвращаются вновь, но уже за другим цветом?\nСочетайте с брюками или джинсами, шортами или спортивными штанами, любимой юбкой или платьем-комбинацией. Уверены, лонгслив органично дополнит гардероб и расширит его возможности.",
       "attributes": "",
       "productCategory": "футболки и топы",
-      "color": "голубика",
-      "image": "https://avatars.mds.yandex.net/get-yastore/19797748/r9zfrd9b6mncp5kw8rlp4x6p8bm2dznk/orig",
+      "color": "корица",
+      "image": "https://avatars.mds.yandex.net/get-yastore/22365994/xhrdz95vhvl899bl42m25rpwbbp48t8g/orig",
       "imageAlternatives": [
-        "https://avatars.mds.yandex.net/get-yastore/19797748/r9zfrd9b6mncp5kw8rlp4x6p8bm2dznk/orig",
-        "https://avatars.mds.yandex.net/get-yastore/23234067/lnrvn62bdj9ql5df4kfwcj7dfndlbm2m/orig",
-        "https://avatars.mds.yandex.net/get-yastore/23806860/xb825lhvkvxn4m8b8sdv98pb7sx2p8jg/orig",
-        "https://avatars.mds.yandex.net/get-yastore/19797748/246fgczr2phchnk54r9q6px8x47j8rb9/orig",
-        "https://avatars.mds.yandex.net/get-yastore/23806860/gw67t2vbjmwrkvjwdknvr4m7xqd9tspq/orig",
-        "https://avatars.mds.yandex.net/get-yastore/22365994/7lszhdsg76sz9tn5zwb7n6t985vmgf8x/orig"
+        "https://avatars.mds.yandex.net/get-yastore/22365994/xhrdz95vhvl899bl42m25rpwbbp48t8g/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23234067/pbcqzdbfw7smmgxcz4mmtzwnwbzm7824/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23234067/576tbchqqjgw642h64jkvxq54dzcjhtk/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23233410/c4ckn675fnkpz8ccmg4bnqwpm2cqsjcs/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23234067/8n45gzlpnqlbj2ch8vhnn9mcmmgqwxzg/orig"
       ],
       "price": 2730,
       "currency": "RUB",
@@ -1179,6 +1155,28 @@
       "price": 6930,
       "currency": "RUB",
       "url": "https://humanist.clothing/products/rubashka-outsider-1-100263",
+      "available": true,
+      "audience": "\"\"",
+      "source": "JSON-LD",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Манишка Ombre",
+      "description": "Одна деталь способна изменить всё, и в гардеробе гуманиста всегда найдётся место для вещей с такой супер-силой.\n\nOmbre в переводе с французского – «тень», и аналогия очевидна: жилет не перетягивает на себя внимание, не спорит с образом, а дополняет, усложняет и меняет его восприятие. Как отбрасываемая тень, без которой картинка не цельна, Ombre становится финальным штрихом, собирает комплект, добавляет глубину и форму.\n\nЛёгкий, полупрозрачный, выполненный из плотного хлопкового кружева, с отделкой по краям и графичной линией плеч. По настроению и поводу длинные атласные ленты можно оставлять развевающимися и свободными, завязывать по бокам или использовать, как пояс.\n\nНосите жилет поверх любимых вещей, раскрывайте их по-новому, экспериментируйте с силуэтом: так рубашка становится выразительнее, простая футболка – фактурнее, лонгслив – сложнее. Тот самый случай, когда один акцентный слой открывает целое поле возможностей.",
+      "attributes": "",
+      "productCategory": "пиджаки и жилеты",
+      "image": "https://avatars.mds.yandex.net/get-yastore/23033463/7dbf2hwsjzfd6ftrdvp4rxpfdr6vbdh8/orig",
+      "imageAlternatives": [
+        "https://avatars.mds.yandex.net/get-yastore/23033463/7dbf2hwsjzfd6ftrdvp4rxpfdr6vbdh8/orig",
+        "https://avatars.mds.yandex.net/get-yastore/19797748/6p7r945dn8klbfqv7w7qd2hz2hbkqrdl/orig",
+        "https://avatars.mds.yandex.net/get-yastore/22365994/pc5w7sjffck94vjdnrrkzr9rpnsr9s4m/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23033463/jklg98bzl8rtmlz4mwgb677nqx4x976b/orig",
+        "https://avatars.mds.yandex.net/get-yastore/19797748/x5bstnc9ts4w2htxhfdffl8wk4fbms9l/orig",
+        "https://avatars.mds.yandex.net/get-yastore/23033463/z5gntt6zzf6282vlphskmqrcnkqrrw22/orig"
+      ],
+      "price": 7900,
+      "currency": "RUB",
+      "url": "https://humanist.clothing/products/manishka-ombre-100143",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",

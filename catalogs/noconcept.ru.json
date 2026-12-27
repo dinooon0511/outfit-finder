@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "host": "noconcept.ru",
-  "generatedAt": "2026-12-27T05:43:56.801Z",
+  "generatedAt": "2026-12-27T18:07:34.992Z",
   "blocked": false,
   "source": "scheduled-worker",
-  "discovered": 291,
-  "scanned": 291,
+  "discovered": 288,
+  "scanned": 288,
   "failed": 0,
   "partial": false,
   "coverage": {
-    "top": 22,
-    "bottom": 53,
+    "top": 21,
+    "bottom": 51,
     "layer": 118,
-    "outer": 52,
+    "outer": 51,
     "shoe": 0
   },
   "products": [
@@ -569,13 +569,13 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Объемные брюки Нома",
+      "name": "Фактурные брюки Бридж",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
       "color": "Чёрный",
-      "price": 14500,
+      "price": 12500,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6389",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0020-6-40359eb06a.jpg",
+      "url": "https://noconcept.ru/shop/men/6386",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-july0087-1-654d6d09d0.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -595,11 +595,11 @@
     {
       "name": "Объемные брюки Нома",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "бежевый",
+      "color": "Чёрный",
       "price": 14500,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6390",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0005-6-0f3b05865f.jpg",
+      "url": "https://noconcept.ru/shop/men/6389",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0020-6-40359eb06a.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -612,6 +612,30 @@
       "currency": "RUB",
       "url": "https://noconcept.ru/shop/men/6286",
       "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november007-4078f6d4b2.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Объемные брюки Нома",
+      "description": "Интернет-магазин одежды NONAMECONCEPT",
+      "color": "бежевый",
+      "price": 14500,
+      "currency": "RUB",
+      "url": "https://noconcept.ru/shop/men/6390",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0005-6-0f3b05865f.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Свитер wafer",
+      "description": "Интернет-магазин одежды NONAMECONCEPT",
+      "color": "зелёный",
+      "price": 13000,
+      "currency": "RUB",
+      "url": "https://noconcept.ru/shop/men/6287",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november010-bc91890549.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -631,11 +655,11 @@
     {
       "name": "Свитер wafer",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "зелёный",
+      "color": "бежевый",
       "price": 13000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6287",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november010-bc91890549.jpg",
+      "url": "https://noconcept.ru/shop/men/6288",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november014-4c326adb45.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -653,13 +677,13 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Свитер wafer",
+      "name": "Пушистый свитер",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
       "color": "бежевый",
-      "price": 13000,
+      "price": 12000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6288",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november014-4c326adb45.jpg",
+      "url": "https://noconcept.ru/shop/men/6289",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november006-3dd47635a0.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -691,11 +715,11 @@
     {
       "name": "Пушистый свитер",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "бежевый",
+      "color": "серый",
       "price": 12000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6289",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november006-3dd47635a0.jpg",
+      "url": "https://noconcept.ru/shop/men/6290",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november002-3db79b01af.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -725,13 +749,13 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Пушистый свитер",
+      "name": "Кардиган в клетку",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "серый",
-      "price": 12000,
+      "color": "бежевый",
+      "price": 18000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6290",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-28-november002-3db79b01af.jpg",
+      "url": "https://noconcept.ru/shop/men/6320",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0008-8-49c557f134.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -763,11 +787,11 @@
     {
       "name": "Кардиган в клетку",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "бежевый",
+      "color": "серый",
       "price": 18000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6320",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0008-8-49c557f134.jpg",
+      "url": "https://noconcept.ru/shop/men/6321",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0001-8-15c8802b4f.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -797,13 +821,13 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Кардиган в клетку",
+      "name": "Фактурный джемпер на молнии",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "серый",
-      "price": 18000,
+      "color": "Чёрный",
+      "price": 14000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6321",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0001-8-15c8802b4f.jpg",
+      "url": "https://noconcept.ru/shop/men/6391",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0272-37d8b66e9a.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -835,11 +859,11 @@
     {
       "name": "Фактурный джемпер на молнии",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "Чёрный",
+      "color": "серый",
       "price": 14000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6391",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0272-37d8b66e9a.jpg",
+      "url": "https://noconcept.ru/shop/men/6392",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0266-9b1f1c7d72.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -852,42 +876,6 @@
       "currency": "RUB",
       "url": "https://noconcept.ru/shop/men/5492",
       "image": "https://noconcept.ru/uploads/cache/pdp/catalog/bezymannyj-kadr0335-9e252039d2.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Брюки с акцентным шнурком",
-      "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "серый",
-      "price": 14000,
-      "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6476",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0177-1-a9cf08ce4f.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Фактурный джемпер на молнии",
-      "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "серый",
-      "price": 14000,
-      "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6392",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0266-9b1f1c7d72.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Укороченный тренч cropped",
-      "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "Чёрный",
-      "price": 18000,
-      "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/5545",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0014-3-4ce4fa3ffa.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -919,11 +907,11 @@
     {
       "name": "Укороченный тренч cropped",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "серый",
+      "color": "Чёрный",
       "price": 18000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/5546",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0019-3-39e9dfbbee.jpg",
+      "url": "https://noconcept.ru/shop/men/5545",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0014-3-4ce4fa3ffa.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -955,11 +943,11 @@
     {
       "name": "Укороченный тренч cropped",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "бежевый",
+      "color": "серый",
       "price": 18000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/5547",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0032-3-a349fb343b.jpg",
+      "url": "https://noconcept.ru/shop/men/5546",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0019-3-39e9dfbbee.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -989,13 +977,13 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Пальто с поясом",
+      "name": "Укороченный тренч cropped",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
       "color": "бежевый",
-      "price": 30000,
+      "price": 18000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/5565",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0005-16-e5234e6c30.jpg",
+      "url": "https://noconcept.ru/shop/men/5547",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0032-3-a349fb343b.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -1025,13 +1013,13 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Вязаное зип-худи",
+      "name": "Пальто с поясом",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "серый",
-      "price": 11000,
+      "color": "бежевый",
+      "price": 30000,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/5963",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0006-18-2e520a23cf.jpg",
+      "url": "https://noconcept.ru/shop/men/5565",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0005-16-e5234e6c30.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -1056,6 +1044,18 @@
       "currency": "RUB",
       "url": "https://noconcept.ru/shop/men/6447",
       "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-july0361-355e85b7be.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Вязаное зип-худи",
+      "description": "Интернет-магазин одежды NONAMECONCEPT",
+      "color": "серый",
+      "price": 11000,
+      "currency": "RUB",
+      "url": "https://noconcept.ru/shop/men/5963",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0006-18-2e520a23cf.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -1229,18 +1229,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Полосатые носки в рубчик",
-      "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "белый",
-      "price": 500,
-      "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/5990",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-dec0198-1-6195ce1b12.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Брюки с декоративным поясом",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
       "color": "черный",
@@ -1267,11 +1255,11 @@
     {
       "name": "Полосатые носки в рубчик",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "голубой",
+      "color": "белый",
       "price": 500,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/5992",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-dec0179-1-8f2f467109.jpg",
+      "url": "https://noconcept.ru/shop/men/5990",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-dec0198-1-6195ce1b12.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -1303,11 +1291,11 @@
     {
       "name": "Полосатые носки в рубчик",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "серый",
+      "color": "голубой",
       "price": 500,
       "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/5993",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-dec0186-1-26ca897607.jpg",
+      "url": "https://noconcept.ru/shop/men/5992",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-dec0179-1-8f2f467109.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -1332,6 +1320,18 @@
       "currency": "RUB",
       "url": "https://noconcept.ru/shop/men/6582",
       "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0003-13-c6408ad83e.jpg",
+      "available": null,
+      "source": "HTML metadata",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Полосатые носки в рубчик",
+      "description": "Интернет-магазин одежды NONAMECONCEPT",
+      "color": "серый",
+      "price": 500,
+      "currency": "RUB",
+      "url": "https://noconcept.ru/shop/men/5993",
+      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-dec0186-1-26ca897607.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -1368,18 +1368,6 @@
       "currency": "RUB",
       "url": "https://noconcept.ru/shop/men/5996",
       "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-dec0184-1-4f7542b642.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Полосатые носки",
-      "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "белый",
-      "price": 500,
-      "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6008",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-catalog-dec0182-1-3a65502162.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
@@ -2165,18 +2153,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Пуховик с накладными карманами",
-      "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "зелёный",
-      "price": 35000,
-      "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6431",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconc-sep0049-5-a425fdb58a.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Свитер в рубчик",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
       "color": "Чёрный",
@@ -2609,18 +2585,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Брюки Минимал Шик",
-      "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "серый",
-      "price": 13000,
-      "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6765",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-july0103-2-855c4a751a.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Пиджак с заостренными лацканами N&#039;C",
       "description": "Интернет-магазин одежды NONAMECONCEPT",
       "color": "черный",
@@ -2676,18 +2640,6 @@
       "currency": "RUB",
       "url": "https://noconcept.ru/shop/men/6775",
       "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-july0126-2-f5ebc3f13d.jpg",
-      "available": null,
-      "source": "HTML metadata",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Спортивные брюки N&#039;C",
-      "description": "Интернет-магазин одежды NONAMECONCEPT",
-      "color": "серый",
-      "price": 13000,
-      "currency": "RUB",
-      "url": "https://noconcept.ru/shop/men/6779",
-      "image": "https://noconcept.ru/uploads/cache/pdp/catalog/noconcept-july0257-3c0ded80fb.jpg",
       "available": null,
       "source": "HTML metadata",
       "audienceStatus": "store-confirmed"
