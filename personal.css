@@ -874,3 +874,56 @@ body #preferences .taste-reset{color:var(--blue)}
 @media(max-width:365px){body #preferences .prefs-palette{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:900px){body #preferences .prefs-palette{grid-template-columns:repeat(4,minmax(0,1fr))}.prefs-color-heading>strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){body #selection-page .store-mode input,body #selection-page .store-mode input::before{transition:none}}
+
+/* Stores: one continuous three-step flow; only selection-page is affected. */
+body #selection-page > .workspace{margin-top:16px}
+body #selection-page .workspace > .selection-settings.panel{gap:14px}
+body #selection-page .selection-settings > .selection-block{padding:16px}
+body #selection-page .selection-settings .flow-heading{display:flex;align-items:flex-start;gap:11px;margin:0 0 15px;min-width:0}
+body #selection-page .selection-settings .flow-heading .step-number{display:grid;place-items:center;flex:none;width:32px;height:32px;min-width:32px;min-height:32px;aspect-ratio:1;border:0;border-radius:11px;background:#e8e9f4;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums}
+body #selection-page .flow-heading > div{min-width:0;flex:1}
+body #selection-page .flow-heading h3{margin:0;color:var(--blue);font-size:19px;font-weight:650;letter-spacing:-.035em;line-height:1.26}
+body #selection-page .flow-heading p{margin:4px 0 0;color:var(--muted);font-size:12px;font-weight:450;letter-spacing:0;line-height:1.42}
+body #selection-page .mode-card .flow-heading{align-items:center;margin-bottom:12px}
+body #selection-page .mode-card .flow-heading .step-number{color:#fff;background:#ffffff20}
+body #selection-page .mode-card .flow-heading h3{color:#fff}
+body #selection-page .mode-card .selection-mode{margin:0}
+body #selection-page .mode-card #mode-hint{text-align:left;margin:10px 1px 0}
+body #selection-page .mode-card .capsule-size{margin:13px 0 0;padding:12px;background:#ffffff10;border:1px solid #ffffff24;border-radius:14px}
+body #selection-page .mode-card .capsule-size .step-heading{align-items:center;margin:0 0 3px}
+body #selection-page .mode-card .capsule-size .step-heading label{color:#fff;font-size:13px;letter-spacing:0}
+body #selection-page .mode-card #capsule-count-value{color:#fff;line-height:1}
+body #selection-page .mode-card #capsule-count{accent-color:#fff;margin:3px 0 0;min-height:32px}
+body #selection-page .mode-card .capsule-count-scale{color:#e1e3f3;margin:0 0 2px}
+body #selection-page .mode-card #capsule-count-hint{margin:2px 0 0;color:#e1e3f3;font-size:11px}
+body #selection-page .selection-settings .shop-card{gap:12px}
+body #selection-page .shop-card .flow-heading{margin:0}
+body #selection-page .shop-card #manual-store-fields{gap:8px}
+body #selection-page .shop-card .store-selection-heading #store-count{margin:0;color:var(--muted);font-size:12px}
+body #selection-page .shop-card .store-mode{margin:0}
+body #selection-page .shop-card .store-mode label{min-height:57px;padding:11px 12px}
+body #selection-page .shop-card #manual-store-fields:not([hidden]) + .store-mode{border-top:1px solid #e6e6ec;padding-top:12px}
+body #selection-page .shop-card button.brand-picker{flex-direction:row;gap:7px;min-height:46px;background:#eceef9;border:1px solid #dfe2f0}
+body #selection-page .shop-card .brand-picker:hover:not(:disabled){background:#e0e4f6;color:var(--blue);filter:none}
+body #selection-page .budget-card .flow-field-title{margin:0 0 9px;color:var(--blue);font-size:14px;font-weight:650;line-height:1.35}
+body #selection-page .budget-card #minimum-look-price{margin:0 0 9px;font-size:11.5px}
+body #selection-page .budget-card .budget-row label{color:var(--muted);font-size:12px}
+body #selection-page .budget-card .season-field{padding-top:12px;border-top:1px solid #e6e6ec;margin-top:8px}
+body #selection-page .budget-card .season-field label{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:6px}
+body #selection-page .budget-card .season-field select{min-height:46px}
+body #selection-page .budget-card .shoe-toggle-row{padding-top:12px;margin-top:12px}
+body #selection-page .budget-card .shoe-toggle-row strong{font-size:14px;color:var(--blue)}
+body #selection-page .budget-card .shoe-toggle-row small{font-size:11.5px}
+body #selection-page .selection-settings > .preference-card{padding:0;background:var(--white)}
+body #selection-page .preference-card summary{min-height:64px;padding:12px 14px}
+body #selection-page .preference-card .prefs-content{padding:0 13px 13px}
+body #selection-page .preference-card .style-fields{margin:0 0 12px;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body #selection-page .preference-card .style-card{display:grid;gap:6px;min-width:0;padding:0;background:transparent;box-shadow:none;font-size:12px;font-weight:600;color:var(--blue)}
+body #selection-page .preference-card .style-card select{min-height:44px;background:#eeedf3;font-size:13px}
+body #selection-page .flow-action{display:grid;gap:8px;min-width:0;padding:3px 0 0}
+body #selection-page .flow-action #flow-action-summary{color:var(--muted);font-size:12px;line-height:1.4;margin:0 5px;text-align:center;overflow-wrap:anywhere}
+body #selection-page .selection-settings .flow-action #generate{margin:0;min-height:54px}
+body #selection-page .selection-settings :is(button,input,select,summary):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+body #selection-page .mode-card :is(button,input):focus-visible{outline-color:#fff}
+@media(min-width:681px){body #selection-page > .workspace{margin-top:20px}body #selection-page .workspace > .selection-settings.panel{gap:14px}}
+@media(max-width:365px){body #selection-page > .workspace{margin-top:12px}body #selection-page .workspace > .selection-settings.panel{gap:12px}body #selection-page .selection-settings > .selection-block:not(.preference-card){padding:13px}body #selection-page .flow-heading h3{font-size:17px}body #selection-page .preference-card .style-fields{grid-template-columns:1fr}}
