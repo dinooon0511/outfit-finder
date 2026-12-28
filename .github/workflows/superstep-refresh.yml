@@ -1,0 +1,65 @@
+name: SuperStep catalog refresh
+on:
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pclo-superstep-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check private feed secret
+        id: configured
+        env:
+          ADMITAD_SUPERSTEP_FEED_URL: ${{ secrets.ADMITAD_SUPERSTEP_FEED_URL }}
+        run: |
+          if [ -n "$ADMITAD_SUPERSTEP_FEED_URL" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Add ADMITAD_SUPERSTEP_FEED_URL in repository Actions secrets to enable refresh."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.configured.outputs.ready == 'true'
+        with:
+          ref: pclo-cloudflare-release
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        if: steps.configured.outputs.ready == 'true'
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        if: steps.configured.outputs.ready == 'true'
+        with:
+          node-version: '22'
+      - name: Import official feed privately
+        if: steps.configured.outputs.ready == 'true'
+        env:
+          ADMITAD_SUPERSTEP_FEED_URL: ${{ secrets.ADMITAD_SUPERSTEP_FEED_URL }}
+        run: |
+          umask 077
+          python scripts/import_superstep.py - "$RUNNER_TEMP/superstep-private"
+      - name: Prepare and validate release
+        if: steps.configured.outputs.ready == 'true'
+        run: |
+          set -e
+          node scripts/refresh_superstep.cjs "$RUNNER_TEMP/superstep-private" "$RUNNER_TEMP/superstep-release"
+          node tests/superstep-release.test.cjs "$RUNNER_TEMP/superstep-release" "$RUNNER_TEMP/superstep-private/superstep-affiliate.private.json"
+      - name: Commit only validated public assets
+        if: steps.configured.outputs.ready == 'true'
+        run: |
+          set -e
+          rm -f catalogs/superstep.ru.part-*.json
+          cp "$RUNNER_TEMP/superstep-release/catalogs/"*.json catalogs/
+          cp "$RUNNER_TEMP/superstep-release/multibrand-config.js" "$RUNNER_TEMP/superstep-release/affiliate-links.js" "$RUNNER_TEMP/superstep-release/catalog-counts.json" .
+          git add -A -- catalogs/superstep.ru.json 'catalogs/superstep.ru.part-*.json' multibrand-config.js affiliate-links.js catalog-counts.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "P:CLO catalog refresh"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh SuperStep catalog from official feed"
+          git push origin HEAD:pclo-cloudflare-release
