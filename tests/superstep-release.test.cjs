@@ -9,7 +9,7 @@ const m=config.window.PCLOMultiBrand;const meta=JSON.parse(fs.readFileSync(path.
  const engine=require('../engine.js');let categories=new Set();
  for(const p of s.products){assert.equal(affiliate.resolve(p.url,now)?.url,links[p.url]);assert.equal(affiliate.resolve(p.url,now)?.brand,'SuperStep');assert.equal(p.merchantHost,'superstep.ru');assert(p.manufacturer);assert.notEqual(p.color_family,'unknown');const c=engine.classify(p);assert(c);categories.add(c.category)}
  assert.equal(categories.size,5);assert.equal(affiliate.resolve('https://superstep.ru/product/random-not-in-feed/',now),null);assert.equal(affiliate.resolve(s.products[0].url,now+73*3600000),null);
- assert.equal(Object.values(meta.brands).reduce((a,b)=>a+b,0),meta.count);assert.equal(meta.partnerReview,'pending');
+ assert.equal(Object.values(meta.brands).reduce((a,b)=>a+b,0),meta.count);assert.equal(meta.partnerReview,'approved');assert.equal(meta.releaseMode,'production');
  await assert.rejects(m.expand({...meta,parts:['../bad.json']},()=>{}));
  await assert.rejects(m.expand(meta,()=>({host:'superstep.ru',generatedAt:'old',products:[]})));
  const filtered=s.products.filter(p=>m.allowed(p,m.clean({'superstep.ru':['Lacoste','Dickies']})));
