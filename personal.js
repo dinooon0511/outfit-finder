@@ -1089,7 +1089,7 @@ const weatherCitySetting=v=>({city:String(v.city||'').slice(0,80),region:String(
 let pendingWeatherChoice=null,weatherChoiceEpoch=0,weatherDayRefresh=null;
 function dailyWeather(){
  const saved=state.settings?.weatherCity;
- const selected=pendingWeatherChoice?.owner===state.owner?pendingWeatherChoice.value:saved;
+ const selected=pendingWeatherChoice&&pendingWeatherChoice.owner===state.owner?pendingWeatherChoice.value:saved;
  let local=null;try{local=JSON.parse(localStorage.getItem(weatherStorageKey())||'null')}catch{}
  const choice=selected?.city?selected:local?.city?local:null;
  if(!choice)return weatherEmpty();
@@ -1741,7 +1741,7 @@ $('about-app').onclick=()=>modal('О P:CLO',label('Бесплатно подби
 
 window.PC={fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount,favoriteItemCard,favoriteFeedback:flash};
 $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>navigatePage('looks');
-for(const [id,m] of [['own','mine'],['mixed','mix']])$(id).onclick=()=>gate(()=>{mode=m;found=[];requestedKind='looks';navigatePage('looks')});
+for(const [id,m] of [['own','mine'],['mixed','mix']]){const button=$(id);if(button)button.onclick=()=>gate(()=>{mode=m;found=[];requestedKind='looks';navigatePage('looks')})}
 renderFavorites();
 await check();
  if(readPair()){void claimConfirmed();}
