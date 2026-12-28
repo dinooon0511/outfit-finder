@@ -677,7 +677,7 @@ function productSheetHeader(title,back){
  head.append(heading,productIconButton('close','Закрыть',()=>dlg.close()));
 }
 function productFavorite(p){
- const b=productIconButton('heart','Добавить в избранное',()=>toggleFavoriteItem(p),'product-sheet-icon product-sheet-favorite');
+ const b=productIconButton('heart','Добавить в избранное',ev=>{ev?.stopPropagation();toggleFavoriteItem(p)},'product-sheet-icon product-sheet-favorite');
  b.dataset.favoriteUrl=favoriteKey(p);paintFavoriteButton(b,isFavorite(p));return b
 }
 function productAction(kind,title,fn,sub){
@@ -849,9 +849,30 @@ function editPersonalLook(o,index,saved=false){
 
 function dailySelection(s=state){return s.today?.look||s.looks.find(l=>outfitKey(l.items)===s.today?.key)||null}
 function updateDailySelection(s,key,next){if(s.today?.key===key)s.today={...s.today,key:outfitKey(next.items),look:cleanLook(next)}}
-function removePersonalFavorite(s,key){if(s.today?.key===key&&!s.today.look){const old=s.looks.find(l=>outfitKey(l.items)===key);if(old)s.today.look=cleanLook(old)}s.looks=s.looks.filter(l=>outfitKey(l.items)!==key)}
+function removePersonalFavorite(s,key,capsule=false){
+ if(!capsule&&s.today?.key===key&&!s.today.look){const old=s.looks.find(l=>!l.capsule&&outfitKey(l.items)===key);if(old)s.today.look=cleanLook(old)}
+ s.looks=s.looks.filter(l=>outfitKey(l.items)!==key||!!l.capsule!==capsule)
+}
 function chooseDailySelection(s,o){s.today={time:now(),key:outfitKey(o.items),look:cleanLook(o)}}
-function savePersonal(o){if(!active())return;const key=outfitKey(o.items);if(state.looks.some(l=>outfitKey(l.items)===key))return flash('Уже сохранено');return save(s=>{if(!s.looks.some(l=>outfitKey(l.items)===key&&!!l.capsule===!!o.capsule))s.looks.unshift(cleanLook(o))}).then(ok=>{if(ok)flash(o.capsule?'Капсула сохранена':'Образ сохранён');return ok})}
+const personalFavoriteKey=o=>(o.capsule?'capsule:':'look:')+outfitKey(o.items);
+const personalIsSaved=o=>state.looks.some(l=>personalFavoriteKey(l)===personalFavoriteKey(o));
+const personalFavoritePending=new Set();
+function paintPersonalFavorite(b,o){
+ const yes=personalIsSaved(o),label=yes?'Убрать из избранного':'Сохранить '+(o.capsule?'капсулу':'образ');
+ b.setAttribute('aria-pressed',String(yes));b.setAttribute('aria-label',label);b.title=label;b.classList.toggle('is-saved',yes);b.disabled=!active()||personalFavoritePending.has(personalFavoriteKey(o))
+}
+function refreshPersonalFavoriteButtons(){for(const b of document.querySelectorAll('[data-personal-favorite]'))b.paintPersonalFavorite?.()}
+async function togglePersonalFavorite(o){
+ const key=personalFavoriteKey(o);if(!active()||personalFavoritePending.has(key))return false;
+ personalFavoritePending.add(key);refreshPersonalFavoriteButtons();let was=false;
+ try{const ok=await save(s=>{was=s.looks.some(l=>personalFavoriteKey(l)===key);if(was)removePersonalFavorite(s,outfitKey(o.items),!!o.capsule);else s.looks.unshift(cleanLook(o))});
+  if(ok)flash(was?(o.capsule?'Капсула удалена из избранного':'Образ удалён из избранного'):(o.capsule?'Капсула сохранена':'Образ сохранён'));return ok
+ }finally{personalFavoritePending.delete(key);refreshPersonalFavoriteButtons()}
+}
+function personalHeart(o,cls='personal-look-icon personal-look-save',after=()=>{},canAct=()=>true,onBusy=()=>{}){
+ const heart=productIconButton('heart','Сохранить',async ev=>{ev?.stopPropagation();if(!canAct()||heart.disabled)return;onBusy(true);try{const ok=await togglePersonalFavorite(o);if(ok)after()}finally{onBusy(false);heart.paintPersonalFavorite()}},cls);
+ heart.dataset.personalFavorite=personalFavoriteKey(o);heart.paintPersonalFavorite=()=>paintPersonalFavorite(heart,o);heart.paintPersonalFavorite();return heart
+}
 function completePublic(o,card){
  const missing=o.missing?.filter(k=>!o.items.some(p=>p.category===k))||[];
  if(!missing.length)return;
@@ -874,7 +895,7 @@ async function ownComplete(o){
   for(const x of d.options)result.append(lookView(x))
  }catch{msg.textContent='Не удалось проверить гардероб'}
 }
-function publicCopy(o){const host=box();render(host,[o],false);const saveBtn=btn('Сохранить копию',()=>{if(saved.some(x=>outfitKey(x.items)===outfitKey(o.items)))return flash('Уже сохранено');try{let next=[...saved,o];finderStore.write('savedLooks',JSON.stringify(next));saved=next;renderFavorites();flash('Сохранено в избранное')}catch{flash('Не удалось сохранить')}},'pcbtn dark');modal('Обновлённый образ',host,saveBtn)}
+function publicCopy(o){const host=box();render(host,[o],false);const saveBtn=saveResultButton(o,()=>o,{label:'Сохранить копию'});saveBtn.classList.add('pcbtn','dark');modal('Обновлённый образ',host,saveBtn)}
 function sharedReplace(o,i){
  const p=o.items[i],host=publishedHost(shopLabel(p)),shop=select(shops(),host),budget=input('Общий бюджет, ₽','number'),result=box('pcgrid'),msg=label('');budget.value=o.total||o.items.reduce((n,x)=>n+x.price,0);
  const run=btn('Найти аналог',async()=>{let cap=Number(budget.value);if(!(cap>0))return;run.disabled=true;msg.textContent='Ищем…';result.replaceChildren();
@@ -913,11 +934,11 @@ function showCapsuleCombinations(o,index=0,back){
 function lookView(o,saved=false,opts={}){
  const card=box('personal-look-card collection-card');
  function draw(){
-  card.replaceChildren();const cost=costOf(o.items),missing=o.items.filter(p=>!has(p)),key=outfitKey(o.items),already=state.looks.some(l=>outfitKey(l.items)===key),head=box('personal-look-header'),copy=box('personal-look-heading'),price=box('personal-look-price'),grid=box('personal-look-grid collection-grid');
+  card.replaceChildren();const cost=costOf(o.items),missing=o.items.filter(p=>!has(p)),key=outfitKey(o.items),already=personalIsSaved(o),head=box('personal-look-header'),copy=box('personal-look-heading'),price=box('personal-look-price'),grid=box('personal-look-grid collection-grid');
   const title=o.capsule?'Моя капсула':o.daily?'Образ дня':'Образ';
   copy.append(e('h2',title),e('small',o.items.length+' вещей · '+(o.capsule?(o.lookCount??o.looks?.length??0)+' сочетаний':'Из гардероба: '+(o.items.length-missing.length))));
   price.append(e('small',missing.length?'Докупить на':'Покупки'),e('strong',missing.length?productPrice({price:cost}):'Не нужны'));head.append(copy,price);card.append(head);
-  const wasSaved=saved||already;
+  const wasSaved=already;
   function change(next){
    const old=o,oldKey=outfitKey(old.items),ix=found.findIndex(x=>outfitKey(x.items)===oldKey);
    if(wasSaved){const y=window.scrollY;void save(s=>{s.looks=s.looks.map(l=>outfitKey(l.items)===oldKey?cleanLook(next):l);updateDailySelection(s,oldKey,next)}).then(ok=>{if(!ok)return;if(ix>=0)found[ix]=next;o=next;draw();if(ix>=0&&!root.hidden){closet();window.scrollTo({top:y,behavior:'instant'})}})}
@@ -935,8 +956,8 @@ function lookView(o,saved=false,opts={}){
    const lockedItems=o.items.filter(p=>(o.locked||[]).includes(p.url));
    if(lockedItems.length){const rebuild=btn('',()=>editPersonalLook(o,null,saved),'collection-rebuild');const thumbs=box('collection-rebuild-thumbs');for(const p of lockedItems.slice(0,3))thumbs.append(photo(p));const text=box('collection-rebuild-copy');text.append(e('strong','Закреплено: '+lockedItems.length),e('span','Пересобрать или заменить вещи'));rebuild.append(thumbs,text,lookUIIcon('swap'));card.append(rebuild)}
    const footer=box('personal-look-actions'),primary=btn(missing.length?'Что докупить':o.capsule?'Смотреть сочетания':'Надел сегодня',missing.length?()=>showPurchaseSheet(o.items,p=>editPersonalLook(o,o.items.indexOf(p),saved)):o.capsule?()=>showCapsuleCombinations(o,0,opts.back):async()=>{if(await save(s=>{s.history.unshift({time:now(),urls:o.items.map(x=>x.url)});s.history=s.history.slice(0,180)}))flash('Добавлено в историю')},'personal-look-primary');
-   primary.prepend(lookUIIcon(missing.length?'bag':o.capsule?'hanger':'check'));if(o.capsule&&!missing.length&&!o.looks?.length)primary.disabled=true;const heart=productIconButton('heart',already?'Убрать из избранного':'Сохранить '+(o.capsule?'капсулу':'образ'),async()=>{if(already){if(confirm('Убрать из избранного?'))await save(s=>removePersonalFavorite(s,key))}else await savePersonal(o);draw()},'personal-look-icon personal-look-save'+(already?' is-saved':''));
-   heart.setAttribute('aria-pressed',String(already));const more=productIconButton('edit','Редактировать '+(o.capsule?'капсулу':'образ'),()=>editPersonalLook(o,null,saved),'personal-look-icon');footer.append(primary,heart,more);card.append(footer)
+   primary.prepend(lookUIIcon(missing.length?'bag':o.capsule?'hanger':'check'));if(o.capsule&&!missing.length&&!o.looks?.length)primary.disabled=true;const heart=personalHeart(o,undefined,draw);
+   const more=productIconButton('edit','Редактировать '+(o.capsule?'капсулу':'образ'),()=>editPersonalLook(o,null,saved),'personal-look-icon');footer.append(primary,heart,more);card.append(footer)
   }
  }
  draw();return card
@@ -949,9 +970,9 @@ function personalFavorites(kind,target){
  for(const o of arr){
   const card=box('personal-favorite-card'),header=box('personal-look-header'),copy=box('personal-look-heading');
   copy.append(e('h2',o.capsule?'Моя капсула':o.daily?'Образ дня':'Мой образ'),e('small',o.items.length+' вещей'+(o.capsule?' · '+(o.lookCount??o.looks?.length??0)+' сочетаний':'')));
-  const remove=productIconButton('close','Убрать из избранного',()=>{if(confirm('Убрать из избранного?'))save(s=>removePersonalFavorite(s,outfitKey(o.items)))},'personal-look-icon');remove.disabled=!active();header.append(copy,remove);const preview=box('personal-favorite-preview');
+  const remove=personalHeart(o);header.append(copy,remove);const preview=box('personal-favorite-preview');
   for(const p of o.items.slice(0,4))preview.append(photo(hydrate(p)));
-  let content;function open(){content ||= lookView({...o,items:o.items.map(hydrate)},true,{back:open});modal(o.capsule?'Моя капсула':'Мой образ',content);dlg.classList.add('pc-capsule-sheet');productSheetHeader(o.capsule?'Моя капсула':'Мой образ')}
+  function open(){const current=state.looks.find(l=>personalFavoriteKey(l)===personalFavoriteKey(o))||o;const content=lookView({...current,items:current.items.map(hydrate)},personalIsSaved(current),{back:open});modal(o.capsule?'Моя капсула':'Мой образ',content);dlg.classList.add('pc-capsule-sheet');productSheetHeader(o.capsule?'Моя капсула':'Мой образ')}
   card.append(header,preview,btn('Открыть '+(o.capsule?'капсулу':'образ'),open,'personal-look-primary'));target.append(card)
  }
 }
@@ -992,7 +1013,7 @@ function showDeck(host){
   pos=Math.max(0,Math.min(pos,found.length-1));
   const o=found[pos],title=names[o.config?.occasion||state.settings.occasion]||names.everyday;
   const missing=o.items.filter(x=>!has(x)),cost=missing.reduce((n,x)=>n+(Number(x.price)||0),0);
-  const saved=state.looks.some(l=>outfitKey(l.items)===outfitKey(o.items));
+  const saved=personalIsSaved(o);
   const card=box('personal-look-card'),head=box('personal-look-header'),copy=box('personal-look-heading'),price=box('personal-look-price'),list=box('personal-look-grid');
   const top=box('personal-look-top'),paging=box('personal-look-pager');
   function move(n){pos=Math.min(found.length-1,Math.max(0,pos+n));draw()}
@@ -1016,9 +1037,9 @@ function showDeck(host){
    if((o.locked||[]).includes(p.url)){t.classList.add('personal-look-locked');const badge=box('personal-lock-badge');badge.append(lookUIIcon('lock'));badge.setAttribute('aria-label','Закреплено');picture.append(badge)}
    caption.append(e('span',p.title||p.displayName||p.name),e('strong',owned?'✓ В гардеробе':money(p.price),owned?'owned-label':'purchase-label'));t.append(picture,caption);list.append(t)
   }
-  const footer=box('personal-look-actions'),primary=btn(missing.length?'Что докупить':'Надел сегодня',missing.length?buy:wore,'personal-look-primary'),heart=btn('',async()=>{if(saved)return;heart.disabled=true;try{await savePersonal(o)}finally{heart.disabled=false}},'personal-look-icon personal-look-save'+(saved?' is-saved':'')),more=btn('',actions,'personal-look-icon');
-  primary.prepend(lookUIIcon(missing.length?'bag':'check'));heart.append(lookUIIcon('heart'));more.append(lookUIIcon('more'));
-  heart.setAttribute('aria-label',saved?'Образ сохранён':'Сохранить образ');heart.setAttribute('aria-pressed',String(saved));more.setAttribute('aria-label','Другие действия с образом');
+  const footer=box('personal-look-actions'),primary=btn(missing.length?'Что докупить':'Надел сегодня',missing.length?buy:wore,'personal-look-primary'),heart=personalHeart(o),more=btn('',actions,'personal-look-icon');
+  primary.prepend(lookUIIcon(missing.length?'bag':'check'));more.append(lookUIIcon('more'));
+  more.setAttribute('aria-label','Другие действия с образом');
   card.append(top,head,list,footer);footer.append(primary,heart,more);host.append(card);
   card.tabIndex=0;
   let start=null,dx=0;
@@ -1250,15 +1271,7 @@ function dailyPieces(o,open=null,manualTap=false){
   grid.append(card)
  }return grid
 }
-function dailyFavoriteButton(o,canAct=()=>true,onBusy=()=>{}){
- let busy=false;const key=outfitKey(o.items),saved=()=>state.looks.some(l=>outfitKey(l.items)===key);
- const heart=btn('',async()=>{if(busy||!active()||!canAct())return;busy=true;heart.disabled=true;onBusy(true);
-  const was=saved();try{const ok=await save(s=>{if(was)removePersonalFavorite(s,key);else if(!s.looks.some(l=>outfitKey(l.items)===key))s.looks.unshift(cleanLook(o))});if(ok){flash(was?'Образ удалён из избранного':'Образ сохранён в избранное');}}finally{busy=false;onBusy(false);paint()}
- },'daily-favorite');
- heart.append(dailyIcon('heart'));
- function paint(){const yes=saved();heart.setAttribute('aria-pressed',String(yes));heart.setAttribute('aria-label',yes?'Убрать образ из избранного':'Сохранить образ в избранное');heart.title=yes?'Убрать из избранного':'В избранное';heart.disabled=busy||!active()}
- paint();return heart
-}
+function dailyFavoriteButton(o,canAct=()=>true,onBusy=()=>{}){return personalHeart(o,'daily-favorite',()=>{},canAct,onBusy)}
 function showDailyDeck(options,weather){
  let index=0,liked=[],locked=false,frame=0;
  function back(){if(index>0&&!locked){index--;liked=liked.filter(o=>o!==options[index]);draw()}}

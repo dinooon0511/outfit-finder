@@ -1107,3 +1107,25 @@ body #closet-page .daily-pieces button.daily-piece-button,body .daily-dialog .da
 body #closet-page .daily-pieces button.daily-piece-button:is(:hover,:active,:focus):not(:disabled),body .daily-dialog .daily-pieces button.daily-piece-button:is(:hover,:active,:focus):not(:disabled){background:#edecf1}
 @media(min-width:650px){.garment-palette,body .pcmodal.pc-catalog-sheet .store-filter-color .garment-palette{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:350px){.garment-palette,body .pcmodal.pc-catalog-sheet .store-filter-color .garment-palette{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Saved outfits use the same compact collection card regardless of their origin. */
+body #favorites-page .public-favorite-card{gap:12px;padding:14px}
+body #favorites-page .public-favorite-card .personal-look-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0}
+body #favorites-page .public-favorite-card .personal-look-heading{min-width:0}
+body #favorites-page .public-favorite-card .personal-look-heading h2{color:var(--blue);font-size:clamp(18px,4.6vw,23px);line-height:1.2;margin:0 0 4px;letter-spacing:-.03em}
+body #favorites-page .public-favorite-card .personal-look-heading small{display:block;color:var(--muted);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+body #favorites-page .public-favorite-preview{grid-template-columns:repeat(var(--preview-count,4),minmax(0,1fr));gap:6px}
+body #favorites-page .public-favorite-preview .current-thumb{width:100%;height:auto;aspect-ratio:3/4;min-width:0;max-width:none;display:grid;place-items:center;position:relative;overflow:hidden;border:0;border-radius:12px;background:#eeedf3;margin:0;padding:0}
+body #favorites-page .public-favorite-preview .current-thumb :is(img,.photo-placeholder){width:100%;height:100%;aspect-ratio:auto;object-fit:contain;max-width:none;max-height:none;min-width:0;margin:0;background:transparent}
+.public-favorite-footer{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.public-favorite-footer .personal-look-price{min-width:0;text-align:left;white-space:nowrap}
+.public-favorite-footer .personal-look-price small{display:block;color:var(--muted);font-size:11px}
+.public-favorite-footer .personal-look-price strong{color:var(--blue);font-size:18px}
+body #favorites-page .public-favorite-footer button.personal-look-primary{width:auto;flex:0 1 54%;min-width:0;padding-inline:12px}
+body #favorites-page .public-favorite-card button.look-favorite-toggle,body #favorites-page button.saved-capsule-remove{display:grid;place-items:center;flex:none;width:42px;height:42px;min-width:42px;min-height:42px;max-width:42px;max-height:42px;aspect-ratio:1;border:0;border-radius:50%;padding:0;margin:0;background:#eeedf3;color:var(--blue);box-shadow:none}
+body #favorites-page .public-favorite-card button.look-favorite-toggle svg,body #favorites-page button.saved-capsule-remove svg{width:21px;height:21px}
+body #favorites-page .personal-favorite-card .personal-look-save[aria-pressed=true] svg,body .look-favorite-toggle[aria-pressed=true] svg,body .favorite-heart[aria-pressed=true] svg,body #results .result-tools button.look-favorite-toggle[aria-pressed=true] svg{fill:currentColor}
+body #results .result-tools button.look-favorite-toggle[aria-pressed=true]{color:var(--blue);background:#e8eaf5}
+body #results .capsule-save.favorite-heart{display:flex;align-items:center;justify-content:center;gap:8px}
+body #results .capsule-save.favorite-heart svg{width:20px;height:20px;flex:none}
+body #shared-results .shared-toolbar button.shared-save[aria-pressed=true]{background:#e8eaf5;color:var(--blue)}
