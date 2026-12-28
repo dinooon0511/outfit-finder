@@ -1138,3 +1138,41 @@ body #shared-results .shared-toolbar button.shared-save[aria-pressed=true]{backg
 .pcmodal .looks-picker-apply{z-index:2;bottom:0}
 #closet-page .looks-temp-action{display:block;width:fit-content;max-width:100%;margin:4px 0 0;padding:4px 2px;border:0;background:transparent;box-shadow:none;text-align:left;color:var(--blue);font-size:12px;line-height:1.3;text-decoration:underline;text-underline-offset:2px;min-height:28px;cursor:pointer}
 #closet-page .looks-settings-grid{align-items:start}
+
+/* Outfits: the same brand controls and capsule sizing as the store flow. */
+body #closet-page .looks-shop-list{display:grid;gap:8px;min-width:0}
+body #closet-page .looks-shop-caption{padding:0;margin:0;color:var(--muted);font-size:12px}
+body #closet-page .looks-brand-chips{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0}
+body #closet-page .looks-brand-chips:empty{display:none}
+body #closet-page .looks-brand-chips button.brand-chip{min-height:37px;display:inline-flex;align-items:center;gap:7px;background:#eeedf5;border:1px solid #dfdfea;border-radius:11px;padding:4px 7px 4px 11px;color:var(--blue);font-size:12px;font-weight:600;box-shadow:none;max-width:100%;text-align:left;margin:0;width:auto}
+body #closet-page .looks-brand-chips .brand-chip-remove{display:grid;place-items:center;width:22px;height:22px;min-width:22px;min-height:22px;flex:none;border-radius:50%;background:#fff;color:var(--blue);font-size:17px;font-weight:400;line-height:1}
+body #closet-page button.looks-brand-picker{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;width:100%;border:1px dashed #b5b9d1;border-radius:13px;background:#f8f8fc;box-shadow:none;color:var(--blue);font-size:14px;font-weight:650;padding:10px;margin:0}
+body #closet-page button.looks-brand-picker svg{width:20px;height:20px;flex:none}
+body #closet-page .looks-home:is([data-look-kind="looks"],[data-look-kind="cap"]) .looks-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+body #closet-page .looks-home:is([data-look-kind="looks"],[data-look-kind="cap"]) .looks-settings-grid>.looks-field{grid-column:auto;min-width:0;background:transparent;box-shadow:none;padding:0;gap:6px;min-height:0;font-size:12px;color:var(--muted)}
+body #closet-page .looks-home:is([data-look-kind="looks"],[data-look-kind="cap"]) .looks-settings-grid>.looks-field select{min-height:47px;padding:10px 24px 10px 11px;border:1px solid #e0e1e9;border-radius:12px;background-color:#f0f0f4;color:var(--blue);font-size:15px;box-shadow:none;background-position:right 10px center}
+body #closet-page .looks-temperature-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:11px;border:1px solid #e1e3ed;border-radius:15px;background:#f0f1f7;min-width:0}
+.looks-temp-identity{display:flex;gap:9px;align-items:center;min-width:0}
+.looks-temp-icon{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:11px;background:white;color:var(--blue)}
+.looks-temp-icon svg{width:22px;height:22px}
+.looks-temp-copy{display:grid;gap:3px;min-width:0}
+body #closet-page .looks-temp-caption{font-size:13px;font-weight:650;color:var(--blue);line-height:1.2;margin:0}
+.looks-temp-status{font-size:11px;color:var(--muted);line-height:1.25}
+.looks-temp-value{display:flex;align-items:baseline;gap:2px;white-space:nowrap;color:var(--blue);font-size:13px;font-weight:550}
+body #closet-page .looks-temp-value input{width:48px;min-width:0;min-height:40px;padding:5px 2px;background:#fff;border:1px solid #e1e3ed;border-radius:10px;box-shadow:none;color:var(--blue);font-size:21px;font-weight:650;text-align:center;appearance:textfield;-moz-appearance:textfield;margin:0;font-variant-numeric:tabular-nums}
+.looks-temp-value input::-webkit-outer-spin-button,.looks-temp-value input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+body #closet-page button.looks-temp-action{display:block;width:auto;max-width:none;min-height:40px;padding:8px 11px;border:1px solid #dce0ef;background:#fff;color:var(--blue);border-radius:11px;box-shadow:none;font-size:12px;font-weight:650;line-height:1.2;text-align:center;text-decoration:none;margin:0;white-space:nowrap}
+body #closet-page .looks-capsule-slider{grid-column:1/-1;display:grid;gap:4px;min-width:0;padding:13px 12px 10px;border:1px solid #e1e3ed;border-radius:15px;background:#f0f1f7}
+.looks-capsule-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+body #closet-page .looks-capsule-heading label{font-size:13px;font-weight:650;color:var(--blue);margin:0}
+.looks-capsule-heading output{font-size:25px;font-weight:700;color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums}
+body #closet-page .looks-capsule-slider input[type=range]{margin:3px 0 0;min-height:34px;height:34px;box-shadow:none;padding:0}
+.looks-capsule-scale{position:relative;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.looks-capsule-scale span:nth-child(2){position:absolute;left:42.86%;transform:translateX(-50%)}
+.looks-capsule-hint{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.3}
+@media(max-width:350px){body #closet-page .looks-temperature-card{grid-template-columns:minmax(0,1fr) auto;gap:8px}.looks-temp-action{grid-column:1/-1}body #closet-page button.looks-temp-action{width:100%}}
+/* Keep the segmented control clear of the first favorite card, in both galleries. */
+body #favorites-page :is(#favorite-looks-panel,#favorite-capsules-panel){margin-top:14px}
+body #favorites-page :is(#saved,#saved-capsules){gap:14px}
+body #favorites-page :is(#saved,#saved-capsules)>:is(.personal-favorite-card,.saved-capsule-card){margin:0}
+@media(min-width:741px){body #favorites-page :is(#favorite-looks-panel,#favorite-capsules-panel){margin-top:18px}}

@@ -1493,22 +1493,18 @@ function renderLookHome(host,grid){
  range.addEventListener('input',()=>{budget.value=range.value;rangePaint();invalidate()});
  const shopsTitle=e('h3','Магазины','looks-subtitle'),chips=box('looks-shop-list');
  function drawShops(){
-  chips.replaceChildren();const header=box('looks-shop-caption');header.append(e('span','Выбрано '+selectedShops.length+' из 3'),btn('Изменить',chooseShops,'looks-shop-change'));chips.append(header);
-  const list=box('looks-shop-selected');
-  for(const key of selectedShops){const row=box('looks-shop-row'),icon=box('looks-shop-icon');icon.append(lookUIIcon('bag'));row.append(icon,e('strong',availableShops[key]),productIconButton('close','Убрать '+availableShops[key],()=>{selectedShops=selectedShops.filter(h=>h!==key);invalidate();drawShops()},'looks-shop-remove'));list.append(row)}
-  if(selectedShops.length<3){const add=btn('',chooseShops,'looks-shop-add');add.append(lookUIIcon('plus'),e('span',selectedShops.length?'Добавить магазин':'Выбрать магазины'));list.append(add)}
-  chips.append(list)
- }
- function chooseShops(){
-  let draft=selectedShops.slice(),query='';const list=box('looks-store-list store-choice-list'),note=e('span','','store-choice-count'),search=input('Найти магазин'),apply=btn('Готово',()=>{selectedShops=draft.slice();invalidate();drawShops();dlg.close()},'product-sheet-primary');
-  const header=box('store-choice-header');header.append(note,btn('Сбросить',()=>{draft=[];render()},'pclink'));
-  function render(){note.textContent='Выбрано '+draft.length+' из 3';apply.disabled=!draft.length;list.replaceChildren();
-   for(const [key,title] of Object.entries(availableShops).sort((a,b)=>a[1].localeCompare(b[1],'ru'))){if(query&&!title.toLowerCase().includes(query)&&!key.toLowerCase().includes(query))continue;
-    const checked=draft.includes(key),b=btn('',()=>{if(!checked&&draft.length>=3){note.textContent='Максимум 3 магазина';return}draft=checked?draft.filter(x=>x!==key):[...draft,key];render()},'store-choice-option');b.setAttribute('aria-pressed',String(checked));const icon=box('store-choice-indicator');icon.append(lookUIIcon(checked?'check':'plus'));b.append(e('strong',title),icon);list.append(b)
-   }
-   if(!list.childElementCount)list.append(label('Магазины не найдены.'));
+  chips.replaceChildren();
+  const header=box('looks-shop-caption');const note=e('span','Выбрано '+selectedShops.length+' из 3');note.setAttribute('role','status');header.append(note);
+  const list=box('looks-brand-chips');list.setAttribute('aria-label','Выбранные бренды');
+  for(const key of selectedShops){
+   const chip=btn('',()=>{selectedShops=selectedShops.filter(h=>h!==key);invalidate();drawShops()},'brand-chip');
+   chip.setAttribute('aria-label','Убрать '+availableShops[key]);
+   const cross=e('span','×','brand-chip-remove');cross.setAttribute('aria-hidden','true');chip.append(e('span',availableShops[key]),cross);list.append(chip)
   }
-  search.oninput=()=>{query=search.value.trim().toLowerCase();render()};const body=box('store-choice-body');body.append(search,header,list);const footer=box('product-sheet-footer');footer.append(apply);render();modal('Выбрать магазины',body,footer);dlg.classList.add('pc-shop-sheet');productSheetHeader('Выбрать магазины')
+  const picker=btn('',()=>openBrandPicker({hosts:selectedShops.slice(),allowed:availableShops,trigger:picker,onApply:hosts=>{selectedShops=hosts;invalidate();drawShops();chips.querySelector('.brand-picker')?.focus({preventScroll:true})}}),'brand-picker looks-brand-picker');
+  picker.setAttribute('aria-haspopup','dialog');picker.setAttribute('aria-controls','brands-dialog');picker.setAttribute('aria-expanded','false');
+  picker.append(lookUIIcon('plus'),e('span',selectedShops.length?'Изменить бренды':'Выбрать бренды'));
+  chips.append(header,list,picker)
  }
  const limits=box('looks-budget-limits');limits.append(e('span','1 000 ₽'),e('span','50 000 ₽'));const updateLimit=()=>limits.lastChild.textContent=Number(range.max).toLocaleString('ru-RU')+' ₽';budget.addEventListener('input',updateLimit);updateLimit();drawShops();purchase.append(purchaseTitle,budgetField,range,limits,shopsTitle,chips);
  const settingsCard=box('looks-surface looks-settings'),settingsGrid=box('looks-settings-grid');
@@ -1519,16 +1515,29 @@ function renderLookHome(host,grid){
  let tempMode=['auto','manual','season'].includes(cfg.tempMode)?cfg.tempMode:cfg.season&&cfg.season!=='any'?'season':'auto';
  if(tempMode==='manual')temp.value=cfg.temp??'';
  if(tempMode==='auto')season.value='any';
- const tempAction=btn('',null,'looks-temp-action');
+ const tempAction=btn('',null,'looks-temp-action'),tempStatus=e('span','','looks-temp-status'),tempCaption=e('label','Температура','looks-temp-caption');
+ temp.id='looks-temperature';tempCaption.htmlFor=temp.id;temp.setAttribute('aria-label','Температура, °C');
+ const thermometer=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))thermometer.setAttribute(k,v);
+ thermometer.innerHTML='<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 9v8"/>';
+ const tempIcon=box('looks-temp-icon');tempIcon.append(thermometer);
+ const tempCopy=box('looks-temp-copy');tempCopy.append(tempCaption,tempStatus);
+ const tempValue=box('looks-temp-value');tempValue.append(temp,e('span','°C'));
+ const tempField=box('looks-temperature-card');const tempIdentity=box('looks-temp-identity');tempIdentity.append(tempIcon,tempCopy);tempField.append(tempIdentity,tempValue,tempAction);
  temperatureSync=()=>{
   if(tempMode==='auto')temp.value=weather.temp!==''&&Number.isFinite(Number(weather.temp))&&(weather.manual||Date.now()-weather.updated<WEATHER_TTL)?String(weather.temp):'';
-  tempAction.textContent=tempMode==='auto'&&temp.value!==''?'По погоде · изменить':tempMode==='auto'&&weather.city?'Обновить погоду':'По погоде';
-  tempAction.setAttribute('aria-label','Определить температуру по погоде');
+  tempField.dataset.mode=tempMode;
+  tempStatus.textContent=tempMode==='auto'?(temp.value!==''?'По погоде':weather.city?'Ожидаем погоду':'Не указана'):tempMode==='manual'?'Вручную':'По сезону';
+  tempAction.textContent=tempMode==='auto'&&temp.value!==''?'Изменить':'По погоде';
+  tempAction.setAttribute('aria-label',tempMode==='auto'&&temp.value!==''?'Изменить источник температуры':'Определить температуру по погоде');
  };temperatureSync();
  tempAction.onclick=()=>{const wasAuto=tempMode==='auto';tempMode='auto';season.value='any';invalidate();if(wasAuto&&temp.value!==''||!weather.city||!validCity(weather))weatherEditor(applyWeather);else{temperatureSync();void updateDayWeather()}};
 
- const count=select(Object.fromEntries([6,8,10,12,15,20].map(n=>[n,n+' вещей'])),cfg.count||10);if(!count.value)count.value='10';
- const countField=field('Размер капсулы',count);countField.className='looks-field looks-capsule-count';
+ const count=input('','range');count.min='6';count.max='20';count.step='1';count.id='looks-capsule-count';count.value=String(Math.min(20,Math.max(6,Math.round(Number(cfg.count)||10))));count.setAttribute('aria-label','Количество вещей в капсуле');
+ const countField=box('looks-capsule-count looks-capsule-slider'),countHeader=box('looks-capsule-heading'),countLabel=e('label','Вещей в капсуле'),countValue=e('output'),countScale=box('looks-capsule-scale'),countHint=e('p','','looks-capsule-hint');
+ countLabel.htmlFor=count.id;countValue.setAttribute('for',count.id);countHeader.append(countLabel,countValue);countScale.append(e('span','6'),e('span','12'),e('span','20'));countField.append(countHeader,count,countScale,countHint);
+ function paintCount(){const n=Number(count.value);countValue.textContent=String(n);count.setAttribute('aria-valuetext',n+' '+wardrobeWord(n));count.style.setProperty('--range-fill',((n-6)/14*100)+'%');countHint.textContent=n<=8?'Мини-капсула':n<=14?'Базовая капсула':'Расширенная капсула'}
+ paintCount();count.oninput=()=>{paintCount();invalidate()};
  const pins=box('looks-pins looks-field'),pinCard=box('looks-surface looks-anchors');
  function choosePins(){
   const capsule=lookKind==='cap',byUrl=new Map(state.items.map(p=>[p.url,personalRow(p)]));
@@ -1573,12 +1582,11 @@ function renderLookHome(host,grid){
   pins.replaceChildren(head,e('p',picks.length?'Подберём сочетания с выбранными вещами.':'Необязательно. Выбери до 4 вещей или доверь подбор P:CLO.','looks-anchor-hint'),line,btn(picks.length?'Изменить выбор':'Выбрать вещи',pick,'looks-choose-pins'));
  }
  pinCard.append(pins);drawPins();
- const occasionField=field('Повод',occ),seasonField=field('Сезон',season),tempField=field('Температура, °C',temp);
- for(const el of [occasionField,seasonField,tempField])el.className='looks-field';
- tempField.append(tempAction);
+ const occasionField=field('Повод',occ),seasonField=field('Сезон',season);
+ for(const el of [occasionField,seasonField])el.className='looks-field';
  settingsGrid.append(occasionField,seasonField,tempField,countField);
  settingsCard.append(e('h2','Настройки образа','looks-section-title'),settingsGrid);
- occ.onchange=count.onchange=()=>invalidate();
+ occ.onchange=()=>invalidate();count.onchange=()=>{paintCount();invalidate()};
  season.onchange=()=>{tempMode=season.value==='any'?'auto':'season';temp.value='';temperatureSync();invalidate()};
  temp.oninput=()=>{tempMode='manual';season.value='any';temperatureSync();invalidate()};
  const go=btn('Подобрать образы',()=>run(lookKind),'looks-submit');
