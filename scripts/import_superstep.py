@@ -22,6 +22,7 @@ TYPES={
 }
 COLORS={'черный':'black','белый':'white','серый':'gray','бежевый':'beige','коричневый':'brown','синий':'blue','голубой':'blue','темно_синий':'navy','зеленый':'green','хаки':'olive','красный':'red','бордовый':'red','розовый':'pink','желтый':'yellow','оранжевый':'orange','фиолетовый':'purple','бирюзовый':'blue'}
 SPORT=re.compile(r'\b(?:running|trail running|training|football|soccer|basketball|tennis court|golf|volleyball|handball|weightlifting)\b|(?:бегов[а-я]*|для (?:бега|тренировок|футбола|баскетбола|тенниса|волейбола)|бутсы)',re.I)
+SPORT_APPAREL=re.compile(r'\b(?:cross[- ]?training|training|running|football|soccer|swim|golf|cycling)\b|(?:для (?:бега|тренировок|футбола|баскетбола|плавания)|бегов[а-я]*|компрессионн[а-я]*)',re.I)
 CHILD=re.compile(r'\b(?:kids?|junior|infant|toddler|youth|children|child)\b|детск[а-я]*|подростков[а-я]*',re.I)
 def https(value,host):
     try:
@@ -57,6 +58,7 @@ def import_feed(raw,now=None):
         if cid not in TYPES:reasons['unsupported_category']+=1;continue
         if CHILD.search(name+' '+desc[:200]):reasons['child']+=1;continue
         label,cat,sub=TYPES[cid]
+        if cat!='shoe' and SPORT_APPAREL.search(name):reasons['specialized_apparel']+=1;continue
         if cat=='shoe':
             if SPORT.search(name+' '+desc):reasons['specialized_shoe']+=1;continue
             if not any(re.fullmatch(r'\d+(?:\.\d+)?',s) and 39<=float(s)<=48 for s in sizes):reasons['shoe_no_adult_size']+=1;continue
