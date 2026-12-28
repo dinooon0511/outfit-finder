@@ -1,0 +1,53 @@
+name: GdeSlon catalog refresh
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gdeslon-refresh.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect ZARINA private export
+        env:
+          GDESLON_ZARINA_FEED_URL: ${{ secrets.GDESLON_ZARINA_FEED_URL }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,io,zipfile,urllib.request as rq,urllib.parse as u,re,collections,json,xml.etree.ElementTree as ET
+          url=os.environ.get('GDESLON_ZARINA_FEED_URL','')
+          try:
+            p=u.urlsplit(url)
+            assert p.scheme=='https' and p.hostname=='export.gdeslon.ru' and not p.username and not p.password and not p.port and not p.query and not p.fragment and re.fullmatch(r'/uploads/exports/[a-f0-9]+\.xml\.zip',p.path)
+            class NoRedirect(rq.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+            with rq.build_opener(NoRedirect).open(url,timeout=60) as r:
+              raw=r.read(30*1024*1024+1)
+            assert len(raw)<=30*1024*1024
+            z=zipfile.ZipFile(io.BytesIO(raw))
+            xs=[x for x in z.infolist() if not x.is_dir() and x.filename.lower().endswith('.xml')]
+            assert len(xs)==1 and xs[0].file_size<=80*1024*1024
+            xml=z.read(xs[0]); assert not re.search(br'<!ENTITY\b',xml,re.I)
+            root=ET.fromstring(xml)
+          except Exception:
+            raise SystemExit('Export inaccessible, invalid or unsafe; no changes made') from None
+          offers=root.findall('.//offer')
+          cats={x.get('id'): {'name':x.text,'parent':x.get('parentId')} for x in root.findall('.//category')}
+          print('ROOT',root.tag,'DATE',root.attrib.get('date'),'OFFERS',len(offers))
+          print('CATEGORIES',json.dumps(cats,ensure_ascii=False))
+          print('FIELDS',collections.Counter(x.tag for o in offers for x in o))
+          print('PARAMS',collections.Counter(x.get('name') for o in offers for x in o.findall('param')))
+          print('ATTRIBUTES',collections.Counter(k for o in offers for k in o.attrib))
+          for o in offers[:12]:
+            fields={x.tag:(x.text or '')[:180] for x in o if x.tag in ('name','model','vendor','categoryId','price','currencyId','vendorCode','typePrefix','description')}
+            fields['params']={x.get('name'):(x.text or '')[:100] for x in o.findall('param')}
+            fields['available']=o.attrib.get('available')
+            fields['url_fields']=[{'tag':x.tag,'host':u.urlsplit(x.text or '').hostname,'keys':list(u.parse_qs(u.urlsplit(x.text or '').query)), 'destination_host':u.urlsplit((u.parse_qs(u.urlsplit(x.text or '').query).get('goto') or [''])[0]).hostname} for x in o if 'url' in x.tag.lower() or 'link' in x.tag.lower()]
+            fields['picture_hosts']=[u.urlsplit(x.text or '').hostname for x in o.findall('picture')[:2]]
+            print('SAMPLE',json.dumps(fields,ensure_ascii=False))
+          print('CATEGORY_COUNTS',collections.Counter(o.findtext('categoryId') for o in offers))
+          print('URL_SHAPE',collections.Counter((u.urlsplit(o.findtext('url') or '').hostname,tuple(u.parse_qs(u.urlsplit(o.findtext('url') or '').query))) for o in offers))
+          PY
