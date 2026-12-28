@@ -533,10 +533,12 @@ function templates(){
 }
 const caches=new Map();
 async function catalog(host){
+ if(host==='superstep.ru'&&!PCLOMultiBrand.stores[host])return [];
  if(!caches.has(host))caches.set(host,(async()=>{
-  const data=await json('./catalogs/'+host+'.json');
+  let data=await json('./catalogs/'+host+'.json');
   if(data.host!==host||data.blocked)return [];
   if(PCLOMultiBrand.stores[host]&&(data.publicationApproved!==true||data.source!=='admitad-yml-private'||!Number.isFinite(Date.parse(data.generatedAt))||Date.now()-Date.parse(data.generatedAt)>72*3600000||Date.now()<Date.parse(data.generatedAt)))return [];
+  data=await PCLOMultiBrand.expand(data,part=>json('./catalogs/'+part+'?v='+encodeURIComponent(data.generatedAt)));
   const rows=data.products.filter(p=>{try{const u=new URL(p.url);return u.protocol==='https:'&&u.hostname===host&&['confirmed','store-confirmed'].includes(p.audienceStatus)&&p.available!==false&&p.currency==='RUB'&&p.price>0&&classify(p)}catch{return false}});
   return withVerifiedImages(rows.map(p=>({...p,catalogDate:data.generatedAt})))
  })().catch(()=>{caches.delete(host);return []}));
@@ -1508,7 +1510,7 @@ function renderLookHome(host,grid){
   }
   const picker=btn('',()=>openBrandPicker({hosts:selectedShops.slice(),allowed:availableShops,manufacturers:selectedManufacturers,trigger:picker,onApply:(hosts,manufacturers)=>{selectedShops=hosts;selectedManufacturers=manufacturers;invalidate();drawShops();chips.querySelector('.brand-picker')?.focus({preventScroll:true})}}),'brand-picker looks-brand-picker');
   picker.setAttribute('aria-haspopup','dialog');picker.setAttribute('aria-controls','brands-dialog');picker.setAttribute('aria-expanded','false');
-  picker.append(lookUIIcon('plus'),e('span',selectedShops.length?'Изменить бренды':'Выбрать бренды'));
+  picker.append(lookUIIcon('plus'),e('span',selectedShops.length?'Изменить магазины':'Выбрать магазины'));
   chips.append(header,list,picker)
  }
  const limits=box('looks-budget-limits');limits.append(e('span','1 000 ₽'),e('span','50 000 ₽'));const updateLimit=()=>limits.lastChild.textContent=Number(range.max).toLocaleString('ru-RU')+' ₽';budget.addEventListener('input',updateLimit);updateLimit();drawShops();purchase.append(purchaseTitle,budgetField,range,limits,shopsTitle,chips);

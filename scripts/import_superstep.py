@@ -2,6 +2,7 @@
 """Private SuperStep importer. Never publishes or modifies production files."""
 import argparse, collections, datetime as dt, json, os, re, urllib.parse as u
 import xml.etree.ElementTree as ET
+import urllib.request as ur
 from pathlib import Path
 
 HOST='superstep.ru'
@@ -79,10 +80,26 @@ def import_feed(raw,now=None):
     if not rows:raise ValueError('No valid products')
     snapshot=dict(schema=1,host=HOST,generatedAt=date.isoformat(),source='admitad-yml-private',publicationApproved=False,blocked=False,partial=True,products=list(rows.values()))
     return snapshot,dict(generatedAt=date.isoformat(),links=links),dict(count=len(rows),categories=dict(categories),brands=dict(brands),rejected=dict(reasons))
+def fetch_private_feed():
+    url=os.environ.get('ADMITAD_SUPERSTEP_FEED_URL','')
+    try:
+        # Never log or put the export credential on a command line.
+        parsed=u.urlsplit(url)
+        if parsed.scheme=='http' and parsed.hostname=='export.admitad.com':url=u.urlunsplit(('https',parsed.netloc,parsed.path,parsed.query,''))
+        if not https(url,'export.admitad.com') or not re.fullmatch(r'/ru/webmaster/websites/\d+/products/export_adv_products/',u.urlsplit(url).path):raise ValueError()
+        if u.parse_qs(u.urlsplit(url).query).get('feed_id')!=['26470']:raise ValueError()
+        class NoRedirect(ur.HTTPRedirectHandler):
+            def redirect_request(self,*args,**kwargs):return None
+        with ur.build_opener(NoRedirect).open(url,timeout=60) as r:
+            if r.status!=200:raise ValueError()
+            raw=r.read(80*1024*1024+1)
+        if len(raw)>80*1024*1024:raise ValueError()
+        return raw
+    except Exception:raise ValueError('Private SuperStep export unavailable or invalid; previous catalog kept') from None
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('xml',type=Path);parser.add_argument('output',type=Path);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('xml',help='Private XML path, or - to read the feed URL from ADMITAD_SUPERSTEP_FEED_URL');parser.add_argument('output',type=Path);args=parser.parse_args()
     os.umask(0o077);args.output.mkdir(parents=True,exist_ok=True)
-    s,l,r=import_feed(args.xml.read_bytes())
+    s,l,r=import_feed(fetch_private_feed() if args.xml=='-' else Path(args.xml).read_bytes())
     for name,val in [('superstep.ru.json',s),('superstep-affiliate.private.json',l),('superstep-report.json',r)]:
         (args.output/name).write_text(json.dumps(val,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print(json.dumps({k:v for k,v in r.items() if k!='brands'},ensure_ascii=False))

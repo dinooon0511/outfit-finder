@@ -4,3 +4,10 @@
   Cache-Control: no-store, max-age=0, must-revalidate
 /personal.js
   Cache-Control: no-store, max-age=0, must-revalidate
+
+/multibrand-config.js
+  Cache-Control: no-store, max-age=0, must-revalidate
+/affiliate-links.js
+  Cache-Control: no-store, max-age=0, must-revalidate
+/catalogs/superstep.ru.json
+  Cache-Control: no-store, max-age=0, must-revalidate
