@@ -10,21 +10,44 @@ self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[
  if(task==='replace'){
    options=caps?CapsuleEngine.capsuleReplacements(pool,outfit,outfit.items[index].url,cfg).map(x=>x.capsule):replacements(pool,outfit,index,style,cap,period,0,preferences).map(x=>x.outfit);
  }else if(task==='recommend'){
-   // Enumerate a bounded, reproducible subset of complete outfits containing the candidate.
-   const p=classify(anchor), groups=Object.fromEntries(['top','layer','outer','bottom','shoe'].map(k=>[k,mine.filter(x=>x.category===k&&seasonAllows(x,period))]));
-   const patterns=[['top','bottom','shoe'],['layer','bottom','shoe'],['top','layer','bottom','shoe']].map(a=>a.filter(k=>preferences.includeShoes||k!=='shoe'));
-   if(period!=='summer')patterns.push(...patterns.map(a=>[...a,'outer']));
-   const seen=new Set(),partners=new Set();let examined=0,truncated=false;
-   for(const pattern of patterns){
-    if(!p||!pattern.includes(p.category)||period==='winter'&&!pattern.includes('outer'))continue;
-    const walk=(i,arr)=>{
-      if(examined>=12000){truncated=true;return}
-      if(i===pattern.length){examined++;const o=evaluate(arr,'auto',period,cap,preferences);if(!o||!outfitDetails(o,{},period,cap,preferences.includeShoes).complete||seen.has(outfitKey(arr)))return;seen.add(outfitKey(arr));for(const q of arr)if(q.url!==p.url)partners.add(q.url);if(options.length<5)options.push(o);return}
-      const choices=pattern[i]===p.category?[p]:groups[pattern[i]];
-      for(const q of choices){if(examined>=12000){truncated=true;break}walk(i+1,arr.concat(q))}
-    };walk(0,[])
+   // Use the same outfit rules as normal generation. Count unique valid combinations;
+   // if shoes are not part of this wardrobe, check clothing without them.
+   const owned=mine.find(q=>q.url===anchor?.url),p=owned||classify(anchor);
+   if(!p)throw Error('Не удалось определить категорию вещи');
+   const unique=[...new Map(mine.filter(q=>q.url!==p.url).map(q=>[q.url,q])).values()];
+   const includeShoes=p.category==='shoe'||(preferences.includeShoes!==false&&unique.some(q=>q.category==='shoe'));
+   const prefs={...preferences,includeShoes},eligible=unique.filter(q=>q.category!==p.category&&(includeShoes||q.category!=='shoe'));
+   const groups=Object.fromEntries(['top','layer','outer','bottom','shoe'].map(k=>[k,eligible.filter(x=>x.category===k&&seasonAllows(x,period)&&preferenceAllowed(x,normalizePreferences(prefs)))]));
+   const similar=unique.filter(q=>q.category===p.category&&q.subtype===p.subtype&&q.color_family===p.color_family&&p.color_family!=='unknown').map(q=>q.url);
+   const full=new Set(),partial=new Set(),fullPartners=new Set(),partialPartners=new Set(),fullOptions=[],partialOptions=[];
+   const effectiveCap=Math.max(1,Math.round(Number(p.price)*100)/100);
+   const patterns=[];
+   for(const base of [['top','bottom'],['layer','bottom'],['top','layer','bottom']]){
+    for(const outer of period==='summer'?[false]:[false,true])for(const shoe of includeShoes?[false,true]:[false]){
+     const pattern=[...base,...(outer?['outer']:[]),...(shoe?['shoe']:[])];
+     if(pattern.includes(p.category))patterns.push(pattern)
+    }
    }
-   self.postMessage({options,count:seen.size,partners:[...partners],truncated});return
+   // Search complete templates first, then useful incomplete foundations.
+   patterns.sort((a,b)=>{const priority=x=>Number(!includeShoes||x.includes('shoe'))+Number(period!=='winter'||x.includes('outer')&&x.includes('layer'))+Number(period!=='mid'||x.includes('layer'));return priority(b)-priority(a)||a.length-b.length});
+   let examined=0,truncated=false;
+   const mins=seasonalMinimums(groups,period),limit=24;
+   function keep(list,o){list.push(o);list.sort((a,b)=>(b.styleScore??b.score)-(a.styleScore??a.score));if(list.length>limit)list.pop()}
+   if(seasonAllows(p,period)&&preferenceAllowed(p,normalizePreferences(prefs)))for(const pattern of patterns){
+    if(pattern.some(k=>k!==p.category&&!groups[k].length))continue;
+    function walk(i,arr){
+     if(examined>=12000){truncated=true;return}
+     if(i===pattern.length){
+      examined++;const ev=evaluate(arr,'auto',period,effectiveCap,prefs);if(!ev)return;
+      const o=outfitDetails(ev,mins,period,effectiveCap,includeShoes),key=outfitKey(arr),seen=o.complete?full:partial,partners=o.complete?fullPartners:partialPartners;
+      if(seen.has(key))return;seen.add(key);for(const q of arr)if(q.url!==p.url)partners.add(q.url);keep(o.complete?fullOptions:partialOptions,o);return
+     }
+     for(const q of pattern[i]===p.category?[p]:groups[pattern[i]]){walk(i+1,arr.concat(q));if(truncated)break}
+    }walk(0,[]);if(truncated)break
+   }
+   const partners=full.size?fullPartners:partialPartners,score=eligible.length?Math.round(partners.size/eligible.length*100):0;
+   const missing=Object.entries(groups).filter(([k,v])=>k!==p.category&&!v.length&&(k==='bottom'||k==='top'&&!groups.layer.length||period==='winter'&&['layer','outer'].includes(k)||includeShoes&&k==='shoe'||period==='mid'&&k==='layer')).map(([k])=>k);
+   self.postMessage({options:full.size?fullOptions:partialOptions,count:full.size,partialCount:partial.size,partners:[...partners],eligibleCount:eligible.length,score,similar,includeShoes,truncated,missing,anchorSeason:seasonAllows(p,period)});return
  }else if(task==='complete'){
    const old=outfit.items.map(p=>classify(p)||p),missing=(outfit.missing||['shoe']).filter(k=>preferences.includeShoes||k!=='shoe');
    const group=Object.fromEntries(['top','layer','outer','bottom','shoe'].map(k=>[k,pool.map(classify).filter(p=>p&&p.category===k&&seasonAllows(p,period))]));

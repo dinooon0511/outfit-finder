@@ -9,7 +9,7 @@ function select(dict,val){const s=e('select');for(const [k,v] of Object.entries(
 function field(t,input){const l=e('label',t);l.append(input);return l}
 function input(ph,type='text'){let a=e('input');a.type=type;a.placeholder=ph;return a}
 const dlg=e('dialog',null,'pcmodal');document.body.append(dlg);
-function modal(title,...nodes){dlg.classList.remove('pc-product-sheet','pc-buy-sheet','pc-capsule-sheet','pc-shop-sheet','pc-wardrobe-sheet','pc-catalog-sheet');dlg.removeAttribute('aria-labelledby');if(dlg.contains(accountTools)){accountTools.hidden=true;$('account-page').append(accountTools)}let head=box();head.append(e('h2',title),btn('Закрыть',()=>dlg.close(),'pclink'));dlg.replaceChildren(head,...nodes);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function modal(title,...nodes){dlg.classList.remove('pc-product-sheet','pc-buy-sheet','pc-capsule-sheet','pc-shop-sheet','pc-wardrobe-sheet','pc-catalog-sheet','pc-compat-sheet');dlg.removeAttribute('aria-labelledby');if(dlg.contains(accountTools)){accountTools.hidden=true;$('account-page').append(accountTools)}let head=box();head.append(e('h2',title),btn('Закрыть',()=>dlg.close(),'pclink'));dlg.replaceChildren(head,...nodes);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 const toast=e('div',null,'pctoast');toast.role='status';document.body.append(toast);
 function flash(t){toast.textContent=t;clearTimeout(flash.timer);flash.timer=setTimeout(()=>toast.textContent='',3200)}
 const initial=()=>({today:null,until:0,items:[],looks:[],history:[],settings:{},shift:0});
@@ -611,7 +611,9 @@ function browse(wardrobe=false){
 }
 function personalRow(p){
  const shorts=p.kind==='shorts';
- const x=classify({...p,color_family:p.color_family==='burgundy'?'red':p.color_family,description:p.color_family==='burgundy'?'бордовый':p.description,name:shorts?'Брюки':types[p.kind]||p.name,price:1});
+ const row={...p,color_family:p.color_family==='burgundy'?'red':p.color_family,description:p.color_family==='burgundy'?'бордовый':p.description,price:1};
+ const typed=classify({...row,name:shorts?'Брюки':types[p.kind]||p.name}),named=!shorts&&p.title?classify({...row,name:p.title}):null;
+ const x=named&&(!typed||named.category===typed.category)?named:typed;
  if(!x)return null;
  if(shorts){x.name=p.name;x.subtype='shorts'}
  x.price=0;privateRows.add(x);return x
@@ -626,7 +628,7 @@ function workerRun(args){
  const mine=args.mine||[],byUrl=new Map(mine.map(p=>[p.url,p]));
  function enrich(o){return {...o,items:o.items.map(p=>byUrl.get(p.url)||p),looks:o.looks?.map(enrich)}}
  return new Promise((ok,no)=>{
-  const w=new Worker('./personal-worker.js?v=stylist24-neck1'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
+  const w=new Worker('./personal-worker.js?v=shared-fit-17'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
   w.onerror=ev=>{clearTimeout(timer);w.terminate();no(Error(ev.message||'Ошибка подбора'))};
   w.onmessage=ev=>{clearTimeout(timer);w.terminate();let d=ev.data;d.error?no(Error(d.error)):ok({...d,options:d.options.map(enrich)})};
   w.postMessage({...args,fitProfile:localFit(),preferences:args.preferences||{direction:profileDirection()},mine:mine.map(stripPhoto),outfit:args.outfit?cleanLook(args.outfit):undefined})
@@ -726,16 +728,45 @@ function anchorForm(p){
 }
 async function recommend(p){
  if(!active())return;
- if(has(p)){dlg.close();picks=[p.url];found=[];mode='mine';requestedKind='looks';navigatePage('looks');return}
  if(!state.items.length){modal('Сначала добавь свою вещь',label('Добавь одежду в гардероб, чтобы проверить сочетания.'),btn('Перейти в гардероб',()=>{dlg.close();navigatePage('closet')}));return}
- const season=select({any:'Любой сезон',summer:'Лето',mid:'Весна / осень',winter:'Зима'},state.settings.season),result=box('pcgrid'),msg=label(''),go=btn('Проверить сочетания',async()=>{
-  go.disabled=true;msg.textContent='Проверяем совместимость…';result.replaceChildren();
-  try{const d=await workerRun({task:'recommend',anchor:p,mine:personalItems(),cap:p.price,period:season.value});if(!active()||!go.isConnected)return;
-   msg.textContent=d.count?(d.truncated?'Найдено не менее ':'Найдено ')+d.count+' полных сочетаний с этой покупкой. Сочетается с '+d.partners.length+' вещами из твоего гардероба.':'Полных сочетаний пока нет. Попробуй другой сезон или добавь недостающие категории.';
-   for(const o of d.options)result.append(lookView({...o,config:{cap:p.price,period:season.value,occasion:'everyday'}},false));
-  }catch{msg.textContent='Не удалось проверить сочетания.'}finally{go.disabled=false}
- },'pcbtn dark');
- modal('Как вещь дополнит гардероб',tile(p),field('Сезон',season),go,msg,result);go.click()
+ const body=box('compat-body'),preview=box('compat-product'),picture=box('compat-product-photo'),meta=box('compat-product-info');
+ picture.append(photo(p));meta.append(e('small',productBrand(p)),e('strong',productTitle(p)),e('span',has(p)?'В гардеробе':productPrice(p)));preview.append(picture,meta);
+ const season=select({any:'Любой сезон',summer:'Лето',mid:'Весна / осень',winter:'Зима'},state.settings.season||'any'),controls=box('compat-controls'),result=box('compat-results'),msg=e('p','','compat-message');msg.setAttribute('role','status');
+ const go=btn('Проверить сочетания',run,'personal-look-primary');controls.append(field('Сезон',season),go);body.append(preview,controls,msg,result);
+ let serial=0,painted=null;
+ function open(){modal('Совместимость с гардеробом',body);dlg.classList.add('pc-compat-sheet');productSheetHeader('Совместимость с гардеробом');if(painted)paint(painted)}
+ function paint(d){
+  result.replaceChildren();const score=box('compat-score'),top=box('compat-score-top'),copy=box('compat-score-copy'),num=e('strong',d.score+'%','compat-score-number');
+  copy.append(e('span','Совместимость'),e('small',d.truncated?'Предварительная оценка':d.score>=70?'Хорошо дополнит гардероб':d.score>=35?'Есть подходящие сочетания':d.score?'Подойдёт к части вещей':'Пока мало сочетаний'));top.append(copy,num);
+  const meter=box('compat-meter'),bar=box('compat-meter-fill');bar.style.width=d.score+'%';meter.append(bar);meter.setAttribute('role','progressbar');meter.setAttribute('aria-label','Совместимость по найденным сочетаниям');meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-valuenow',String(d.score));
+  const stats=box('compat-stat-row'),stat=box('compat-stat'),combinations=box('compat-stat');stat.append(e('strong',d.partners.length+' из '+d.eligibleCount),e('span','Подходящие вещи'));combinations.append(e('strong',(d.truncated?'≥ ':'')+(d.count||d.partialCount||0)),e('span',d.count?'Готовые образы':'Неполные образы'));stats.append(stat,combinations);
+  score.append(top,meter,stats,e('p','Оценка — доля вещей других категорий, вошедших в найденные сочетания.','compat-method'));
+  const reasons=box('compat-reasons');
+  if(d.partners.length){const matches=state.items.filter(q=>d.partners.includes(q.url)),palette=[...new Set(matches.map(q=>colors[q.color_family]).filter(Boolean))].slice(0,3);reasons.append(e('p','✓ Сочетается с '+d.partners.length+' '+(d.partners.length===1?'вещью':'вещами')+(palette.length?' · цвета: '+palette.join(', ').toLowerCase():'')+'.'))}
+  if(!d.anchorSeason)reasons.append(e('p','Вещь не подходит для выбранного сезона.'));
+  else if(d.eligibleCount>d.partners.length)reasons.append(e('p',d.truncated?'Часть вещей ещё не проверена или не вошла в сочетания.':'Остальные вещи не вошли в сочетания по сезону, стилю или составу комплекта.'));
+  const categoryNames={top:'базовый верх',bottom:'брюки или джинсы',layer:'утепляющий слой',outer:'верхняя одежда',shoe:'обувь'};
+  if(!d.count&&d.missing.length)reasons.append(e('p','Для полного образа не хватает: '+d.missing.map(k=>categoryNames[k]).join(', ')+'.'));
+  if(!d.includeShoes)reasons.append(e('p','Образы рассчитаны без обуви.'));
+  if(d.similar.length){const match=state.items.find(q=>q.url===d.similar[0]);reasons.append(e('p','У тебя уже есть похожая вещь'+(match?' — '+productTitle(match):'')+'.','compat-similar'))}
+  result.append(score,reasons);
+  if(!d.options.length){result.append(e('p','Попробуй другой сезон или добавь недостающие вещи в гардероб.','compat-empty'));return}
+  const section=box('compat-looks'),header=box('compat-looks-head'),list=box('compat-look-list');
+  header.append(e('h3',d.count?'Образы с этой вещью':'Возможные сочетания'),e('p','Из твоего гардероба и выбранной вещи.','compat-method'));
+  if(!d.count)header.append(e('p','Показаны неполные комплекты, которые можно дополнить.','compat-method'));
+  section.append(header,list);result.append(section);
+  let shown=0;const more=btn('Показать ещё',addPage,'collection-secondary');
+  function addPage(){for(const o of d.options.slice(shown,shown+4)){const card=lookView({...o,config:{cap:Math.max(1,p.price),period:season.value,occasion:'everyday'}},false,{back:open});if(o.complete===false){const note=publicOutfitNote(o);if(note)card.append(e('p',note,'compat-method'))}list.append(card)}shown+=4;more.hidden=shown>=d.options.length}
+  section.append(more);addPage();
+  if(d.options.length<(d.count||d.partialCount))section.append(e('p','Показываем до '+d.options.length+' лучших найденных вариантов.','compat-method'))
+ }
+ async function run(){
+  const ticket=++serial;go.disabled=true;painted=null;msg.textContent='Проверяем совместимость…';result.replaceChildren();
+  try{const d=await workerRun({task:'recommend',anchor:p,mine:personalItems(),cap:Math.max(1,p.price),period:season.value,preferences:{direction:profileDirection(),includeShoes:prefsSnapshot().includeShoes}});if(ticket!==serial||!active()||!go.isConnected)return;painted=d;msg.textContent='';paint(d)}
+  catch{if(ticket===serial&&go.isConnected)msg.textContent='Не удалось проверить сочетания. Попробуй ещё раз.'}
+  finally{if(ticket===serial)go.disabled=false}
+ }
+ season.onchange=()=>run();open();run()
 }
 let requestedKind=null;
 function startOwned(p){picks=[p.url];found=[];mode='mine';requestedKind='looks';dlg.close();navigatePage('looks')}
