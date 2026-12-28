@@ -1,5 +1,5 @@
-/* Generate an owner-authorized test catalog from a fresh feed, no external writes.
- * Merchant terms confirmation remains pending; do not imply advertiser approval.
+/* Generate the SuperStep production catalog from a fresh feed, no external writes.
+ * Partner approval confirmed by the operator.
  * Usage: node scripts/prepare_superstep_test.cjs SNAPSHOT LINKS OUT [PHOTO_OVERRIDES]
  */
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
@@ -25,13 +25,13 @@ for(const p of s.products){
  row.description=(p.description||'').slice(0,1300);
  products.push(row);brands[p.manufacturer]=(brands[p.manufacturer]||0)+1;
 }
-assert(products.length>=100,'Insufficient test assortment');const categories=Object.fromEntries(['top','bottom','layer','outer','shoe'].map(c=>[c,products.filter(p=>p.category===c).length]));assert(categories.top&&categories.bottom&&categories.shoe);
+assert(products.length>=100,'Insufficient assortment');const categories=Object.fromEntries(['top','bottom','layer','outer','shoe'].map(c=>[c,products.filter(p=>p.category===c).length]));assert(categories.top&&categories.bottom&&categories.shoe);
 fs.mkdirSync(path.join(out,'catalogs'),{recursive:true});
 const parts=[],chunk=250;
 for(let i=0;i<products.length;i+=chunk){const name=host+'.part-'+String(parts.length+1).padStart(2,'0')+'.json';parts.push(name);fs.writeFileSync(path.join(out,'catalogs',name),JSON.stringify({host,generatedAt:s.generatedAt,products:products.slice(i,i+chunk)}))}
 const {products:unused,...meta}=s;
-fs.writeFileSync(path.join(out,'catalogs',host+'.json'),JSON.stringify({...meta,publicationApproved:true,partnerReview:'pending',releaseMode:'owner-authorized-test',count:products.length,parts,brands}));
-fs.writeFileSync(path.join(out,'multibrand-config.js'),'window.PCLO_MULTIBRAND_CONFIG = '+JSON.stringify({[host]:{publicationApproved:true,partnerReview:'pending',name:'SuperStep',brands}})+';\n');
+fs.writeFileSync(path.join(out,'catalogs',host+'.json'),JSON.stringify({...meta,publicationApproved:true,partnerReview:'approved',releaseMode:'production',count:products.length,parts,brands}));
+fs.writeFileSync(path.join(out,'multibrand-config.js'),'window.PCLO_MULTIBRAND_CONFIG = '+JSON.stringify({[host]:{publicationApproved:true,partnerReview:'approved',name:'SuperStep',brands}})+';\n');
 const ROOT=path.resolve(__dirname,'..');
 let affiliate=fs.readFileSync(path.join(ROOT,'affiliate-links.js'),'utf8');
 const feedMatch=affiliate.match(/const feeds=(\{[^\n]*\});\nconst config=(\{[^\n]*\});/);
@@ -43,4 +43,4 @@ if(!affiliate.includes('const pathSets='))affiliate=affiliate.replace('function 
 if(!affiliate.includes("host==='superstep.ru'&&typeof window"))affiliate=affiliate.replace("  if(!feed||!cfg||c.protocol", "  if(host==='superstep.ru'&&typeof window!=='undefined'&&!root.PCLO_MULTIBRAND_CONFIG?.[host]?.publicationApproved)return null;\n  if(!feed||!cfg||c.protocol");
 fs.writeFileSync(path.join(out,'affiliate-links.js'),affiliate);
 const count=JSON.parse(fs.readFileSync(path.join(ROOT,'catalog-counts.json')));count.counts[host]=products.length;fs.writeFileSync(path.join(out,'catalog-counts.json'),JSON.stringify(count));
-console.log(JSON.stringify({products:products.length,brands:Object.keys(brands).length,categories,parts:parts.length,unknownDeferred:s.products.length-products.length,merchantApproval:'pending'}));
+console.log(JSON.stringify({products:products.length,brands:Object.keys(brands).length,categories,parts:parts.length,unknownDeferred:s.products.length-products.length,merchantApproval:'approved'}));
