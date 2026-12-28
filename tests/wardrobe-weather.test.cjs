@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const src=fs.readFileSync('personal.js','utf8');
+const storage=new Map();let writes=0,positionCalls=0,permission='granted';
+const ctx=vm.createContext({console,Date,Map,Promise,Math,Number,String,URLSearchParams,document:{hidden:false},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},navigator:{permissions:{query:async()=>({state:permission})},geolocation:{getCurrentPosition:resolve=>{positionCalls++;resolve({coords:{latitude:59.94,longitude:30.31}})}}},state:{owner:'a',settings:{}},active:()=>true});
+vm.runInContext(src.slice(src.indexOf('const WEATHER_KEY='),src.indexOf('async function weatherJSON'))+src.slice(src.indexOf('const autoWeatherAttempts='),src.indexOf('function weatherEditor(')),ctx);
+ctx.save=async change=>{writes++;change(ctx.state);return true};
+ctx.resolveWeatherPosition=async()=>({city:'Санкт-Петербург',lat:59.93,lon:30.33,region:'Россия',countryCode:'RU'});
+const run=x=>vm.runInContext(x,ctx);
+(async()=>{
+ assert.equal(run('dailyWeather().city'),'');
+ await run("rememberWeatherCity({city:'Москва',lat:55.75,lon:37.62,auto:true,temp:'3',updated:Date.now()})");
+ assert.equal(writes,1);assert.equal(ctx.state.settings.weatherCity.city,'Москва');assert.equal(ctx.state.settings.weatherCity.temp,undefined);
+ assert.equal(run('dailyWeather().city'),'Москва');
+ run("storeWeather({...dailyWeather(),temp:'3',updated:Date.now()})");assert.equal(run('dailyWeather().temp'),'3');
+ await run("rememberWeatherCity(dailyWeather())");assert.equal(writes,1);
+ storage.clear();assert.equal(run('dailyWeather().city'),'Москва');assert.equal(run('dailyWeather().temp'),'');
+ assert.equal((await run('autoWeatherCity(dailyWeather(),()=>true)')).city,'Санкт-Петербург');assert.equal(positionCalls,1);
+ ctx.state={owner:'b',settings:{}};permission='prompt';assert.equal(await run('autoWeatherCity(dailyWeather(),()=>true)'),null);assert.equal(positionCalls,1);
+ ctx.state={owner:'c',settings:{weatherCity:{city:'Казань',lat:55.79,lon:49.12,auto:false}}};permission='granted';assert.equal(await run('autoWeatherCity(dailyWeather(),()=>true)'),null);assert.equal(positionCalls,1);
+ ctx.state={owner:'d',settings:{}};run("storeWeather({city:'Омск',lat:54.99,lon:73.37,temp:'-4'})");ctx.state={owner:'e',settings:{}};assert.equal(run('dailyWeather().city'),'');
+ console.log('PASS account city preference, device cache, account isolation, no repeated write, granted GPS, no unsolicited permission, manual city opt-out');
+})().catch(e=>{console.error(e);process.exit(1)});

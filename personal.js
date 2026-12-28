@@ -9,7 +9,7 @@ function select(dict,val){const s=e('select');for(const [k,v] of Object.entries(
 function field(t,input){const l=e('label',t);l.append(input);return l}
 function input(ph,type='text'){let a=e('input');a.type=type;a.placeholder=ph;return a}
 const dlg=e('dialog',null,'pcmodal');document.body.append(dlg);
-function modal(title,...nodes){dlg.classList.remove('pc-product-sheet','pc-buy-sheet','pc-capsule-sheet','pc-shop-sheet','pc-wardrobe-sheet','pc-catalog-sheet','pc-compat-sheet');dlg.removeAttribute('aria-labelledby');if(dlg.contains(accountTools)){accountTools.hidden=true;$('account-page').append(accountTools)}let head=box();head.append(e('h2',title),btn('Закрыть',()=>dlg.close(),'pclink'));dlg.replaceChildren(head,...nodes);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function modal(title,...nodes){dlg.classList.remove('pc-product-sheet','pc-buy-sheet','pc-capsule-sheet','pc-shop-sheet','pc-wardrobe-sheet','pc-catalog-sheet','pc-compat-sheet','pc-garment-editor','pc-base-catalog');dlg.removeAttribute('aria-labelledby');if(dlg.contains(accountTools)){accountTools.hidden=true;$('account-page').append(accountTools)}let head=box();head.append(e('h2',title),btn('Закрыть',()=>dlg.close(),'pclink'));dlg.replaceChildren(head,...nodes);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 const toast=e('div',null,'pctoast');toast.role='status';document.body.append(toast);
 function flash(t){toast.textContent=t;clearTimeout(flash.timer);flash.timer=setTimeout(()=>toast.textContent='',3200)}
 const initial=()=>({today:null,until:0,items:[],looks:[],history:[],settings:{},shift:0});
@@ -486,31 +486,50 @@ async function compress(f){
  const img=await createImageBitmap(f),k=Math.min(1,768/Math.max(img.width,img.height)),c=e('canvas');
  c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();return c.toDataURL('image/webp',.8)
 }
+const garmentColorHex={white:'#fff',black:'#252525',gray:'#929496',navy:'#26374e',blue:'#81a4c2',beige:'#c8b69b',olive:'#82835b',brown:'#74523d',burgundy:'#743a4a',red:'#b84745',green:'#477950',yellow:'#e1bd52',orange:'#d48b4e',pink:'#ce9aaf',purple:'#917ca5'};
+function garmentPalette(selectEl,{all=false}={}){
+ const group=box('garment-palette');group.setAttribute('role','group');group.setAttribute('aria-label','Цвет вещи');
+ const entries=all?[['','Все'],...Object.entries(colors)]:Object.entries(colors);
+ for(const [key,title] of entries){
+  const b=btn('',()=>{selectEl.value=key;group.sync();selectEl.dispatchEvent(new Event('change'))},'garment-color');
+  b.dataset.color=key;const sw=box('garment-swatch');if(key)sw.style.backgroundColor=garmentColorHex[key];else sw.classList.add('garment-swatch-all');
+  b.append(sw,e('span',title));group.append(b)
+ }
+ group.sync=()=>{for(const b of group.children)b.setAttribute('aria-pressed',String(b.dataset.color===selectEl.value))};
+ selectEl.hidden=true;group.sync();return group
+}
 function editor(old){
  const name=input('Например, любимая рубашка'),size=input('Например, M'),type=select(types,old?.kind),color=select(colors,old?.color_family),file=input('','file'),err=label('');
- const uploader=box('upload-area'),preview=e('img');preview.alt='Фото вещи';preview.hidden=!old?.image;if(old?.image)preview.src=old.image;
- file.hidden=true;const choose=wardrobeButton('camera','Выбрать фото',()=>file.click(),'wardrobe-upload-button');uploader.append(preview,choose,file,label('JPEG, PNG или WebP · до 12 МБ, необязательно'));
- file.onchange=()=>{const f=file.files[0];if(f){const url=URL.createObjectURL(f);preview.onload=preview.onerror=()=>URL.revokeObjectURL(url);preview.src=url;preview.hidden=false;choose.replaceChildren(lookUIIcon('camera'),e('span','Заменить фото'))}};
+ const uploader=box('upload-area garment-upload'),preview=e('img');preview.alt='Фото вещи';preview.hidden=!old?.image;if(old?.image)preview.src=old.image;
+ file.hidden=true;const choose=wardrobeButton('camera',old?.image?'Заменить фото':'Добавить фото',()=>file.click(),'wardrobe-upload-button');
+ const uploadCopy=box('garment-upload-copy');uploadCopy.append(choose,label('JPEG, PNG или WebP · до 12 МБ'),e('small','Необязательно'));uploader.append(preview,uploadCopy,file);
+ file.onchange=()=>{const f=file.files[0];if(f){if(!/^image\/(png|jpeg|webp)$/i.test(f.type)||f.size>12*1024*1024){err.textContent='Нужен JPEG, PNG или WebP до 12 МБ';file.value='';return}err.textContent='';const url=URL.createObjectURL(f);preview.onload=preview.onerror=()=>URL.revokeObjectURL(url);preview.src=url;preview.hidden=false;choose.replaceChildren(lookUIIcon('camera'),e('span','Заменить фото'))}};
  file.accept='image/jpeg,image/png,image/webp';name.maxLength=80;size.maxLength=24;name.value=old?.title||'';size.value=old?.size||'';
- let ok=btn('Сохранить вещь',async()=>{
-  ok.disabled=true;
-  try{
-   const image=file.files[0]?await compress(file.files[0]):old?.image;
-   await add({name:types[type.value],title:name.value.trim()||types[type.value],kind:type.value,color_family:color.value,size:size.value,image,url:old?.url||'https://wardrobe.invalid/'+crypto.randomUUID()},old)
-  }catch(ex){err.textContent=ex.message}finally{ok.disabled=false}
- },'pcbtn dark');
- const form=box('wardrobe-editor-form');const titleField=field('Название',name);titleField.classList.add('wardrobe-wide');form.append(titleField,field('Категория',type),field('Цвет',color),field('Размер',size));err.setAttribute('role','status');ok.classList.add('wardrobe-modal-primary');wardrobeModal(old?'Изменить вещь':'Добавить вещь',uploader,form,err,ok)
+ const form=e('form',null,'wardrobe-editor-form garment-form'),titleField=field('Название',name);titleField.classList.add('wardrobe-wide');
+ const colorSection=box('garment-color-section wardrobe-wide'),colorHead=box('garment-color-head'),chosen=e('strong',colors[color.value]);colorHead.append(e('span','Цвет'),chosen);const palette=garmentPalette(color);color.onchange=()=>{chosen.textContent=colors[color.value];palette.sync()};colorSection.append(colorHead,color,palette);
+ const sizeField=field('Размер (необязательно)',size);
+ form.append(titleField,field('Категория',type),sizeField,colorSection);
+ const ok=btn('Сохранить вещь',null,'pcbtn dark wardrobe-modal-primary');ok.type='submit';err.setAttribute('role','status');
+ form.append(err,ok);form.onsubmit=async ev=>{ev.preventDefault();if(ok.disabled)return;ok.disabled=true;err.textContent='';
+  try{const image=file.files[0]?await compress(file.files[0]):old?.image;await add({name:types[type.value],title:name.value.trim()||types[type.value],kind:type.value,color_family:color.value,size:size.value.trim(),image,url:old?.url||'https://wardrobe.invalid/'+crypto.randomUUID()},old)}
+  catch(ex){err.textContent=ex.message}finally{ok.disabled=false}
+ };
+ wardrobeModal(old?'Изменить вещь':'Добавить вещь',uploader,form);dlg.classList.add('pc-garment-editor')
 }
+let baseCategory='',baseQuery='';
 function templates(){
- const filter=select({'':'Все категории',...types}),list=box('wardrobe-grid wardrobe-catalog-grid'),query=input('Найти базовую вещь','search'),tools=box('wardrobe-catalog-tools'),status=e('p','','wardrobe-catalog-status');
- query.setAttribute('aria-label','Поиск базовых вещей');filter.setAttribute('aria-label','Категория');tools.append(wardrobeSearch(query),filter);
+ const list=box('wardrobe-grid wardrobe-catalog-grid'),query=input('Найти базовую вещь','search'),tools=box('wardrobe-catalog-tools base-catalog-tools'),status=e('p','','wardrobe-catalog-status'),tabs=box('wardrobe-categories base-catalog-categories');
+ query.value=baseQuery;query.setAttribute('aria-label','Поиск базовых вещей');tabs.setAttribute('aria-label','Категории базовых вещей');
+ const present=new Set(PCLO_BASE.map(x=>x.type));
+ for(const [key,title] of [['','Все'],...Object.entries(types).filter(([k])=>present.has(k))]){const b=btn(title,()=>{baseCategory=key;draw();b.scrollIntoView({block:'nearest',inline:'nearest'})},'wardrobe-category');b.dataset.category=key;tabs.append(b)}
+ tools.append(wardrobeSearch(query),tabs);
  function draw(){list.replaceChildren();let n=0;for(const x of PCLO_BASE){
-  if(filter.value&&filter.value!==x.type)continue;
+  if(baseCategory&&baseCategory!==x.type)continue;
   if(query.value.trim()&&!([x.name,types[x.type],colors[x.color]].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())))continue;
   let p={name:types[x.type],title:x.name,kind:x.type,color_family:x.color,url:'https://wardrobe.invalid/'+x.file,image:'./basics/'+x.file,personal:true};
   list.append(wardrobeCatalogCard(p,true));n++;
- }status.textContent=n?'Найдено: '+n:'Ничего не найдено. Измени поиск или категорию.'}
- filter.onchange=query.oninput=draw;draw();wardrobeModal('Базовые вещи',tools,status,list)
+ }for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.category===baseCategory));status.textContent=n?n+' '+wardrobeWord(n):'Ничего не найдено. Измени поиск или категорию.'}
+ query.oninput=()=>{baseQuery=query.value;draw()};draw();wardrobeModal('Базовые вещи',tools,status,list);dlg.classList.add('pc-base-catalog')
 }
 const caches=new Map();
 async function catalog(host){
@@ -557,14 +576,16 @@ function browse(wardrobe=false){
  for(const [key,name] of Object.entries(categories)){const tab=btn(name,()=>{category=key;paintTabs();schedule(true)},'store-catalog-category');tab.dataset.category=key;tabs.append(tab)}
  function paintTabs(){for(const tab of tabs.children)tab.setAttribute('aria-pressed',String(tab.dataset.category===category))}
  paintTabs();
- const filterHeading=box('store-catalog-filter-heading');filterHeading.append(e('h3','Уточнить подборку'),btn('Сбросить',()=>{shop.value=color.value=low.value=high.value='';applyFilters()},'store-catalog-reset'));
- const budget=box('store-catalog-budget');budget.append(field('От, ₽',low),field('До, ₽',high));
+ const filterHeading=box('store-catalog-filter-heading');filterHeading.append(e('h3','Уточнить подборку'),btn('Сбросить',()=>{shop.value=color.value=low.value=high.value='';filterPalette.sync();err.hidden=true},'store-catalog-reset'));
+ const budget=box('store-catalog-budget');budget.append(field('От',low),field('До',high));low.setAttribute('aria-label','Цена от, рублей');high.setAttribute('aria-label','Цена до, рублей');
  const budgetWrap=box('store-catalog-budget-wrap');budgetWrap.append(e('strong','Цена, ₽'),budget);
- filterFields.append(field('Магазин',shop),field('Цвет',color),budgetWrap);const err=e('p','','store-catalog-error');err.setAttribute('role','alert');err.hidden=true;
+ const filterPalette=garmentPalette(color,{all:true}),colorWrap=box('store-filter-color');colorWrap.append(e('strong','Цвет'),color,filterPalette);
+ const shopField=field('Магазин',shop);shopField.classList.add('store-filter-shop');
+ filterFields.append(shopField,colorWrap,budgetWrap);const err=e('p','','store-catalog-error');err.setAttribute('role','alert');err.hidden=true;
  actions.append(btn('Показать товары',applyFilters,'store-catalog-apply'));filterPanel.append(filterHeading,filterFields,err,actions);filterPanel.id='store-catalog-filter-panel';filterPanel.hidden=true;
  const note=e('span','Цена и наличие уточняются в магазине.','store-catalog-note');header.append(count,note);
  shell.append(sticky,tabs,filterPanel,appliedBar,header,status,list,empty,more);empty.hidden=true;more.hidden=true;
- function syncInputs(){shop.value=applied.shop;color.value=applied.color;low.value=applied.low;high.value=applied.high}
+ function syncInputs(){shop.value=applied.shop;color.value=applied.color;low.value=applied.low;high.value=applied.high;filterPalette.sync()}
  function setFilterOpen(open){filterOpen=open;if(open){syncInputs();err.hidden=true}filterPanel.hidden=!open;filterToggle.setAttribute('aria-expanded',String(open))}
  function applyFilters(){
   const lo=Number(low.value||0),hi=Number(high.value||Infinity);
@@ -1029,17 +1050,31 @@ function sample(looks){
 let lookKind='day';
 const lookKinds={day:'Образ дня',looks:'Образы',cap:'Капсула'};
 const seasons={any:'Любой сезон',summer:'Лето',mid:'Весна / осень',winter:'Зима'};
-const WEATHER_KEY='pclo-day-weather-v2',WEATHER_TTL=20*60*1000;
+const WEATHER_KEY='pclo-day-weather-v3',WEATHER_TTL=20*60*1000;
 const weatherEmpty=()=>({city:'',temp:'',lat:null,lon:null,updated:0});
-function dailyWeather(){
- try{const v=JSON.parse(localStorage.getItem(WEATHER_KEY)||'null');
- if(v&&typeof v.city==='string')return {...weatherEmpty(),...v,...(v.manual&&Date.now()-v.updated>=86400000?{temp:''}:{})};
- const old=JSON.parse(localStorage.getItem('pclo-day-weather-v1')||'{}');
- return {...weatherEmpty(),city:String(old.city||'')}
- }catch{return weatherEmpty()}
-}
 const validCity=v=>v&&Number.isFinite(v.lat)&&Number.isFinite(v.lon)&&Math.abs(v.lat)<=90&&Math.abs(v.lon)<=180;
-function storeWeather(v){try{localStorage.setItem(WEATHER_KEY,JSON.stringify(v))}catch{}return v}
+const weatherStorageKey=()=>WEATHER_KEY+':'+(state.owner||'guest');
+const sameWeatherCity=(a,b)=>a?.city===b?.city&&(!validCity(a)&&!validCity(b)||validCity(a)&&validCity(b)&&Math.abs(a.lat-b.lat)<.001&&Math.abs(a.lon-b.lon)<.001);
+const weatherCitySetting=v=>({city:String(v.city||'').slice(0,80),region:String(v.region||'').slice(0,160),countryCode:String(v.countryCode||'').slice(0,3),lat:validCity(v)?v.lat:null,lon:validCity(v)?v.lon:null,auto:!!v.auto});
+let pendingWeatherChoice=null,weatherChoiceEpoch=0,weatherDayRefresh=null;
+function dailyWeather(){
+ const saved=state.settings?.weatherCity;
+ const selected=pendingWeatherChoice?.owner===state.owner?pendingWeatherChoice.value:saved;
+ let local=null;try{local=JSON.parse(localStorage.getItem(weatherStorageKey())||'null')}catch{}
+ const choice=selected?.city?selected:local?.city?local:null;
+ if(!choice)return weatherEmpty();
+ const result={...weatherEmpty(),...(local&&sameWeatherCity(local,choice)?local:{}),...choice};
+ if(result.manual&&Date.now()-result.updated>=86400000)result.temp='';
+ return result
+}
+function storeWeather(v){try{localStorage.setItem(weatherStorageKey(),JSON.stringify(v))}catch{}return v}
+function rememberWeatherCity(value){
+ if(!state.owner||!active()||!value.city)return Promise.resolve(false);
+ const owner=state.owner,setting=weatherCitySetting(value),old=state.settings?.weatherCity;
+ if(sameWeatherCity(old,setting)&&old.auto===setting.auto)return Promise.resolve(true);
+ const choice={owner,value:setting};pendingWeatherChoice=choice;
+ return save(s=>{s.settings={...s.settings,weatherCity:setting}}).finally(()=>{if(pendingWeatherChoice===choice)pendingWeatherChoice=null})
+}
 async function weatherJSON(url,signal){
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000),abort=()=>controller.abort();
  if(signal?.aborted)controller.abort();signal?.addEventListener('abort',abort,{once:true});
@@ -1100,23 +1135,55 @@ function weatherDescription(w){
  const code=w.code;if(!Number.isFinite(code))return 'Погода сейчас';
  return code===0?'Ясно':code>=1&&code<=3?'Облачно':code>=45&&code<=48?'Туман':code>=71&&code<=77||code>=85&&code<=86?'Снег':code>=95?'Гроза':code>=51?'Осадки':'Погода сейчас'
 }
+async function resolveWeatherPosition(position,signal){
+ const {latitude,longitude}=position.coords;
+ const q=new URLSearchParams({latitude:String(latitude),longitude:String(longitude),localityLanguage:'ru'});
+ const geo=await weatherJSON('https://api.bigdatacloud.net/data/reverse-geocode-client?'+q,signal);
+ const name=geo.city||geo.locality;if(!name)throw Error('city unavailable');
+ const nearestOf=cities=>cities.filter(c=>!geo.countryCode||c.countryCode===geo.countryCode).sort((a,b)=>Math.hypot(a.lat-latitude,a.lon-longitude)-Math.hypot(b.lat-latitude,b.lon-longitude))[0];
+ await warmCityIndex();
+ const local=nearestOf(localWeatherCities(name).filter(c=>cityNorm(c.city)===cityNorm(name)));
+ if(local&&Math.hypot(local.lat-latitude,local.lon-longitude)<.35)return local;
+ const nearest=nearestOf(await searchWeatherCities(name,signal));
+ if(!nearest||Math.hypot(nearest.lat-latitude,nearest.lon-longitude)>1.5)throw Error('city match missing');return nearest
+}
+const autoWeatherAttempts=new Map();
+async function autoWeatherCity(current,isLive){
+ if(!active()||!state.owner||current.auto===false||current.manual||!navigator.geolocation||!navigator.permissions?.query||document.hidden)return null;
+ const owner=state.owner,epoch=weatherChoiceEpoch;
+ if(Date.now()-(autoWeatherAttempts.get(owner)||0)<5*60*1000)return null;
+ autoWeatherAttempts.set(owner,Date.now());
+ const live=()=>isLive()&&state.owner===owner&&active()&&weatherChoiceEpoch===epoch;
+ try{
+  const permission=await navigator.permissions.query({name:'geolocation'});
+  if(permission.state!=='granted'||!live())return null;
+  const position=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:false,timeout:8500,maximumAge:60000}));
+  if(!live())return null;
+  const {latitude,longitude}=position.coords;
+  if(validCity(current)&&Math.hypot(current.lat-latitude,current.lon-longitude)<.12)return null;
+  const city=await resolveWeatherPosition(position);
+  if(!live()||sameWeatherCity(current,city))return null;
+  return {...weatherCitySetting({...city,auto:true}),temp:'',updated:0,manual:false}
+ }catch{return null}
+}
 function weatherEditor(onChange){
+ weatherChoiceEpoch++;
  const current=dailyWeather(),search=input('Начни вводить название города','search'),message=label(''),list=box('weather-city-list'),fallback=box('weather-manual');
  search.value=current.city;search.autocomplete='off';search.maxLength=80;search.setAttribute('aria-label','Поиск города');message.role='status';list.setAttribute('aria-label','Найденные города');
  let timer,prefetchTimer,controller,seq=0;
  function live(ticket){return dlg.open&&search.isConnected&&ticket===seq}
  function next(){seq++;clearTimeout(timer);clearTimeout(prefetchTimer);controller?.abort();controller=new AbortController();return {ticket:seq,signal:controller.signal}}
- function commit(v,ticket){if(!live(ticket))return;storeWeather(v);dlg.close();onChange(v)}
- function selectCity(city){
+ function commit(v,ticket){if(!live(ticket))return;weatherChoiceEpoch++;storeWeather(v);dlg.close();onChange(v);void rememberWeatherCity(v)}
+ function selectCity(city,auto=false){
   const {ticket}=next();search.value=city.city;list.replaceChildren();fallback.replaceChildren();
   // Selection is immediate; the forecast is fetched in the background on the home screen.
-  const selected={city:city.city,region:city.region||'',countryCode:city.countryCode,lat:city.lat,lon:city.lon,temp:'',updated:0,manual:false};
+  const selected={city:city.city,region:city.region||'',countryCode:city.countryCode,lat:city.lat,lon:city.lon,temp:'',updated:0,manual:false,auto};
   commit(cachedForecast(selected)||selected,ticket)
  }
  function manual(city){
   const temp=input('°C','number');temp.min=-60;temp.max=60;temp.value=current.temp||'';
   fallback.replaceChildren(field('Температура вручную, °C',temp),btn('Использовать',()=>{if(temp.value===''||!Number.isFinite(+temp.value)||+temp.value < -60||+temp.value>60){message.textContent='Укажи корректную температуру';return}
-   const ticket=next().ticket;commit({...city,temp:temp.value,apparent:+temp.value,rain:0,wind:0,code:null,manual:true,updated:Date.now()},ticket)},'pcbtn'))
+   const ticket=next().ticket;commit({...city,temp:temp.value,apparent:+temp.value,rain:0,wind:0,code:null,manual:true,auto:false,updated:Date.now()},ticket)},'pcbtn'))
  }
  function renderCities(cities,q,ticket){
   if(!live(ticket))return;
@@ -1142,22 +1209,16 @@ function weatherEditor(onChange){
   navigator.geolocation.getCurrentPosition(async position=>{
    if(!live(ticket))return;
    try{
-    message.textContent='Определяем город…';const {latitude,longitude}=position.coords;
-    const q=new URLSearchParams({latitude:String(latitude),longitude:String(longitude),localityLanguage:'ru'});
-    const geo=await weatherJSON('https://api.bigdatacloud.net/data/reverse-geocode-client?'+q,signal);
-    const name=geo.city||geo.locality;if(!name)throw Error('city unavailable');
-    const nearestOf=cities=>cities.filter(c=>!geo.countryCode||c.countryCode===geo.countryCode).sort((a,b)=>Math.hypot(a.lat-latitude,a.lon-longitude)-Math.hypot(b.lat-latitude,b.lon-longitude))[0];
-    const local=nearestOf(localWeatherCities(name).filter(c=>cityNorm(c.city)===cityNorm(name)));if(local&&Math.hypot(local.lat-latitude,local.lon-longitude)<.35){if(live(ticket))selectCity(local);return}
-    const nearest=nearestOf(await searchWeatherCities(name,signal));if(!live(ticket))return;
-    if(!nearest||Math.hypot(nearest.lat-latitude,nearest.lon-longitude)>1.5)throw Error('city match missing');selectCity(nearest)
+    message.textContent='Определяем город…';
+    const city=await resolveWeatherPosition(position,signal);if(live(ticket))selectCity(city,true)
    }catch{if(live(ticket)){gps.disabled=false;message.textContent='Не удалось определить город. Выбери его вручную.'}}
   },()=>{if(live(ticket)){gps.disabled=false;message.textContent='Доступ к геолокации не получен. Введи город вручную.';search.focus()}},{enableHighAccuracy:false,timeout:8500,maximumAge:300000})
  },'pcbtn dark weather-gps');
  search.oninput=schedule;
- const privacy=e('details',null,'weather-privacy');privacy.append(e('summary','Как определяется местоположение'),label('Геолокация запрашивается только по кнопке. Координаты передаются BigDataCloud для определения города; погода и поиск городов — Open-Meteo. В браузере сохраняется только выбранный город и его координаты.'));
+ const privacy=e('details',null,'weather-privacy');privacy.append(e('summary','Как определяется местоположение'),label('При выборе «Определить автоматически» P:CLO будет обновлять город при открытии образа дня, если браузер уже разрешил геолокацию. Координаты могут передаваться BigDataCloud для определения города; погода — Open-Meteo. В аккаунте сохраняется выбранный город, а не точная позиция устройства. Чтобы отключить автоопределение, выбери город вручную.'));
  const attribution=box('weather-credits');for(const [title,url] of [['Погода: Open-Meteo','https://open-meteo.com/'],['Справочник: GeoNames','https://www.geonames.org/']]){const a=e('a',title,'weather-credit');a.href=url;a.target='_blank';a.rel='noopener noreferrer';attribution.append(a)}
  modal('Город и погода',gps,field('Или выбери город',search),message,list,fallback,privacy,attribution);
- if(current.city&&current.temp===''){message.textContent='Погода ещё не получена.';manual(current);if(validCity(current))fallback.append(btn('Обновить погоду',()=>selectCity(current),'pcbtn'))}
+ if(current.city&&current.temp===''){message.textContent='Погода ещё не получена.';manual(current);if(validCity(current))fallback.append(btn('Обновить погоду',()=>selectCity(current,!!current.auto),'pcbtn'))}
  // Do not search the selected city on opening; suggestions appear only on typing.
  void warmCityIndex()
 }
@@ -1358,7 +1419,7 @@ function renderLookHome(host,grid){
  const selectorCard=box('looks-mode-card'),sourceTitle=e('h2','Из каких вещей?','looks-section-title');
  const modes=modeGroup(lookKinds,lookKind,key=>{
   if(key===lookKind)return;
-  lookKind=key;invalidate();sync();if(key==='day')void refreshWeather();
+  lookKind=key;invalidate();sync();if(key==='day')void updateDayWeather();
  });
  modes.setAttribute('aria-label','Режим подбора');
  const source=modeGroup({mine:'Мой гардероб',mix:'Мои + магазины'},mode,key=>{
@@ -1377,6 +1438,19 @@ function renderLookHome(host,grid){
   if(!validCity(weather)||weather.manual||weather.temp!==''&&Date.now()-weather.updated<WEATHER_TTL)return;
   const before=weather;try{const next=await fetchDailyWeather(before);if(!weatherButton.isConnected||weather!==before)return;weather=storeWeather(next);drawWeather()}catch{if(weather===before&&weatherButton.isConnected){weather=storeWeather({...before,temp:'',updated:0});drawWeather();temperature.textContent='—';weatherButton.title='Погода недоступна. Нажми, чтобы обновить.'}}
  }
+ let dayWeatherBusy=false;
+ async function updateDayWeather(){
+  if(dayWeatherBusy||lookKind!=='day'||!weatherButton.isConnected)return;
+  dayWeatherBusy=true;const original=weather;
+  try{
+   const initialRefresh=refreshWeather();
+   const unchanged=()=>weather===original||sameWeatherCity(weather,original)&&weather.auto===original.auto;
+   const next=await autoWeatherCity(original,()=>weatherButton.isConnected&&lookKind==='day'&&unchanged());
+   if(next&&weatherButton.isConnected&&unchanged()){weather=storeWeather(next);invalidate();drawWeather();void rememberWeatherCity(next)}
+   await initialRefresh;if(next&&weatherButton.isConnected)await refreshWeather()
+  }finally{dayWeatherBusy=false}
+ }
+ weatherDayRefresh=updateDayWeather;
  drawWeather();
  const today=state.today&&new Date(state.today.time).toDateString()===new Date().toDateString()?dailySelection(state):null;
  const chosen=today&&today.items.every(has)?{...today,items:today.items.map(hydrate)}:null;
@@ -1528,7 +1602,7 @@ function renderLookHome(host,grid){
  const wrap=box('looks-home');wrap.append(looksHero(),selectorCard,dayCard,settingsCard,pinCard,purchase,go,msg);
  
  host.replaceChildren(wrap);root.insertBefore(results,grid);
- sync();paint();if(lookKind==='day')void refreshWeather();
+ sync();paint();if(lookKind==='day')void updateDayWeather();
  if(!found.length&&autoRun){autoRun=false;const k=requestedKind||lookKind;requestedKind=null;lookKind=k;sync();run(k)}
 }
 
@@ -1643,6 +1717,6 @@ if(new URLSearchParams(location.search).has('recovery')&&identity){
 }
 setInterval(()=>{if(!document.hidden&&state.signed)check()},60000);
 setInterval(()=>{if(last!==active()||expired()&&state.items.length){if(expired()){Object.assign(state,initial(),{until:state.until,shift:state.shift});dlg.close();dlg.replaceChildren()}refresh();check()}},3000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(currentPage==='looks'&&lookKind==='day')void weatherDayRefresh?.()}});
 window.addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()});
 })();
