@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "chernimcherno.com",
-  "generatedAt": "2026-12-25T18:43:27.960Z",
+  "generatedAt": "2026-12-28T06:18:10.116Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 273,
@@ -11,7 +11,7 @@
   "coverage": {
     "top": 76,
     "bottom": 38,
-    "layer": 28,
+    "layer": 25,
     "outer": 21,
     "shoe": 0
   },
@@ -561,22 +561,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Бежевый пиджак \"Денди\"",
-      "description": "Однобортный пиджак из шерстяной мягкой ткани с рисунком елочка, с уплотненным плечевым поясом на подплечниках. Формодержащая деталь на переде для визуально более эффектного приталивания. На переде два кармана с клапаном, два внутренних кармана с л...",
-      "attributes": "Длина рукава: 64 см; Длина рукава: 66 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7033/3452205945/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F3476.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7033/3452205945/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F3476.jpg"
-      ],
-      "price": 39900,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/bezhevyy-pidzhak-dendi",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Брюки \"Матадор\" белые",
       "description": "Брюки из немнущейся ткани с декоративными деталями. Застёжка на молнию и внутреннюю пуговицу. Брюки регулируются на резинку с фиксатором. Два боковых кармана. При застёгивании необходимо опускать пуллер молнии вниз, чтобы молния не расстегивалась....",
       "attributes": "",
@@ -1057,22 +1041,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Темно-синий худи \"Скетч\"",
-      "description": "Худи из футера с велюр эффектом с декоративным контрастным фигурным кантом. Двойной капюшон, накладной карман, металлическая молния и брелок с логотипом бренда. Низ изделия с регулировкой ширины на резинку и фиксаторы с изнанки.Обмеры:РазмерыOne s...",
-      "attributes": "Длина рукава: 66 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/5825/3277854401/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F5742.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/5825/3277854401/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%B1%D0%B5%D0%B7_%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F5742.jpg"
-      ],
-      "price": 16000,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/temno-siniy-hudi-sketch",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Куртка \"Петербургская\" индиго",
       "description": "Куртка с косой скрытой молнией из экокожи, воротник стойка. Два кармана с фигурным клапаном на переде, низ куртки с декоративными деталями. Рукава с фигурными деталями, низ с фиксированной складкой, регулируемая пата с металлической рамкой. Один в...",
       "attributes": "Длина рукава: 62 см",
@@ -1307,22 +1275,6 @@
       "price": 12000,
       "currency": "RUB",
       "url": "https://chernimcherno.com/product/chernaya-rubashka-amalfi",
-      "available": true,
-      "audience": "\"\"",
-      "source": "JSON-LD",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Черный пиджак \"Хрусталь\"",
-      "description": "Пиджак двубортный укороченный из смесовой костюмной ткани с россыпью микрокристаллов. На левом рукаве фирменная бирка бренда.Обмеры:РазмерыSMLОбхват груди112 см116 см120 смДлина плеча18 см18 см18 смДлина рукава65 см65 см65 смДлина изделия55 см55 с...",
-      "attributes": "Длина рукава: 65 см",
-      "image": "https://cdn.insales-shop.ru/images/products/1/7801/3482492537/DSC01675.jpg",
-      "imageAlternatives": [
-        "https://cdn.insales-shop.ru/images/products/1/7801/3482492537/DSC01675.jpg"
-      ],
-      "price": 29900,
-      "currency": "RUB",
-      "url": "https://chernimcherno.com/product/chernyy-pidzhak-hrustal",
       "available": true,
       "audience": "\"\"",
       "source": "JSON-LD",
