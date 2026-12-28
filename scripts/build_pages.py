@@ -2,6 +2,8 @@
 """Build P:CLO Pages: whitelist only browser-facing assets; never publish server or database sources."""
 from pathlib import Path
 import shutil
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[1]
 dist = root / 'dist'
@@ -11,7 +13,7 @@ dist.mkdir()
 required = ('index.html', 'marketing.html', 'engine.js', 'capsule-engine.js', 'capsule-worker.js',
             'auto-brands.js', 'worker-config.js', 'account-sync.js', 'templates.js', 'personal.js',
             'personal-worker.js', 'personal.css', 'mobile.css', 'pclo.css', 'supabase.min.js',
-            'supabase-LICENSE.txt', 'catalog-counts.json', 'image-engine.js', 'affiliate-links.js', '_headers')
+            'supabase-LICENSE.txt', 'catalog-counts.json', 'image-engine.js', 'affiliate-links.js', 'multibrand-config.js', 'multibrand.js', '_headers')
 for name in required:
     source = root / name
     if not source.is_file() or source.is_symlink():
@@ -41,6 +43,17 @@ index.write_text(html, encoding='utf-8')
 (dist / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /marketing\n', encoding='utf-8')
 # Explicitly reject misleading Pages SPA fallbacks for legacy maintenance, missing assets and API routes.
 (dist / '404.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><title>P:CLO — Страница не найдена</title><p>Страница не найдена. <a href="/">Вернуться в P:CLO</a></p></html>', encoding='utf-8')
+class ScriptCheck(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag != 'script':
+            return
+        src = dict(attrs).get('src')
+        if not src:
+            return
+        url = urlsplit(src)
+        if not url.scheme and not url.netloc and not (dist / url.path.lstrip('/')).is_file():
+            raise FileNotFoundError(f'Missing browser script: {src}')
+ScriptCheck().feed(html)
 files = [p for p in dist.rglob('*') if p.is_file()]
 if len(files) > 20000:
     raise RuntimeError('Cloudflare Pages file-count limit exceeded')
