@@ -57,3 +57,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh BAON, Snowqueen and Stockmann official GdeSlon catalogs"
           git push origin HEAD:pclo-cloudflare-release
+
+# Recheck Snowqueen destination URL shape using private aggregate diagnostics.
