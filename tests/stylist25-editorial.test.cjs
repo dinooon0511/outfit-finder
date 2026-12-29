@@ -17,13 +17,13 @@ const pocket=item('Брюки POCKET PANTS','bottom','хаки','', {url:'https:
 const skate=item('Брюки SKATE Woven Casual Pants','bottom','черный','Спортивные брюки из коллекции ANTA SKATE. Оверсайз фасон и свободный крой.');
 const jacket=item('Куртка One More Green','outer','черный','Куртка из унисекс коллекции SKATE CULTURE.');
 const parka=item('Парка Strellson','outer','черный','Легкий синтетический утеплитель. Объем модели позволяет надевать ее поверх пиджака.',{url:'https://stockmann.ru/product/5785764-kurtka-parka-strellson/'});
-const hoodie=item('Худи хлопковое','layer','черный','Свободный крой с капюшоном.');
+const hoodie=item('Худи хлопковое','layer','черный','Свободный крой с капюшоном и длинными рукавами.');
 const warmJacket=item('Пуховик укороченный','outer','черный','Утепленный пуховик с капюшоном.');
 const jumper=item('Джемпер вязаный','layer','коричневый','Однотонный, круглый вырез.');
 const paddedVest=item('Утепленный жилет','outer','черный','Стеганый жилет, утепленный синтепоном.');
-const knitVest=item('Трикотажный жилет, Снежная Королева','outer','черный','Черный жилет, выполненный из хлопкового трикотажа.');
+const knitVest=item('Трикотажный жилет, Снежная Королева','outer','черный','Черный жилет с V-образным вырезом, выполненный из хлопкового трикотажа.');
 const shortPolo=item('Джемпер-поло','layer','серый','Вязаное поло с короткими рукавами.');
-const shirt=item('Рубашка Oxford','top','белый','Свободный крой.');
+const shirt=item('Рубашка из поплина','top','белый','Легкая ткань, длинные рукава.');
 test('confirmed Diesel home trousers and other explicit sleepwear are excluded at catalogue boundary',()=>{
  const bad=raw('Брюки хлопковые домашние Diesel','bottom','черный','Модель с монограммой на поясе.',{url:'https://stockmann.ru/product/5527275-bryuki-domashnie-diesel/',price:5310});
  assert.equal(E.classify(bad),null);assert.equal(E.catalogSummary(bad),null);

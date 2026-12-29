@@ -1,7 +1,7 @@
 /* Capsule engine v1: exact enumeration within a bounded heuristic search. */
 (function(root,factory){
  if(typeof module!=='undefined'&&module.exports)module.exports=factory(require('./engine.js'));
- else root.CapsuleEngine=factory({guide,capsuleBase,classify,evaluate,seasonAllows,outfitDetails,seasonalMinimums,preferenceAllowed,preferenceWeight,normalizePreferences,tasteWeights,tasteAdjustment,productStore,outfitKey,generate,prepareValue23});
+ else root.CapsuleEngine=factory({insulatingLayer27,guide,capsuleBase,classify,evaluate,seasonAllows,outfitDetails,seasonalMinimums,preferenceAllowed,preferenceWeight,normalizePreferences,tasteWeights,tasteAdjustment,productStore,outfitKey,generate,prepareValue23});
 })(typeof globalThis!=='undefined'?globalThis:this,function(E){
 'use strict';
 const CATS=['top','bottom','layer','outer','shoe'],SIZES=[6,8,10,12,15,20];
@@ -10,7 +10,7 @@ const cents=p=>Math.round(Number(p.price)*100),sum=items=>items.reduce((n,p)=>n+
 const model=p=>[E.productStore(p),p.category,String(p.modelId||p.model_id||p.name||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/giu,' ').trim()].join('|');
 const modelColor=p=>model(p)+'|'+(p.colors?.length?p.colors.slice().sort().join(','):p.color_family);
 const colors=p=>p.colors?.length?p.colors:[p.color_family],known=p=>colors(p).filter(c=>c&&c!=='unknown');
-const warm=p=>p.category==='layer'&&p.subtype!=='blazer'||p.subtype==='turtleneck';
+const warm=E.insulatingLayer27;
 const standalone=p=>p.category==='top'||p.category==='layer'&&p.standalone;
 const group=items=>Object.fromEntries(CATS.map(c=>[c,items.filter(p=>p.category===c)]));
 function capsuleQuotas(count,season='any',includeShoes=true){
@@ -46,7 +46,7 @@ function patterns(o){
 }
 // Full enumeration, never the existing five-look sampler. Cache valid and invalid combinations during search.
 function enumerate(items,o,cache){
- const g=group(items),mins=E.seasonalMinimums(g,o.effective),looks=[],usage=Object.fromEntries(items.map(p=>[p.url,0])),partners=new Map(items.map(p=>[p.url,new Set()])),pairs=new Set();
+ const g=group(items),mins=E.seasonalMinimums(g,o.effective,o.prefs),looks=[],usage=Object.fromEntries(items.map(p=>[p.url,0])),partners=new Map(items.map(p=>[p.url,new Set()])),pairs=new Set();
  const seen=new Set();
  function visit(arr){
   const k=key(arr);if(seen.has(k))return;seen.add(k);
