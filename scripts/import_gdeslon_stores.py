@@ -74,6 +74,29 @@ def valid_link(dest,link,host,mid,prefix):
   and re.fullmatch(r'/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/?',t.path)
   and all(len(q.get(k,[]))==1 and q[k][0] for k in ('mid','goto','erid','sub_id'))
   and q['mid']==[mid] and q['goto']==[dest] and q['sub_id']==['pclo'] and re.fullmatch(r'[A-Za-z0-9_-]+',q['erid'][0]))
+def erid_probe(o,link,stats):
+ # Only record shape and occurrence; never reveal tokens, URL values or credentials.
+ t=u.urlsplit(link);q=u.parse_qs(t.query,keep_blank_values=True)
+ fields=q.get('erid',[])
+ stats['query_exact_present' if fields else 'query_exact_absent']+=1
+ if fields:
+  if len(fields)!=1:stats['query_duplicate']+=1
+  elif not fields[0]:stats['query_blank']+=1
+  elif re.fullmatch(r'[A-Za-z0-9_-]+',fields[0]):stats['query_valid_shape']+=1
+  else:stats['query_invalid_shape']+=1
+ if any(k.casefold()=='erid' and k!='erid' for k in q):stats['query_alternate_case']+=1
+ found=False
+ for x in o.iter():
+  tag=str(x.tag).split('}')[-1].casefold()
+  if tag in {'erid','er_id','ad_token','adtoken'} or (tag=='param' and x.get('name','').casefold() in {'erid','er_id','ad_token','adtoken','токен рекламы','идентификатор рекламы'}):
+   if re.fullmatch(r'[A-Za-z0-9_-]+',(x.text or '').strip()):found=True
+  for k,v in x.attrib.items():
+   if k.casefold() in {'erid','er_id','ad_token','adtoken'} and re.fullmatch(r'[A-Za-z0-9_-]+',v):found=True
+ if found:stats['separate_token_field']+=1
+def direct_valid(dest,host,prefix):
+ if not secure(dest,{host}):return False
+ p=u.urlsplit(dest)
+ return p.path.startswith('/'+prefix+'/') and len(p.path.strip('/').split('/'))>=2
 def stamp(root):
  if root.tag!='yml_catalog':raise ValueError('invalid root')
  d=dt.datetime.fromisoformat(root.attrib['date']);d=d.replace(tzinfo=dt.timezone(dt.timedelta(hours=3))) if d.tzinfo is None else d
@@ -83,7 +106,7 @@ def stamp(root):
 def normalize(root,store):
  host,mid,brand,prefix,imgs=STORES[store];generated=stamp(root)
  cats={x.get('id'):(x.text or '') for x in root.findall('.//categories/category')}
- rows={};links={};seen=set();reject=C.Counter();stats=C.Counter()
+ rows={};links={};seen=set();reject=C.Counter();stats=C.Counter();probe=C.Counter()
  for o in root.findall('.//offer'):
   stats['offers']+=1
   p={x.get('name'):(x.text or '').strip() for x in o.findall('param')}
@@ -95,7 +118,9 @@ def normalize(root,store):
   c=category(name,hint)
   if not c or not name:reject['unsupported']+=1;continue
   dest=(o.findtext('destination-url-do-not-send-traffic') or '').strip();link=(o.findtext('url') or '').strip()
-  if not valid_link(dest,link,host,mid,prefix):
+  if store=='SNOW':erid_probe(o,link,probe)
+  verified=bool(valid_link(dest,link,host,mid,prefix))
+  if not verified:
    reject['invalid_link']+=1
    try:
     cc=u.urlsplit(dest);tt=u.urlsplit(link);qq=u.parse_qs(tt.query)
@@ -119,7 +144,9 @@ def normalize(root,store):
     if not re.fullmatch(r'[A-Za-z0-9_-]+',qq.get('erid',[''])[0]):reject['erid_format_fail']+=1
 
    except ValueError:reject['malformed_url']+=1
-   continue
+   # Explicit owner-authorized preview: never retain unverified affiliate links.
+   if store!='SNOW' or not direct_valid(dest,host,prefix):continue
+   stats['preview_direct_candidates']+=1
   try:price=float(o.findtext('price'));assert 0<price<1000000
   except (TypeError,ValueError,AssertionError):reject['invalid_price']+=1;continue
   photos=list(dict.fromkeys(x for x in [o.findtext('original_picture'),*[y.text for y in o.findall('picture')]] if secure(x,imgs|{'imgng.gdeslon.ru'})))
@@ -136,9 +163,11 @@ def normalize(root,store):
   attr='; '.join(k+': '+p[k] for k in ('Сезон','Крой','Узор','Силуэт','Вид застежки','Застежка','Капюшон','Воротник','Тип посадки','Длина','Длина рукава','Стиль') if p.get(k))
   row=dict(name=name,url=dest,merchantHost=host,price=price,currency='RUB',image=photos[0],imageAlternatives=photos[:5],color=color,category=c[0],subtype=c[1],productCategory=hint,brand=manufacturer,manufacturer=manufacturer,source='gdeslon-yml',audienceStatus='confirmed',availabilityStatus='unconfirmed' if o.get('available')!='true' else 'confirmed',description=(o.findtext('description') or material)[:1200],material=material[:300],attributes=attr[:700],sku=sku or None)
   if o.get('available')=='true':row['available']=True
-  rows[dest]=row;links[dest]=link
+  rows[dest]=row
+  if verified:links[dest]=link
  stats['candidates']=len(rows)
- return dict(host=host,mid=mid,name=brand,generatedAt=generated,products=list(rows.values()),links=links,report={'counts':dict(stats),'rejected':dict(reject)})
+ stats['verified_affiliate_candidates']=len(links)
+ return dict(host=host,mid=mid,name=brand,generatedAt=generated,products=list(rows.values()),links=links,report={'counts':dict(stats),'rejected':dict(reject),'erid_probe':dict(probe)})
 if __name__=='__main__':
  os.umask(0o077);out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
  for store in STORES:
