@@ -47,7 +47,7 @@ for(const [id,[host,name,mid,min]] of Object.entries(stores)){
    snapshot.parts=parts;snapshot.brands=brands;
   }else snapshot.products=rows;
   write(file,JSON.stringify(snapshot));
-  registry[host]={name:previewOnly?name+' (тест)':name,publicationApproved:true,previewOnly,multibrand,brands:multibrand?brands:{},count:rows.length};
+  registry[host]={name,publicationApproved:true,previewOnly,showInMain:id==='SNOW',multibrand,brands:multibrand?brands:{},count:rows.length};
   if(previewOnly){delete feeds[host];delete config[host];}else{feeds[host]={provider:'gdeslon',generatedAt:d.generatedAt,links};config[host]=[name,'xf.gdeslon.ru',null,mid];}counts.counts[host]=rows.length;
   reports[id]={validated:rows.length,previewOnly,affiliateLinks:Object.keys(links).length,categories,manufacturers:Object.keys(brands).length,unknownOrUnclassified:d.products.length-rows.length,previous:previous?.count||previous?.products?.length||0};changed++;
  }catch(err){reports[id]={status:'kept_previous',reason:err.name};}
@@ -75,14 +75,6 @@ change('index.html',s=>{
  s=replace(s,'const brandNames=new Map(BRAND_DIRECTORY);','for(const [host,v] of Object.entries(GDESLON_STORES))if(!PCLOMultiBrand.stores[host])BRAND_DIRECTORY.push([host,v.name]);\nconst brandNames=new Map(BRAND_DIRECTORY);');
  s=replace(s,'for(const [host,v] of Object.entries(PCLOMultiBrand.stores)) brandCounts.set(host,Object.values(v.brands).reduce((a,b)=>a+Number(b||0),0));','for(const [host,v] of Object.entries(PCLOMultiBrand.stores)) brandCounts.set(host,Object.values(v.brands).reduce((a,b)=>a+Number(b||0),0));\nfor(const [host,v] of Object.entries(GDESLON_STORES))brandCounts.set(host,v.count);');
  return s;
-});
-// Preview catalog is opt-in via URL. This is a UI gate, not access control.
-change('index.html',s=>{
- const old="const GDESLON_STORES=Object.fromEntries(Object.entries(window.PCLO_GDESLON_STORES||{}).filter(([host,v])=>v.publicationApproved===true));";
- const next="const GDESLON_STORES=Object.fromEntries(Object.entries(window.PCLO_GDESLON_STORES||{}).filter(([host,v])=>v.publicationApproved===true&&(!v.previewOnly||new URLSearchParams(location.search).get('preview')==='snowqueen'&&host==='snowqueen.ru')));";
- if(s.includes(old))s=replace(s,old,next);
- if(!s.includes("window.PCLO_GDESLON_STORES?.[candidateHost]?.previewOnly"))s=replace(s,"async function preparedCatalog(u,allowStale=false){","async function preparedCatalog(u,allowStale=false){\n  const candidateHost=u.hostname.replace(/^www\\./,'');if(window.PCLO_GDESLON_STORES?.[candidateHost]?.previewOnly&&!GDESLON_STORES[candidateHost])return null;");
- return s.replace('./gdeslon-stores.js?v=1','./gdeslon-stores.js?v=preview-2').replace('./affiliate-links.js?v=gdeslon-stores-1','./affiliate-links.js?v=gdeslon-preview-2');
 });
 change('personal.js',s=>s.includes('GDESLON_STORES[host]')?s:replace(s,"if(PCLOMultiBrand.stores[host]&&(data.publicationApproved!==true||data.source!=='admitad-yml-private'","if((PCLOMultiBrand.stores[host]||GDESLON_STORES[host])&&(data.publicationApproved!==true||data.source!==(GDESLON_STORES[host]?'gdeslon-yml-private':'admitad-yml-private')"));
 change('multibrand.js',s=>s.includes('PCLO_GDESLON_STORES')?s:replace(s,'const config=root.PCLO_MULTIBRAND_CONFIG||{};','const config={...(root.PCLO_MULTIBRAND_CONFIG||{}),...Object.fromEntries(Object.entries(root.PCLO_GDESLON_STORES||{}).filter(([h,v])=>v.multibrand===true))};'));
