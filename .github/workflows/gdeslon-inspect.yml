@@ -1,0 +1,33 @@
+name: Inspect GdeSlon assortment
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gdeslon-inspect.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: tools
+      - uses: actions/checkout@v4
+        with:
+          ref: pclo-cloudflare-release
+          path: release
+          sparse-checkout: catalogs/www.sela.ru.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect private exports without publishing
+        env:
+          GDESLON_SELA_FEED_URL: ${{ secrets.GDESLON_SELA_FEED_URL }}
+          GDESLON_BAON_FEED_URL: ${{ secrets.GDESLON_BAON_FEED_URL }}
+          GDESLON_SNOW_FEED_URL: ${{ secrets.GDESLON_SNOW_FEED_URL }}
+          GDESLON_STOCKMANN_FEED_URL: ${{ secrets.GDESLON_STOCKMANN_FEED_URL }}
+        run: python tools/scripts/inspect_gdeslon.py release/catalogs/www.sela.ru.json
