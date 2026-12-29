@@ -1,2 +1,2 @@
-importScripts('./engine.js?v=clothing-ux-1','./auto-brands.js?v=clothing-ux-1');
+importScripts('./engine.js?v=stylist25-editorial1','./auto-brands.js?v=clothing-ux-1');
 self.onmessage=({data})=>{try{setStylistProfile(data.fitProfile);const result=data.task==='minimum'?minimumOutfitPrice(data.rows,data.season,data.preferences):data.task==='rank'?AutoBrands.rank(data.snapshots,data.options):data.task==='generate'?generate(data.rows,...data.args):null;self.postMessage({result})}catch(err){self.postMessage({error:String(err?.message||err)})}};
