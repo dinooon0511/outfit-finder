@@ -1,4 +1,4 @@
-importScripts('./engine.js?v=stylist25-editorial1','./capsule-engine.js?v=stylist25-editorial1');
+importScripts('./engine.js?v=stylist26-editorial1','./capsule-engine.js?v=stylist26-editorial1');
 self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[],caps=false,occasion='everyday',count=10,task='generate',outfit,index,anchor,preferences,previous=[]}})=>{
  try{
  setStylistProfile(fitProfile);
@@ -97,7 +97,7 @@ self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[
    }
  }
  if(mine.length)options=options.filter(o=>o.items.some(p=>p.personal));
- self.postMessage({options:options.map(o=>({...o,capsule:caps,locked:locks,config:{period,cap,count,occasion}}))})
+ self.postMessage({options:options.map(o=>({...o,capsule:caps,locked:locks,config:{period,cap,count,occasion,temperature:preferences.temperature??null}}))})
  }catch(e){self.postMessage({error:e.message})}
 };
 

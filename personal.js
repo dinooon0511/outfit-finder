@@ -540,7 +540,7 @@ async function catalog(host){
   if((PCLOMultiBrand.stores[host]||GDESLON_STORES[host])&&(data.publicationApproved!==true||data.source!==(GDESLON_STORES[host]?'gdeslon-yml-private':'admitad-yml-private')||!Number.isFinite(Date.parse(data.generatedAt))||Date.now()-Date.parse(data.generatedAt)>72*3600000||Date.now()<Date.parse(data.generatedAt)))return [];
   data=await PCLOMultiBrand.expand(data,part=>json('./catalogs/'+part+'?v='+encodeURIComponent(data.generatedAt)));
   const rows=[];for(let i=0;i<data.products.length;i+=200){rows.push(...data.products.slice(i,i+200).filter(p=>{try{const u=new URL(p.url);return u.protocol==='https:'&&u.hostname===host&&['confirmed','store-confirmed'].includes(p.audienceStatus)&&p.available!==false&&p.currency==='RUB'&&p.price>0&&inspectProduct(p).type}catch{return false}}));if(i+200<data.products.length)await new Promise(r=>setTimeout(r,0));}
-  return withVerifiedImages(rows.map(p=>({...p,catalogDate:data.generatedAt})))
+  return withVisualProfiles(await withVerifiedImages(rows.map(p=>({...p,catalogDate:data.generatedAt}))))
  })().catch(()=>{caches.delete(host);return []}));
  return caches.get(host)
 }
@@ -664,10 +664,10 @@ function workerRun(args){
  const mine=args.mine||[],byUrl=new Map(mine.map(p=>[p.url,p]));
  function enrich(o){return {...o,items:o.items.map(p=>byUrl.get(p.url)||p),looks:o.looks?.map(enrich)}}
  return new Promise((ok,no)=>{
-  const w=new Worker('./personal-worker.js?v=stylist25-editorial1'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
+  const w=new Worker('./personal-worker.js?v=stylist26-editorial1'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
   w.onerror=ev=>{clearTimeout(timer);w.terminate();no(Error(ev.message||'Ошибка подбора'))};
   w.onmessage=ev=>{clearTimeout(timer);w.terminate();let d=ev.data;d.error?no(Error(d.error)):ok({...d,options:d.options.map(enrich)})};
-  w.postMessage({...args,fitProfile:localFit(),preferences:args.preferences||{direction:profileDirection()},mine:mine.map(stripPhoto),outfit:args.outfit?cleanLook(args.outfit):undefined})
+  w.postMessage({...args,fitProfile:localFit(),preferences:args.preferences||{direction:profileDirection(),temperature:args.outfit?.config?.temperature??null},mine:mine.map(stripPhoto),outfit:args.outfit?cleanLook(args.outfit):undefined})
  })
 }
 // Dedicated product and shopping sheets share the same visual language as outfit cards.
@@ -1646,7 +1646,8 @@ function renderLookHome(host,grid){
    const rows=[...new Map(loaded.flat().filter(x=>PCLOMultiBrand.allowed(x,selectedManufacturers)&&!has(x)&&x.price<=cap).map(x=>[x.url,x])).values()];
    picks=normalizeLookPins(state.items,picks,caps);
    const locks=daily?[]:picks.length?picks.slice():mix&&caps?[mine[0].url]:[];
-   const preferences={direction:profileDirection(),includeShoes:prefsSnapshot().includeShoes};
+   const currentTemp=daily||tempMode==='auto'?weather.temp:tempMode==='manual'?c:'';
+   const preferences={direction:profileDirection(),includeShoes:prefsSnapshot().includeShoes,temperature:currentTemp!==''&&currentTemp!=null?Number(currentTemp):null};
    let {options}=await workerRun({occasion,mine,rows,period,cap,locks,caps,count:Number(count.value),preferences});
    if(!daily&&!caps&&mix&&!locks.length&&!options.length&&ticket===session&&active()){const fallback=await workerRun({occasion,mine,rows,period,cap,locks:[mine[0].url],caps,count:Number(count.value),preferences});options=fallback.options.map(o=>({...o,locked:[]}))}
    if(ticket!==session||!active()||daily&&!dailyDialog.open)return;
