@@ -1,0 +1,46 @@
+name: P:CLO clothing and catalog UX release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/catalog-clothing-ux-release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: pclo-gdeslon-stores-refresh
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: tools
+      - uses: actions/checkout@v4
+        with:
+          ref: pclo-cloudflare-release
+          path: release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply clothing-only catalog and UX fixes
+        run: node tools/scripts/catalog_clothing_ux_release.cjs release
+      - name: Verify Pages build
+        working-directory: release
+        run: |
+          node --check catalog-worker.js
+          node --check engine.js
+          node --check personal.js
+          python scripts/build_pages.py
+          git diff --stat
+      - name: Publish validated release
+        working-directory: release
+        run: |
+          git add index.html engine.js personal.js auto-brands.js catalog-worker.js personal-worker.js capsule-worker.js scripts/build_pages.py gdeslon-stores.js multibrand-config.js catalog-counts.json
+          git add -A -- catalogs
+          git config user.name "P:CLO release"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish Snowqueen, clean accessories, redesign manufacturer selection and unblock interface"
+          git push origin HEAD:pclo-cloudflare-release
