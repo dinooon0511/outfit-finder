@@ -61,3 +61,5 @@ jobs:
 # Recheck Snowqueen destination URL shape using private aggregate diagnostics.
 
 # Verify merchant-host and tracking path predicates.
+
+# Inspect Snowqueen ERID fields and publish opt-in preview only when unavailable.
