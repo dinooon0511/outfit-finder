@@ -34,3 +34,4 @@ jobs:
       - run: node test.js
       - run: node --check capsule-engine.js
       - run: node test-capsule.js
+      - run: node tests/stylist29.cjs
