@@ -1,0 +1,49 @@
+name: P:CLO mobile picker regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mobile-picker-regression.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pclo-cloudflare-release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright
+      - name: Validate actual store picker on mobile sizes
+        run: |
+          python -m http.server 8765 > /tmp/pclo-http.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            for(const viewport of [{width:320,height:568},{width:375,height:667},{width:390,height:844},{width:430,height:932},{width:1366,height:900}]){
+              const page=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+              await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+              await page.locator('#brand-picker').click();
+              await page.locator('#brand-list .brand-store-tile').last().waitFor({state:'attached'});
+              await page.waitForTimeout(300);
+              const measure=()=>page.evaluate(()=>{
+                const list=document.querySelector('#brand-list'),tiles=[...list.querySelectorAll('.brand-store-tile')],rect=tiles.map(t=>t.getBoundingClientRect());let overlaps=0;
+                for(let i=0;i<rect.length;i++)for(let j=i+1;j<rect.length;j++){let a=rect[i],b=rect[j];if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)overlaps++}
+                const before=list.getBoundingClientRect(),scroll=list.scrollHeight;list.scrollTop=scroll;
+                return {count:rect.length,overlaps,firstHeight:rect[0].height,scroll,listHeight:list.clientHeight,lastVisible:tiles.at(-1).getBoundingClientRect().bottom<=before.bottom+2,atBottom:Math.abs(list.scrollTop+list.clientHeight-scroll)<3};
+              });
+              const result=await measure();console.log(viewport.width,JSON.stringify(result));assert(result.count>=30);assert.equal(result.overlaps,0);assert(result.firstHeight>=76);assert(result.atBottom);assert(result.lastVisible);
+              await page.getByRole('button',{name:'Выбрать бренды в СТОКМАНН'}).click();
+              await page.locator('.manufacturer-row').first().waitFor();
+              const brands=await page.evaluate(()=>{const l=document.querySelector('#brand-list'),r=document.querySelector('.manufacturer-rows'),items=[...r.querySelectorAll('.manufacturer-row')];l.scrollTop=l.scrollHeight;return {count:items.length,scroll:l.scrollHeight,client:l.clientHeight,width:r.getBoundingClientRect().width,list:l.clientWidth,last:items.at(-1).getBoundingClientRect().bottom<=l.getBoundingClientRect().bottom+2}});
+              console.log('manufacturers',viewport.width,JSON.stringify(brands));assert(brands.count>100);assert(brands.last);assert(brands.scroll>brands.client);assert(brands.width>=brands.list-50);
+              await page.locator('#brands-apply').click();assert.equal((await measure()).overlaps,0);await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
