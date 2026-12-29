@@ -95,7 +95,23 @@ def normalize(root,store):
   c=category(name,hint)
   if not c or not name:reject['unsupported']+=1;continue
   dest=(o.findtext('destination-url-do-not-send-traffic') or '').strip();link=(o.findtext('url') or '').strip()
-  if not valid_link(dest,link,host,mid,prefix):reject['invalid_link']+=1;continue
+  if not valid_link(dest,link,host,mid,prefix):
+   reject['invalid_link']+=1
+   try:
+    cc=u.urlsplit(dest);tt=u.urlsplit(link);qq=u.parse_qs(tt.query)
+    if cc.scheme!='https':reject['dest_scheme_'+('http' if cc.scheme=='http' else 'other')]+=1
+    if tt.scheme!='https':reject['track_scheme_'+('http' if tt.scheme=='http' else 'other')]+=1
+    if cc.fragment:reject['dest_fragment']+=1
+    if cc.port:reject['dest_port']+=1
+    if cc.username or cc.password:reject['dest_credentials']+=1
+    if not cc.path.startswith('/'+prefix+'/'):reject['dest_prefix']+=1
+    if len(cc.path.strip('/').split('/'))<2:reject['dest_path_depth']+=1
+    if tt.fragment or tt.port or tt.username or tt.password:reject['track_extra']+=1
+    if qq.get('goto')!=[dest]:reject['goto_mismatch']+=1
+    if qq.get('mid')!=[mid]:reject['mid_mismatch']+=1
+    if qq.get('sub_id')!=['pclo']:reject['sub_mismatch']+=1
+   except ValueError:reject['malformed_url']+=1
+   continue
   try:price=float(o.findtext('price'));assert 0<price<1000000
   except (TypeError,ValueError,AssertionError):reject['invalid_price']+=1;continue
   photos=list(dict.fromkeys(x for x in [o.findtext('original_picture'),*[y.text for y in o.findall('picture')]] if secure(x,imgs|{'imgng.gdeslon.ru'})))
