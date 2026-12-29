@@ -1,0 +1,59 @@
+name: GdeSlon new stores refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gdeslon-stores-refresh.yml']
+permissions:
+  contents: write
+concurrency:
+  group: pclo-gdeslon-stores-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: tools
+      - uses: actions/checkout@v4
+        with:
+          ref: pclo-cloudflare-release
+          path: release
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download private feeds
+        env:
+          GDESLON_SELA_FEED_URL: ${{ secrets.GDESLON_SELA_FEED_URL }}
+          GDESLON_BAON_FEED_URL: ${{ secrets.GDESLON_BAON_FEED_URL }}
+          GDESLON_SNOW_FEED_URL: ${{ secrets.GDESLON_SNOW_FEED_URL }}
+          GDESLON_STOCKMANN_FEED_URL: ${{ secrets.GDESLON_STOCKMANN_FEED_URL }}
+        run: python tools/scripts/import_gdeslon_stores.py "$RUNNER_TEMP/gdeslon-new-private"
+      - name: Validate, prepare and verify public release
+        run: |
+          node tools/scripts/prepare_gdeslon_stores.cjs "$RUNNER_TEMP/gdeslon-new-private" release
+          cd release
+          node --check personal.js
+          node --check multibrand.js
+          node --check affiliate-links.js
+          python scripts/build_pages.py
+      - name: Publish only validated assets
+        working-directory: release
+        run: |
+          set -e
+          git add index.html personal.js multibrand.js gdeslon-stores.js affiliate-links.js catalog-counts.json scripts/build_pages.py
+          git add -A -- 'catalogs/baon.ru.json' 'catalogs/snowqueen.ru.json' 'catalogs/stockmann.ru*.json'
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "P:CLO catalog refresh"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh BAON, Snowqueen and Stockmann official GdeSlon catalogs"
+          git push origin HEAD:pclo-cloudflare-release
