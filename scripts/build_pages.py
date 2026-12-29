@@ -35,9 +35,25 @@ for name in ('demo.json', 'favicon.ico'):
     source = root / name
     if source.is_file() and not source.is_symlink():
         shutil.copy2(source, dist / name)
+# Release-scoped asset names prevent a cached engine from being mixed with new workers.
+# Keep the original public files for old saved pages and direct imports.
+import hashlib
+import re
+runtime_names = ('engine.js', 'capsule-engine.js', 'catalog-worker.js', 'capsule-worker.js',
+                 'personal.js', 'personal-worker.js')
+revision = hashlib.sha256(b''.join((root / name).read_bytes() for name in runtime_names)).hexdigest()[:12]
+runtime_alias = {name: name[:-3] + '.' + revision + '.js' for name in runtime_names}
+def version_runtime(source):
+    for name, alias in runtime_alias.items():
+        source = re.sub(r'\./' + re.escape(name) + r'(?:\?v=[a-zA-Z0-9._-]+)?(?=[\x22\x27])',
+                        './' + alias, source)
+    return source
+for name, alias in runtime_alias.items():
+    (dist / alias).write_text(version_runtime((root / name).read_text(encoding='utf-8')), encoding='utf-8')
+
 # The deployed root is intended for affiliate verification. The existing Site source remains noindex.
 index = dist / 'index.html'
-html = index.read_text(encoding='utf-8')
+html = version_runtime(index.read_text(encoding='utf-8'))
 html = html.replace('<meta name="robots" content="noindex,nofollow">', '', 1)
 index.write_text(html, encoding='utf-8')
 (dist / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /marketing\n', encoding='utf-8')
