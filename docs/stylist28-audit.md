@@ -8,3 +8,11 @@ Regression checks in JS harness: 20/20. Sampled 332 catalog records from three s
 
 mid 10C, 20000 RUB: 5/5 -> 5/5 complete; new internal metric 97 -> 98.4.
 winter -5C, 35000 RUB: 5/5 -> 5/5 complete; new internal metric 97.8 -> 99.4.
+
+## 2.8.1 follow-up: real catalogue errors
+
+ANTA COMMUTE generic sweatshirt title + negative graphic description, false linen match in «натуральная», mild weather priorities, unverified colorblock palettes, metadata confidence. These are catalogue-text corrections, not verified pixel analysis. Added four regression scenarios; 24/24 passed in JS harness.
+
+mid 10C, shoes false, 20000 RUB: 5/5 -> 5/5 complete; new internal metric 84.9 -> 86.9.
+winter -5C, shoes false, 35000 RUB: 5/5 -> 5/5 complete; new internal metric 84.3 -> 87.5.
+mid 16C, shoes true, 25000 RUB: 5/5 -> 5/5 complete; new internal metric 89.5 -> 89.6.

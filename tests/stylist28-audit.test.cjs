@@ -19,3 +19,25 @@ test('2.8 penalizes double hood without banning coherent streetwear',()=>{const 
 test('2.8 shirt under blazer is legitimate but never heavy shirt under blazer or hood',()=>{a.ok(E.layeringAllowed([shirt,blazer,wide]));a.equal(E.layeringAllowed([heavy,blazer,wide]),false);a.equal(E.layeringAllowed([shirt,hood,wide]),false)});
 test('2.8 hidden statement is penalized',()=>{const good=ev([tee,knit,wide,coat]);const bad=ev([print,knit,wide,coat]);a.ok(good);if(bad){a.ok(good.editorialQuality>bad.editorialQuality);a.ok(bad.rules.includes('S28-hidden-statement'))}});
 test('2.8 ranking uses bounded quality with budget and hard constraints',()=>{const looks=E.generate([tee,print,knit,fine,wide,slim,coat,hood,shirt,heavy],'auto',15000,'winter',[],[],0,prefs);a.ok(looks.length);for(const l of looks){a.ok(l.score>=0&&l.score<=100);a.ok(l.complete&&l.total<=15000);a.ok(E.layeringAllowed(l.items))}});
+
+test('2.8.1 generic merchant sweatshirt and negative print evidence do not imply hoodie or graphic',()=>{
+ const p=item('Толстовка COMMUTE','layer','Мужской свитшот свободного кроя, плотный трикотаж. Лаконичный дизайн: отсутствие броских принтов, минималистичный логотип.');
+ a.equal(p.subtype,'sweatshirt');a.equal(E.garment27(p).hood,false);a.equal(E.facts26(p).graphic,false);
+});
+test('2.8.1 натуральная is not linen, true linen is recognized',()=>{
+ const p=item('Брюки','bottom','Натуральная ткань, 100% хлопок.');
+ const linen=item('Льняные брюки','bottom','Из льна.');
+ a.equal(E.guide(p).airy,false);a.equal(E.guide(linen).airy,true);
+});
+test('2.8.1 explicit cold-season evaluation lowers score of airy trousers',()=>{
+ const airy=item('Льняные брюки широкие','bottom','Льняная ткань, свободный крой','синий');
+ const a1=ev([tee,knit,wide,coat],'mid',{...prefs,temperature:10});
+ const a2=ev([tee,knit,airy,coat],'mid',{...prefs,temperature:10});
+ a.ok(a1&&a2);a.ok(a2.rules.includes('S28-airy-trousers-cold-weather'));a.ok(a1.editorialQuality>a2.editorialQuality);
+});
+test('2.8.1 moderate weather allows equal priority for warm knit or a jacket without forced extra layers',()=>{
+ const mk=items=>E.outfitDetails(E.evaluate(items,'auto','mid',20000,{...prefs,temperature:16}),{},'mid',20000,false);
+ const jacket=item('Куртка джинсовая','outer','Прямой крой');
+ const only=mk([tee,wide,jacket]),both=mk([tee,knit,wide,jacket]);
+ a.ok(only.complete&&both.complete);a.equal(only.priority,both.priority);
+});
