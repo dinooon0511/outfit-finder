@@ -539,7 +539,7 @@ async function catalog(host){
   if(data.host!==host||data.blocked)return [];
   if((PCLOMultiBrand.stores[host]||GDESLON_STORES[host])&&(data.publicationApproved!==true||data.source!==(GDESLON_STORES[host]?'gdeslon-yml-private':'admitad-yml-private')||!Number.isFinite(Date.parse(data.generatedAt))||Date.now()-Date.parse(data.generatedAt)>72*3600000||Date.now()<Date.parse(data.generatedAt)))return [];
   data=await PCLOMultiBrand.expand(data,part=>json('./catalogs/'+part+'?v='+encodeURIComponent(data.generatedAt)));
-  const rows=data.products.filter(p=>{try{const u=new URL(p.url);return u.protocol==='https:'&&u.hostname===host&&['confirmed','store-confirmed'].includes(p.audienceStatus)&&p.available!==false&&p.currency==='RUB'&&p.price>0&&classify(p)}catch{return false}});
+  const rows=[];for(let i=0;i<data.products.length;i+=200){rows.push(...data.products.slice(i,i+200).filter(p=>{try{const u=new URL(p.url);return u.protocol==='https:'&&u.hostname===host&&['confirmed','store-confirmed'].includes(p.audienceStatus)&&p.available!==false&&p.currency==='RUB'&&p.price>0&&inspectProduct(p).type}catch{return false}}));if(i+200<data.products.length)await new Promise(r=>setTimeout(r,0));}
   return withVerifiedImages(rows.map(p=>({...p,catalogDate:data.generatedAt})))
  })().catch(()=>{caches.delete(host);return []}));
  return caches.get(host)
@@ -609,18 +609,17 @@ function browse(wardrobe=false){
   appliedBar.hidden=!n
  }
  paintApplied();setFilterOpen(false);
- function schedule(now=false){clearTimeout(timer);loading=true;const ticket=++seq;const run=()=>{timer=0;return search(ticket)};if(now)void run();else {timer=setTimeout(run,120)}}
+ function schedule(now=false){clearTimeout(timer);loading=true;const ticket=++seq;const run=()=>{timer=0;return search(ticket)};timer=setTimeout(run,now?0:150)}
  async function indexHost(host){
   if(indexed.has(host))return indexed.get(host);
-  const data=await catalog(host);
-  const result=data.map(p=>{const row={...p,...classify(p)};return {p:row,key:clean([row.name,row.title,row.displayName,productArticle(row),shopLabel(row),PCLOMultiBrand.manufacturer(row)].filter(Boolean).join(' '))}});
-  if(result.length)indexed.set(host,result);return result
+  const job=(async()=>{const data=await catalog(host),result=[];for(let i=0;i<data.length;i+=150){for(const p of data.slice(i,i+150)){const summary=catalogSummary(p);if(!summary)continue;const row={...p,...summary};result.push({p:row,key:clean([row.name,row.title,row.displayName,productArticle(row),shopLabel(row),PCLOMultiBrand.manufacturer(row)].filter(Boolean).join(' '))})}if(i+150<data.length)await new Promise(r=>setTimeout(r,0))}return result})();
+  indexed.set(host,job);try{const result=await job;if(!result.length)indexed.delete(host);return result}catch(err){indexed.delete(host);throw err}
  }
  async function search(ticket){
   loading=true;list.setAttribute('aria-busy','true');status.textContent='Загружаем каталог…';status.hidden=false;more.hidden=true;empty.hidden=true;
   const hosts=applied.shop?[applied.shop]:[...PREPARED_HOSTS];
   try{
-   const data=await Promise.all(hosts.map(indexHost));if(ticket!==seq||!list.isConnected)return;
+   const data=new Array(hosts.length);let cursor=0;async function lane(){while(cursor<hosts.length){if(ticket!==seq||!list.isConnected)return;const j=cursor++;data[j]=await indexHost(hosts[j])}}await Promise.all(Array.from({length:Math.min(4,hosts.length)},lane));if(ticket!==seq||!list.isConnected)return;
    const lo=Number(applied.low||0),hi=Number(applied.high||Infinity),query=clean(q.value);
    rows=data.flat().filter(({p,key})=>key.includes(query)&&(!applied.manufacturer||PCLOMultiBrand.manufacturer(p)===applied.manufacturer)&&(!category||p.category===category)&&(!applied.color||p.color_family===applied.color||p.colors?.includes(applied.color))&&p.price>=lo&&p.price<=hi).map(x=>x.p);
    if(sort.value!=='default')rows.sort((a,b)=>sort.value==='low'?a.price-b.price:b.price-a.price);
@@ -665,7 +664,7 @@ function workerRun(args){
  const mine=args.mine||[],byUrl=new Map(mine.map(p=>[p.url,p]));
  function enrich(o){return {...o,items:o.items.map(p=>byUrl.get(p.url)||p),looks:o.looks?.map(enrich)}}
  return new Promise((ok,no)=>{
-  const w=new Worker('./personal-worker.js?v=wardrobe-match-20'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
+  const w=new Worker('./personal-worker.js?v=clothing-ux-1'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
   w.onerror=ev=>{clearTimeout(timer);w.terminate();no(Error(ev.message||'Ошибка подбора'))};
   w.onmessage=ev=>{clearTimeout(timer);w.terminate();let d=ev.data;d.error?no(Error(d.error)):ok({...d,options:d.options.map(enrich)})};
   w.postMessage({...args,fitProfile:localFit(),preferences:args.preferences||{direction:profileDirection()},mine:mine.map(stripPhoto),outfit:args.outfit?cleanLook(args.outfit):undefined})
