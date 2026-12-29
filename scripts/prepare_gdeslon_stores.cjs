@@ -81,9 +81,12 @@ change('index.html',s=>{
  const old="const GDESLON_STORES=Object.fromEntries(Object.entries(window.PCLO_GDESLON_STORES||{}).filter(([host,v])=>v.publicationApproved===true));";
  const next="const GDESLON_STORES=Object.fromEntries(Object.entries(window.PCLO_GDESLON_STORES||{}).filter(([host,v])=>v.publicationApproved===true&&(!v.previewOnly||new URLSearchParams(location.search).get('preview')==='snowqueen'&&host==='snowqueen.ru')));";
  if(s.includes(old))s=replace(s,old,next);
- if(!s.includes("window.PCLO_GDESLON_STORES?.[host]?.previewOnly"))s=replace(s,"async function preparedCatalog(u,allowStale=false){","async function preparedCatalog(u,allowStale=false){\n  const candidateHost=u.hostname.replace(/^www\\./,'');if(window.PCLO_GDESLON_STORES?.[candidateHost]?.previewOnly&&!GDESLON_STORES[candidateHost])return null;");
+ if(!s.includes("window.PCLO_GDESLON_STORES?.[candidateHost]?.previewOnly"))s=replace(s,"async function preparedCatalog(u,allowStale=false){","async function preparedCatalog(u,allowStale=false){\n  const candidateHost=u.hostname.replace(/^www\\./,'');if(window.PCLO_GDESLON_STORES?.[candidateHost]?.previewOnly&&!GDESLON_STORES[candidateHost])return null;");
  return s.replace('./gdeslon-stores.js?v=1','./gdeslon-stores.js?v=preview-2').replace('./affiliate-links.js?v=gdeslon-stores-1','./affiliate-links.js?v=gdeslon-preview-2');
 });
 change('personal.js',s=>s.includes('GDESLON_STORES[host]')?s:replace(s,"if(PCLOMultiBrand.stores[host]&&(data.publicationApproved!==true||data.source!=='admitad-yml-private'","if((PCLOMultiBrand.stores[host]||GDESLON_STORES[host])&&(data.publicationApproved!==true||data.source!==(GDESLON_STORES[host]?'gdeslon-yml-private':'admitad-yml-private')"));
 change('multibrand.js',s=>s.includes('PCLO_GDESLON_STORES')?s:replace(s,'const config=root.PCLO_MULTIBRAND_CONFIG||{};','const config={...(root.PCLO_MULTIBRAND_CONFIG||{}),...Object.fromEntries(Object.entries(root.PCLO_GDESLON_STORES||{}).filter(([h,v])=>v.multibrand===true))};'));
 change('scripts/build_pages.py',s=>s.includes("'gdeslon-stores.js'")?s:replace(s,"'multibrand-config.js', 'multibrand.js'","'multibrand-config.js', 'gdeslon-stores.js', 'multibrand.js'"));
+
+// Catch regressions from repeated application transforms before any publication.
+for(const m of read('index.html').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(!/\bsrc\s*=|\btype\s*=\s*["'](?:application\/json|application\/ld\+json)["']/i.test(m[1]))new (require('node:vm').Script)(m[2]);}
