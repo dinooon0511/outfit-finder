@@ -12,7 +12,7 @@ if dist.exists():
 dist.mkdir()
 required = ('index.html', 'marketing.html', 'engine.js', 'capsule-engine.js', 'capsule-worker.js',
             'auto-brands.js', 'catalog-worker.js', 'worker-config.js', 'account-sync.js', 'templates.js', 'personal.js',
-            'personal-worker.js', 'personal.css', 'mobile.css', 'pclo.css', 'supabase.min.js',
+            'personal-worker.js', 'security-config.js', 'personal.css', 'mobile.css', 'pclo.css', 'supabase.min.js',
             'supabase-LICENSE.txt', 'catalog-counts.json', 'image-engine.js', 'affiliate-links.js', 'multibrand-config.js', 'gdeslon-stores.js', 'multibrand.js', '_headers')
 for name in required:
     source = root / name
@@ -56,6 +56,42 @@ index = dist / 'index.html'
 html = version_runtime(index.read_text(encoding='utf-8'))
 html = html.replace('<meta name="robots" content="noindex,nofollow">', '', 1)
 index.write_text(html, encoding='utf-8')
+# Keep the deployed CSP in sync with exact inline script bytes. No unsafe-inline
+# or unsafe-eval for scripts. Styles are inline in the existing UI.
+import base64
+import os
+import json
+class InlineScripts(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.active = False
+        self.chunks = []
+        self.scripts = []
+    def handle_starttag(self, tag, attrs):
+        if tag == 'script' and not dict(attrs).get('src'):
+            self.active = True
+            self.chunks = []
+    def handle_data(self, data):
+        if self.active:
+            self.chunks.append(data)
+    def handle_endtag(self, tag):
+        if tag == 'script' and self.active:
+            self.scripts.append(''.join(self.chunks))
+            self.active = False
+hashes = set()
+for page in ('index.html', 'marketing.html'):
+    parser = InlineScripts()
+    parser.feed((dist / page).read_text(encoding='utf-8'))
+    for body in parser.scripts:
+        hashes.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode('utf-8')).digest()).decode('ascii') + "'")
+headers = dist / '_headers'
+headers.write_text(headers.read_text(encoding='utf-8').replace('__PCLO_SCRIPT_HASHES__', ' '.join(sorted(hashes))), encoding='utf-8')
+site_key = os.environ.get('PCLO_TURNSTILE_SITE_KEY', '').strip()
+if site_key:
+    if not re.fullmatch(r'[A-Za-z0-9_-]{10,100}', site_key):
+        raise ValueError('Invalid public Turnstile site key')
+    (dist / 'security-config.js').write_text('window.PCLO_TURNSTILE_SITE_KEY=' + json.dumps(site_key) + ';\n', encoding='utf-8')
+
 (dist / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /marketing\n', encoding='utf-8')
 # Explicitly reject misleading Pages SPA fallbacks for legacy maintenance, missing assets and API routes.
 (dist / '404.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><title>P:CLO — Страница не найдена</title><p>Страница не найдена. <a href="/">Вернуться в P:CLO</a></p></html>', encoding='utf-8')

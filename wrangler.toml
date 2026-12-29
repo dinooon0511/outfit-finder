@@ -25,6 +25,27 @@ namespace_id = "9182001"
 limit = 120
 period = 60
 
+[[ratelimits]]
+name = "WRITE_LIMITER"
+namespace_id = "9182011"
+[ratelimits.simple]
+limit = 20
+period = 60
+
+[[ratelimits]]
+name = "EXPENSIVE_LIMITER"
+namespace_id = "9182012"
+[ratelimits.simple]
+limit = 60
+period = 60
+
+[[ratelimits]]
+name = "BROWSER_LIMITER"
+namespace_id = "9182013"
+[ratelimits.simple]
+limit = 12
+period = 60
+
 [previews.vars]
 BETA_HOSTS = "limestore.com,chingate.store"
 UNIVERSAL_BETA = "1"
@@ -37,4 +58,25 @@ name = "SCAN_LIMITER"
 namespace_id = "9182002"
 [previews.ratelimits.simple]
 limit = 120
+period = 60
+
+[[previews.ratelimits]]
+name = "WRITE_LIMITER"
+namespace_id = "9182021"
+[previews.ratelimits.simple]
+limit = 20
+period = 60
+
+[[previews.ratelimits]]
+name = "EXPENSIVE_LIMITER"
+namespace_id = "9182022"
+[previews.ratelimits.simple]
+limit = 60
+period = 60
+
+[[previews.ratelimits]]
+name = "BROWSER_LIMITER"
+namespace_id = "9182023"
+[previews.ratelimits.simple]
+limit = 12
 period = 60

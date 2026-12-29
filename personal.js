@@ -25,6 +25,85 @@ const signupArrival=!authArrival.searchParams.has('recovery')&&authArrival.searc
 let stopSignupWait=()=>{};
 const sb=window.supabase.createClient('https://maqhxkhltckttfwhyoqn.supabase.co','sb_publishable_PI-la72WM_8vQClRljs1NQ__O4I4FRp',{auth:{storageKey:'pclo-qa-session',flowType:'pkce'}});
 let identity=null;
+// A reference is account-relative, never a public URL or a bearer token.
+const photoBucket='pclo-photos';
+const photoRef=/^pclo-photo:([a-f0-9]{64}\.(?:webp|jpeg|png))$/;
+const inlinePhoto=/^data:image\/(webp|jpeg|png);base64,/;
+const photoUrls=new Map();
+let photoOwner=null,photoGeneration=0,photoMigrateAt=0,photoMigrateScheduled=false;
+function resetPhotoCache(owner=null){
+ if(photoOwner===owner)return;
+ photoOwner=owner;photoGeneration++;
+ for(const rec of photoUrls.values())if(rec.url)URL.revokeObjectURL(rec.url);
+ photoUrls.clear();
+}
+const photoObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){photoObserver.unobserve(entry.target);entry.target._pcloLoadPhoto?.();delete entry.target._pcloLoadPhoto}
+},{rootMargin:'200px'}):null;
+function displayPhoto(img,value,onError=()=>{},eager=false){
+ if(!eager&&photoObserver&&img.loading==='lazy'&&photoRef.test(value||'')){
+  const owner=state.owner,gen=photoGeneration;
+  img._pcloLoadPhoto=()=>{if(state.owner===owner&&photoGeneration===gen)displayPhoto(img,value,onError,true)};
+  photoObserver.observe(img);return
+ }
+ if(!photoRef.test(value||'')){if(value)img.src=value;return}
+ const owner=state.owner,gen=photoGeneration;
+ if(!owner||owner!==photoOwner){onError();return}
+ const file=photoRef.exec(value)[1];
+ let rec=photoUrls.get(file);
+ if(!rec){
+  rec={url:null,promise:null};
+  rec.promise=(async()=>{
+   const {data,error}=await sb.storage.from(photoBucket).download(owner+'/'+file);
+   if(error||!data||photoOwner!==owner||photoGeneration!==gen)throw Error('photo unavailable');
+   rec.url=URL.createObjectURL(data);return rec.url
+  })().catch(err=>{if(photoUrls.get(file)===rec)photoUrls.delete(file);throw err});
+  photoUrls.set(file,rec)
+ }
+ rec.promise.then(url=>{if(photoOwner===owner&&photoGeneration===gen&&img.dataset.pcPhoto===value)img.src=url},()=>{if(img.dataset.pcPhoto===value)onError()});
+ img.dataset.pcPhoto=value;
+}
+function hasInlinePhotos(v){
+ if(typeof v==='string')return inlinePhoto.test(v);
+ return !!v&&typeof v==='object'&&Object.values(v).some(hasInlinePhotos);
+}
+async function storagePayload(payload,owner){
+ const uploads=new Map();
+ async function convert(v){
+  if(typeof v==='string'&&inlinePhoto.test(v)){
+   if(!uploads.has(v)){
+    const mime=inlinePhoto.exec(v)[1],raw=atob(v.slice(v.indexOf(',')+1)),buf=Uint8Array.from(raw,x=>x.charCodeAt(0));
+    if(buf.length>1048576)throw Error('photo_too_large');
+    const file=hex(await crypto.subtle.digest('SHA-256',buf))+'.'+mime;
+    uploads.set(v,(async()=>{
+     const blob=new Blob([buf],{type:'image/'+mime}),path=owner+'/'+file;
+     const {error}=await sb.storage.from(photoBucket).upload(path,blob,{contentType:blob.type,upsert:false,cacheControl:'60'});
+     if(error){
+      // A retry may find an immutable file already uploaded. Verify bytes before replacing the old value.
+      if(!['409','Duplicate','ResourceAlreadyExists'].includes(String(error.statusCode||error.code)))throw Error('photo_upload_failed');
+      const {data,error:readError}=await sb.storage.from(photoBucket).download(path);
+      if(readError||!data||hex(await crypto.subtle.digest('SHA-256',await data.arrayBuffer()))!==file.split('.')[0])throw Error('photo_upload_failed')
+     }
+     return 'pclo-photo:'+file
+    })())
+   }
+   return uploads.get(v)
+  }
+  if(Array.isArray(v)){const arr=[];for(const x of v)arr.push(await convert(x));return arr}
+  if(v&&typeof v==='object'){const entries=[];for(const [k,x] of Object.entries(v))entries.push([k,await convert(x)]);return Object.fromEntries(entries)}
+  return v
+ }
+ return convert(payload)
+}
+function schedulePhotoMigration(){
+ if(photoMigrateScheduled||!active()||!state.signed||!hasInlinePhotos(state)||Date.now()-photoMigrateAt<300000)return;
+ photoMigrateScheduled=true;const owner=state.owner;
+ setTimeout(()=>{photoMigrateScheduled=false;void enqueueRequest(async()=>{
+  if(state.owner!==owner||!active()||!online||!hasInlinePhotos(state))return;
+  photoMigrateAt=Date.now();await requestNow('save',structuredClone(state),true,true)
+ })},1500)
+}
+
 const pairKey='pclo-registration-device-v1';
 document.documentElement.dataset.pcloAuthVersion='20261218-2';
 const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
@@ -135,20 +214,23 @@ async function cloud(action,next){
  identity=current?.user||null;
  if(!identity)return action==='state'?Response.json({signed:false}):new Response(null,{status:401});
  const {items,looks,settings,history,today}=next||{};
- const {data,error:err,status}=await sb.rpc('pclo_personal',{a:action==='state'&&!state.registered?'start':action,v:state.owner===identity.id?rev:0,owner_id:action==='state'?identity.id:state.owner,body:action==='renew'?{period:next?.period||'month'}:next?{items,looks,settings,history,today}:null,nonce:crypto.randomUUID()}).abortSignal(AbortSignal.timeout(25000));
+ let payload=next?{items,looks,settings,history,today}:null;
+ if(action==='save'){if(state.owner!==identity.id)return new Response(null,{status:403});payload=await storagePayload(payload,identity.id)}
+ const {data,error:err,status}=await sb.rpc('pclo_personal',{a:action==='state'&&!state.registered?'start':action,v:state.owner===identity.id?rev:0,owner_id:action==='state'?identity.id:state.owner,body:action==='renew'?{period:next?.period||'month'}:payload,nonce:crypto.randomUUID()}).abortSignal(AbortSignal.timeout(25000));
  if(err)return new Response(null,{status:status>=400?status:503});
  return Response.json(data)
 }
 let requestQueue=Promise.resolve();
 function enqueueRequest(task){const job=requestQueue.then(task,task);requestQueue=job.catch(()=>false);return job}
 function request(action='state',next){return enqueueRequest(()=>requestNow(action,next))}
-async function requestNow(action='state',next,quietConflict=false){
+async function requestNow(action='state',next,quietConflict=false,migrating=false){
  pending=true;
  const write=action!=='state';
  try{
   const r=await cloud(action,next);
   if(!r.ok){
-   if(r.status===413){flash('Превышен лимит 12 МБ. Уменьши размер фото.');return false}
+   if(r.status===413){if(!migrating)flash('Превышен лимит данных гардероба.');return false}
+   if(r.status===429){if(!migrating)flash('Слишком много сохранений. Попробуй через минуту.');return false}
    if(write&&[401,403,409].includes(r.status)){if(!quietConflict||r.status!==409)flash('Доступ или данные изменились. Обновляю гардероб.');pending=false;await requestNow();return r.status===409&&quietConflict?'conflict':false}
    throw Error()
   }
@@ -158,9 +240,11 @@ async function requestNow(action='state',next,quietConflict=false){
   const redraw=changed||write||!online||last!==active()||expired()&&state.items.length;
   if(changed&&!write||action==='clear'||expired()){if(dailyDialog.open)dailyDialog.close();dlg.close();dlg.replaceChildren();found=[];votes=[];picks=[];pos=0;root.replaceChildren()}
   state={...initial(),...(data||(!write&&!changed&&!expired()?state:{})),...info,shift:info.serverTime?info.serverTime-Date.now():0};
-  rev=info.rev||0;online=true;if(redraw)refresh();return true
- }catch{
-  online=false;profile();if(write)flash('Не удалось подтвердить сохранение. Проверь соединение и обнови профиль.');return false
+  if(action==='clear')resetPhotoCache();resetPhotoCache(info.signed&&!expired()?info.owner:null);
+  rev=info.rev||0;online=true;if(redraw)refresh();if(!write)schedulePhotoMigration();return true
+ }catch(err){
+  if(err?.message==='photo_upload_failed'||err?.message==='photo_too_large'){if(!migrating)flash('Не удалось загрузить фото. Старые данные не изменились. Попробуй снова.');return false}
+  online=false;profile();if(write&&!migrating)flash('Не удалось подтвердить сохранение. Проверь соединение и обнови профиль.');return false
  }finally{pending=false}
 }
 const check=()=>request();
@@ -193,8 +277,26 @@ function refresh(){
  document.querySelectorAll('[data-balance]').forEach(b=>b.update?.())
 }
 const notice='Тестовая версия · используй только тестовые фото. Реальных списаний нет.';
+// Turnstile is activated only after an administrator configures the public site
+// key and enables server-side CAPTCHA in Supabase Auth. No test keys in production.
+let turnstileScript=null,activeCaptcha=null;
+function disposeCaptcha(){if(activeCaptcha){activeCaptcha.remove();activeCaptcha=null}}
+function captchaControl(){
+ const key=window.PCLO_TURNSTILE_SITE_KEY||'';
+ if(!key)return {node:null,token:()=>undefined,reset:()=>{},mount:()=>{},remove:()=>{}};
+ const node=e('div'),status=label('Проверка безопасности…');node.append(status);let widget=null,token=null,disposed=false;
+ function reset(){token=null;if(widget!==null)try{window.turnstile.reset(widget)}catch{}}
+ function mount(){
+  if(!turnstileScript)turnstileScript=new Promise((resolve,reject)=>{
+   if(window.turnstile)return resolve();const script=e('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.onload=resolve;script.onerror=reject;document.head.append(script)
+  }).catch(err=>{turnstileScript=null;throw err});
+  turnstileScript.then(()=>{if(disposed||!node.isConnected)return;status.remove();widget=window.turnstile.render(node,{sitekey:key,theme:'auto',callback:t=>{token=t},'expired-callback':()=>{token=null},'error-callback':()=>{token=null}})},()=>{status.textContent='Не удалось загрузить проверку. Обнови страницу.'})
+ }
+ return {node,mount,token:()=>{if(!token)throw Error('captcha_required');return token},reset,remove:()=>{disposed=true;token=null;if(widget!==null)try{window.turnstile.remove(widget)}catch{}}}
+}
+dlg.addEventListener('close',()=>{if(!dlg.open)disposeCaptcha()});
 function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
- stopSignupWait();
+ stopSignupWait();disposeCaptcha();
  const signup=kind==='signup',reset=kind==='reset',update=kind==='update';
  const f=e('form',null,'email-form'),email=input('name@example.com','email'),pass=input(signup?'Минимум 8 символов':'Пароль','password');
  email.required=pass.required=true;email.autocomplete='email';email.name='email';email.value=address;pass.name='password';pass.autocomplete=signup||update?'new-password':'current-password';pass.minLength=signup||update?8:1;
@@ -206,7 +308,8 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  const show=btn('Показать',()=>{pass.type=pass.type==='password'?'text':'password';show.textContent=pass.type==='text'?'Скрыть':'Показать'},'pclink reveal');wrap.append(show);f.append(wrap)
  }
  if(signup)f.append(label('7 дней бесплатно без карты. Далее 399 ₽ в месяц вручную. Через 14 дней без продления удалим данные PRO. Аккаунт останется.'));
- f.append(message,submit);
+ const captcha=update?{node:null,token:()=>undefined,reset:()=>{},mount:()=>{},remove:()=>{}}:captchaControl();activeCaptcha=captcha;
+ if(captcha.node)f.append(captcha.node);f.append(message,submit);
  const change=k=>authForm(k,next,email.value);
  if(!update)f.append(btn(signup||reset?'Уже есть аккаунт? Войти':'Создать аккаунт',()=>change(signup||reset?'login':'signup'),'pclink'));
  if(kind==='login'||signup)f.append(btn('Забыли пароль?',()=>change('reset'),'pclink'));
@@ -215,19 +318,19 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  if(!email.reportValidity())return;
  resend.disabled=true;submit.disabled=true;message.textContent='Подождите…';
  try{
- const {error}=await sb.auth.resend({type:'signup',email:email.value.trim(),options:{emailRedirectTo:location.origin+'/'}});
+ const {error}=await sb.auth.resend({type:'signup',email:email.value.trim(),options:{emailRedirectTo:location.origin+'/',captchaToken:captcha.token()}});
  if(error)throw error;
  message.textContent='Если адрес ожидает подтверждения, письмо будет отправлено. Если аккаунт уже подтверждён, войди или восстанови пароль.';
  }catch(err){message.textContent=err.status===429||err.code==='over_email_send_rate_limit'?'Слишком много запросов. Попробуй позже.':'Не удалось запросить письмо. Проверь адрес и попробуй позже.'}
- finally{resend.disabled=false;submit.disabled=false}
+ finally{captcha.reset();resend.disabled=false;submit.disabled=false}
  },'pclink');f.append(resend);
  }
  f.onsubmit=async ev=>{
  ev.preventDefault();submit.disabled=true;message.textContent='Подождите…';
  const credentials={email:email.value.trim(),password:pass.value},url=location.origin+'/';
  try{
- const pairing=signup?await createPair(credentials.email):null;
- const result=signup?await sb.auth.signUp({...credentials,options:{emailRedirectTo:url,data:{pclo_pair:pairing.meta}}}):reset?await sb.auth.resetPasswordForEmail(credentials.email,{redirectTo:url+'?recovery=1'}):update?await sb.auth.updateUser({password:pass.value}):await sb.auth.signInWithPassword(credentials);
+ const captchaToken=captcha.token();const pairing=signup?await createPair(credentials.email):null;
+ const result=signup?await sb.auth.signUp({...credentials,options:{emailRedirectTo:url,captchaToken,data:{pclo_pair:pairing.meta}}}):reset?await sb.auth.resetPasswordForEmail(credentials.email,{redirectTo:url+'?recovery=1',captchaToken}):update?await sb.auth.updateUser({password:pass.value}):await sb.auth.signInWithPassword({...credentials,options:{captchaToken}});
  if(result.error)throw result.error;
  if(signup&&!result.data.session&&result.data.user?.identities?.length){
  pass.value='';credentials.password='';
@@ -239,22 +342,23 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  if(!signup&&!reset&&!update){const p=readPair();if(p)forgetPair(p.secret)}
  dlg.close();await check();if(active())next();else navigatePage('account')
  }catch(err){
- message.textContent=err.message==='registration_storage_unavailable'?'Разреши сохранение данных сайта в браузере и попробуй снова.':err.status===429?'Слишком много попыток. Попробуй позже.':err.code==='invalid_credentials'?'Проверь почту и пароль.':err.code==='email_not_confirmed'?'Подтверди почту по ссылке из письма или нажми «Отправить подтверждение повторно».':err.code==='user_already_exists'?'Если аккаунт уже есть, войди или восстанови пароль.':err.code==='weak_password'?'Придумай более сложный пароль.':'Не удалось выполнить запрос. Проверь почту и подключение.'
- }finally{submit.disabled=false}
+ message.textContent=err.message==='captcha_required'||err.code==='captcha_failed'?'Пройди проверку безопасности и попробуй снова.':err.message==='registration_storage_unavailable'?'Разреши сохранение данных сайта в браузере и попробуй снова.':err.status===429?'Слишком много попыток. Попробуй позже.':err.code==='invalid_credentials'?'Проверь почту и пароль.':err.code==='email_not_confirmed'?'Подтверди почту по ссылке из письма или нажми «Отправить подтверждение повторно».':err.code==='user_already_exists'?'Если аккаунт уже есть, войди или восстанови пароль.':err.code==='weak_password'?'Придумай более сложный пароль.':'Не удалось выполнить запрос. Проверь почту и подключение.'
+ }finally{captcha.reset();submit.disabled=false}
  };
- modal(signup?'Регистрация':reset?'Восстановление пароля':update?'Новый пароль':'Вход в P:CLO',f,label(notice))
+ modal(signup?'Регистрация':reset?'Восстановление пароля':update?'Новый пароль':'Вход в P:CLO',f,label(notice));captcha.mount()
 }
 function awaitSignup(address,next){
+ disposeCaptcha();const captcha=captchaControl();activeCaptcha=captcha;
  const status=label('Ожидаем подтверждения почты…');status.role='status';
  const retry=btn('Я подтвердил почту',async()=>{if(!await claimConfirmed())status.textContent='Подтверждение ещё не получено. Проверь письмо.'},'pcbtn dark');
  const resend=btn('Отправить письмо повторно',async()=>{
  resend.disabled=true;
- try{const {error}=await sb.auth.resend({type:'signup',email:address,options:{emailRedirectTo:location.origin+'/'}});if(error)throw error;status.textContent='Запрос отправлен. Проверь почту и спам.'}
+ try{const {error}=await sb.auth.resend({type:'signup',email:address,options:{emailRedirectTo:location.origin+'/',captchaToken:captcha.token()}});if(error)throw error;status.textContent='Запрос отправлен. Проверь почту и спам.'}
  catch{status.textContent='Не удалось отправить письмо. Попробуй позже.'}
- finally{setTimeout(()=>{resend.disabled=false},60000)}
+ finally{captcha.reset();setTimeout(()=>{resend.disabled=false},60000)}
  },'pclink');
  stopSignupWait=()=>{};
- modal('Подтверди почту',label('Отправили письмо на '+address+'. Перейди по ссылке и вернись в приложение. Вход произойдёт автоматически, даже если ты открыл письмо в другом браузере.'),status,retry,resend,btn('Изменить почту',()=>authForm('signup',next,address),'pclink'),btn('Войти вручную',()=>authForm('login',next,address),'pclink'));
+ modal('Подтверди почту',label('Отправили письмо на '+address+'. Перейди по ссылке и вернись в приложение. Вход произойдёт автоматически, даже если ты открыл письмо в другом браузере.'),status,retry,...(captcha.node?[captcha.node]:[]),resend,btn('Изменить почту',()=>authForm('signup',next,address),'pclink'),btn('Войти вручную',()=>authForm('login',next,address),'pclink'));captcha.mount();
 }
 function authLink(){
  return btn('Выйти из аккаунта',async()=>{
@@ -291,7 +395,7 @@ function asset(name,cls=''){
 function avatar(small=false){
  const node=box('profile-avatar'+(small?' mini':''));
  const pic=asset(small?'mini.webp':'avatar.webp','portrait');
- if(/^data:image\/(webp|jpeg|png);base64,/.test(person().photo||''))pic.src=person().photo;
+ if(inlinePhoto.test(person().photo||'')||photoRef.test(person().photo||''))displayPhoto(pic,person().photo);
  node.append(asset(small?'rim-mini.svg':'rim.svg','rim'),pic);return node
 }
 function iconButton(name,caption,fn,cls=''){
@@ -363,7 +467,7 @@ function editData(focus='name'){
  if(!active())return state.signed?showPlans():authForm('signup',()=>navigatePage('account'));
  const user=person(),form=e('form',null,'measure-form'),avatarBox=avatar(true),file=input('','file'),err=label(''),fields={},grid=box('measure-grid');
  file.hidden=true;file.accept='image/png,image/jpeg,image/webp';
- const pick=btn('Выбрать фото',()=>file.click()),remove=btn('Убрать фото',()=>{photoData='';file.value='';avatarBox.lastChild.src='./brand/mini.webp';remove.hidden=true},'pclink');
+ const pick=btn('Выбрать фото',()=>file.click()),remove=btn('Убрать фото',()=>{photoData='';file.value='';delete avatarBox.lastChild.dataset.pcPhoto;avatarBox.lastChild.src='./brand/mini.webp';remove.hidden=true},'pclink');
  let photoData=user.photo||'';remove.hidden=!photoData;
  const top=box('user-photo');top.append(avatarBox,pick,remove,file);form.append(top);
  for(const [key,title,ph] of [['name','Имя','Как тебя называть?'],['gender','Пол'],['age','Возраст','25'],['height','Рост, см','190'],['weight','Вес, кг','78'],['top','Размер верха','M / 48'],['bottom','Размер низа','M / 46'],['shoes','Размер обуви','45']]){
@@ -373,7 +477,7 @@ function editData(focus='name'){
  fields[key]=x;grid.append(field(title,x))
  }
  const submit=btn('Сохранить',null,'pcbtn dark');submit.type='submit';
- file.onchange=async()=>{if(!file.files[0])return;submit.disabled=true;pick.disabled=true;try{photoData=await compress(file.files[0]);avatarBox.lastChild.src=photoData;remove.hidden=false;err.textContent=''}catch(ex){err.textContent=ex.message}finally{submit.disabled=false;pick.disabled=false}};
+ file.onchange=async()=>{if(!file.files[0])return;submit.disabled=true;pick.disabled=true;try{photoData=await compress(file.files[0]);delete avatarBox.lastChild.dataset.pcPhoto;avatarBox.lastChild.src=photoData;remove.hidden=false;err.textContent=''}catch(ex){err.textContent=ex.message}finally{submit.disabled=false;pick.disabled=false}};
  form.onsubmit=async ev=>{ev.preventDefault();submit.disabled=true;try{const profile={...user,photo:photoData};for(const [k,v] of Object.entries(fields))profile[k]=v.value.trim();
  if(await save(s=>s.settings.profile=profile)){dlg.close();flash('Профиль обновлён')}else err.textContent='Проверь соединение и свободное место.'}finally{submit.disabled=false}};
  form.append(grid,err,submit);modal('Мои данные',form);if(focus!=='none')fields[focus]?.focus()
@@ -451,7 +555,7 @@ function renderPlans(){
 }
 function photo(p){
  let img=e('img');img.loading='lazy';img.alt=p.title||p.name;img.referrerPolicy='no-referrer';
- if(p.image){img.src=p.image;img.onerror=()=>{img.replaceWith(e('span',p.name,'pcblank'))}}
+ if(p.image){const fail=()=>img.replaceWith(e('span',p.name,'pcblank'));img.onerror=fail;displayPhoto(img,p.image,fail)}
  else return e('span',p.name,'pcblank');return img
 }
 function tile(p){
@@ -484,7 +588,7 @@ function total(card,o){
 async function compress(f){
  if(!/^image\/(png|jpeg|webp)$/i.test(f.type)||f.size>12*1024*1024)throw Error('Нужен JPEG, PNG или WebP до 12 МБ');
  const img=await createImageBitmap(f),k=Math.min(1,768/Math.max(img.width,img.height)),c=e('canvas');
- c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();return c.toDataURL('image/webp',.8)
+ c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();let result=c.toDataURL('image/webp',.8);for(const q of [.72,.62,.52]){if(result.length<=245760)break;result=c.toDataURL('image/webp',q)}return result
 }
 const garmentColorHex={white:'#fff',black:'#252525',gray:'#929496',navy:'#26374e',blue:'#81a4c2',beige:'#c8b69b',olive:'#82835b',brown:'#74523d',burgundy:'#743a4a',red:'#b84745',green:'#477950',yellow:'#e1bd52',orange:'#d48b4e',pink:'#ce9aaf',purple:'#917ca5'};
 function garmentPalette(selectEl,{all=false}={}){
@@ -500,10 +604,10 @@ function garmentPalette(selectEl,{all=false}={}){
 }
 function editor(old){
  const name=input('Например, любимая рубашка'),size=input('Например, M'),type=select(types,old?.kind),color=select(colors,old?.color_family),file=input('','file'),err=label('');
- const uploader=box('upload-area garment-upload'),preview=e('img');preview.alt='Фото вещи';preview.hidden=!old?.image;if(old?.image)preview.src=old.image;
+ const uploader=box('upload-area garment-upload'),preview=e('img');preview.alt='Фото вещи';preview.hidden=!old?.image;if(old?.image)displayPhoto(preview,old.image);
  file.hidden=true;const choose=wardrobeButton('camera',old?.image?'Заменить фото':'Добавить фото',()=>file.click(),'wardrobe-upload-button');
  const uploadCopy=box('garment-upload-copy');uploadCopy.append(choose,label('JPEG, PNG или WebP · до 12 МБ'),e('small','Необязательно'));uploader.append(preview,uploadCopy,file);
- file.onchange=()=>{const f=file.files[0];if(f){if(!/^image\/(png|jpeg|webp)$/i.test(f.type)||f.size>12*1024*1024){err.textContent='Нужен JPEG, PNG или WebP до 12 МБ';file.value='';return}err.textContent='';const url=URL.createObjectURL(f);preview.onload=preview.onerror=()=>URL.revokeObjectURL(url);preview.src=url;preview.hidden=false;choose.replaceChildren(lookUIIcon('camera'),e('span','Заменить фото'))}};
+ file.onchange=()=>{const f=file.files[0];if(f){if(!/^image\/(png|jpeg|webp)$/i.test(f.type)||f.size>12*1024*1024){err.textContent='Нужен JPEG, PNG или WebP до 12 МБ';file.value='';return}err.textContent='';const url=URL.createObjectURL(f);preview.onload=preview.onerror=()=>URL.revokeObjectURL(url);delete preview.dataset.pcPhoto;preview.src=url;preview.hidden=false;choose.replaceChildren(lookUIIcon('camera'),e('span','Заменить фото'))}};
  file.accept='image/jpeg,image/png,image/webp';name.maxLength=80;size.maxLength=24;name.value=old?.title||'';size.value=old?.size||'';
  const form=e('form',null,'wardrobe-editor-form garment-form'),titleField=field('Название',name);titleField.classList.add('wardrobe-wide');
  const colorSection=box('garment-color-section wardrobe-wide'),colorHead=box('garment-color-head'),chosen=e('strong',colors[color.value]);colorHead.append(e('span','Цвет'),chosen);const palette=garmentPalette(color);color.onchange=()=>{chosen.textContent=colors[color.value];palette.sync()};colorSection.append(colorHead,color,palette);
@@ -1754,7 +1858,7 @@ function page(p){
 }
 $('about-app').onclick=()=>modal('О P:CLO',label('Бесплатно подбирай образы из магазинов, собирай капсулы и делись ими. Избранное остаётся в этом браузере.'),label('В PRO можно добавить свои вещи и выбирать образы дня. Первые 7 дней после регистрации — бесплатно, без карты.'),label(notice),btn('Открыть профиль',()=>{dlg.close();navigatePage('account')},'pcbtn dark'));
 
-window.PC={fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount,favoriteItemCard,favoriteFeedback:flash};
+window.PC={displayPhoto,photoRef:value=>photoRef.test(value||''),fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount,favoriteItemCard,favoriteFeedback:flash};
 $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>navigatePage('looks');
 for(const [id,m] of [['own','mine'],['mixed','mix']]){const button=$(id);if(button)button.onclick=()=>gate(()=>{mode=m;found=[];requestedKind='looks';navigatePage('looks')})}
 renderFavorites();
@@ -1779,7 +1883,7 @@ if(new URLSearchParams(location.search).has('recovery')&&identity){
  history.replaceState(null,'',location.pathname+location.hash);navigatePage('account');if(state.signed&&!state.registered)gate(()=>navigatePage('closet'))
 }
 setInterval(()=>{if(!document.hidden&&state.signed)check()},60000);
-setInterval(()=>{if(last!==active()||expired()&&state.items.length){if(expired()){Object.assign(state,initial(),{until:state.until,shift:state.shift});dlg.close();dlg.replaceChildren()}refresh();check()}},3000);
+setInterval(()=>{if(last!==active()||expired()&&state.items.length){if(expired()){resetPhotoCache();Object.assign(state,initial(),{until:state.until,shift:state.shift});dlg.close();dlg.replaceChildren()}refresh();check()}},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(currentPage==='looks')void weatherDayRefresh?.()}});
 window.addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()});
 })();

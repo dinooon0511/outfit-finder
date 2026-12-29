@@ -789,6 +789,11 @@ function productMedia(p,isDemo=false,small=false){
  return frame
 }
 function attachProductImage(im,p){
+ if(window.PC?.photoRef(p.image)){
+  const placeholder=im.previousElementSibling;
+  im.hidden=false;im.onload=()=>{if(placeholder)placeholder.hidden=true};im.onerror=()=>{im.hidden=true;if(placeholder)placeholder.hidden=false};
+  window.PC.displayPhoto(im,p.image,()=>{im.hidden=true;if(placeholder){placeholder.hidden=false;placeholder.classList.remove('photo-loading');if(placeholder.lastChild?.tagName==='SPAN')placeholder.lastChild.textContent='Фото недоступно'}},true);return
+ }
  const repaired=IMAGE_REPAIR_HOSTS.has(repairedImageHost(p));
  PCLOImageEngine.attach(im,p,{repaired,onError:repaired?(image,reason)=>traceScan('image-error',{product:p.url,image,reason}):null,onLoad:repaired?image=>traceScan('image-load',{product:p.url,image}):null})
 }
@@ -1445,4 +1450,4 @@ $('sync-file').onchange=async()=>{const f=$('sync-file').files?.[0],uid=finderSt
 
 $('generate').onclick=()=>runSelection();setupBrandPicker();setupBudgetSlider();setupPreferences();setupSelectionMode();renderSavedCapsules();setupFavorites();setupCreatorPhotos();scheduleMinimumPrice();
 $('nav-account').onclick=()=>navigatePage('account');try{$('marketing-consent').checked=localStorage.getItem('finder-analytics-consent')==='1';$('marketing-consent').onchange=()=>{localStorage.setItem('finder-analytics-consent',$('marketing-consent').checked?'1':'0');if($('marketing-consent').checked){marketingVisit();trackMarketing('page_view',currentPage)}};if(localStorage.getItem('finder-analytics-consent')===null&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){const notice=e('div',null,'panel'),yes=e('button','Разрешить','save'),no=e('button','Нет, спасибо','save');notice.setAttribute('role','region');notice.setAttribute('aria-label','Статистика использования');notice.style.cssText='position:fixed;bottom:12px;right:12px;left:auto;max-width:min(360px,calc(100vw - 24px));z-index:90;box-shadow:0 6px 24px #0002';notice.append(e('strong','Помоги улучшить P:CLO'),e('p','Разрешить анонимную статистику посещений? Решение можно изменить в настройках.','small'));const choose=v=>{localStorage.setItem('finder-analytics-consent',v?'1':'0');$('marketing-consent').checked=v;notice.remove();if(v){marketingVisit();trackMarketing('page_view',currentPage)}};yes.onclick=()=>choose(true);no.onclick=()=>choose(false);notice.append(yes,no);document.body.append(notice)}}catch{}marketingVisit();trackMarketing('page_view','selection');function recordProductClick(ev){const a=ev.target.closest?.('a[href]');if(!a||a.dataset.advertiserInfo)return;try{const u=new URL(a.href);if(u.protocol==='https:'&&u.origin!==location.origin){trackMarketing('product_click',a.dataset.merchant||u.hostname);if(marketingCampaign())trackMarketing('campaign_click',marketingCampaign())}}catch{}}document.addEventListener('click',recordProductClick);document.addEventListener('auxclick',ev=>{if(ev.button===1)recordProductClick(ev)});$('shared-back').onclick=()=>navigatePage('selection');window.addEventListener('hashchange',openSharedHash);openSharedHash();
-</script><!-- Personal uses server identity. --><script src="./templates.js"></script><script src="./supabase.min.js"></script><script src="./personal.js?v=stylist29-1"></script></body></html>
+</script><!-- Personal uses server identity. --><script src="./templates.js"></script><script src="./supabase.min.js"></script><script src="./security-config.js"></script><script src="./personal.js?v=security-1"></script></body></html>

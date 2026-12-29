@@ -1,3 +1,13 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' __PCLO_SCRIPT_HASHES__ https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://maqhxkhltckttfwhyoqn.supabase.co wss://maqhxkhltckttfwhyoqn.supabase.co https://outfit-finder.pleskunindimooon.workers.dev https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://cdn.jsdelivr.net https://storage.googleapis.com https://tfhub.dev https://www.kaggle.com https://challenges.cloudflare.com; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; frame-ancestors 'self' https://*.telegram.org; form-action 'self'; upgrade-insecure-requests
+
+/security-config.js
+  Cache-Control: no-store, max-age=0, must-revalidate
+
 /
   Cache-Control: no-store, max-age=0, must-revalidate
 /index.html

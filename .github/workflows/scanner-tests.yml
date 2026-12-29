@@ -3,6 +3,13 @@ on:
   push:
     paths:
       - 'worker/**'
+      - 'index.html'
+      - 'personal.js'
+      - 'security-config.js'
+      - '_headers'
+      - 'scripts/build_pages.py'
+      - 'supabase/**'
+      - 'wrangler.toml'
       - 'engine.js'
       - 'test.js'
       - 'capsule-engine.js'
@@ -12,6 +19,13 @@ on:
   pull_request:
     paths:
       - 'worker/**'
+      - 'index.html'
+      - 'personal.js'
+      - 'security-config.js'
+      - '_headers'
+      - 'scripts/build_pages.py'
+      - 'supabase/**'
+      - 'wrangler.toml'
       - 'engine.js'
       - 'test.js'
       - 'capsule-engine.js'
@@ -35,3 +49,7 @@ jobs:
       - run: node --check capsule-engine.js
       - run: node test-capsule.js
       - run: node tests/stylist29.cjs
+      - run: node --check personal.js
+      - run: node tests/security-photos.cjs
+      - run: node tests/security-worker.test.mjs
+      - run: python3 scripts/build_pages.py
