@@ -537,7 +537,7 @@ async function catalog(host){
  if(!caches.has(host))caches.set(host,(async()=>{
   let data=await json('./catalogs/'+host+'.json');
   if(data.host!==host||data.blocked)return [];
-  if(PCLOMultiBrand.stores[host]&&(data.publicationApproved!==true||data.source!=='admitad-yml-private'||!Number.isFinite(Date.parse(data.generatedAt))||Date.now()-Date.parse(data.generatedAt)>72*3600000||Date.now()<Date.parse(data.generatedAt)))return [];
+  if((PCLOMultiBrand.stores[host]||GDESLON_STORES[host])&&(data.publicationApproved!==true||data.source!==(GDESLON_STORES[host]?'gdeslon-yml-private':'admitad-yml-private')||!Number.isFinite(Date.parse(data.generatedAt))||Date.now()-Date.parse(data.generatedAt)>72*3600000||Date.now()<Date.parse(data.generatedAt)))return [];
   data=await PCLOMultiBrand.expand(data,part=>json('./catalogs/'+part+'?v='+encodeURIComponent(data.generatedAt)));
   const rows=data.products.filter(p=>{try{const u=new URL(p.url);return u.protocol==='https:'&&u.hostname===host&&['confirmed','store-confirmed'].includes(p.audienceStatus)&&p.available!==false&&p.currency==='RUB'&&p.price>0&&classify(p)}catch{return false}});
   return withVerifiedImages(rows.map(p=>({...p,catalogDate:data.generatedAt})))

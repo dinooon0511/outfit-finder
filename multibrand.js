@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const config=root.PCLO_MULTIBRAND_CONFIG||{};
+const config={...(root.PCLO_MULTIBRAND_CONFIG||{}),...Object.fromEntries(Object.entries(root.PCLO_GDESLON_STORES||{}).filter(([h,v])=>v.multibrand===true))};
 const stores=Object.fromEntries(Object.entries(config).filter(([host,v])=>/^[a-z0-9.-]+$/.test(host)&&v?.publicationApproved===true&&typeof v.name==='string'&&v.brands&&typeof v.brands==='object'));
 const hostOf=p=>{try{const host=new URL(p.url).hostname,alt=host.startsWith('www.')?host.slice(4):'www.'+host;return stores[host]?host:stores[alt]?alt:host}catch{return ''}};
 const manufacturer=p=>typeof p?.manufacturer==='string'?p.manufacturer.trim():typeof p?.brand==='string'?p.brand.trim():'';

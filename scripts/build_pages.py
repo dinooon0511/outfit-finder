@@ -13,7 +13,7 @@ dist.mkdir()
 required = ('index.html', 'marketing.html', 'engine.js', 'capsule-engine.js', 'capsule-worker.js',
             'auto-brands.js', 'worker-config.js', 'account-sync.js', 'templates.js', 'personal.js',
             'personal-worker.js', 'personal.css', 'mobile.css', 'pclo.css', 'supabase.min.js',
-            'supabase-LICENSE.txt', 'catalog-counts.json', 'image-engine.js', 'affiliate-links.js', 'multibrand-config.js', 'multibrand.js', '_headers')
+            'supabase-LICENSE.txt', 'catalog-counts.json', 'image-engine.js', 'affiliate-links.js', 'multibrand-config.js', 'gdeslon-stores.js', 'multibrand.js', '_headers')
 for name in required:
     source = root / name
     if not source.is_file() or source.is_symlink():
