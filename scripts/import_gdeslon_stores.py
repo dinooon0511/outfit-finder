@@ -91,7 +91,7 @@ def normalize(root,store):
   if g not in {'мужской','мужчина','мужчины'} or (store!='SELA' and age not in {'взрослый','взрослые'}):reject['non_adult_male']+=1;continue
   if store=='SELA' and re.search(r'дет|подрост|мальчик',p.get('Возраст потребителя',''),re.I):reject['non_adult_male']+=1;continue
   stats['adult_male']+=1
-  name=(o.findtext('name') or '').strip();color=p.get('Цвет','');hint=cats.get(o.findtext('categoryId'),'')
+  name=(o.findtext('name') or ' '.join(x for x in [o.findtext('typePrefix'),o.findtext('model')] if x)).strip();color=p.get('Цвет','');hint=cats.get(o.findtext('categoryId'),'')
   c=category(name,hint)
   if not c or not name:reject['unsupported']+=1;continue
   dest=(o.findtext('destination-url-do-not-send-traffic') or '').strip();link=(o.findtext('url') or '').strip()
@@ -119,9 +119,12 @@ if __name__=='__main__':
  os.umask(0o077);out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
  for store in STORES:
   try:
-   data=normalize(download(os.environ.get('GDESLON_'+store+'_FEED_URL','')),store)
-   if not data['products']:raise ValueError('empty catalog')
+   root=download(os.environ.get('GDESLON_'+store+'_FEED_URL',''))
+   date=root.get('date','');print(json.dumps({'store':store,'feed_date':date if re.fullmatch(r'[0-9T: +Z.\-]{8,40}',date) else '[different-format]','name_count':sum(bool(o.findtext('name')) for o in root.findall('.//offer')),'model_count':sum(bool(o.findtext('model')) for o in root.findall('.//offer'))}),flush=True)
+   data=normalize(root,store)
+   if not data['products']:
+    print(json.dumps({'store':store,**data['report']},ensure_ascii=False),flush=True);raise ValueError('empty catalog')
    (out/(store+'.json')).write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
    print(json.dumps({'store':store,**data['report']},ensure_ascii=False),flush=True)
   except Exception as exc:
-   print(json.dumps({'store':store,'status':'kept_previous','error_type':type(exc).__name__}),flush=True)
+   print(json.dumps({'store':store,'status':'kept_previous','error_type':type(exc).__name__,'reason':str(exc) if str(exc) in {'bad export address','archive limit','xml limit','xml entity','invalid root','stale export','empty catalog'} else 'unrecognized format'}),flush=True)
