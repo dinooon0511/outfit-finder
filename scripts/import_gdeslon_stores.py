@@ -110,6 +110,14 @@ def normalize(root,store):
     if qq.get('goto')!=[dest]:reject['goto_mismatch']+=1
     if qq.get('mid')!=[mid]:reject['mid_mismatch']+=1
     if qq.get('sub_id')!=['pclo']:reject['sub_mismatch']+=1
+    if cc.hostname!=host:reject['dest_host_mismatch']+=1
+    if tt.hostname not in TRACK:reject['track_host_mismatch']+=1
+    if not secure(dest,{host}):reject['dest_secure_fail']+=1
+    if not secure(link,TRACK):reject['track_secure_fail']+=1
+    if not re.fullmatch(r'/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/?',tt.path):reject['track_path_fail']+=1
+    if not all(len(qq.get(k,[]))==1 and qq[k][0] for k in ('mid','goto','erid','sub_id')):reject['required_query_fail']+=1
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',qq.get('erid',[''])[0]):reject['erid_format_fail']+=1
+
    except ValueError:reject['malformed_url']+=1
    continue
   try:price=float(o.findtext('price'));assert 0<price<1000000
