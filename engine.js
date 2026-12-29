@@ -203,7 +203,7 @@ function narrowJeans(p){
  return narrow.test(name)||narrow.test(detail)||narrow.test(slug);
 }
 // Product intelligence 2.1: only own garment evidence; unknown stays unknown.
-const STYLIST_ENGINE_VERSION='2.8.1';
+const STYLIST_ENGINE_VERSION='2.8.2';
 function productCharacteristics(p,cat,sub,traits={}){
  const text=v=>String(v??'').replace(/<[^>]*>/g,' ').toLowerCase().replaceAll('ё','е');
  const name=text(p.name), attrs=text(typeof p.attributes==='object'?JSON.stringify(p.attributes):p.attributes);
@@ -1108,7 +1108,7 @@ function stylist28Review(items,prefs,season,previousReview,severity){
 function editorialWeight26(p,prefs){
  const f=facts26(p);let points=f.review.prior||0;
  if(p.category==='bottom'&&(f.wide||f.straight)&&!f.vivid&&!f.sport)points+=5;
- if(p.category==='bottom'&&f.narrow&&prefs.fit==='any')points-=5;
+ if(p.category==='bottom'&&f.narrow&&prefs.fit==='any')points-=!['classic','smart'].includes(prefs.direction)&&p.subtype==='denim'?18:5;
  if(f.vivid&&!['bold','accent'].includes(prefs.expression))points-=14;
  if(f.training&&!['street','utility'].includes(prefs.direction))points-=10;
  if(f.sport&&f.cuff&&!['street','utility'].includes(prefs.direction))points-=8;
@@ -1263,7 +1263,10 @@ while(selected.length<5&&candidates.length){
  const minSeverity=good.reduce((n,o)=>Math.min(n,o.styleSeverity||0),Infinity);
  const coherent=good.filter(o=>(o.styleSeverity||0)===minSeverity);
  const novel=coherent.filter(o=>!oldSigs.has(signature(o))&&!selectedSigs.has(signature(o)));
- const pool=new Set(novel.length?novel:coherent);
+ const comparable=novel.length?novel:coherent;
+ // A mixed-store outfit wins only inside the already style-qualified, same-severity pool.
+ const maxStores=comparable.reduce((n,o)=>Math.max(n,o.storeCount||1),1);
+ const pool=new Set(comparable.filter(o=>(o.storeCount||1)===maxStores));
  for(let i=0;i<candidates.length;i++){
   const o=candidates[i];if(!pool.has(o))continue;
   const unlocked=o.items.filter(p=>!lockedUrls.has(p.url));

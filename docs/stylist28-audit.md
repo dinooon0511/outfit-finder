@@ -16,3 +16,6 @@ ANTA COMMUTE generic sweatshirt title + negative graphic description, false line
 mid 10C, shoes false, 20000 RUB: 5/5 -> 5/5 complete; new internal metric 84.9 -> 86.9.
 winter -5C, shoes false, 35000 RUB: 5/5 -> 5/5 complete; new internal metric 84.3 -> 87.5.
 mid 16C, shoes true, 25000 RUB: 5/5 -> 5/5 complete; new internal metric 89.5 -> 89.6.
+
+### 2.8.2 mixed-store and capsule regression
+Preserved mixed-store priority within equal-completeness, stylistically comparable, equal-severity candidates. Narrow denim is retained in the catalogue (existing 2.7 fit policy), deprioritized in modern auto and excluded from default capsule candidate pools only if enough affordable alternatives exist, with locks preserved. Updated obsolete test.js catalogue deletion assertion to require narrow-fit evidence, and assert that rejected competing statements are worse than a valid look. Full test.js and test-capsule.js passed in the JS harness.

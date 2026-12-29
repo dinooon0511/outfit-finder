@@ -1,7 +1,7 @@
 /* Capsule engine v1: exact enumeration within a bounded heuristic search. */
 (function(root,factory){
  if(typeof module!=='undefined'&&module.exports)module.exports=factory(require('./engine.js'));
- else root.CapsuleEngine=factory({insulatingLayer27,guide,capsuleBase,classify,evaluate,seasonAllows,outfitDetails,seasonalMinimums,preferenceAllowed,preferenceWeight,normalizePreferences,tasteWeights,tasteAdjustment,productStore,outfitKey,generate,prepareValue23});
+ else root.CapsuleEngine=factory({facts26,insulatingLayer27,guide,capsuleBase,classify,evaluate,seasonAllows,outfitDetails,seasonalMinimums,preferenceAllowed,preferenceWeight,normalizePreferences,tasteWeights,tasteAdjustment,productStore,outfitKey,generate,prepareValue23});
 })(typeof globalThis!=='undefined'?globalThis:this,function(E){
 'use strict';
 const CATS=['top','bottom','layer','outer','shoe'],SIZES=[6,8,10,12,15,20];
@@ -128,7 +128,13 @@ function generateCapsules(raw,opts={}){
  const pref=p=>(wantAccent&&E.guide(p).accent?E.guide(p).loud?19:10:0)+E.capsuleBase(p)+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs);
  const pools={};
  for(const c of CATS){
-  const rows=g[c].slice(),hosts=[...new Set(rows.map(E.productStore))],sorted=rows.slice().sort((a,b)=>cents(a)-cents(b)),fav=rows.slice().sort((a,b)=>pref(b)-pref(a)||cents(a)-cents(b)),selected=new Map();
+  let rows=g[c].slice();
+  // In a default modern capsule, narrow denim is a fallback, not a foundational choice.
+  if(c==='bottom'&&o.prefs.fit!=='regular'&&!['classic','smart'].includes(o.prefs.direction)){
+   const modern=rows.filter(p=>p.subtype!=='denim'||!E.facts26(p).narrow),modernUrls=new Set(modern.map(p=>p.url));
+   if(new Set(modern.filter(p=>p.price<=o.budget/o.count*1.5).map(modelColor)).size>=Math.max(4,Math.ceil(o.count*.4)))rows=rows.filter(p=>modernUrls.has(p.url)||o.locked.includes(p.url));
+  }
+  const hosts=[...new Set(rows.map(E.productStore))],sorted=rows.slice().sort((a,b)=>cents(a)-cents(b)),fav=rows.slice().sort((a,b)=>pref(b)-pref(a)||cents(a)-cents(b)),selected=new Map();
   const add=arr=>{for(const p of arr)selected.set(p.url,p)};
   add(sorted.slice(0,24));add(fav.slice(0,24));
   for(const h of hosts){const part=rows.filter(p=>E.productStore(p)===h);add(part.slice().sort((a,b)=>cents(a)-cents(b)).slice(0,10));add(part.slice().sort((a,b)=>pref(b)-pref(a)).slice(0,8));}
