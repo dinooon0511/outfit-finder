@@ -1,11 +1,17 @@
-/* Capsule engine v2: editorial wardrobe planning and exact outfit enumeration. */
+/* Capsule engine v3: balanced foundational wardrobe planning and exact outfit enumeration. */
 (function(root,factory){
  if(typeof module!=='undefined'&&module.exports)module.exports=factory(require('./engine.js'));
  else root.CapsuleEngine=factory({facts26,insulatingLayer27,guide,passport29,capsuleBase,classify,evaluate,seasonAllows,outfitDetails,seasonalMinimums,preferenceAllowed,preferenceWeight,normalizePreferences,tasteWeights,tasteAdjustment,productStore,outfitKey,generate,prepareValue23});
 })(typeof globalThis!=='undefined'?globalThis:this,function(E){
 'use strict';
 const CATS=['top','bottom','layer','outer','shoe'],SIZES=[6,8,10,12,15,20];
-const QUOTAS={summer:[[3,2,0,0,1],[4,3,0,0,1],[4,4,0,0,2],[6,4,0,0,2],[7,5,1,0,2],[9,7,1,0,3]],mid:[[1,2,1,1,1],[2,2,2,1,1],[3,2,2,1,2],[3,3,2,2,2],[4,4,3,2,2],[5,5,4,3,3]],winter:[[1,1,2,1,1],[2,2,2,1,1],[2,2,3,1,2],[3,3,3,1,2],[4,4,3,2,2],[5,5,5,2,3]]};
+// First layers, bottoms, midlayers, coats, shoes. Targets are interpolated
+// between sizes; a missing shoe slot must never create another pair of trousers.
+const QUOTAS={
+ summer:[[3,2,0,0,1],[5,2,0,0,1],[5,3,0,0,2],[7,3,0,0,2],[8,4,1,0,2],[11,5,1,0,3]],
+ mid:[[2,1,1,1,1],[2,2,2,1,1],[3,3,2,1,1],[3,3,3,2,1],[4,4,3,2,2],[6,5,5,2,2]],
+ winter:[[1,1,2,1,1],[2,2,2,1,1],[2,2,3,2,1],[3,3,3,2,1],[4,3,4,2,2],[5,5,5,2,3]]
+};
 const cents=p=>Math.round(Number(p.price)*100),sum=items=>items.reduce((n,p)=>n+cents(p),0),key=items=>E.outfitKey(items);
 const modelCache=new WeakMap(),modelColorCache=new WeakMap();
 const model=p=>{if(!modelCache.has(p))modelCache.set(p,[E.productStore(p),p.category,String(p.modelId||p.model_id||p.name||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/giu,' ').trim()].join('|'));return modelCache.get(p)};
@@ -20,7 +26,7 @@ function capsuleQuotas(count,season='any',includeShoes=true){
  const raw=rows[lo].map((x,i)=>lo===hi?x:x+(rows[hi][i]-x)*(count-SIZES[lo])/(SIZES[hi]-SIZES[lo]));
  const q=raw.map(Math.floor),order=[1,0,2,4,3].sort((a,b)=>(raw[b]-q[b])-(raw[a]-q[a]));
  for(const i of order.slice(0,count-q.reduce((a,b)=>a+b,0)))q[i]++;
- if(!includeShoes){const slots=q[4];q[4]=0;const order=season==='summer'?[0,1]:[0,1,2];for(let i=0;i<slots;i++)q[order[i%order.length]]++;}
+ if(!includeShoes){const slots=q[4];q[4]=0;const order=season==='summer'?[0,0,0]:[0,2,0];for(let i=0;i<slots;i++)q[order[i%order.length]]++;}
  return Object.fromEntries(CATS.map((c,i)=>[c,q[i]]))
 }
 function options(o={}){
@@ -80,6 +86,41 @@ function traits(p){
  const signature=[p.category,r,family,shape||'unknown',pass.collar||'unknown',pass.sleeves||'unknown',p.category==='shoe'?pass.shoeMass:pass.length,pattern].join('|');
  const result={g,f,pass,cs,shape,pattern,r,family,strong,accent,quiet:!accent&&cs.length>0,signature,formality:Number.isFinite(p.formality)?p.formality:2};
  traitCache.set(p,result);return result
+}
+// Apply only to automatic additions. Reopening a saved capsule and honoring
+// a user's own explicit locks must work even when their style differs.
+const basicCache=new WeakMap();
+function basicGrade(p){
+ if(basicCache.has(p))return basicCache.get(p);
+ const t=traits(p),name=String(p.name||'').toLowerCase().replace(/ё/g,'е');
+ const decor=/с узором|орнамент|из коллекции .+×|принт|рисунк|надпис|график|аппликац|вышивк|джоггер|спортивн[а-я]* (?:штан|брюк)|брюки.{0,14}карго|багги|бархат|велюр|пайетк|рван[а-я]*|заклепк|страз|нашивк|потертост|контрастн|камуфляж|градиент|тай[- ]?дай|варен|молниями по бокам|боковыми панелями|декоративн|с кантом|крупн[а-я]* шнуровк|логотип|в клетку|в полоску|\b(graphic|print|printed|logo|ripped|distressed|camo|patchwork|tie[d -]?dye)\b/.test(name);
+ const neutral=t.cs.every(c=>BASE_COLORS.has(c)||c==='blue'&&(p.subtype==='denim'||/джинс|деним|denim|голуб|light blue/.test(t.g.t)));
+ const statementBottom=p.category==='bottom'&&/кожан|экокож|искусственной кожи|лакирован/.test(name);
+ const grade=statementBottom||decor||t.g.loud||!neutral||t.cs.length>2||['print','check','stripe','graphic','floral','camo','animal'].includes(t.pattern)?-1:
+   !t.cs.length?0:t.strong||t.accent||t.cs.length>1?1:2;
+ basicCache.set(p,grade);return grade
+}
+function capsuleBasic(p){return basicGrade(p)>=0}
+function basePreference(p){
+ const name=String(p.name||'').toLowerCase();
+ const special=/дутые|флисовые брюки|треккинг|утяжк|толстовк|майка|худи|искусственной кожи/.test(name);
+ const staple=/прямо[йг]|прямые|чинос|хлопков|шерстян|кардиган|джемпер|свитер|лонгслив|рубашк|челси/.test(name);
+ return [-25,-12,0,10][basicGrade(p)+1]+(special?-9:staple?4:0)
+}
+function distributionCost(q,target){
+ return Math.abs(q.bottom-target.bottom)*5+Math.abs(q.layer-target.layer)*4+
+  Math.abs(q.outer-target.outer)*3+Math.abs(q.shoe-target.shoe)*2+Math.abs(q.top-target.top)
+}
+function balanced(q,n,o){
+ const summer=o.effective==='summer',mild=o.effective==='mid'&&o.prefs.temperature!=null&&o.prefs.temperature>=10;
+ const maxBottom=summer?Math.max(Math.ceil(n/4),Math.min(4,Math.floor(n/3))):Math.ceil(n/4);
+ if(q.bottom>maxBottom||q.bottom<(n>=10?2:1)||q.shoe>(summer?Math.ceil(n/5):Math.ceil(n/6))||q.outer>Math.ceil(n/6))return false;
+ if(q.top+q.layer<Math.floor(n*.45)||q.top+q.layer<q.bottom+(n>=8?1:0))return false;
+ if(summer)return q.layer<=Math.ceil(n/8)&&q.top>=q.bottom;
+ if(n>=10&&(q.top<2||q.layer<(mild?1:2)))return false;
+ if(n>=10&&!mild&&!q.outer)return false;
+ if(n>=12&&!mild&&q.layer<3)return false;
+ return n<10||q.layer<=Math.ceil(n/3)
 }
 function similarity(a,b){
  if(a.category!==b.category)return 0;
@@ -178,11 +219,14 @@ function palettePlan(items,o,attempt=0){
  return new Set([...ranked[0].p,...seeds])
 }
 function paletteAffinity(p,items,plan){
+ const same=items.filter(q=>q.color_family===p.color_family);
+ const repeated=same.filter(q=>q.category===p.category).length;
+ const saturation=repeated*9+Math.max(0,same.length-2)*2;
  const t=traits(p);if(!t.cs.length)return -8;
  if(!items.length)return (t.cs.every(c=>plan.has(c))?5:0)+(t.quiet?4:0);
  const colors=new Set(items.flatMap(known)),newColors=t.cs.filter(c=>!colors.has(c));
  const strong=items.filter(x=>traits(x).strong).length,accents=items.filter(x=>traits(x).accent).length;
- return (t.cs.every(c=>plan.has(c))?5:-3)+(newColors.length===0?5:colors.size<3?2:-2*newColors.length)
+ return (t.cs.every(c=>plan.has(c))?5:-3)+(newColors.length===0?5:colors.size<3?4:-2*newColors.length)-saturation
   -(t.strong&&strong?8:0)-(t.accent&&accents>=Math.max(1,Math.floor(items.length*.22))?5:0)
 }
 function styleAffinity(p,items){
@@ -202,7 +246,7 @@ function roleNovelty(p,items){
  const same=items.filter(q=>q.category===p.category);
  if(!same.length)return 7;
  const r=traits(p).r;
- return (same.every(q=>traits(q).r!==r)?7:0)-same.reduce((n,q)=>n+similarity(p,q),0)*1.25
+ return (same.every(q=>traits(q).r!==r)?12:0)-same.reduce((n,q)=>n+similarity(p,q),0)*1.25
 }
 function editorialCapsule(items,o,stats){
  const g=group(items),q=capsuleQuotas(Math.max(6,Math.min(20,items.length)),o.season,o.prefs.includeShoes);
@@ -245,13 +289,27 @@ function inspect(items,o,cache,requested=o.count){
  const valid=(!o.requirePersonal||items.some(p=>p.personal))&&stats.reach>=.65&&unique.size===items.length&&locked&&total>=o.floor&&total<=o.cap&&requirements(items,o)&&stats.minUsage>=2;
  const complete=valid&&items.length===requested;
  // Quality and independent foundations lead. Raw shoe/outer permutations have no bonus.
- const score=review.quality*3+review.cohesion*2+review.focus+preference*.9+Math.min(3,brands.length)-repeats*5-review.valuePenalty-review.similarityPenalty*.45;
+ const target=capsuleQuotas(items.length,o.season,o.prefs.includeShoes);
+ const structure=distributionCost(Object.fromEntries(CATS.map(k=>[k,g[k].length])),target);
+ const optional=items.filter(p=>!o.locked.includes(p.url));
+ const uncertain=optional.filter(p=>basicGrade(p)===0).length;
+ const detail=optional.filter(p=>basicGrade(p)===1).length;
+ const dominant=Math.max(0,...palette.map(c=>items.filter(p=>known(p).includes(c)).length));
+ // Extra T-shirts are useful in summer. In cooler weather favor different
+ // necklines, shirt types and knit functions over a third similar piece.
+ const redundancy=['top','layer','bottom','outer'].reduce((cost,k)=>{
+  const roles=g[k].map(p=>traits(p).r);
+  const maxRepeat=k==='top'?(o.effective==='summer'?Math.ceil(roles.length/2):2):1;
+  return cost+[...new Set(roles)].reduce((v,r)=>v+Math.max(0,roles.filter(x=>x===r).length-maxRepeat),0)
+ },0);
+ const foundationPenalty=structure*6+redundancy*12+uncertain*13+detail*8+Math.max(0,dominant-Math.ceil(items.length*.6))*6;
+ const score=review.quality*3-foundationPenalty+review.cohesion*2+review.focus+preference*.9+Math.min(3,brands.length)-repeats*5-review.valuePenalty-review.similarityPenalty*.45;
  return {...stats,...review,items,total:total/100,requestedCount:requested,actualCount:items.length,complete,valid,lookCountExact:true,palette,brands,locked:o.locked.slice(),score,status:complete?'ok':valid?'partial':'no_match',reason:complete?null:valid?'smaller_capsule':null,season:o.season,effectiveSeason:o.effective,includeShoes:o.prefs.includeShoes}
 }
 function reviewCapsule(items,opts){const o=options(opts),p=prepare(items,o);if(p.length!==items.length||p.length>20)return null;return inspect(p,o,new Map())}
 function empty(o,reason){return {status:'no_match',reason,requestedCount:o.count,actualCount:0,complete:false,items:[],total:0,looks:[],lookCount:0,lookCountExact:true,usageByUrl:{},palette:[],locked:o.locked.slice(),season:o.season,effectiveSeason:o.effective,includeShoes:o.prefs.includeShoes}}
 function generateCapsules(raw,opts={}){
- const o=options(opts),started=Date.now(),all=prepare(raw,o),byUrl=new Map(all.map(p=>[p.url,p])),locks=o.locked.map(u=>byUrl.get(u));
+ const o=options(opts),started=Date.now(),all=prepare(raw,o).filter(p=>o.locked.includes(p.url)||capsuleBasic(p)),byUrl=new Map(all.map(p=>[p.url,p])),locks=o.locked.map(u=>byUrl.get(u));
  if(locks.some(p=>!p)||locks.length>o.count||new Set(locks.map(modelColor)).size!==locks.length||sum(locks)>o.cap){
   const lockedIssues=o.locked.filter(u=>!byUrl.has(u)).map(url=>{const rawItem=(Array.isArray(raw)?raw:[]).find(p=>p?.url===url),p=rawItem&&o.classificationCache.get(rawItem);return {url,name:p?.name||rawItem?.name||'',reason:!p?'classification':!E.seasonAllows(p,o.effective,o.prefs)||p.subtype==='shorts'&&o.effective!=='summer'||coldFootwearConflict(p,o)?'season':!E.preferenceAllowed(p,o.prefs)?'preferences':cents(p)>o.cap?'budget':'unavailable'}});
   return {capsules:[],fallback:null,...empty(o,'locked_conflict'),diagnostics:{lockedIssues,eligible:all.length}}
@@ -259,9 +317,9 @@ function generateCapsules(raw,opts={}){
  if(o.requirePersonal&&!all.some(p=>p.personal))return {capsules:[],fallback:null,...empty(o,'no_personal_eligible'),diagnostics:{eligible:all.length}};
  const g=group(all),cache=new Map(),best=[],seen=new Set(),random=()=>((o.seed=Math.imul(o.seed,1664525)+1013904223|0)>>>0)/4294967296;
  // Build category pools with cheap, preferred, and per-brand representatives; no single large store monopolizes them.
- const wantAccent=['accent','bold'].includes(o.prefs.expression);
+
  const prefCache=new WeakMap(),storeCache=new WeakMap();
- const pref=p=>{if(!prefCache.has(p))prefCache.set(p,(wantAccent&&E.guide(p).accent?E.guide(p).loud?19:10:0)+E.capsuleBase(p)+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs));return prefCache.get(p)};
+ const pref=p=>{if(!prefCache.has(p))prefCache.set(p,basePreference(p)+E.capsuleBase(p)+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs));return prefCache.get(p)};
  const store=p=>{if(!storeCache.has(p))storeCache.set(p,E.productStore(p));return storeCache.get(p)};
  const pools={};
  for(const c of CATS){
@@ -297,18 +355,18 @@ function generateCapsules(raw,opts={}){
   // not merely the sixteen prettiest on paper; never use an impossible budget allocation.
   function walk(i,left,q){
    if(i===CATS.length){
-    if(left||q.top+q.layer<2)return;
+    if(left||!balanced(q,n,o))return;
     const floor=lockedCost+CATS.reduce((v,c)=>v+(categoryCosts[c][q[c]-lockedGroups[c].length]??Infinity),0);
     if(n===o.count&&Number.isFinite(floor))requestedBudgetFloor=Math.min(requestedBudgetFloor??Infinity,floor);
     if(floor>o.cap)return;
-    const cost=CATS.reduce((v,c)=>v+Math.abs(q[c]-target[c]),0);
+    const cost=distributionCost(q,target);
     variants.push({q:{...q},cost,floor});return
    }
    const c=CATS[i],lo=Math.max(minima[c],lockedGroups[c].length),hi=Math.min(left,capacity[c]);
    for(let x=lo;x<=hi;x++){q[c]=x;walk(i+1,left-x,q)}
   }
   walk(0,n,{});
-  const byShape=variants.slice().sort((a,b)=>a.cost-b.cost||b.q.bottom-a.q.bottom||b.q.top-a.q.top);
+  const byShape=variants.slice().sort((a,b)=>a.cost-b.cost||b.q.top-a.q.top||a.floor-b.floor);
   const byBudget=variants.slice().sort((a,b)=>a.floor-b.floor||a.cost-b.cost);
   return (byShape[0]?.floor>=o.cap*.75?[...new Set([...byShape.slice(0,2),...byBudget.slice(0,2),...byShape.slice(2,12),...byBudget.slice(2,8)])]:byShape).slice(0,16).map(x=>x.q)
  }
@@ -358,7 +416,8 @@ function generateCapsules(raw,opts={}){
     const winterFootwear=o.effective==='winter'&&c==='shoe'?(p.subtype==='boot'?9:0)+(traits(p).f.warm?11:0)-(p.subtype==='sneaker'&&o.prefs.temperature!=null&&o.prefs.temperature<=0&&!traits(p).f.warm?8:0):0;
     return {p,v:pref(p)*.65+anchorAffinity(p)+paletteAffinity(p,items,plan)+styleAffinity(p,items)*1.8+roleNovelty(p,items)+(hosts.has(E.productStore(p))?0:1.5)+winterFootwear+(c==='layer'&&warm(p)?4:0)+priceTerm+random()*(attempt%4===0?4:12)}
    }).sort((a,b)=>b.v-a.v);
-   const pick=ranked[Math.floor(random()*Math.min(attempt%4===0?2:6,ranked.length))].p;items.push(pick);used.add(modelColor(pick))
+   const span=attempt%4===0?1:attempt%2===1?3:6;
+   const pick=ranked[Math.floor(random()*Math.min(span,ranked.length))].p;items.push(pick);used.add(modelColor(pick))
   }return items
  }
  function improve(items,n){
@@ -386,7 +445,9 @@ function generateCapsules(raw,opts={}){
   const variants=quotaVariants(n);if(!variants.length)continue;
   const until=n===o.count?fullDeadline:deadline;
   for(let attempt=0;attempt<(n===o.count?96:32)&&Date.now()<until;attempt++){
-   const q=variants[attempt%Math.min(variants.length,attempt<24?4:16)],items=construct(n,q,attempt);
+   // Give the closest balanced plan half of the first 24 attempts.
+   const planIndex=attempt<24?(attempt%2?Math.floor(attempt/2)%Math.min(4,variants.length):0):attempt%variants.length;
+   const items=construct(n,variants[planIndex],attempt);
    if(!items)continue;
    const c=addCandidate(items,n);
    if(c&&c.lookCount>0&&attempt%5===0&&Date.now()<until)improve(items,n);
@@ -404,10 +465,10 @@ function capsuleReplacements(raw,capsule,itemUrl,opts={}){
  const all=prepare(raw,o),byUrl=new Map(all.map(p=>[p.url,p])),rest=capsule.items.filter(p=>p.url!==itemUrl).map(p=>byUrl.get(p.url)).filter(Boolean);
  if(rest.length!==o.count-1)return [];
  const keys=new Set(rest.map(modelColor)),urls=new Set(rest.map(p=>p.url)),cache=new Map(),out=[],deadline=Date.now()+o.maxMs;
- const groupKey=p=>['top','layer'].includes(p.category)?'upper':p.category;
+
  const plan=palettePlan(rest,o);
- const candidates=all.filter(p=>p.url!==itemUrl&&!urls.has(p.url)&&groupKey(p)===groupKey(old)&&!keys.has(modelColor(p))&&sum(rest)+cents(p)>=o.floor&&sum(rest)+cents(p)<=o.cap);
- const ranked=candidates.map(p=>({p,v:E.capsuleBase(p)*.5+E.preferenceWeight(p,o.prefs)*.6+paletteAffinity(p,rest,plan)+styleAffinity(p,rest)*2+roleNovelty(p,rest)+(role(p)===role(old)?3:0)})).sort((a,b)=>b.v-a.v||cents(a.p)-cents(b.p));
+ const candidates=all.filter(p=>p.url!==itemUrl&&capsuleBasic(p)&&!urls.has(p.url)&&p.category===old.category&&!keys.has(modelColor(p))&&sum(rest)+cents(p)>=o.floor&&sum(rest)+cents(p)<=o.cap);
+ const ranked=candidates.map(p=>({p,v:basePreference(p)+E.capsuleBase(p)*.5+E.preferenceWeight(p,o.prefs)*.6+paletteAffinity(p,rest,plan)+styleAffinity(p,rest)*2+roleNovelty(p,rest)+(role(p)===role(old)?3:0)})).sort((a,b)=>b.v-a.v||cents(a.p)-cents(b.p));
  // Reserve representatives from each function/color, not the first 30 similar SKUs.
  const diverse=new Map();for(const x of ranked){const k=[role(x.p),traits(x.p).family,traits(x.p).shape].join('|');if(!diverse.has(k))diverse.set(k,x.p)}
  const choices=[...new Map([...ranked.slice(0,12).map(x=>x.p),...diverse.values(),...ranked.map(x=>x.p)].map(p=>[p.url,p])).values()];
@@ -418,6 +479,6 @@ function rebuildCapsule(raw,capsule,opts={}){
  const locks=opts.locked??capsule?.locked??[];if(!capsule?.items?.length||locks.length>=capsule.items.length)return {capsules:[],fallback:null,status:'no_match',reason:'all_locked'};
  return generateCapsules(raw,{...opts,count:capsule.items.length,locked:locks,previous:[...(opts.previous||[]),capsule]})
 }
-return {capsuleQuotas,enumerateCapsuleLooks,generateCapsules,capsuleReplacements,rebuildCapsule,capsuleDiversity,reviewCapsule};
+return {capsuleQuotas,capsuleBasic,enumerateCapsuleLooks,generateCapsules,capsuleReplacements,rebuildCapsule,capsuleDiversity,reviewCapsule};
 });
 

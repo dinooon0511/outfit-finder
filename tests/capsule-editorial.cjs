@@ -38,3 +38,29 @@ for(const c of [a,b,m,w,mildResult,...replacement.map(x=>x.capsule)]){
  assert(c.quality>=0&&c.quality<=100&&Object.values(c.dimensions).every(x=>x>=0&&x<=100));
 }
 console.log('Capsule editorial: independent bases, functional diversity, quality ranking, seasonal footwear, mild weather, replacement PASS');
+
+// Seasonal balance is enforced in generated capsules, including shoe-free builds.
+const demo=require('../demo.json');
+const noisy=['Чёрная футболка с принтом','Белая футболка с вышивкой','Футболка неоновая','Белая футболка с логотипом','Красная футболка','Футболка в полоску'].map(n=>item(n,'top'));
+for(const p of noisy)assert(!C.capsuleBasic(E.classify(p)),p.name);
+const wardrobe=demo.concat(item('Серый лонгслив','top'),item('Черная футболка','top'),item('Белый лонгслив из хлопка','top'),noisy,Array.from({length:16},(_,i)=>item('Черные прямые брюки '+i,'bottom')));
+for(const includeShoes of [false,true]){
+ const opts={count:12,season:'mid',budget:90000,maxMs:2500,limit:1,preferences:{includeShoes}};
+ const q=C.capsuleQuotas(12,'mid',includeShoes);
+ assert.equal(q.bottom,3);assert.equal(q.layer,3);assert.equal(q.outer,2);assert.equal(q.shoe,Number(includeShoes));
+ const result=C.generateCapsules(wardrobe,opts);
+ assert.equal(result.status,'ok');
+ const amount=k=>result.items.filter(p=>p.category===k).length;
+ assert(amount('bottom')<=3&&amount('layer')>=3&&amount('outer')>=1);
+ assert(result.items.every(p=>!noisy.some(q=>q.url===p.url)));
+ assert.equal(amount('shoe')>0,includeShoes);
+ const top=result.items.find(p=>p.category==='top');
+ const swaps=C.capsuleReplacements(wardrobe,result,top.url,opts);
+ assert(swaps.every(s=>s.product.category==='top'&&C.capsuleBasic(s.product)));
+}
+for(const season of ['mid','winter','summer'])for(let count=6;count<=20;count++){
+ const a=C.capsuleQuotas(count,season),b=C.capsuleQuotas(count,season,false);
+ assert.equal(a.bottom,b.bottom);assert.equal(b.shoe,0);
+ assert.equal(Object.values(b).reduce((x,y)=>x+y),count);
+}
+console.log('Capsule v3: base-only additions, shoe-free quotas and seasonal balance PASS');
