@@ -778,7 +778,7 @@ function workerRun(args){
  const mine=args.mine||[],byUrl=new Map(mine.map(p=>[p.url,p]));
  function enrich(o){return {...o,items:o.items.map(p=>byUrl.get(p.url)||p),looks:o.looks?.map(enrich)}}
  return new Promise((ok,no)=>{
-  const w=new Worker('./personal-worker.js?v=stylist29-1'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
+  const w=new Worker('./personal-worker.js?v=capsule-editorial-2'),timer=setTimeout(()=>{w.terminate();no(Error('Время подбора истекло'))},45000);
   w.onerror=ev=>{clearTimeout(timer);w.terminate();no(Error(ev.message||'Ошибка подбора'))};
   w.onmessage=ev=>{clearTimeout(timer);w.terminate();let d=ev.data;d.error?no(Error(d.error)):ok({...d,options:d.options.map(enrich)})};
   w.postMessage({...args,fitProfile:localFit(),preferences:args.preferences||{direction:profileDirection(),temperature:args.outfit?.config?.temperature??null},mine:mine.map(stripPhoto),outfit:args.outfit?cleanLook(args.outfit):undefined})
@@ -934,6 +934,7 @@ function collectionWithout(o,url){
   const keys=new Set(items.map(p=>p.url)),looks=(o.looks||[]).filter(l=>l.items.every(p=>keys.has(p.url))),usageByUrl=Object.fromEntries(items.map(p=>[p.url,0]));
   for(const l of looks)for(const p of l.items)usageByUrl[p.url]++;
   Object.assign(next,{looks,lookCount:looks.length,actualCount:items.length,requestedCount:o.requestedCount||o.items.length,usageByUrl,status:'partial',valid:false,config:{...o.config,count:items.length}});
+  for(const field of ['distinctBaseCount','distinctUpperCount','distinctBottomCount','quality','dimensions','qualityMean','qualityLower','weakestItemQuality','weakLookCount','versatility','reach','score','independentUsage','partnerCounts','basePairs','coverage','minUsage','partnerCoverage','similarityPenalty','quotaPenalty','neutralShare','uniqueRoles','valuePenalty','cohesion','focus','mean','lower'])delete next[field];
  }
  return next
 }
@@ -1127,6 +1128,7 @@ function lookView(o,saved=false,opts={}){
   card.replaceChildren();const cost=costOf(o.items),missing=o.items.filter(p=>!has(p)),key=outfitKey(o.items),already=personalIsSaved(o),head=box('personal-look-header'),copy=box('personal-look-heading'),price=box('personal-look-price'),grid=box('personal-look-grid collection-grid');
   const title=o.capsule?'Моя капсула':o.daily?'Образ дня':'Образ';
   copy.append(e('h2',title),e('small',o.items.length+' вещей · '+(o.capsule?(o.lookCount??o.looks?.length??0)+' сочетаний':'Из гардероба: '+(o.items.length-missing.length))));
+  if(o.capsule&&Number.isFinite(o.distinctBaseCount))copy.append(e('small','Разных сочетаний верха и низа: '+o.distinctBaseCount));
   price.append(e('small',missing.length?'Докупить на':'Покупки'),e('strong',missing.length?productPrice({price:cost}):'Не нужны'));head.append(copy,price);card.append(head);
   async function change(next){
    const old=o,oldKey=outfitKey(old.items),ix=found.findIndex(x=>personalFavoriteKey(x)===personalFavoriteKey(old)),y=window.scrollY;
@@ -1842,7 +1844,7 @@ function renderLookHome(host,grid){
    if(!daily&&!caps&&mix&&!locks.length&&!options.length&&ticket===session&&active()){const fallback=await workerRun({occasion,mine,rows,period,cap,locks:[mine[0].url],caps,count:Number(count.value),preferences});options=fallback.options.map(o=>({...o,locked:[]}))}
    if(ticket!==session||!active()||daily&&!dailyDialog.open)return;
    if(daily)options=options.filter(o=>o.items.every(has));
-   if(!options.length){if(daily&&dailyDialog.open)dailyDialog.close();found=[];const issue=diagnostics?.lockedIssues?.[0];msg.textContent=issue?.reason==='season'?'Закреплённая вещь «'+issue.name+'» не подходит выбранному сезону или температуре. Измени сезон либо выбор вещи.':issue?.reason==='preferences'?'Закреплённая вещь «'+issue.name+'» не подходит заданным предпочтениям. Проверь настройки.':issue?.reason==='classification'?'Не удалось определить категорию закреплённой вещи «'+issue.name+'». Проверь её тип в гардеробе.':mix&&!rows.length?'В выбранных магазинах нет доступных вещей в этом бюджете и не нашлось сочетаний из гардероба.':daily?'Не нашлось сочетаний. Проверь температуру и добавь в гардероб верх и низ.':caps&&diagnostics?.reason==='no_personal_eligible'?'В гардеробе нет вещей, подходящих выбранному сезону и настройкам. Измени сезон или предпочтения.':caps&&diagnostics?.reason==='missing_category'?'Не хватает вещей подходящей категории для капсулы. Проверь сезон, обувь и магазины.':caps?'Не удалось собрать капсулу из '+count.value+' вещей с текущими условиями. Попробуй меньший размер или увеличь бюджет.':'Нет сочетания. Проверь сезон, выбранные вещи, магазины и бюджет.';return}
+   if(!options.length){if(daily&&dailyDialog.open)dailyDialog.close();found=[];const issue=diagnostics?.lockedIssues?.[0];msg.textContent=issue?.reason==='season'?'Закреплённая вещь «'+issue.name+'» не подходит выбранному сезону или температуре. Измени сезон либо выбор вещи.':issue?.reason==='preferences'?'Закреплённая вещь «'+issue.name+'» не подходит заданным предпочтениям. Проверь настройки.':issue?.reason==='classification'?'Не удалось определить категорию закреплённой вещи «'+issue.name+'». Проверь её тип в гардеробе.':mix&&!rows.length?'В выбранных магазинах нет доступных вещей в этом бюджете и не нашлось сочетаний из гардероба.':daily?'Не нашлось сочетаний. Проверь температуру и добавь в гардероб верх и низ.':caps&&diagnostics?.reason==='no_personal_eligible'?'В гардеробе нет вещей, подходящих выбранному сезону и настройкам. Измени сезон или предпочтения.':caps&&diagnostics?.reason==='missing_category'?'Не хватает вещей подходящей категории для капсулы. Проверь сезон, обувь и магазины.':caps&&diagnostics?.reason==='budget_shortfall'?'Даже минимальные цены товаров не укладываются в бюджет для такого количества вещей. Уменьши размер капсулы или увеличь бюджет.':caps?'Не удалось собрать капсулу из '+count.value+' вещей с текущими условиями. Попробуй меньший размер или увеличь бюджет.':'Нет сочетания. Проверь сезон, выбранные вещи, магазины и бюджет.';return}
    if(daily){const recent=state.history.slice(0,3).flatMap(h=>h.urls);let score=o=>o.items.filter(x=>recent.includes(x.url)).length;options.sort((a,b)=>Number(b.complete)-Number(a.complete)||score(a)-score(b));options=options.map(o=>({...o,daily:true}))}
    if(daily){found=[];msg.textContent='';showDailyDeck(options,weather);return}
    pos=0;votes=[];found=options;msg.textContent=[options.some(o=>o.relaxedStyle)?'Подобрали совместимые вещи с более широкими предпочтениями по стилю.':'',caps&&options[0].actualCount<Number(count.value)?'Нашлась совместимая капсула из '+options[0].actualCount+' вещей вместо '+count.value+'. Закреплённые вещи сохранены.':''].filter(Boolean).join(' ');paint();
