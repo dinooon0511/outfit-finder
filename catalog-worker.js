@@ -1,4 +1,4 @@
-importScripts('./engine.js?v=stylist29-1','./auto-brands.js?v=clothing-ux-1');
+importScripts('./engine.js?v=selection-20261230','./auto-brands.js?v=selection-20261230');
 self.onmessage=async({data})=>{try{
  setStylistProfile(data.fitProfile);
  const progress=value=>self.postMessage({progress:value});

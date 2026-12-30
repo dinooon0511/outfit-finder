@@ -381,7 +381,12 @@ function prepareValue24(items){
  for(const p of items){baseValue24.delete(p);const a=p.characteristics;if(!a?.baseSimple||!['white','black','gray','navy','beige','brown'].includes(p.color_family)||!['cotton','wool','linen','synthetic'].includes(a.material))continue;
   const key=[p.color_family,a.material].join('|');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p)
  }
- for(const v of groups.values())for(const p of v){const alternatives=v.filter(q=>q.url!==p.url&&q.price<p.price*.7&&q.subtype==='tee'&&q.characteristics.baseSimple&&!(p.characteristics.visualVolume==='roomy'&&q.characteristics.visualVolume==='close'));if(alternatives.length)baseValue24.set(p,Math.min(...alternatives.map(q=>q.price)))}
+ for(const v of groups.values()){
+  // Only the cheapest eligible tee matters; retain two distinct URLs for self exclusion.
+  const cheapest=(allowClose)=>{const best=[];for(const q of v){if(q.subtype!=='tee'||!q.characteristics.baseSimple||!allowClose&&q.characteristics.visualVolume==='close')continue;const same=best.findIndex(x=>x.url===q.url);if(same>=0){if(q.price>=best[same].price)continue;best.splice(same,1)}best.push(q);best.sort((a,b)=>a.price-b.price);if(best.length>2)best.pop()}return best};
+  const any=cheapest(true),nonClose=cheapest(false);
+  for(const p of v){const q=(p.characteristics.visualVolume==='roomy'?nonClose:any).find(x=>x.url!==p.url);if(q&&q.price<p.price*.7)baseValue24.set(p,q.price)}
+ }
  return items;
 }
 // Evidence-specific correction. Hard constraints remain in evaluate; quality severity is graded, not an absolute ban.
