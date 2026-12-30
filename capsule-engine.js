@@ -289,7 +289,7 @@ function inspect(items,o,cache,requested=o.count){
  const valid=(!o.requirePersonal||items.some(p=>p.personal))&&stats.reach>=.65&&unique.size===items.length&&locked&&total>=o.floor&&total<=o.cap&&requirements(items,o)&&stats.minUsage>=2;
  const complete=valid&&items.length===requested;
  // Quality and independent foundations lead. Raw shoe/outer permutations have no bonus.
- const target=capsuleQuotas(items.length,o.season,o.prefs.includeShoes);
+ const target=capsuleQuotas(Math.max(6,Math.min(20,items.length)),o.season,o.prefs.includeShoes);
  const structure=distributionCost(Object.fromEntries(CATS.map(k=>[k,g[k].length])),target);
  const optional=items.filter(p=>!o.locked.includes(p.url));
  const uncertain=optional.filter(p=>basicGrade(p)===0).length;
