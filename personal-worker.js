@@ -4,6 +4,12 @@ self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[
  setStylistProfile(fitProfile);
  for(const p of mine)privateRows.add(p);
  const pool=mine.concat(rows),style=['office','meeting'].includes(occasion)?'classic':['date','restaurant'].includes(occasion)?'minimal':'auto';
+ // Fresh anchor selections must be category-unique. Editing/rebuilding an existing
+ // capsule is different: its locked alternatives can share a category.
+ if(task==='generate'&&!outfit){
+  const selected=[...new Set(locks)].map(url=>pool.find(p=>p.url===url)).map(p=>p&&classify(p));
+  if(selected.some(p=>!p?.category)||new Set(selected.map(p=>p.category)).size!==selected.length)throw Error('Выбери по одной вещи каждой категории.');
+ }
  const occasionDirection={office:'smart',meeting:'classic',date:'smart',restaurant:'smart',event:'smart',walk:'casual',travel:'casual',university:'casual',weekend:'casual'};
  const hasShoes=pool.some(p=>p.category==='shoe'||classify(p)?.category==='shoe'),lockedShoe=pool.some(p=>locks.includes(p.url)&&(p.category==='shoe'||classify(p)?.category==='shoe'));
  preferences={...preferences,includeShoes:lockedShoe||(!mine.length||hasShoes)&&(preferences?.includeShoes??(outfit?.includeShoes!==false)),direction:preferences?.direction&&preferences.direction!=='auto'?preferences.direction:occasionDirection[occasion]||'auto'};

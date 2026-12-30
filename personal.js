@@ -270,7 +270,7 @@ function localFit(){
 function profileDirection(){return active()&&Object.hasOwn(styleDirections,state.settings?.direction)?state.settings.direction:'auto'}
 function refresh(){
  setStylistProfile(localFit());renderStyleFields();
- session++;last=active();picks=picks.filter(u=>state.items.some(p=>p.url===u));
+ session++;last=active();picks=normalizeLookPins(state.items,picks);
  if(!active()){found=[];votes=[];pos=0;if(dailyDialog.open)dailyDialog.close()};
  if(!root.hidden)closet();profile();updateFavoriteCounts();if(currentPage==='favorites')renderFavorites();
  document.querySelectorAll('[data-mine]').forEach(b=>b.textContent=has({url:b.dataset.mine})?'В гардеробе':'+ В гардероб');
@@ -754,10 +754,20 @@ function personalRow(p){
 }
 const lookOccasions={everyday:'На каждый день',office:'В офис',date:'На свидание',walk:'На прогулку',restaurant:'В ресторан',travel:'В поездку',event:'На мероприятие',university:'На учёбу',meeting:'На деловую встречу',weekend:'На выходные'};
 const lookCategories={top:'Верх',layer:'Второй слой',bottom:'Низ',outer:'Верхняя одежда',shoe:'Обувь'};
-function normalizeLookPins(items,urls,allowCategoryDuplicates=false){
- const byUrl=new Map(items.map(p=>[p.url,personalRow(p)])),result=[],categories=new Set();
- for(const url of new Set(urls)){const p=byUrl.get(url);if(!p||!allowCategoryDuplicates&&categories.has(p.category))continue;result.push(url);categories.add(p.category);if(result.length===4)break}
+function normalizeLookPins(items,urls){
+ const requested=new Set(urls),byUrl=new Map(items.filter(p=>requested.has(p.url)).map(p=>[p.url,personalRow(p)])),result=[],categories=new Set();
+ for(const url of requested){const p=byUrl.get(url);if(!p?.category||categories.has(p.category))continue;result.push(url);categories.add(p.category);if(result.length===4)break}
  return result
+}
+// The initial four anchors have one slot per category, in every selection mode.
+// A finished capsule may still contain multiple alternatives of a category.
+function toggleLookPin(draft,url,byUrl){
+ if(draft.includes(url))return {urls:draft.filter(x=>x!==url)};
+ const category=byUrl.get(url)?.category;if(!category)return {urls:draft};
+ const previous=draft.find(u=>byUrl.get(u)?.category===category);
+ if(previous)return {urls:draft.map(u=>u===previous?url:u),replaced:category};
+ if(draft.length>=4)return {urls:draft,full:true};
+ return {urls:[...draft,url]}
 }
 const personalItems=()=>state.items.map(personalRow).filter(Boolean);
 const stripPhoto=p=>p.personal?{...p,image:undefined}:p;
@@ -1628,7 +1638,7 @@ function renderLookHome(host,grid){
  const selectorCard=box('looks-mode-card'),sourceTitle=e('h2','Из каких вещей?','looks-section-title');
  const modes=modeGroup(lookKinds,lookKind,key=>{
   if(key===lookKind)return;
-  lookKind=key;picks=normalizeLookPins(state.items,picks,key==='cap');invalidate();sync();drawPins();void updateDayWeather();
+  lookKind=key;picks=normalizeLookPins(state.items,picks);invalidate();sync();drawPins();void updateDayWeather();
  });
  modes.setAttribute('aria-label','Режим подбора');
  const source=modeGroup({mine:'Мой гардероб',mix:'Мои + магазины'},mode,key=>{
@@ -1727,13 +1737,13 @@ function renderLookHome(host,grid){
  paintCount();count.oninput=()=>{paintCount();invalidate()};
  const pins=box('looks-pins looks-field'),pinCard=box('looks-surface looks-anchors');
  function choosePins(){
-  const capsule=lookKind==='cap',byUrl=new Map(state.items.map(p=>[p.url,personalRow(p)]));
-  let draft=normalizeLookPins(state.items,picks,capsule),query='',category='';
-  const list=box('looks-picker-grid'),note=e('p','','looks-picker-note'),search=input('Найти вещь','search'),tabs=box('wardrobe-categories base-catalog-categories'),hint=e('p',capsule?'Выбери до 4 вещей для капсулы.':'По одной вещи каждой категории. Новая вещь заменит предыдущую.','looks-picker-hint');
+  const byUrl=new Map(state.items.map(p=>[p.url,personalRow(p)]));
+  let draft=normalizeLookPins(state.items,picks),query='',category='';
+  const list=box('looks-picker-grid'),note=e('p','','looks-picker-note'),search=input('Найти вещь','search'),tabs=box('wardrobe-categories base-catalog-categories'),hint=e('p','До 4 вещей, по одной из каждой категории. Новая вещь заменит предыдущую.','looks-picker-hint');
   note.setAttribute('aria-live','polite');tabs.setAttribute('aria-label','Категории вещей');
   for(const [key,title] of [['','Все'],...Object.entries(lookCategories)]){const b=btn(title,()=>{category=key;render();b.scrollIntoView({block:'nearest',inline:'nearest'})},'wardrobe-category');b.dataset.category=key;tabs.append(b)}
   const tools=box('looks-picker-tools');tools.append(wardrobeSearch(search),tabs);
-  const apply=btn('Готово',()=>{picks=normalizeLookPins(state.items,draft,capsule);invalidate();drawPins();dlg.close()},'pcbtn dark looks-picker-apply');
+  const apply=btn('Готово',()=>{picks=normalizeLookPins(state.items,draft);invalidate();drawPins();dlg.close()},'pcbtn dark looks-picker-apply');
   function render(message=''){
    note.textContent=message||'Выбрано '+draft.length+' из 4';apply.textContent=draft.length?'Готово · '+draft.length:'Готово';
    for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.category===category));
@@ -1741,12 +1751,11 @@ function renderLookHome(host,grid){
    const filtered=state.items.filter(p=>byUrl.get(p.url)&&(!category||byUrl.get(p.url).category===category)&&(!query||[p.title,p.name,colors[p.color_family]].join(' ').toLowerCase().includes(query)));
    if(!filtered.length){list.append(label('Нет подходящих вещей.'));return}
    for(const p of filtered){
-    const selected=draft.includes(p.url),cat=byUrl.get(p.url).category,previous=!capsule&&draft.find(u=>byUrl.get(u)?.category===cat);
+    const selected=draft.includes(p.url),cat=byUrl.get(p.url).category,previous=draft.find(u=>byUrl.get(u)?.category===cat);
     const t=btn('',()=>{
-     if(selected){draft=draft.filter(x=>x!==p.url);render();return}
-     if(previous){draft=draft.map(u=>u===previous?p.url:u);render('Заменили вещь: '+lookCategories[cat].toLowerCase());return}
-     if(draft.length>=4){note.textContent='Можно выбрать не более 4 вещей.';return}
-     draft=[...draft,p.url];render()
+     const next=toggleLookPin(draft,p.url,byUrl);draft=next.urls;
+     if(next.full){note.textContent='Можно выбрать не более 4 вещей.';return}
+     render(next.replaced?'Заменили вещь: '+lookCategories[next.replaced].toLowerCase():'')
     },'looks-picker-item');
     t.setAttribute('aria-pressed',String(selected));t.setAttribute('aria-label',productTitle(p)+(previous&&!selected?', заменить выбранную вещь этой категории':''));const pic=box('looks-picker-picture');pic.append(photo(p));const check=box('looks-picker-check');check.append(lookUIIcon(selected?'check':'plus'));pic.append(check);t.append(pic,e('span',p.title||p.name));list.append(t)
    }
@@ -1756,7 +1765,7 @@ function renderLookHome(host,grid){
   render();wardrobeModal('Вещи из гардероба',tools,bar,hint,list,apply)
  }
  function drawPins(){
-  picks=normalizeLookPins(state.items,picks,lookKind==='cap');
+  picks=normalizeLookPins(state.items,picks);
   const head=box('looks-pins-head');head.append(e('h2','Вещи для образа','looks-section-title'));
   const right=box('looks-anchor-count');right.append(e('span',picks.length+' из 4'));
   if(picks.length)right.append(btn('Сбросить',()=>{picks=[];invalidate();drawPins()},'looks-reset'));head.append(right);
@@ -1825,7 +1834,7 @@ function renderLookHome(host,grid){
    const loaded=await Promise.all(shopsToLoad.map(catalog));
    if(ticket!==session||!active())return;
    const rows=[...new Map(loaded.flat().filter(x=>PCLOMultiBrand.allowed(x,selectedManufacturers)&&!has(x)&&x.price<=cap).map(x=>[x.url,x])).values()];
-   picks=normalizeLookPins(state.items,picks,caps);
+   picks=normalizeLookPins(state.items,picks);
    const locks=daily?[]:picks.length?picks.slice():mix&&caps?[mine[0].url]:[];
    const currentTemp=daily||tempMode==='auto'?weather.temp:tempMode==='manual'?c:'';
    const preferences={direction:profileDirection(),includeShoes:prefsSnapshot().includeShoes,temperature:currentTemp!==''&&currentTemp!=null?Number(currentTemp):null};

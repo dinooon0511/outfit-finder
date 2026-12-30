@@ -58,5 +58,7 @@ const snapshots=Array.from({length:6},(_,i)=>({host:'store'+i+'.example',product
  assert(vm.runInContext('sameAutoCriteria({...f,minBudget:2000})',candidateContext));
  assert(!vm.runInContext('sameAutoCriteria({...f,minBudget:15000})',candidateContext));
  assert(!vm.runInContext('sameAutoCriteria({...f,budget:19000})',candidateContext));
+ // Keep personal picker, direct replacement and palette regressions in the existing CI entry point.
+ for(const test of ['personal-anchor-palette.cjs','personal-direct-replacement.cjs'])require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,test)],{stdio:'inherit'});
  console.log('Mobile selection regression PASS');
 })().catch(err=>{console.error(err);process.exitCode=1});
