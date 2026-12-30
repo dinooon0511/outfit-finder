@@ -26,6 +26,15 @@ vm.createContext(context);vm.runInContext(source.slice(source.indexOf('function 
  assert(source.includes("if(isFavorite(p))toggleFavoriteItem(p)"));
  assert(source.includes("if(!personalIsSaved(o)||remove.disabled)return"));
  assert(html.includes("if(isSavedLook(o))toggleSavedLook(o)"));
- assert(html.includes("remove.onclick=()=>removeSavedCapsule(rec)"));
+ assert(html.includes("favoriteRemoveButton(()=>removeSavedCapsule(rec))"));
+ const groupContext=vm.createContext({hydrate:p=>p,inspectProduct:()=>({type:null})});
+ vm.runInContext(source.slice(source.indexOf("function personalCapsuleGroups("),source.indexOf("function lookView(")),groupContext);
+ const original=[{category:"bottom"},{category:"top"},{category:"shoe"},{category:"bottom"},{category:"layer"},{category:"outer"},{category:"top"},{name:"unknown"}];
+ const groups=groupContext.personalCapsuleGroups(original);
+ assert.equal(JSON.stringify(groups.map(g=>[g.key,g.entries.map(x=>x.index)])),JSON.stringify([["top",[1,6]],["layer",[4]],["bottom",[0,3]],["outer",[5]],["shoe",[2]],["other",[7]]]));
+ assert.equal(original[0].category,"bottom");
+ assert(source.includes("items.append(itemCard(p,index))"));
+ assert(html.includes("outfitControlIcon('trash')"));
+ assert(html.includes("favoriteCardActions(open,remove)"));
  console.log('Personal direct replacement and favorites regression PASS');
 })().catch(err=>{console.error(err);process.exitCode=1});

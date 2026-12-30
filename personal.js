@@ -651,7 +651,7 @@ async function catalog(host){
 const shops=()=>Object.fromEntries([...PREPARED_HOSTS].map(h=>[h,brandNames.get(h)||h]));
 function storeCatalogCard(p,wardrobe,open,opts={}){
  const card=e('article',null,'store-catalog-card'),media=box('store-catalog-media'),picture=btn('',()=>open(p),'store-catalog-picture');picture.setAttribute('aria-label','Подробнее: '+productTitle(p));picture.append(opts.favorite?productMedia(p,false):photo(p));
- const fav=productFavorite(p);fav.classList.add('store-catalog-fav');media.append(picture,fav);
+ media.append(picture);if(!opts.favorite){const fav=productFavorite(p);fav.classList.add('store-catalog-fav');media.append(fav)}
  const info=btn('',()=>open(p),'store-catalog-info');info.append(e('small',productBrand(p)),e('strong',productTitle(p)),e('b',productPrice(p)));
  card.append(media,info);
  if(wardrobe){
@@ -660,12 +660,12 @@ function storeCatalogCard(p,wardrobe,open,opts={}){
    try{await add(p,undefined,false,!opts.favorite)}finally{paint()}
   },'store-catalog-action');
   function paint(){const owned=has(p);action.disabled=owned;action.replaceChildren(lookUIIcon(owned?'check':'plus'),e('span',owned?'В гардеробе':'В гардероб'));action.setAttribute('aria-label',owned?'Уже в гардеробе':('Добавить в гардероб: '+productTitle(p)))}
-  paint();card.append(action)
+  paint();card.append(opts.favorite?favoriteCardActions(action,favoriteRemoveButton(()=>{if(isFavorite(p))toggleFavoriteItem(p)})):action)
  }else card.append(wardrobeButton('external','Подробнее',()=>open(p),'store-catalog-action'));
  const legal=box('store-catalog-legal');window.PCLOAffiliate?.disclose(legal,p);if(legal.childElementCount)card.append(legal);
  return card
 }
-function favoriteItemCard(p){const card=storeCatalogCard(p,true,item=>productDetail(item,undefined,{favoriteMedia:true}),{favorite:true});card.append(btn('Убрать из избранного',()=>{if(isFavorite(p))toggleFavoriteItem(p)},'favorite-remove-action'));return card}
+function favoriteItemCard(p){return storeCatalogCard(p,true,item=>productDetail(item,undefined,{favoriteMedia:true}),{favorite:true})}
 function browse(wardrobe=false){
  wardrobe=wardrobe===true;
  const categories={'':'Все',top:'Верх',bottom:'Низ',layer:'Второй слой',outer:'Верхняя одежда',shoe:'Обувь'};
@@ -1104,6 +1104,13 @@ function showCapsuleCombinations(o,index=0,back){
  function draw(){i=Math.max(0,Math.min(i,all.length-1));counter.textContent='Сочетание '+(i+1)+' из '+all.length;prev.disabled=i===0;next.disabled=i===all.length-1;host.replaceChildren(lookView({...all[i],items:all[i].items.map(hydrate),config:o.config,capsule:false},false,{back:()=>showCapsuleCombinations(o,i,back),combination:true}))}
  modal('Сочетания капсулы',body);dlg.classList.add('pc-capsule-sheet');productSheetHeader('Сочетания капсулы',back);draw()
 }
+// Group display only: keep the original array index for replacement and other actions.
+function personalCapsuleGroups(items){
+ const categories=[['top','Базовый верх'],['layer','Второй слой'],['bottom','Брюки и джинсы'],['outer','Верхняя одежда'],['shoe','Обувь'],['other','Другие вещи']];
+ const groups=categories.map(([key,title])=>({key,title,entries:[]})),byKey=new Map(groups.map(g=>[g.key,g]));
+ items.forEach((p,index)=>{const category=p.category||hydrate(p)?.category||inspectProduct(p)?.type;(byKey.get(category)||byKey.get('other')).entries.push({p,index})});
+ return groups.filter(g=>g.entries.length)
+}
 function lookView(o,saved=false,opts={}){
  const card=box('personal-look-card collection-card');
  function draw(){
@@ -1124,11 +1131,20 @@ function lookView(o,saved=false,opts={}){
    function reopen(){if(onMain){dlg.close();return}modal(o.capsule?'Моя капсула':'Мой образ',card);dlg.classList.add('pc-capsule-sheet');productSheetHeader(o.capsule?'Моя капсула':'Мой образ',opts.back)}
    openPersonalReplacement(o,i,async next=>{const ok=await change(next);if(ok&&dlg.open)reopen();return ok},onMain?undefined:reopen)
   }
-  for(const [i,p] of o.items.entries()){
+  function itemCard(p,i){
    const locked=(o.locked||[]).includes(p.url);
-   grid.append(collectionItem(p,o,{back:opts.back,lock:active()?()=>change({...o,locked:locked?(o.locked||[]).filter(u=>u!==p.url):[...(o.locked||[]),p.url]}):null,replace:active()?()=>directSwap(i):null,remove:active()?()=>{if(!locked&&o.items.length>2&&confirm('Убрать вещь из '+(o.capsule?'капсулы':'образа')+'? Из гардероба она не удалится.'))change(collectionWithout(o,p.url))}:null}))
+   return collectionItem(p,o,{back:opts.back,lock:active()?()=>change({...o,locked:locked?(o.locked||[]).filter(u=>u!==p.url):[...(o.locked||[]),p.url]}):null,replace:active()?()=>directSwap(i):null,remove:active()?()=>{if(!locked&&o.items.length>2&&confirm('Убрать вещь из '+(o.capsule?'капсулы':'образа')+'? Из гардероба она не удалится.'))change(collectionWithout(o,p.url))}:null})
   }
-  card.append(grid);
+  if(o.capsule){
+   const grouped=box('personal-capsule-groups');
+   for(const group of personalCapsuleGroups(o.items)){
+    const section=e('section',null,'personal-capsule-section'),head=box('personal-capsule-section-head'),title=e('h3',group.title),count=e('span',String(group.entries.length),'personal-capsule-section-count'),items=box('personal-look-grid collection-grid');
+    section.setAttribute('aria-label',group.title);count.setAttribute('aria-label',lookPlural(group.entries.length,'вещь','вещи','вещей'));head.append(title,count);
+    for(const {p,index} of group.entries)items.append(itemCard(p,index));
+    section.append(head,items);grouped.append(section)
+   }
+   card.append(grouped)
+  }else{for(const [i,p] of o.items.entries())grid.append(itemCard(p,i));card.append(grid)}
   if(o.capsule&&missing.length){
    const count=o.looks?.length||0,combinations=btn('',()=>showCapsuleCombinations(o,0,opts.back),'collection-combinations-button');const left=box('collection-combinations-copy');left.append(e('strong','Смотреть сочетания'),e('span',count?count+' готовых сочетаний':'Пока нет подходящих сочетаний'));combinations.append(lookUIIcon('hanger'),left,lookUIIcon('chevron'));combinations.disabled=!count;card.append(combinations)
   }
@@ -1150,10 +1166,10 @@ function personalFavorites(kind,target){
  for(const o of arr){
   const card=box('personal-favorite-card'),header=box('personal-look-header'),copy=box('personal-look-heading');
   copy.append(e('h2',o.capsule?'Моя капсула':o.daily?'Образ дня':'Мой образ'),e('small',o.items.length+' вещей'+(o.capsule?' · '+(o.lookCount??o.looks?.length??0)+' сочетаний':'')));
-  const remove=btn('Убрать из избранного',async()=>{if(!personalIsSaved(o)||remove.disabled)return;remove.disabled=true;try{await togglePersonalFavorite(o)}finally{if(remove.isConnected)remove.disabled=!active()}},'favorite-remove-action');remove.disabled=!active();header.append(copy);const preview=box('personal-favorite-preview');
+  const remove=favoriteRemoveButton(async()=>{if(!personalIsSaved(o)||remove.disabled)return;remove.disabled=true;try{await togglePersonalFavorite(o)}finally{if(remove.isConnected)remove.disabled=!active()}});remove.disabled=!active();header.append(copy);const preview=box('personal-favorite-preview');
   for(const p of o.items.slice(0,4))preview.append(photo(hydrate(p)));
   function open(){const current=state.looks.find(l=>personalFavoriteKey(l)===personalFavoriteKey(o))||o;const content=lookView({...current,items:current.items.map(hydrate)},personalIsSaved(current),{back:open});modal(o.capsule?'Моя капсула':'Мой образ',content);dlg.classList.add('pc-capsule-sheet');productSheetHeader(o.capsule?'Моя капсула':'Мой образ')}
-  card.append(header,preview,btn('Открыть '+(o.capsule?'капсулу':'образ'),open,'personal-look-primary'),remove);target.append(card)
+  card.append(header,preview,favoriteCardActions(btn('Открыть '+(o.capsule?'капсулу':'образ'),open,'personal-look-primary'),remove));target.append(card)
  }
 }
 
