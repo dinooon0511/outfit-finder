@@ -208,6 +208,31 @@ if(signupArrival||authArrival.searchParams.has('pclo_confirm')){
  note.textContent=confirmed?(transferred?'Вернись в исходную вкладку P:CLO. Вход завершится автоматически. Эту вкладку можно закрыть.':'Почта подтверждена. Вернись в приложение. Если вход не завершился автоматически, открой профиль или войди один раз.'):signupArrival?'Вернись в исходную вкладку P:CLO, чтобы проверить подтверждение и завершить вход.':'Ссылка недействительна или уже использована. Вернись в приложение и при необходимости запроси новое письмо.';
  return;
 }
+// Persist each capsule item once. Resolve references by URL, even after reordering.
+function encodeCapsule(record){
+ if(!record?.capsule||!record.looks?.length)return record;
+ const ids=new Map(record.items.map((p,i)=>[p.url,'i'+i]));
+ if(ids.size!==record.items.length||[...ids.keys()].some(u=>!u))throw Error('capsule_refs');
+ const itemRefs=Object.fromEntries([...ids].map(([url,id])=>[id,url]));
+ const combinations=record.looks.map(({items,...fields})=>{
+  const refs=items.map(p=>ids.get(p.url));
+  if(refs.some(id=>!id))throw Error('capsule_refs');
+  return {...fields,refs}
+ });
+ const {looks,...rest}=record;
+ return {...rest,capsuleFormat:2,itemRefs,combinations}
+}
+function decodeCapsule(record){
+ if(record?.capsuleFormat!==2)return record;
+ const {capsuleFormat,itemRefs,combinations,...rest}=record;
+ const byUrl=new Map(rest.items.map(p=>[p.url,p]));
+ const looks=combinations.map(({refs,...fields})=>{
+  const items=refs.map(id=>byUrl.get(itemRefs[id]));
+  if(items.some(p=>!p))throw Error('capsule_refs');
+  return {...fields,items}
+ });
+ return {...rest,looks}
+}
 async function cloud(action,next){
  const {data:{session:current},error}=await sb.auth.getSession();
  if(error)throw error;
@@ -215,7 +240,7 @@ async function cloud(action,next){
  if(!identity)return action==='state'?Response.json({signed:false}):new Response(null,{status:401});
  const {items,looks,settings,history,today}=next||{};
  let payload=next?{items,looks,settings,history,today}:null;
- if(action==='save'){if(state.owner!==identity.id)return new Response(null,{status:403});payload=await storagePayload(payload,identity.id)}
+ if(action==='save'){if(state.owner!==identity.id)return new Response(null,{status:403});payload=await storagePayload({...payload,looks:payload.looks.map(encodeCapsule)},identity.id);if(new TextEncoder().encode(JSON.stringify(payload)).length>2097152)return new Response(null,{status:413})}
  const {data,error:err,status}=await sb.rpc('pclo_personal',{a:action==='state'&&!state.registered?'start':action,v:state.owner===identity.id?rev:0,owner_id:action==='state'?identity.id:state.owner,body:action==='renew'?{period:next?.period||'month'}:payload,nonce:crypto.randomUUID()}).abortSignal(AbortSignal.timeout(25000));
  if(err)return new Response(null,{status:status>=400?status:503});
  return Response.json(data)
@@ -229,12 +254,13 @@ async function requestNow(action='state',next,quietConflict=false,migrating=fals
  try{
   const r=await cloud(action,next);
   if(!r.ok){
-   if(r.status===413){if(!migrating)flash('Превышен лимит данных гардероба.');return false}
+   if(r.status===413){if(!migrating)flash('Не сохранено в облаке. Превышен лимит гардероба. Освободи место и повтори сохранение.');return false}
    if(r.status===429){if(!migrating)flash('Слишком много сохранений. Попробуй через минуту.');return false}
    if(write&&[401,403,409].includes(r.status)){if(!quietConflict||r.status!==409)flash('Доступ или данные изменились. Обновляю гардероб.');pending=false;await requestNow();return r.status===409&&quietConflict?'conflict':false}
    throw Error()
   }
   const {data,...info}=await r.json();
+  if(Array.isArray(data?.looks))data.looks=data.looks.map(decodeCapsule);
   if(typeof info.signed!=='boolean')throw Error();
   const changed=state.owner!==info.owner||rev!==(info.rev||0);
   const redraw=changed||write||!online||last!==active()||expired()&&state.items.length;
@@ -243,12 +269,13 @@ async function requestNow(action='state',next,quietConflict=false,migrating=fals
   if(action==='clear')resetPhotoCache();resetPhotoCache(info.signed&&!expired()?info.owner:null);
   rev=info.rev||0;online=true;if(redraw)refresh();if(!write)schedulePhotoMigration();return true
  }catch(err){
+  if(err?.message==='capsule_refs'){if(!migrating)flash('Не удалось проверить состав капсулы. Обнови гардероб перед повтором.');return false}
   if(err?.message==='photo_upload_failed'||err?.message==='photo_too_large'){if(!migrating)flash('Не удалось загрузить фото. Старые данные не изменились. Попробуй снова.');return false}
   online=false;profile();if(write&&!migrating)flash('Не удалось подтвердить сохранение. Проверь соединение и обнови профиль.');return false
  }finally{pending=false}
 }
 const check=()=>request();
-async function save(change){
+async function save(change,{retry=true}={}){
  const owner=state.owner;
  return enqueueRequest(async()=>{
   if(!owner||state.owner!==owner)return false;
@@ -258,6 +285,7 @@ async function save(change){
    const next=structuredClone(state);change(next);
    const result=await requestNow('save',next,attempt===0);
    if(result!=='conflict')return result;
+   if(!retry){flash('Гардероб изменился на другом устройстве. Загружена актуальная версия, повтори правку.');return false}
    if(state.owner!==owner||!active()||!online)return false;
   }
   return false
@@ -307,7 +335,7 @@ function authForm(kind='login',next=()=>navigatePage('closet'),address=''){
  const wrap=field(update?'Новый пароль':'Пароль',pass);
  const show=btn('Показать',()=>{pass.type=pass.type==='password'?'text':'password';show.textContent=pass.type==='text'?'Скрыть':'Показать'},'pclink reveal');wrap.append(show);f.append(wrap)
  }
- if(signup)f.append(label('7 дней бесплатно без карты. Далее 399 ₽ в месяц вручную. Через 14 дней без продления удалим данные PRO. Аккаунт останется.'));
+ if(signup)f.append(label('7 дней бесплатно без карты. Тестовое продление без списания. Через 14 дней без продления удалим данные PRO. Аккаунт останется.'));
  const captcha=update?{node:null,token:()=>undefined,reset:()=>{},mount:()=>{},remove:()=>{}}:captchaControl();activeCaptcha=captcha;
  if(captcha.node)f.append(captcha.node);f.append(message,submit);
  const change=k=>authForm(k,next,email.value);
@@ -447,6 +475,34 @@ function tickTrial(){
 }
 setInterval(()=>{if(!document.hidden)tickTrial()},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickTrial()});
+// A private storage reference alone cannot be opened in an offline export.
+async function exportPersonalData(event){
+ const {owner,items,looks,settings,today,history}=state,gen=photoGeneration;
+ if(!owner||expired())return;
+ const control=event?.currentTarget;
+ if(control)control.disabled=true;
+ try{
+  const snapshot={items,looks:looks.map(encodeCapsule),settings,today,history};
+  const files=new Map();
+  JSON.stringify(snapshot,(_,v)=>{if(typeof v==='string'&&photoRef.test(v))files.set(v,null);return v});
+  const valid=()=>owner===state.owner&&gen===photoGeneration&&!expired();
+  const chunks=['{"format":2,"photos":{'];
+  let count=0;
+  for(const ref of files.keys()){
+   if(!valid())return;
+   const file=photoRef.exec(ref)[1];
+   const {data,error}=await sb.storage.from(photoBucket).download(owner+'/'+file);
+   if(error||!data)throw Error('photo unavailable');
+   const image=await new Promise((ok,fail)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=fail;reader.readAsDataURL(data)});
+   if(!inlinePhoto.test(image))throw Error('invalid image');
+   chunks.push(new Blob([(count++?',':'')+JSON.stringify(ref)+':'+JSON.stringify(image)]));
+  }
+  if(!valid())return;
+  chunks.push('},'+JSON.stringify(snapshot).slice(1));
+  const a=e('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'application/json'}));a.download='personal.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch{flash('Не удалось скачать все данные и фотографии. Проверь соединение и повтори экспорт.')}
+ finally{if(control)control.disabled=false}
+}
 function accountMenu(){
  const actions=box('profile-menu');
  if(identity)actions.append(label(identity.email));
@@ -455,7 +511,7 @@ function accountMenu(){
  if(identity&&active())actions.append(btn('Редактировать профиль',()=>editData()));
  actions.append(btn('Подписка PRO',()=>showPlans()),btn('Пригласить друга',invite));
  if(state.registered&&!expired()){
- actions.append(btn('Скачать данные PRO',()=>{let a=e('a');const {items,looks,settings,today,history}=state;a.href=URL.createObjectURL(new Blob([JSON.stringify({items,looks,settings,today,history})],{type:'application/json'}));a.download='personal.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}));
+ actions.append(btn('Скачать данные PRO',exportPersonalData));
  if(active()&&!state.items.length&&!state.looks.length)legacy(actions)
  }
  actions.append(accountTools);accountTools.hidden=false;
@@ -500,7 +556,7 @@ function profile(){
  actions.append(btn(!online?'Подключиться':identity?'Редактировать':'Войти',()=>!online?check():identity?editData():authForm('login',()=>navigatePage('account')),'white-action'),btn('Пригласить друга',invite,'line-action'));
  top.append(actions);
  const promote=btn(active()&&!state.trial?'Продлить PRO':'Перейти на PRO',()=>showPlans(),'membership-cta');
- promote.append(e('span','399 ₽/мес'));
+ promote.append(e('span','Тест без оплаты'));
  card.append(avatar(true),e('strong',displayName(),'membership-name'),membershipStatus(),promote);
  const wardrobe=btn('',()=>navigatePage('closet'),'wardrobe-peek');
  if(active()&&state.items.length){
@@ -528,8 +584,8 @@ function renderPlans(){
  const page=box('subscription-layout'),hero=box('plan-art'),title=e('h1','P:CLO PRO');
  title.tabIndex=-1;
  const back=iconButton('back','Вернуться в профиль',()=>showPlans(false),'plan-back');
- hero.append(asset('denim.webp','denim'),brandLogo(),back,e('span','Подписка PRO','plan-badge'),title);
- const offers=e('fieldset',null,'offers');offers.append(e('legend','Выбери свой план'));
+ hero.append(asset('denim.webp','denim'),brandLogo(),back,e('span','Тестовый доступ','plan-badge'),title);
+ const offers=e('fieldset',null,'offers');offers.append(e('legend','Тестовое продление без списания. Цены для примера.'));
  for(const annual of [true,false]){
  const row=e('label',null,'plan-row'),radio=input('','radio'),cost=box('plan-cost');
  radio.name='plan-period';radio.value=annual?'year':'month';radio.checked=period===radio.value;radio.onchange=()=>period=radio.value;
@@ -544,13 +600,13 @@ function renderPlans(){
  confirmButton.disabled=true;
  try{if(await request('renew',{period:annual?'year':'month'})){dlg.close();showPlans(false);flash('PRO продлён на '+(annual?'год':'месяц')+'. Деньги не списаны.')}}finally{confirmButton.disabled=false}
  },'pcbtn dark');
- modal('Тестовое оформление',label(annual?'P:CLO PRO на год · 3 588 ₽':'P:CLO PRO на месяц · 399 ₽'),label('Реального списания и автопродления нет.'),confirmButton)
+ modal('Тестовое продление PRO',label(annual?'P:CLO PRO на год · 3 588 ₽':'P:CLO PRO на месяц · 399 ₽'),label('Реального списания и автопродления нет.'),confirmButton)
  }
  const links=box('plan-info');
  for(const [title,content] of [['Пользовательское соглашение','Это тестовая версия приложения. Для теста используй только тестовые фотографии.'],['Политика конфиденциальности','Избранное хранится в браузере. Гардероб и настройки PRO сохраняются в аккаунте. Через 14 дней после окончания доступа данные PRO удаляются.'],['Договор оферты','Тестовое оформление не списывает деньги. Автопродления нет.']]){
  links.append(btn(title,()=>modal(title,label(content),label('Полный документ пока не опубликован.')),'plan-doc'))
  }
- page.append(hero,offers,btn('Оформить подписку PRO',confirmPlan,'plan-order'),btn('Оформить позже',()=>showPlans(false),'plan-later'),links);
+ page.append(hero,offers,btn('Тестовое продление PRO',confirmPlan,'plan-order'),btn('Вернуться в профиль',()=>showPlans(false),'plan-later'),links);
  plan.replaceChildren(page)
 }
 function photo(p){
@@ -571,9 +627,9 @@ async function add(p,old,keepResults=false,keepOpen=false){
  if(!old&&state.items.length>=300)return flash('Достигнут тестовый лимит 300 вещей');
  p={...p,personal:true,price:0,currency:'RUB',available:true};
  if(await save(s=>{
-  if(old){s.items=s.items.map(x=>x.url===old.url?p:x);s.looks=s.looks.map(l=>({...l,items:l.items.map(x=>x.url===old.url?stripPhoto(p):x)}))}
+  if(old){s.items=s.items.map(x=>x.url===old.url?p:x);const update=l=>({...l,items:l.items.map(x=>x.url===old.url?stripPhoto(p):x),...(l.looks?{looks:l.looks.map(update)}:{})});s.looks=s.looks.map(update);if(s.today?.look)s.today.look=update(s.today.look)}
   else if(!s.items.some(x=>x.url===p.url))s.items.unshift(p)
- })){if(!keepOpen)dlg.close();flash('Вещь сохранена в гардеробе');return true}return false
+ },{retry:!old})){if(!keepOpen)dlg.close();flash('Вещь сохранена в гардеробе');return true}return false
 }
 function offer(node,p){
  if(!/^https:\/\//.test(p.url))return;
@@ -920,12 +976,19 @@ async function recommend(p){
 }
 let requestedKind=null;
 function startOwned(p){picks=[p.url];found=[];mode='mine';requestedKind='looks';dlg.close();navigatePage('looks')}
-function replaceCurrent(old,next,saved){
+async function replaceCurrent(old,next,saved){
  if(!active())return;const key=outfitKey(old.items);
  next={...next,daily:old.daily,capsule:old.capsule,config:next.config||old.config,locked:next.locked||old.locked||[]};
- const idx=found.findIndex(x=>outfitKey(x.items)===key);if(idx>=0)found[idx]=next;
+ const matches=x=>personalFavoriteKey(x)===personalFavoriteKey(old);
+ const persisted=saved||state.looks.some(matches);
+ if(persisted){
+  const ok=await save(s=>{s.looks=s.looks.map(x=>matches(x)?cleanLook(next):x);if(!old.capsule)updateDailySelection(s,key,next)},{retry:false});
+  if(!ok)return false
+ }
+ const idx=found.findIndex(matches);if(idx>=0)found[idx]=next;
  dlg.close();
- if(saved||state.looks.some(x=>outfitKey(x.items)===key))save(s=>{s.looks=s.looks.map(x=>outfitKey(x.items)===key?cleanLook(next):x);updateDailySelection(s,key,next)});else if(idx>=0&&!root.hidden)closet();else modal('Обновлённый образ',lookView(next));
+ if(idx>=0&&!root.hidden)closet();else if(!persisted)modal('Обновлённый образ',lookView(next));
+ return true
 }
 function collectionWithout(o,url){
  const items=o.items.filter(p=>p.url!==url),locked=(o.locked||[]).filter(u=>u!==url);
@@ -1002,7 +1065,7 @@ function editPersonalLook(o,index,saved=false){
  rebuild.prepend(lookUIIcon('swap'));bar.append(rebuild,saveButton);
  const shopField=field('Магазин',shop),budgetField=field('Бюджет докупок, ₽',budget);settings.append(field('Источник',src),shopField,budgetField);
  function sync(){shopField.hidden=budgetField.hidden=src.value==='mine';status.textContent=draft.items.length+' вещей · закреплено '+draft.locked.length;rebuild.disabled=running||draft.locked.length===draft.items.length;saveButton.disabled=running;cards.replaceChildren();
-  for(const [i,p] of draft.items.entries())cards.append(collectionItem(p,draft,{lock:()=>{if(running)return;draft={...draft,locked:draft.locked.includes(p.url)?draft.locked.filter(u=>u!==p.url):[...draft.locked,p.url]};results.replaceChildren();sync()},replace:()=>run('replace',i),remove:()=>{if(running||draft.locked.includes(p.url)||draft.items.length<=2)return;draft=collectionWithout(draft,p.url);results.replaceChildren();sync()},editor:true,disabled:running}));
+  for(const [i,p] of draft.items.entries())cards.append(collectionItem(p,draft,{lock:()=>{if(running)return;draft={...draft,locked:draft.locked.includes(p.url)?draft.locked.filter(u=>u!==p.url):[...draft.locked,p.url]};results.replaceChildren();sync()},replace:()=>run('replace',i),remove:()=>{if(running||draft.locked.includes(p.url)||draft.items.length<=2)return;if(draft.capsule&&draft.items.length<=6)return flash('В капсуле должно остаться хотя бы 6 вещей. Попробуй замену.');draft=collectionWithout(draft,p.url);results.replaceChildren();sync()},editor:true,disabled:running}));
  }
  src.onchange=()=>{serial++;running=false;results.replaceChildren();msg.textContent='';sync()};
  shop.onchange=budget.oninput=()=>{serial++;running=false;results.replaceChildren();msg.textContent='';sync()};
@@ -1048,8 +1111,8 @@ function paintPersonalFavorite(b,o){
 function refreshPersonalFavoriteButtons(){for(const b of document.querySelectorAll('[data-personal-favorite]'))b.paintPersonalFavorite?.()}
 async function togglePersonalFavorite(o){
  const key=personalFavoriteKey(o);if(!active()||personalFavoritePending.has(key))return false;
- personalFavoritePending.add(key);refreshPersonalFavoriteButtons();let was=false;
- try{const ok=await save(s=>{was=s.looks.some(l=>personalFavoriteKey(l)===key);if(was)removePersonalFavorite(s,outfitKey(o.items),!!o.capsule);else s.looks.unshift(cleanLook(o))});
+ const was=personalIsSaved(o);personalFavoritePending.add(key);refreshPersonalFavoriteButtons();
+ try{const ok=await save(s=>{if(was===false&&s.looks.some(l=>personalFavoriteKey(l)===key))return;if(was)removePersonalFavorite(s,outfitKey(o.items),!!o.capsule);else s.looks.unshift(cleanLook(o))});
   if(ok)flash(was?(o.capsule?'Капсула удалена из избранного':'Образ удалён из избранного'):(o.capsule?'Капсула сохранена':'Образ сохранён'));return ok
  }finally{personalFavoritePending.delete(key);refreshPersonalFavoriteButtons()}
 }
@@ -1132,7 +1195,7 @@ function lookView(o,saved=false,opts={}){
   price.append(e('small',missing.length?'Докупить на':'Покупки'),e('strong',missing.length?productPrice({price:cost}):'Не нужны'));head.append(copy,price);card.append(head);
   async function change(next){
    const old=o,oldKey=outfitKey(old.items),ix=found.findIndex(x=>personalFavoriteKey(x)===personalFavoriteKey(old)),y=window.scrollY;
-   if(personalIsSaved(old)){const ok=await save(s=>{s.looks=s.looks.map(l=>personalFavoriteKey(l)===personalFavoriteKey(old)?cleanLook(next):l);if(!old.capsule)updateDailySelection(s,oldKey,next)});if(!ok)return false}
+   if(personalIsSaved(old)){const ok=await save(s=>{s.looks=s.looks.map(l=>personalFavoriteKey(l)===personalFavoriteKey(old)?cleanLook(next):l);if(!old.capsule)updateDailySelection(s,oldKey,next)},{retry:false});if(!ok)return false}
    if(ix>=0)found[ix]=next;o=next;draw();
    if(ix>=0&&!root.hidden&&!card.isConnected){closet();window.scrollTo({top:y,behavior:'instant'})}
    return true
@@ -1145,7 +1208,7 @@ function lookView(o,saved=false,opts={}){
   }
   function itemCard(p,i){
    const locked=(o.locked||[]).includes(p.url);
-   return collectionItem(p,o,{back:opts.back,lock:active()?()=>change({...o,locked:locked?(o.locked||[]).filter(u=>u!==p.url):[...(o.locked||[]),p.url]}):null,replace:active()?()=>directSwap(i):null,remove:active()?()=>{if(!locked&&o.items.length>2&&confirm('Убрать вещь из '+(o.capsule?'капсулы':'образа')+'? Из гардероба она не удалится.'))change(collectionWithout(o,p.url))}:null})
+   return collectionItem(p,o,{back:opts.back,lock:active()?()=>change({...o,locked:locked?(o.locked||[]).filter(u=>u!==p.url):[...(o.locked||[]),p.url]}):null,replace:active()?()=>directSwap(i):null,remove:active()?()=>{if(!locked&&o.capsule&&o.items.length<=6)return flash('В капсуле должно остаться хотя бы 6 вещей. Попробуй замену.');if(!locked&&o.items.length>2&&confirm('Убрать вещь из '+(o.capsule?'капсулы':'образа')+'? Из гардероба она не удалится.'))change(collectionWithout(o,p.url))}:null})
   }
   if(o.capsule){
    const grouped=box('personal-capsule-groups');
@@ -1158,7 +1221,7 @@ function lookView(o,saved=false,opts={}){
    card.append(grouped)
   }else{for(const [i,p] of o.items.entries())grid.append(itemCard(p,i));card.append(grid)}
   if(o.capsule&&missing.length){
-   const count=o.looks?.length||0,combinations=btn('',()=>showCapsuleCombinations(o,0,opts.back),'collection-combinations-button');const left=box('collection-combinations-copy');left.append(e('strong','Смотреть сочетания'),e('span',count?count+' готовых сочетаний':'Пока нет подходящих сочетаний'));combinations.append(lookUIIcon('hanger'),left,lookUIIcon('chevron'));combinations.disabled=!count;card.append(combinations)
+   const count=o.looks?.length||0,combinations=btn('',()=>showCapsuleCombinations(o,0,opts.back),'collection-combinations-button');const left=box('collection-combinations-copy');left.append(e('strong','Смотреть сочетания'),e('span',count?count+' сочетаний'+(o.distinctBaseCount?' · разных основ: '+o.distinctBaseCount:''):'Пока нет подходящих сочетаний'));combinations.append(lookUIIcon('hanger'),left,lookUIIcon('chevron'));combinations.disabled=!count;card.append(combinations)
   }
   if(active()){
    const lockedItems=o.items.filter(p=>(o.locked||[]).includes(p.url));
@@ -1841,7 +1904,6 @@ function renderLookHome(host,grid){
    const currentTemp=daily||tempMode==='auto'?weather.temp:tempMode==='manual'?c:'';
    const preferences={direction:profileDirection(),includeShoes:prefsSnapshot().includeShoes,temperature:currentTemp!==''&&currentTemp!=null?Number(currentTemp):null};
    let {options,diagnostics}=await workerRun({occasion,mine,rows,period,cap,locks,caps,count:Number(count.value),preferences});
-   if(!daily&&!caps&&mix&&!locks.length&&!options.length&&ticket===session&&active()){const fallback=await workerRun({occasion,mine,rows,period,cap,locks:[mine[0].url],caps,count:Number(count.value),preferences});options=fallback.options.map(o=>({...o,locked:[]}))}
    if(ticket!==session||!active()||daily&&!dailyDialog.open)return;
    if(daily)options=options.filter(o=>o.items.every(has));
    if(!options.length){if(daily&&dailyDialog.open)dailyDialog.close();found=[];const issue=diagnostics?.lockedIssues?.[0];msg.textContent=issue?.reason==='season'?'Закреплённая вещь «'+issue.name+'» не подходит выбранному сезону или температуре. Измени сезон либо выбор вещи.':issue?.reason==='preferences'?'Закреплённая вещь «'+issue.name+'» не подходит заданным предпочтениям. Проверь настройки.':issue?.reason==='classification'?'Не удалось определить категорию закреплённой вещи «'+issue.name+'». Проверь её тип в гардеробе.':mix&&!rows.length?'В выбранных магазинах нет доступных вещей в этом бюджете и не нашлось сочетаний из гардероба.':daily?'Не нашлось сочетаний. Проверь температуру и добавь в гардероб верх и низ.':caps&&diagnostics?.reason==='no_personal_eligible'?'В гардеробе нет вещей, подходящих выбранному сезону и настройкам. Измени сезон или предпочтения.':caps&&diagnostics?.reason==='missing_category'?'Не хватает вещей подходящей категории для капсулы. Проверь сезон, обувь и магазины.':caps&&diagnostics?.reason==='budget_shortfall'?'Даже минимальные цены товаров не укладываются в бюджет для такого количества вещей. Уменьши размер капсулы или увеличь бюджет.':caps?'Не удалось собрать капсулу из '+count.value+' вещей с текущими условиями. Попробуй меньший размер или увеличь бюджет.':'Нет сочетания. Проверь сезон, выбранные вещи, магазины и бюджет.';return}

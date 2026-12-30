@@ -508,3 +508,30 @@ body .selection-settings #selection-message:empty {display:none}
  #pc-plan .plan-back {top:7px;left:10px;width:32px}
  .plan-art .signature {top:-7cqw;width:min(43cqw,30cqh)}
 }
+
+/* Keep controls and keyboard focus clear of the mobile dock. */
+html{scroll-padding-bottom:calc(var(--dock) + var(--safe) + 18px);scroll-padding-top:12px}
+body :is(button,a,input,select):focus-visible{outline:3px solid #4058b5;outline-offset:3px}
+body .result-heading{scroll-margin-top:12px}
+body .result-heading:focus{outline:none}
+body .consultant-sheet .consultant-close,body .brands-dialog button[aria-label="Закрыть"]{min-width:44px;min-height:44px}
+body #pc-plan :is(.membership .trial-retention,.style-pick,.membership-cta,.profile-actions button){font-size:12px;line-height:1.28}
+body #pc-plan .membership-cta{white-space:normal;height:auto;min-height:44px}
+body .selection-settings .budget-scale{font-size:12px}
+@media(min-width:901px){
+ body:not(.show-plans):not([data-page=account]) main>header .main-nav{
+  position:relative;inset:auto;transform:none;width:min(100%,600px);margin:18px auto 12px;z-index:5;grid-column:1/-1
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body *,body *::before,body *::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+body .stats-permission{width:min(1056px,calc(100% - 32px));margin:12px auto;display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:12px 16px}
+body .stats-permission strong,body .stats-permission p{grid-column:1;margin:0}
+body .stats-permission .save{grid-row:1/3;grid-column:2;min-height:44px}
+body .stats-permission .save:last-child{grid-column:3}
+@media(max-width:680px){
+ body .stats-permission{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ body .stats-permission strong,body .stats-permission p{grid-column:1/-1}
+ body .stats-permission .save,body .stats-permission .save:last-child{grid-row:auto;grid-column:auto;padding-inline:4px}
+}

@@ -101,13 +101,13 @@ self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[
    const distinct=[...new Set(locks)],locked=distinct.map(url=>pool.find(p=>p.url===url)).map(p=>p&&classify(p));
    if(locked.some(p=>!p)||new Set(locked.map(p=>p.category)).size!==locked.length)throw Error('Выбери не более одной вещи каждой категории.');
    locks=distinct;
-   const keepMine=list=>mine.length?list.filter(o=>o.items.some(p=>p.personal)):list;
-   options=keepMine(generate(pool,style,cap,period,previous,locks,0,preferences));
+   preferences={...preferences,requirePersonal:mine.length>0};
+   options=generate(pool,style,cap,period,previous,locks,0,preferences);
    // Occasions and profile directions are preferences, not absolute bans on user-selected garments.
    // Keep all engine constraints on seasons, categories, proportions, palettes and layering.
    if(mine.length&&!options.length&&(style!=='auto'||preferences.direction!=='auto')){
     const fallback={...preferences,direction:'auto'};
-    options=keepMine(generate(pool,'auto',cap,period,previous,locks,0,fallback)).map(o=>({...o,relaxedStyle:true}));
+    options=generate(pool,'auto',cap,period,previous,locks,0,fallback).map(o=>({...o,relaxedStyle:true}));
    }
  }
  if(mine.length)options=options.filter(o=>o.items.some(p=>p.personal));

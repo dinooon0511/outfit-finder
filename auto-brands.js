@@ -4,10 +4,11 @@ const categories=['top','bottom','layer','outer','shoe'];
 function* rankSteps(snapshots,options){
  const prefs=E.normalizePreferences(options.preferences),taste=E.tasteWeights(options.taste),season=options.mode==='capsule'&&options.season==='any'?'mid':options.season||'any',budget=Number(options.budget),count=options.mode==='capsule'?Number(options.count)||12:1;
  if(!Number.isFinite(budget)||budget<=0)return [];
- const eligible=p=>p&&p.currency==='RUB'&&p.available!==false&&p.price<=budget&&p.subtype!=='shorts'&&E.seasonAllows(p,season)&&E.preferenceAllowed(p,prefs);
+ const eligible=p=>p&&p.currency==='RUB'&&p.available!==false&&p.price<=budget&&(p.subtype!=='shorts'||season==='summer'||season==='any')&&E.seasonAllows(p,season,prefs)&&E.preferenceAllowed(p,prefs);
  const profiles=[];let completed=0;
- for(const s of snapshots){const rows=(s.products||[]).map(E.classify).filter(eligible),groups=Object.fromEntries(categories.map(c=>[c,rows.filter(p=>p.category===c).sort((a,b)=>a.price-b.price)]));const affinity=Object.fromEntries(categories.map(c=>[c,groups[c].map(p=>({p,w:E.preferenceWeight(p,prefs)})).sort((a,b)=>b.w-a.w).slice(0,6)]));if(rows.length)profiles.push({host:s.host,rows,groups,affinity});yield {fraction:.55*++completed/Math.max(1,snapshots.length),phase:'profiles'};}
+ for(const s of snapshots){const rows=(s.products||[]).filter(p=>!Number.isFinite(p?.price)||p.price<=budget).map(E.classify).filter(eligible),groups=Object.fromEntries(categories.map(c=>[c,rows.filter(p=>p.category===c).sort((a,b)=>a.price-b.price)]));const affinity=Object.fromEntries(categories.map(c=>[c,groups[c].map(p=>({p,w:E.preferenceWeight(p,prefs)})).sort((a,b)=>b.w-a.w).slice(0,6)]));if(rows.length)profiles.push({host:s.host,rows,groups,affinity});yield {fraction:.55*++completed/Math.max(1,snapshots.length),phase:'profiles'};}
  const target=options.mode==='capsule'?{top:Math.max(1,Math.round(count*.27)),bottom:Math.max(2,Math.round(count*.23)),layer:season==='summer'?0:Math.max(1,Math.round(count*.22)),outer:season==='winter'?1:season==='mid'?1:0,shoe:Math.max(1,Math.round(count*.14))}:{top:1,bottom:1,layer:season==='winter'||season==='mid'?1:0,outer:season==='winter'?1:0,shoe:1};
+ if(!prefs.includeShoes)target.shoe=0;
  const combos=[];
  function score(stores){
   const size=Object.fromEntries(categories.map(c=>[c,stores.reduce((n,s)=>n+s.groups[c].length,0)]));const g=Object.fromEntries(categories.map(c=>[c,stores.flatMap(s=>s.groups[c].slice(0,Math.max(1,target[c]))).sort((a,b)=>a.price-b.price)]));
@@ -24,7 +25,7 @@ function* rankSteps(snapshots,options){
  for(let i=0;i<profiles.length;i++){score([profiles[i]]);for(let j=i+1;j<profiles.length;j++){score([profiles[i],profiles[j]]);for(let k=j+1;k<profiles.length;k++)score([profiles[i],profiles[j],profiles[k]])}yield {fraction:.55+.15*(i+1)/profiles.length,phase:'combinations'}}
  combos.sort((a,b)=>b.score-a.score);
  // Confirm a compatible foundation from each shortlisted combination; never mistake cheap incompatible items for a valid look.
- const out=[],shortlist=combos.slice(0,48),classificationCache=new WeakMap(),maxResults=Math.max(1,Number(options.maxResults)||48);let checked=0;for(const c of shortlist){const rows=categories.flatMap(k=>c.stores.flatMap(s=>s.groups[k]).sort((a,b)=>a.price-b.price));const min=E.minimumOutfitPrice(rows,season,prefs,classificationCache);if(min!==null&&min<=budget)out.push({hosts:c.hosts,score:c.score,minimum:min});yield {fraction:.7+.3*++checked/Math.max(1,shortlist.length),phase:'compatibility'};if(out.length>=maxResults)break}yield {fraction:1,phase:'compatibility'}
+ const out=[],shortlist=combos.slice(0,48),classificationCache=new WeakMap(),maxResults=Math.max(1,Number(options.maxResults)||48);let checked=0;for(const c of shortlist){const rows=['top','bottom','layer'].flatMap(k=>c.stores.flatMap(s=>s.groups[k]));const min=E.minimumOutfitPrice(rows,season,prefs,classificationCache);if(min!==null&&min<=budget)out.push({hosts:c.hosts,score:c.score,minimum:min});yield {fraction:.7+.3*++checked/Math.max(1,shortlist.length),phase:'compatibility'};if(out.length>=maxResults)break}yield {fraction:1,phase:'compatibility'}
  return out
 }
 function rank(snapshots,options){const iterator=rankSteps(snapshots,options);let step;do{step=iterator.next()}while(!step.done);return step.value}
