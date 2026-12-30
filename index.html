@@ -240,19 +240,31 @@ const $=id=>document.getElementById(id),e=(tag,txt,cls)=>{let x=document.createE
 let minimumLookFloor=0,minPriceKey='',minPriceTimer=null,minPriceSerial=0,minPriceManual=false;
 const priceCatalogCache=new Map();
 function priceContext(){try{return JSON.stringify([shopUrls().map(u=>u.href).sort(),storeManufacturerFilters,$('season').value,prefsSnapshot()])}catch{return ''}}
-function catalogCompute(task,payload,fallback){
+function catalogCompute(task,payload,fallback,onProgress=()=>{}){
+  const slowError=()=>Error(task==='rank'?'Бренды: расчёт превысил лимит времени (PCL-RANK-TIMEOUT).':task==='minimum'?'Бюджет: расчёт превысил лимит времени (PCL-MIN-TIMEOUT).':'Образы: расчёт превысил лимит времени (PCL-GEN-TIMEOUT).');
   if(typeof Worker!=='function')return Promise.resolve().then(fallback);
   return new Promise((resolve,reject)=>{
-   let w;try{w=new Worker('./catalog-worker.js?v=stylist29-1')}catch{Promise.resolve().then(fallback).then(resolve,reject);return}
-   const timer=setTimeout(()=>{w.terminate();reject(Error('Подбор занимает слишком много времени. Попробуй ещё раз.'))},60000);
-   const finish=()=>{clearTimeout(timer);w.terminate()};
-   w.onmessage=({data})=>{finish();data.error?reject(Error(data.error)):resolve(data.result)};
-   w.onerror=()=>{finish();Promise.resolve().then(fallback).then(resolve,reject)};
-   try{w.postMessage({task,...payload,fitProfile:window.PC?.fit?.()})}catch(err){finish();reject(err)}
+   let w,idle,deadline,settled=false;
+   const finish=()=>{if(settled)return false;settled=true;clearTimeout(idle);clearTimeout(deadline);w?.terminate();return true};
+   const recover=()=>{if(finish()){traceScan('compute-fallback',{task});Promise.resolve().then(fallback).then(resolve,reject)}};
+   const timeout=()=>{if(finish()){traceScan('compute-timeout',{task});reject(slowError())}};
+   const keepAlive=()=>{clearTimeout(idle);idle=setTimeout(timeout,120000)};
+   try{w=new Worker('./catalog-worker.js?v=mobile-fix-1')}catch{recover();return}
+   keepAlive();deadline=setTimeout(timeout,300000);
+   w.onmessage=({data})=>{
+    if(settled)return;
+    if(data?.progress){keepAlive();onProgress(data.progress);return}
+    if(!finish())return;
+    if(data?.error){traceScan('compute-error',{task});reject(Error('Не удалось выполнить расчёт ('+({rank:'PCL-RANK',minimum:'PCL-MIN',generate:'PCL-GEN'}[task]||'PCL-CALC')+').'))}
+    else if(data&&Object.prototype.hasOwnProperty.call(data,'result'))resolve(data.result);
+    else reject(Error('Не удалось получить результат расчёта (PCL-RESULT).'))
+   };
+   w.onerror=recover;w.onmessageerror=recover;
+   try{w.postMessage({task,...payload,fitProfile:window.PC?.fit?.()})}catch{recover()}
   })
  }
  function workerMinimum(rows,season,preferences){return catalogCompute('minimum',{rows,season,preferences},()=>minimumOutfitPrice(rows,season,preferences))}
- function workerGenerate(rows,args){return catalogCompute('generate',{rows,args},()=>generate(rows,...args))}
+ function workerGenerate(rows,args,onProgress=({fraction})=>{if(selectionProgress?.value>=88)paintProgress(88+11*Math.min(1,Math.max(0,fraction)),'Подбираем образы','Проверяем сочетаемость вещей и силуэты')}){return catalogCompute('generate',{rows,args},()=>generate(rows,...args),onProgress)}
  async function showMinimumPrice(rows,partial=false,expectedSerial=null){
  const n=await workerMinimum(rows,$('season').value,prefsSnapshot());if(expectedSerial!==null&&expectedSerial!==minPriceSerial)return;minimumLookFloor=n===null?0:Math.ceil(n);
  const label=$('minimum-look-price');label.hidden=false;label.textContent=n===null?'Не удалось определить минимум по доступным вещам.':(partial?'По доступной части каталога: ':'Минимум за совместимый верх и низ: ')+money(n);
@@ -440,7 +452,7 @@ function startProgress(){selectionProgress={value:0,index:0,total:1,discovered:0
 function shopProgress(index,total,fraction,title,note){if(!selectionProgress)return;selectionProgress.index=index;selectionProgress.total=total;paintProgress(5+79*(index+Math.min(1,Math.max(0,fraction)))/total,title,note);}
 function progressTrace(event,data){if(!selectionProgress)return;const p=selectionProgress;if(event==='shop'){p.discovered=0;shopProgress(p.index,p.total,.02,'Смотрим ассортимент','Изучаем каталог магазина');}else if(event==='response'&&data.http>=200&&data.http<300){p.discovered=Math.max(p.discovered,Number(data.discovered)||0);if(data.phase==='http-next'){shopProgress(p.index,p.total,.04+.15*Math.min(1,(Number(data.nextStep)||0)/10),'Смотрим ассортимент','Находим доступные категории');}else if(data.phase==='discovery'){shopProgress(p.index,p.total,.22,'Отбираем вещи','Проверяем ассортимент и цены');}else if(data.phase==='batch'){const end=data.nextOffset==null?1:Math.min(.97,(Number(data.nextOffset)||0)/Math.max(1,Math.min(320,p.discovered||320)));shopProgress(p.index,p.total,.22+.76*end,'Отбираем вещи','Сравниваем цены, категории и цвета');}}}
 let internalStatus='';
-function status(s,err=false){internalStatus=String(s||'');if(err){console.warn('[Outfit Finder]',internalStatus);const msg=internalStatus;if(!selectionProgress)$('selection-message').textContent=msg;else if(/от 1 до 3|HTTPS-ссылки|диапазон бюджета|Введите публичные|Выбери от/i.test(msg))$('selection-message').textContent=msg;else if(/Нет подходящих товаров|не найдено подходящих|не найдено товаров/i.test(msg))$('selection-message').textContent='Не нашли подходящих вещей. Попробуй выбрать другой магазин или изменить параметры.';else $('selection-message').textContent='Не удалось завершить подбор. Попробуй ещё раз.';$('selection-message').className='selection-message error';}}
+function status(s,err=false){internalStatus=String(s||'');if(err){console.warn('[Outfit Finder]',internalStatus);const msg=internalStatus;if(!selectionProgress)$('selection-message').textContent=msg;else if(/от 1 до 3|HTTPS-ссылки|диапазон бюджета|Введите публичные|Выбери от/i.test(msg))$('selection-message').textContent=msg;else if(/Нет подходящих товаров|не найдено подходящих|не найдено товаров/i.test(msg))$('selection-message').textContent='Не нашли подходящих вещей. Попробуй выбрать другой магазин или изменить параметры.';else if(/PCL-(?:RANK|MIN|GEN|CALC|RESULT)(?:-TIMEOUT)?/.test(msg))$('selection-message').textContent='Не удалось завершить расчёт. Попробуй ещё раз. Код: '+msg.match(/PCL-(?:RANK|MIN|GEN|CALC|RESULT)(?:-TIMEOUT)?/)[0];else $('selection-message').textContent='Не удалось завершить подбор. Попробуй ещё раз.';$('selection-message').className='selection-message error';}}
 function setCatalog(p,d,msg){if(!Array.isArray(p))throw Error('Нужен массив товаров');products=p;demo=d;resetResults();status(msg+' · '+p.length+' товаров')}
 function poolCounts(rows,budget=Number($('budget').value)){let tops=[],bottoms=[],shoes=[],layers=0,outers=0;for(const p of rows){let c=classify(p);if(!c||p.available===false||String(p.currency).toUpperCase()!=='RUB'||c.subtype==='shorts')continue;if(c.category==='bottom')bottoms.push(c.price);else if(c.category==='shoe')shoes.push(c.price);else if(['top','layer','outer'].includes(c.category)){tops.push(c.price);if(c.category==='layer')layers++;if(c.category==='outer')outers++}}let minTop=tops.length?Math.min(...tops):Infinity,minBottom=bottoms.length?Math.min(...bottoms):Infinity;return {upper:tops.length,bottom:bottoms.length,shoe:shoes.length,layer:layers,outer:outers,affordableUpper:tops.filter(p=>p+minBottom<=budget).length,affordableBottom:bottoms.filter(p=>p+minTop<=budget).length}}
 function budgetSummary(rows,budget){const p=poolCounts(rows,budget);return 'Всего подходящих: верх '+p.upper+', брюки '+p.bottom+', обувь '+p.shoe+', второй слой '+p.layer+', верхняя одежда '+p.outer+'. В бюджете '+money(budget)+' для базовой пары с самым доступным вторым предметом: верх '+p.affordableUpper+', брюки '+p.affordableBottom+'.'}
@@ -477,7 +489,7 @@ const PREPARED_HOSTS=new Set(['www.finn-flare.ru','chernimcherno.com','chingate.
 for(const host of Object.keys(PCLOMultiBrand.stores))PREPARED_HOSTS.add(host);
 const GDESLON_STORES=Object.fromEntries(Object.entries(window.PCLO_GDESLON_STORES||{}).filter(([host,v])=>v.publicationApproved===true));
 for(const host of Object.keys(GDESLON_STORES))PREPARED_HOSTS.add(host);
-function officialFeedHost(host){return ['www.gate31.ru','www.finn-flare.ru','www.sela.ru','superstep.ru'].includes(host)||Object.hasOwn(PCLOMultiBrand.stores,host)||Object.hasOwn(GDESLON_STORES,host)}
+function officialFeedHost(host){return ['www.gate31.ru','www.finn-flare.ru','www.sela.ru','superstep.ru'].includes(host)||Object.prototype.hasOwnProperty.call(PCLOMultiBrand.stores,host)||Object.prototype.hasOwnProperty.call(GDESLON_STORES,host)}
 function publishedHost(host){
   if(PREPARED_HOSTS.has(host))return host;
   const alternate=host.startsWith('www.')?host.slice(4):'www.'+host;
@@ -491,15 +503,15 @@ async function preparedCatalog(u,allowStale=false){
   const sources=['./'+path];
   for(const source of sources){
     try{
-      const response=await fetch(source,{cache:'no-store',signal:requestTimeout(6000)});
+      const response=await fetch(source,{cache:'no-store',signal:requestTimeout(15000)});
       if(!response.ok)continue;
       let snapshot=await response.json();
       const startedAt=Date.parse(snapshot.generatedAt),age=Date.now()-startedAt;
       if(snapshot.schema!==1||snapshot.host!==host||snapshot.blocked||!Number.isFinite(age)||age<0)continue;
       if(officialFeedHost(host)&&(snapshot.source!==(GDESLON_STORES[host]?'gdeslon-yml-private':'admitad-yml-private')||snapshot.publicationApproved!==true))continue;
-      if((Object.hasOwn(PCLOMultiBrand.stores,host)||GDESLON_STORES[host])&&age>72*3600000)continue;
+      if((Object.prototype.hasOwnProperty.call(PCLOMultiBrand.stores,host)||GDESLON_STORES[host])&&age>72*3600000)continue;
       if(!known&&!allowStale&&(snapshot.partial||age>CATALOG_TTL))continue;
-      snapshot=await PCLOMultiBrand.expand(snapshot,async part=>{const r=await fetch('./catalogs/'+encodeURIComponent(part)+'?v='+encodeURIComponent(snapshot.generatedAt),{signal:requestTimeout(12000)});if(!r.ok)throw Error('Catalog part missing');return r.json()});
+      snapshot=await PCLOMultiBrand.expand(snapshot,async part=>{const r=await fetch('./catalogs/'+encodeURIComponent(part)+'?v='+encodeURIComponent(snapshot.generatedAt),{signal:requestTimeout(25000)});if(!r.ok)throw Error('Catalog part missing');return r.json()});
       if(!Array.isArray(snapshot.products))continue;
       const products=[];for(let i=0;i<snapshot.products.length;i+=200){products.push(...snapshot.products.slice(i,i+200).filter(item=>{
         try{
@@ -646,7 +658,7 @@ function openBrandPicker(options){
  if(busy&&!context)return;
  const dialog=$('brands-dialog');if(dialog.hasAttribute('open'))return;
  brandPickerContext=context;manufacturerView=null;draftManufacturerFilters=PCLOMultiBrand.clean(context?context.manufacturers:storeManufacturerFilters);
- if(context){draftBrandHosts=new Set(context.hosts.filter(h=>Object.hasOwn(context.allowed,h)));draftLegacyStores=new Map()}
+ if(context){draftBrandHosts=new Set(context.hosts.filter(h=>Object.prototype.hasOwnProperty.call(context.allowed,h)));draftLegacyStores=new Map()}
  else{draftBrandHosts=new Set(selectedBrandHosts);try{draftLegacyStores=manualShopUrls($('url').value)}catch{draftLegacyStores=new Map()}}
  brandSearchMemory='';leaveManufacturerView();$('brand-list').scrollTop=0;
  openSheet(dialog);
@@ -679,15 +691,18 @@ function shopUrls(){if(autoBrandMode){if(!autoChosenHosts.length)throw Error('С
 async function chooseAutomaticBrands(filters){
  paintProgress(8,'Подбираем бренды','Сравниваем ассортимент и бюджет');
  const hosts=BRAND_DIRECTORY.map(x=>x[0]),snapshots=[];let cursor=0,done=0;
- async function lane(){while(cursor<hosts.length){const host=hosts[cursor++];try{let hit=autoCatalogCache.get(host);if(!hit||Date.now()-hit.at>300000){const data=await preparedCatalog(new URL('https://'+host+'/'));hit={at:Date.now(),data};autoCatalogCache.set(host,hit)}if(hit.data)snapshots.push({host,products:hit.data.products,data:hit.data})}catch{}done++;paintProgress(8+52*done/hosts.length,'Подбираем бренды','Сравниваем доступные каталоги')}}
- await Promise.all(Array.from({length:5},lane));await new Promise(r=>setTimeout(r,0));
- const options={...filters,taste:tasteSnapshot()};const candidates=snapshots.map(({host,products})=>({host,products}));const ranks=await catalogCompute('rank',{snapshots:candidates,options},()=>AutoBrands.rank(candidates,options));
+ async function lane(){while(cursor<hosts.length){const host=hosts[cursor++];try{let hit=autoCatalogCache.get(host);if(!hit||Date.now()-hit.at>(hit.data?300000:15000)){const data=await preparedCatalog(new URL('https://'+host+'/'));hit={at:Date.now(),data};autoCatalogCache.set(host,hit)}if(hit.data)snapshots.push({host,products:hit.data.products,data:hit.data})}catch{}done++;paintProgress(8+52*done/hosts.length,'Подбираем бренды','Сравниваем доступные каталоги')}}
+ await Promise.all(Array.from({length:window.matchMedia('(max-width: 680px)').matches?3:5},lane));await new Promise(r=>setTimeout(r,0));
+ const options={...filters,taste:tasteSnapshot()};const candidates=snapshots.map(({host,products})=>({host,products}));
+ const rankProgress=({fraction,phase})=>paintProgress(60+10*Math.min(1,Math.max(0,fraction)),'Сравниваем бренды',phase==='compatibility'?'Проверяем совместимость вещей и бюджет':'Анализируем категории, силуэты и цены');
+ paintProgress(61,'Сравниваем бренды','Анализируем категории, силуэты и цены');
+ const ranks=await catalogCompute('rank',{snapshots:candidates,options},()=>AutoBrands.rankAsync(candidates,options,rankProgress),rankProgress);
  if(!ranks.length)throw Error('Не найдено подходящих товаров в готовых каталогах');
  // Try several distinct combinations using the actual outfit/capsule engine, not only the ranking estimate.
  const map=new Map(snapshots.map(x=>[x.host,x])),tried=new Set();let best=null;
  for(const choice of ranks.slice(0,10)){const k=choice.hosts.slice().sort().join('|');if(tried.has(k))continue;tried.add(k);
   const rows=[...new Map(choice.hosts.flatMap(h=>map.get(h).products).map(p=>[p.url,p])).values()];
-  let result;if(filters.mode==='capsule'){result=await runCapsuleSearch(rows,{count:filters.count,budget:filters.budget,minBudget:filters.minBudget,season:filters.season,preferences:filters.preferences,taste:tasteSnapshot(),maxMs:1200,limit:1});if(result.status==='ok'){best={choice,rows};break}if(!best||((result.fallback?.actualCount||0)>(best.partial||0)))best={choice,rows,partial:result.fallback?.actualCount||0}}
+  paintProgress(70+Math.min(6,tried.size),'Проверяем сочетания','Подбираем вещи из выбранных брендов');let result;if(filters.mode==='capsule'){result=await runCapsuleSearch(rows,{count:filters.count,budget:filters.budget,minBudget:filters.minBudget,season:filters.season,preferences:filters.preferences,taste:tasteSnapshot(),maxMs:1200,limit:1});if(result.status==='ok'){best={choice,rows};break}if(!best||((result.fallback?.actualCount||0)>(best.partial||0)))best={choice,rows,partial:result.fallback?.actualCount||0}}
   else {result=await workerGenerate(rows,['auto',filters.budget,filters.season,[],[],filters.minBudget,recentPreferences27(filters.preferences,activeContext),tasteSnapshot()]);if(result.length===5&&result.every(x=>x.complete)){best={choice,rows};break}const quality=result.length+result.filter(x=>x.complete).length*2;if(!best||quality>(best.quality||0))best={choice,rows,quality}}
   if(tried.size>= (filters.mode==='capsule'?5:6))break;await new Promise(r=>setTimeout(r,0))
  }

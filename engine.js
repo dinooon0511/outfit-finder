@@ -1235,7 +1235,7 @@ function seasonCheck26(p,season,prefs={}){
  if(season==='summer'&&(g.heavy||/флис|футер с начесом|шерпа/.test(g.t)||p.category==='layer'&&p.sleeve_length!=='short'||p.material_family==='wool'&&!/летн[а-я]* шерст|тонк[а-я]* шерст|тропическ|tropical wool/.test(g.t)))return false;
  if((season==='winter'&&g.airy&&p.category!=='shoe')||(season==='summer'&&g.winter)||(/термобель|пижам|домашн[а-я]* (?:брюк|футболк|штаны)|кальсон|трусы|боксеры/.test(g.t.split(' ').slice(0,5).join(' '))))return false;
  return !(season==='summer'&&(p.weight==='heavy'||p.warmth==='warm'||p.category==='outer'||['hoodie','coat','turtleneck','boot'].includes(p.subtype)))&&!(season==='winter'&&(p.category==='shoe'&&!['boot','sneaker'].includes(p.subtype)))&&!(season==='mid'&&p.subtype==='sandal')}
-function catalogGroups(products,preferences){const prefs=normalizePreferences(preferences);const groups={top:[],bottom:[],shoe:[],layer:[],outer:[]},seen=new Set();for(const p of products.slice(0,20000)){const x=classify(p);if(x&&!seen.has(x.url)&&x.available!==false&&preferenceAllowed(x,prefs)){seen.add(x.url);groups[x.category].push(x)}}prepareValue23(Object.values(groups).flat());return groups}
+function catalogGroups(products,preferences,classificationCache){const prefs=normalizePreferences(preferences);const groups={top:[],bottom:[],shoe:[],layer:[],outer:[]},seen=new Set();for(const p of products.slice(0,20000)){let x;if(classificationCache&&p&&typeof p==='object'){if(!classificationCache.has(p))classificationCache.set(p,classify(p));x=classificationCache.get(p)}else x=classify(p);if(x&&!seen.has(x.url)&&x.available!==false&&preferenceAllowed(x,prefs)){seen.add(x.url);groups[x.category].push(x)}}prepareValue23(Object.values(groups).flat());return groups}
 function seasonalMinimums(groups,season,prefs={}){
  return Object.fromEntries(Object.entries(groups).map(([category,items])=>[
    category,items.reduce((min,item)=>seasonAllows(item,season,prefs)?Math.min(min,item.price):min,Infinity)
@@ -1250,14 +1250,14 @@ o.notes=o.missing.map(k=>{const min=minimums[k];return min===Infinity?'В заг
 function productStore(p){try{return new URL(p.url).hostname.toLowerCase().replace(/^www\./,'')}catch{return ''}}
 function outfitStoreCount(items){return new Set(items.map(productStore).filter(Boolean)).size}
 // Exact cheapest valid foundation in the available catalog; full seasonal outfit is a separate metric.
-function minimumOutfitPrice(products,season='any',preferences){
- const prefs=normalizePreferences(preferences),groups=catalogGroups(products,prefs);
+function minimumOutfitPrice(products,season='any',preferences,classificationCache){
+ const prefs=normalizePreferences(preferences),groups=catalogGroups(products,prefs,classificationCache);
  const tops=[...groups.top,...groups.layer].filter(p=>seasonAllows(p,season,prefs)).sort((a,b)=>a.price-b.price),bottoms=groups.bottom.filter(p=>seasonAllows(p,season,prefs)).sort((a,b)=>a.price-b.price);
  let best=Infinity;
  for(const top of tops){if(!bottoms.length||top.price+bottoms[0].price>=best)break;for(const bottom of bottoms){const price=(Math.round(top.price*100)+Math.round(bottom.price*100))/100;if(price>=best)break;if(evaluate([top,bottom],'auto',season,price,prefs)){best=price;break}}}
  return Number.isFinite(best)?best:null
 }
-function generate(products,style,budget,season='any',previous=[],locked=[],minBudget=0,preferences,taste){const prefs=normalizePreferences(preferences),learnedWeights=tasteWeights(taste);
+function generate(products,style,budget,season='any',previous=[],locked=[],minBudget=0,preferences,taste,onProgress){const prefs=normalizePreferences(preferences),learnedWeights=tasteWeights(taste);
 if(!Number.isFinite(budget)||budget<=0)throw Error('Укажите положительный бюджет');
 if(!Number.isFinite(minBudget)||minBudget<0||minBudget>budget)throw Error('Некорректный диапазон бюджета');
 const effective=effectiveSeason(style,season),groups=catalogGroups(products,prefs),seasonal=p=>seasonAllows(p,effective,prefs);
@@ -1275,7 +1275,7 @@ if(effective!=='summer'){const extras=prefs.includeShoes?['outer','shoe']:['oute
 const minimums=seasonalMinimums(groups,effective,prefs);
 const candidates=[],keys=new Set(previous.map(o=>outfitKey(o.items))),patternSeen=new Set();let seed=71+previous.length*7919;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
 function visit(items){if(items.reduce((v,p)=>v+p.price,0)>budget+.001)return;const key=outfitKey(items);if(keys.has(key))return;keys.add(key);const o=evaluate(items,style,effective,budget,prefs,learnedWeights);if(!o||o.total<minBudget)return;const detail=outfitDetails(o,minimums,effective,budget,prefs.includeShoes);detail.storeCount=outfitStoreCount(items);candidates.push(detail)}
-for(const pattern of patterns){if([...lockedByCategory.keys()].some(k=>!pattern.includes(k)))continue;const pk=pattern.slice().sort().join('|');if(patternSeen.has(pk))continue;patternSeen.add(pk);const pools=pattern.map(k=>lockedByCategory.has(k)?[lockedByCategory.get(k)]:lists[k]);if(pools.some(p=>!p.length))continue;const combinations=pools.reduce((n,p)=>n*p.length,1);if(combinations<=3500){const walk=(i,arr,total)=>{if(total>budget)return;if(i===pools.length){visit(arr);return}for(const p of pools[i])walk(i+1,[...arr,p],total+p.price)};walk(0,[],0)}else{
+for(const [patternIndex,pattern] of patterns.entries()){onProgress?.({phase:'patterns',fraction:patternIndex/Math.max(1,patterns.length)*.7});if([...lockedByCategory.keys()].some(k=>!pattern.includes(k)))continue;const pk=pattern.slice().sort().join('|');if(patternSeen.has(pk))continue;patternSeen.add(pk);const pools=pattern.map(k=>lockedByCategory.has(k)?[lockedByCategory.get(k)]:lists[k]);if(pools.some(p=>!p.length))continue;const combinations=pools.reduce((n,p)=>n*p.length,1);if(combinations<=3500){const walk=(i,arr,total)=>{if(total>budget)return;if(i===pools.length){visit(arr);return}for(const p of pools[i])walk(i+1,[...arr,p],total+p.price)};walk(0,[],0)}else{
  // Explore both the affordable end and high-scoring garments before uniform sampling.
  const cheap=pools.map(a=>a.slice().sort((a,b)=>a.price-b.price).slice(0,6));
  for(let i=0;i<2800;i++){
@@ -1290,7 +1290,8 @@ for(const pattern of patterns){if([...lockedByCategory.keys()].some(k=>!pattern.
 const storeKeyCache=new Map();
 const hostOf=p=>{if(!storeKeyCache.has(p.url))storeKeyCache.set(p.url,productStore(p));return storeKeyCache.get(p.url)};
 if(new Set(Object.values(lists).flat().map(hostOf)).size>1){
- for(const pattern of patterns){
+ for(const [patternIndex,pattern] of patterns.entries()){
+  onProgress?.({phase:'stores',fraction:.7+patternIndex/Math.max(1,patterns.length)*.25});
   if([...lockedByCategory.keys()].some(k=>!pattern.includes(k)))continue;
   const pools=pattern.map(k=>lockedByCategory.has(k)?[lockedByCategory.get(k)]:lists[k]);
   if(pools.some(p=>!p.length))continue;

@@ -1,11 +1,12 @@
 /* Rank store combinations using eligible assortment, not brand popularity. */
 (function(root,factory){if(typeof module!=='undefined'&&module.exports)module.exports=factory(require('./engine.js'));else root.AutoBrands=factory({classify,seasonAllows,preferenceAllowed,preferenceWeight,normalizePreferences,tasteWeights,tasteAdjustment,minimumOutfitPrice,evaluate,outfitDetails,seasonalMinimums})})(typeof globalThis!=='undefined'?globalThis:this,function(E){
 const categories=['top','bottom','layer','outer','shoe'];
-function rank(snapshots,options){
+function* rankSteps(snapshots,options){
  const prefs=E.normalizePreferences(options.preferences),taste=E.tasteWeights(options.taste),season=options.mode==='capsule'&&options.season==='any'?'mid':options.season||'any',budget=Number(options.budget),count=options.mode==='capsule'?Number(options.count)||12:1;
  if(!Number.isFinite(budget)||budget<=0)return [];
  const eligible=p=>p&&p.currency==='RUB'&&p.available!==false&&p.price<=budget&&p.subtype!=='shorts'&&E.seasonAllows(p,season)&&E.preferenceAllowed(p,prefs);
- const profiles=snapshots.map(s=>{const rows=(s.products||[]).map(E.classify).filter(eligible),groups=Object.fromEntries(categories.map(c=>[c,rows.filter(p=>p.category===c).sort((a,b)=>a.price-b.price)]));const affinity=Object.fromEntries(categories.map(c=>[c,groups[c].map(p=>({p,w:E.preferenceWeight(p,prefs)})).sort((a,b)=>b.w-a.w).slice(0,6)]));return {host:s.host,rows,groups,affinity}}).filter(s=>s.rows.length);
+ const profiles=[];let completed=0;
+ for(const s of snapshots){const rows=(s.products||[]).map(E.classify).filter(eligible),groups=Object.fromEntries(categories.map(c=>[c,rows.filter(p=>p.category===c).sort((a,b)=>a.price-b.price)]));const affinity=Object.fromEntries(categories.map(c=>[c,groups[c].map(p=>({p,w:E.preferenceWeight(p,prefs)})).sort((a,b)=>b.w-a.w).slice(0,6)]));if(rows.length)profiles.push({host:s.host,rows,groups,affinity});yield {fraction:.55*++completed/Math.max(1,snapshots.length),phase:'profiles'};}
  const target=options.mode==='capsule'?{top:Math.max(1,Math.round(count*.27)),bottom:Math.max(2,Math.round(count*.23)),layer:season==='summer'?0:Math.max(1,Math.round(count*.22)),outer:season==='winter'?1:season==='mid'?1:0,shoe:Math.max(1,Math.round(count*.14))}:{top:1,bottom:1,layer:season==='winter'||season==='mid'?1:0,outer:season==='winter'?1:0,shoe:1};
  const combos=[];
  function score(stores){
@@ -20,11 +21,17 @@ function rank(snapshots,options){
   const penalty=estimate>budget?(estimate/budget-1)*25:0;
   combos.push({hosts:stores.map(s=>s.host),score:coverage*20-shortage*9+capacity*1.6+affinity*.45-penalty+stores.length*.6,stores})
  }
- for(let i=0;i<profiles.length;i++){score([profiles[i]]);for(let j=i+1;j<profiles.length;j++){score([profiles[i],profiles[j]]);for(let k=j+1;k<profiles.length;k++)score([profiles[i],profiles[j],profiles[k]])}}
+ for(let i=0;i<profiles.length;i++){score([profiles[i]]);for(let j=i+1;j<profiles.length;j++){score([profiles[i],profiles[j]]);for(let k=j+1;k<profiles.length;k++)score([profiles[i],profiles[j],profiles[k]])}yield {fraction:.55+.15*(i+1)/profiles.length,phase:'combinations'}}
  combos.sort((a,b)=>b.score-a.score);
  // Confirm a compatible foundation from each shortlisted combination; never mistake cheap incompatible items for a valid look.
- const out=[];for(const c of combos.slice(0,48)){const rows=categories.flatMap(k=>c.stores.flatMap(s=>s.groups[k]).sort((a,b)=>a.price-b.price));const min=E.minimumOutfitPrice(rows,season,prefs);if(min!==null&&min<=budget)out.push({hosts:c.hosts,score:c.score,minimum:min})}
+ const out=[],shortlist=combos.slice(0,48),classificationCache=new WeakMap();let checked=0;for(const c of shortlist){const rows=categories.flatMap(k=>c.stores.flatMap(s=>s.groups[k]).sort((a,b)=>a.price-b.price));const min=E.minimumOutfitPrice(rows,season,prefs,classificationCache);if(min!==null&&min<=budget)out.push({hosts:c.hosts,score:c.score,minimum:min});yield {fraction:.7+.3*++checked/Math.max(1,shortlist.length),phase:'compatibility'}}
  return out
 }
-return {rank};
+function rank(snapshots,options){const iterator=rankSteps(snapshots,options);let step;do{step=iterator.next()}while(!step.done);return step.value}
+async function rankAsync(snapshots,options,onProgress=()=>{}){
+ const iterator=rankSteps(snapshots,options);let step;
+ do{step=iterator.next();if(!step.done){onProgress(step.value);await new Promise(r=>setTimeout(r,0))}}while(!step.done);
+ return step.value
+}
+return {rank,rankAsync};
 });

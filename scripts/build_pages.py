@@ -39,7 +39,7 @@ for name in ('demo.json', 'favicon.ico'):
 # Keep the original public files for old saved pages and direct imports.
 import hashlib
 import re
-runtime_names = ('engine.js', 'capsule-engine.js', 'catalog-worker.js', 'capsule-worker.js',
+runtime_names = ('engine.js', 'capsule-engine.js', 'auto-brands.js', 'catalog-worker.js', 'capsule-worker.js',
                  'personal.js', 'personal-worker.js')
 revision = hashlib.sha256(b''.join((root / name).read_bytes() for name in runtime_names)).hexdigest()[:12]
 runtime_alias = {name: name[:-3] + '.' + revision + '.js' for name in runtime_names}

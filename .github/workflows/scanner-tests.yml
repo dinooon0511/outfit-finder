@@ -11,6 +11,8 @@ on:
       - 'supabase/**'
       - 'wrangler.toml'
       - 'engine.js'
+      - 'auto-brands.js'
+      - 'catalog-worker.js'
       - 'test.js'
       - 'capsule-engine.js'
       - 'test-capsule.js'
@@ -27,6 +29,8 @@ on:
       - 'supabase/**'
       - 'wrangler.toml'
       - 'engine.js'
+      - 'auto-brands.js'
+      - 'catalog-worker.js'
       - 'test.js'
       - 'capsule-engine.js'
       - 'test-capsule.js'
@@ -49,6 +53,7 @@ jobs:
       - run: node --check capsule-engine.js
       - run: node test-capsule.js
       - run: node tests/stylist29.cjs
+      - run: node tests/mobile-selection.cjs
       - run: node --check personal.js
       - run: node tests/security-photos.cjs
       - run: node tests/security-worker.test.mjs
