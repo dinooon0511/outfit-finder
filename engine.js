@@ -855,7 +855,7 @@ function guide(p){
  const rough=/фланел|вельвет|замш|твид|букле|косами|рубчик|вязан|вязк|suede|corduroy|flannel|tweed/.test(t)||p.surface_profile==='rough';
  const rigid=/деним|канвас|вельвет|твил|canvas|denim|corduroy/.test(t)||sub==='denim';
  const airy=/льнян|(?:^|[^а-я])(?:лен|льна|льном)(?:$|[^а-я])|муслин|сирсакер|linen|seersucker/.test(t)||p.material_family==='linen';
- const winter=p.warmth==='warm'||/зимн[ияе]|подкладк[аи] из меха|на меху|шерпа|с начесом|пуховик|утеплител/.test(t);
+ const winter=p.warmth==='warm'||/зимн[ияе]|подкладк[аи] из меха|на меху|шерпа|с начесом|пуховик|утеплител/.test(t)||p.category==='outer'&&/дубленк|shearling|sheepskin coat/.test(ownDescription(p.name))&&!/демисезонн|без подкладки|unlined|lightweight/.test(t);
  const heavy=p.weight==='heavy'||p.fabric_weight==='heavy'||winter||/крупн[а-я]* вязк|драп[а-я]* пальто|плотн[а-я]* футер/.test(t);
  const fine=/поплин|оксфордск|меринос|кашемир|гладк[а-я]* (?:кож|шерст|ткан)|worsted|poplin|merino/.test(t)||p.surface_profile==='smooth';
  const relaxed=p.fit_profile==='oversize'||p.fit_profile==='relaxed'||p.leg_profile==='wide'||p.leg_shape==='wide'||p.fit==='wide';

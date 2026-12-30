@@ -741,7 +741,7 @@ function browse(wardrobe=false){
  back()
 }
 function personalRow(p){
- const shorts=p.kind==='shorts',row={...p,color_family:p.color_family==='burgundy'?'red':p.color_family,description:p.color_family==='burgundy'?'бордовый':p.description,price:1,available:true};
+ const shorts=p.kind==='shorts',row={...p,color_family:p.color_family==='burgundy'?'red':p.color_family,description:p.color_family==='burgundy'?'бордовый':p.description,price:1,currency:'RUB',available:true};
  const typed=classify({...row,name:shorts?'Брюки':types[p.kind]||p.name});
  // Explicit wardrobe category is authoritative; the descriptive title supplies subtype, neckline and fit.
  const title=p.title||p.displayName||p.name;
@@ -969,7 +969,7 @@ function openPersonalReplacement(o,index,apply,back){
    const loaded=await Promise.all(hosts.map(catalog));
    if(!live(ticket))return;
    const rows=[...new Map([...loaded.flat().filter(p=>!has(p)&&p.price<=cap&&PCLOMultiBrand.allowed(p,settings.manufacturers||{})),...remaining.filter(p=>!has(p))].map(p=>[p.url,p])).values()];
-   const d=await workerRun({mine,rows,period:cfg.period||'any',cap,count:o.items.length,occasion:cfg.occasion||'everyday',locks:(o.locked||[]).slice(),caps:!!o.capsule,task:'replace',outfit:old,index,preferences:{direction:profileDirection(),includeShoes:o.includeShoes??prefsSnapshot().includeShoes,temperature:cfg.temperature??null}});
+   const d=await workerRun({mine,rows,period:cfg.period||'any',cap,count:o.items.length,occasion:cfg.occasion||'everyday',locks:(o.locked||[]).slice(),caps:!!o.capsule,task:'replace',outfit:old,index,preferences:{direction:cfg.direction||profileDirection(),includeShoes:o.includeShoes??prefsSnapshot().includeShoes,temperature:cfg.temperature??null}});
    if(!live(ticket))return;
    const options=d.options.filter(n=>n.items.length===o.items.length&&remaining.every(p=>n.items.some(q=>q.url===p.url))&&!n.items.some(p=>p.url===oldItem.url));
    msg.textContent=options.length?'Выбери вещь для замены.':'Не нашли совместимых вещей. Попробуй другой источник или бюджет.';
@@ -1835,17 +1835,17 @@ function renderLookHome(host,grid){
    if(ticket!==session||!active())return;
    const rows=[...new Map(loaded.flat().filter(x=>PCLOMultiBrand.allowed(x,selectedManufacturers)&&!has(x)&&x.price<=cap).map(x=>[x.url,x])).values()];
    picks=normalizeLookPins(state.items,picks);
-   const locks=daily?[]:picks.length?picks.slice():mix&&caps?[mine[0].url]:[];
+   const locks=daily?[]:picks.slice();
    const currentTemp=daily||tempMode==='auto'?weather.temp:tempMode==='manual'?c:'';
    const preferences={direction:profileDirection(),includeShoes:prefsSnapshot().includeShoes,temperature:currentTemp!==''&&currentTemp!=null?Number(currentTemp):null};
-   let {options}=await workerRun({occasion,mine,rows,period,cap,locks,caps,count:Number(count.value),preferences});
+   let {options,diagnostics}=await workerRun({occasion,mine,rows,period,cap,locks,caps,count:Number(count.value),preferences});
    if(!daily&&!caps&&mix&&!locks.length&&!options.length&&ticket===session&&active()){const fallback=await workerRun({occasion,mine,rows,period,cap,locks:[mine[0].url],caps,count:Number(count.value),preferences});options=fallback.options.map(o=>({...o,locked:[]}))}
    if(ticket!==session||!active()||daily&&!dailyDialog.open)return;
    if(daily)options=options.filter(o=>o.items.every(has));
-   if(!options.length){if(daily&&dailyDialog.open)dailyDialog.close();found=[];msg.textContent=mix&&!rows.length?'В выбранных магазинах нет доступных вещей в этом бюджете и не нашлось сочетаний из гардероба.':daily?'Не нашлось сочетаний. Проверь температуру и добавь в гардероб верх и низ.':'Нет сочетания. Проверь сезон, выбранные вещи, магазины и бюджет.';return}
+   if(!options.length){if(daily&&dailyDialog.open)dailyDialog.close();found=[];const issue=diagnostics?.lockedIssues?.[0];msg.textContent=issue?.reason==='season'?'Закреплённая вещь «'+issue.name+'» не подходит выбранному сезону или температуре. Измени сезон либо выбор вещи.':issue?.reason==='preferences'?'Закреплённая вещь «'+issue.name+'» не подходит заданным предпочтениям. Проверь настройки.':issue?.reason==='classification'?'Не удалось определить категорию закреплённой вещи «'+issue.name+'». Проверь её тип в гардеробе.':mix&&!rows.length?'В выбранных магазинах нет доступных вещей в этом бюджете и не нашлось сочетаний из гардероба.':daily?'Не нашлось сочетаний. Проверь температуру и добавь в гардероб верх и низ.':caps&&diagnostics?.reason==='no_personal_eligible'?'В гардеробе нет вещей, подходящих выбранному сезону и настройкам. Измени сезон или предпочтения.':caps&&diagnostics?.reason==='missing_category'?'Не хватает вещей подходящей категории для капсулы. Проверь сезон, обувь и магазины.':caps?'Не удалось собрать капсулу из '+count.value+' вещей с текущими условиями. Попробуй меньший размер или увеличь бюджет.':'Нет сочетания. Проверь сезон, выбранные вещи, магазины и бюджет.';return}
    if(daily){const recent=state.history.slice(0,3).flatMap(h=>h.urls);let score=o=>o.items.filter(x=>recent.includes(x.url)).length;options.sort((a,b)=>Number(b.complete)-Number(a.complete)||score(a)-score(b));options=options.map(o=>({...o,daily:true}))}
    if(daily){found=[];msg.textContent='';showDailyDeck(options,weather);return}
-   pos=0;votes=[];found=options;msg.textContent=options.some(o=>o.relaxedStyle)?'Подобрали совместимые вещи. Предпочтения по стилю немного расширены.':'';paint();
+   pos=0;votes=[];found=options;msg.textContent=[options.some(o=>o.relaxedStyle)?'Подобрали совместимые вещи с более широкими предпочтениями по стилю.':'',caps&&options[0].actualCount<Number(count.value)?'Нашлась совместимая капсула из '+options[0].actualCount+' вещей вместо '+count.value+'. Закреплённые вещи сохранены.':''].filter(Boolean).join(' ');paint();
    // Existing cloud settings persistence is retained for custom outfits and capsules.
    if(settings)await save(s=>s.settings={...s.settings,...settings});
    if(currentPage==='looks'&&found.length)root.querySelector('.looks-results')?.scrollIntoView({block:'start',behavior:'smooth'});

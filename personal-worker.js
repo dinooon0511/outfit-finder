@@ -11,11 +11,11 @@ self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[
   if(selected.some(p=>!p?.category)||new Set(selected.map(p=>p.category)).size!==selected.length)throw Error('Выбери по одной вещи каждой категории.');
  }
  const occasionDirection={office:'smart',meeting:'classic',date:'smart',restaurant:'smart',event:'smart',walk:'casual',travel:'casual',university:'casual',weekend:'casual'};
- const hasShoes=pool.some(p=>p.category==='shoe'||classify(p)?.category==='shoe'),lockedShoe=pool.some(p=>locks.includes(p.url)&&(p.category==='shoe'||classify(p)?.category==='shoe'));
+ const hasShoes=pool.some(p=>p.category==='shoe')||pool.some(p=>classify(p)?.category==='shoe'),lockedShoe=locks.some(url=>{const p=pool.find(q=>q.url===url);return p&&(p.category==='shoe'||classify(p)?.category==='shoe')});
  preferences={...preferences,includeShoes:lockedShoe||(!mine.length||hasShoes)&&(preferences?.includeShoes??(outfit?.includeShoes!==false)),direction:preferences?.direction&&preferences.direction!=='auto'?preferences.direction:occasionDirection[occasion]||'auto'};
 
- const cfg={count,season:period,budget:cap,locked:locks,maxMs:2500,limit:1,preferences,previous};
- let options=[];
+ const cfg={count,season:period,budget:cap,locked:locks,maxMs:task==='generate'&&caps?4500:2500,limit:1,preferences,previous,requirePersonal:mine.length>0,classificationCache:new WeakMap()};
+ let options=[],diagnostics;
  if(task==='replace'){
    options=caps?CapsuleEngine.capsuleReplacements(pool,outfit,outfit.items[index].url,cfg).map(x=>x.capsule):replacements(pool,outfit,index,style,cap,period,0,preferences).map(x=>x.outfit);
  }else if(task==='recommend'){
@@ -88,7 +88,15 @@ self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[
    const category=missing.find(k=>!old.some(p=>p.category===k));
    if(category)options=(group[category]||[]).map(p=>evaluate(old.concat(p),'auto',period,cap,preferences)).filter(Boolean).sort((a,b)=>b.styleScore-a.styleScore).slice(0,12).map(o=>outfitDetails(o,seasonalMinimums(group,period),period,cap,preferences.includeShoes));
  }else if(caps){
-   const r=CapsuleEngine.generateCapsules(pool,cfg);options=r.capsules.length?r.capsules:r.fallback?.items?.length?[r.fallback]:[];
+   let r=CapsuleEngine.generateCapsules(pool,cfg),relaxed=false;
+   // Match the outfit workflow: retry with broader style preferences, never remove locks,
+   // exceed the budget, ignore season or weaken garment compatibility rules.
+   if(!r.capsules.length&&preferences.direction!=='auto'&&!r.diagnostics?.lockedIssues?.some(x=>x.reason==='season'||x.reason==='classification')){
+    const retry=CapsuleEngine.generateCapsules(pool,{...cfg,maxMs:3500,preferences:{...preferences,direction:'auto'}});
+    if(retry.capsules.length||(!r.fallback&&retry.fallback)||(retry.fallback?.actualCount||0)>(r.fallback?.actualCount||0)){r=retry;relaxed=true}
+   }
+   diagnostics={reason:r.reason,...r.diagnostics};
+   options=(r.capsules.length?r.capsules:r.fallback?.items?.length?[r.fallback]:[]).map(o=>relaxed?{...o,relaxedStyle:true}:o);
  }else{
    const distinct=[...new Set(locks)],locked=distinct.map(url=>pool.find(p=>p.url===url)).map(p=>p&&classify(p));
    if(locked.some(p=>!p)||new Set(locked.map(p=>p.category)).size!==locked.length)throw Error('Выбери не более одной вещи каждой категории.');
@@ -103,7 +111,7 @@ self.onmessage=({data:{fitProfile,mine=[],rows=[],period='any',cap=20000,locks=[
    }
  }
  if(mine.length)options=options.filter(o=>o.items.some(p=>p.personal));
- self.postMessage({options:options.map(o=>({...o,capsule:caps,locked:locks,config:{period,cap,count,occasion,temperature:preferences.temperature??null}}))})
+ self.postMessage({diagnostics,options:options.map(o=>({...o,capsule:caps,locked:locks,config:{period,cap,count,occasion,temperature:preferences.temperature??null,direction:o.relaxedStyle?'auto':preferences.direction}}))})
  }catch(e){self.postMessage({error:e.message})}
 };
 
