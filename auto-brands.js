@@ -4,7 +4,7 @@ const categories=['top','bottom','layer','outer','shoe'];
 function* rankSteps(snapshots,options){
  const prefs=E.normalizePreferences(options.preferences),taste=E.tasteWeights(options.taste),season=options.mode==='capsule'&&options.season==='any'?'mid':options.season||'any',budget=Number(options.budget),count=options.mode==='capsule'?Number(options.count)||12:1;
  if(!Number.isFinite(budget)||budget<=0)return [];
- const eligible=p=>p&&p.currency==='RUB'&&p.available!==false&&p.price<=budget&&(p.subtype!=='shorts'||season==='summer'||season==='any')&&(options.mode!=='capsule'||C.capsuleBasic(p))&&E.seasonAllows(p,season,prefs)&&E.preferenceAllowed(p,prefs);
+ const eligible=p=>p&&p.currency==='RUB'&&p.available!==false&&p.price<=budget&&(p.subtype!=='shorts'||season==='summer'||season==='any')&&(options.mode!=='capsule'||C.capsuleBasic(p,season))&&E.seasonAllows(p,season,prefs)&&E.preferenceAllowed(p,prefs);
  const profiles=[];let completed=0;
  for(const s of snapshots){const rows=(s.products||[]).filter(p=>!Number.isFinite(p?.price)||p.price<=budget).map(E.classify).filter(eligible),groups=Object.fromEntries(categories.map(c=>[c,rows.filter(p=>p.category===c).sort((a,b)=>a.price-b.price)]));const affinity=Object.fromEntries(categories.map(c=>[c,groups[c].map(p=>({p,w:E.preferenceWeight(p,prefs)})).sort((a,b)=>b.w-a.w).slice(0,6)]));if(rows.length)profiles.push({host:s.host,rows,groups,affinity});yield {fraction:.55*++completed/Math.max(1,snapshots.length),phase:'profiles'};}
  const target=options.mode==='capsule'?C.capsuleQuotas(count,season,prefs.includeShoes):{top:1,bottom:1,layer:season==='winter'||season==='mid'?1:0,outer:season==='winter'?1:0,shoe:1};

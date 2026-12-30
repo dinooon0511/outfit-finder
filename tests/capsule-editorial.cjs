@@ -65,3 +65,6 @@ for(const season of ['mid','winter','summer'])for(let count=6;count<=20;count++)
 }
 console.log('Capsule v3: base-only additions, shoe-free quotas and seasonal balance PASS');
 assert.equal(C.reviewCapsule([],{budget:10000}).valid,false);
+const cottonSneaker=E.classify(item('Кеды хлопковые Tommy Hilfiger','shoe'));
+assert(!C.capsuleBasic(cottonSneaker,'winter'));
+assert(C.capsuleBasic(cottonSneaker,'summer'));

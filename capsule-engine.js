@@ -36,11 +36,11 @@ function options(o={}){
  return {count,season,effective:season==='any'?'mid':season,budget,minBudget,cap:Math.floor(budget*100+1e-7),floor:Math.ceil(minBudget*100-1e-7),prefs:E.normalizePreferences(o.preferences),weights:E.tasteWeights(o.taste),locked:[...new Set((Array.isArray(o.locked)?o.locked:[]).map(x=>typeof x==='string'?x:x?.url).filter(Boolean))],previous:new Set((Array.isArray(o.previous)?o.previous:[]).map(x=>typeof x==='string'?x:key(x.items||[]))),seed:Number.isInteger(o.seed)?o.seed:71,maxMs:Math.max(100,Math.min(15000,Number(o.maxMs)||3500)),limit:Math.max(1,Math.min(5,Math.floor(Number(o.limit)||3))),requirePersonal:o.requirePersonal===true,classificationCache:o.classificationCache instanceof WeakMap?o.classificationCache:new WeakMap()};
 }
 function coldFootwearConflict(p,o){
- if(o.effective!=='winter'||o.prefs.temperature==null||o.prefs.temperature> -5||p.category!=='shoe'||E.facts26(p).warm)return false;
+ if(o.effective!=='winter'||p.category!=='shoe'||E.facts26(p).warm)return false;
  // Explicitly summer/airy footwear in frost is unsuitable; a generic shoe with
  // no material information is uncertain, not proven unsuitable.
  const g=E.guide(p);
- return p.subtype==='sneaker'&&(/текстильн[а-я]* (?:кед|кроссов)|(?:кеды|кроссовки).*?(?:сетчат|из сетки|из текстиля|текстильные|mesh|canvas)|mesh upper|canvas sneakers|летние кроссовки/.test(g.t)||p.material_family==='linen');
+ return p.subtype==='sneaker'&&(/хлопков|из хлопка|cotton|текстильн[а-я]* (?:кед|кроссов)|(?:кеды|кроссовки).*?(?:сетчат|из сетки|из текстиля|текстильные|mesh|canvas)|mesh upper|canvas sneakers|летние кроссовки/.test(g.t)||p.material_family==='linen');
 }
 function allowed(p,o){return p&&p.available!==false&&p.currency==='RUB'&&(p.price>0||p.price===0&&p.personal===true)&&(p.subtype!=='shorts'||o.effective==='summer')&&E.preferenceAllowed(p,o.prefs)&&E.seasonAllows(p,o.effective,o.prefs)&&!coldFootwearConflict(p,o)&&(o.effective!=='summer'||p.category!=='layer'||p.standalone)}
 function prepare(raw,o){const seen=new Set(),out=[];for(const p of (Array.isArray(raw)?raw:[]).slice(0,20000)){let x;if(p&&typeof p==='object'){if(!o.classificationCache.has(p))o.classificationCache.set(p,E.classify(p));x=o.classificationCache.get(p)}else x=E.classify(p);if(!allowed(x,o)||seen.has(x.url)||cents(x)>o.cap)continue;seen.add(x.url);out.push(x)}return E.prepareValue23(out)}
@@ -100,12 +100,13 @@ function basicGrade(p){
    !t.cs.length?0:t.strong||t.accent||t.cs.length>1?1:2;
  basicCache.set(p,grade);return grade
 }
-function capsuleBasic(p){return basicGrade(p)>=0}
-function basePreference(p){
+function capsuleBasic(p,season){return basicGrade(p)>=0&&!coldFootwearConflict(p,{effective:season})}
+function basePreference(p,season){
  const name=String(p.name||'').toLowerCase();
  const special=/дутые|флисовые брюки|треккинг|утяжк|толстовк|майка|худи|искусственной кожи/.test(name);
  const staple=/прямо[йг]|прямые|чинос|хлопков|шерстян|кардиган|джемпер|свитер|лонгслив|рубашк|челси/.test(name);
- return [-25,-12,0,10][basicGrade(p)+1]+(special?-9:staple?4:0)
+ const winterShoe=season==='winter'&&p.category==='shoe'?(E.facts26(p).warm?20:/ботин|челси|сапог|boots/.test(name)?10:-5):0;
+ return winterShoe+[-25,-12,0,10][basicGrade(p)+1]+(special?-9:staple?4:0)
 }
 function distributionCost(q,target){
  return Math.abs(q.bottom-target.bottom)*5+Math.abs(q.layer-target.layer)*4+
@@ -319,7 +320,7 @@ function generateCapsules(raw,opts={}){
  // Build category pools with cheap, preferred, and per-brand representatives; no single large store monopolizes them.
 
  const prefCache=new WeakMap(),storeCache=new WeakMap();
- const pref=p=>{if(!prefCache.has(p))prefCache.set(p,basePreference(p)+E.capsuleBase(p)+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs));return prefCache.get(p)};
+ const pref=p=>{if(!prefCache.has(p))prefCache.set(p,basePreference(p,o.effective)+E.capsuleBase(p)+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs));return prefCache.get(p)};
  const store=p=>{if(!storeCache.has(p))storeCache.set(p,E.productStore(p));return storeCache.get(p)};
  const pools={};
  for(const c of CATS){
@@ -468,7 +469,7 @@ function capsuleReplacements(raw,capsule,itemUrl,opts={}){
 
  const plan=palettePlan(rest,o);
  const candidates=all.filter(p=>p.url!==itemUrl&&capsuleBasic(p)&&!urls.has(p.url)&&p.category===old.category&&!keys.has(modelColor(p))&&sum(rest)+cents(p)>=o.floor&&sum(rest)+cents(p)<=o.cap);
- const ranked=candidates.map(p=>({p,v:basePreference(p)+E.capsuleBase(p)*.5+E.preferenceWeight(p,o.prefs)*.6+paletteAffinity(p,rest,plan)+styleAffinity(p,rest)*2+roleNovelty(p,rest)+(role(p)===role(old)?3:0)})).sort((a,b)=>b.v-a.v||cents(a.p)-cents(b.p));
+ const ranked=candidates.map(p=>({p,v:basePreference(p,o.effective)+E.capsuleBase(p)*.5+E.preferenceWeight(p,o.prefs)*.6+paletteAffinity(p,rest,plan)+styleAffinity(p,rest)*2+roleNovelty(p,rest)+(role(p)===role(old)?3:0)})).sort((a,b)=>b.v-a.v||cents(a.p)-cents(b.p));
  // Reserve representatives from each function/color, not the first 30 similar SKUs.
  const diverse=new Map();for(const x of ranked){const k=[role(x.p),traits(x.p).family,traits(x.p).shape].join('|');if(!diverse.has(k))diverse.set(k,x.p)}
  const choices=[...new Map([...ranked.slice(0,12).map(x=>x.p),...diverse.values(),...ranked.map(x=>x.p)].map(p=>[p.url,p])).values()];
