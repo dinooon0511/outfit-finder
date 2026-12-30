@@ -242,6 +242,13 @@ body .capsule-looks-dialog{background:#faf8f5;overflow:hidden;max-height:88vh;ma
 body .capsule-edit-dialog[open]{height:min(680px,88vh);height:min(680px,88dvh);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 body .capsule-edit-body{min-height:0;max-height:none;overflow-y:auto;padding:14px;overscroll-behavior:contain;display:block}
 body .capsule-edit-body .rebuild-progress{min-height:160px}
+body .capsule-current-product .current-thumb{position:relative;isolation:isolate;overflow:hidden;display:block;flex:none;width:76px;height:96px;min-width:76px;border-radius:12px;background:#f0ede9}
+body .capsule-current-product .current-thumb .photo-placeholder{position:absolute;inset:0;width:100%;height:100%}
+body .capsule-current-product .current-thumb img{width:100%;height:100%;object-fit:contain;max-height:none;margin:0}
+body .capsule-replace-option{position:relative;isolation:isolate}
+body .capsule-replace-option .primary{position:relative;z-index:1}
+body .capsule-looks-head,body .capsule-edit-footer{position:relative;z-index:3}
+
 body .capsule-looks-head{padding:18px 16px;background:#faf8f5;border-color:#e6e2de}
 body .capsule-looks-head h2{font-size:23px;font-weight:750;letter-spacing:-.035em}
 body .capsule-looks-head .rebuild-close{background:#fff;border:0;box-shadow:none;color:#231f1c}
@@ -1208,7 +1215,7 @@ function renderCapsule(){
   target.append(card);return
  }
  const c=activeCapsule,card=e('article',null,'capsule-card'),head=e('header',null,'capsule-head'),heading=e('div');
- heading.append(e('h2','Твоя капсула'));
+ heading.append(e('h2','Капсульный гардероб'));
  head.append(heading);card.append(head);
  const stats=e('div',null,'capsule-metrics');stats.append(capsuleMetric('Вещей',String(c.actualCount)),capsuleMetric('Образов',String(c.lookCount)),capsuleMetric('Стоимость',lookPrice(c.total)));card.append(stats);
  if(Number.isFinite(c.reach))card.append(e('p','В готовых образах работает '+Math.round(c.reach*100)+'% пар «низ + другая вещь». Каждая вещь входит минимум в два образа.','pair-note'));

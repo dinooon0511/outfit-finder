@@ -48,6 +48,7 @@ const snapshots=Array.from({length:6},(_,i)=>({host:'store'+i+'.example',product
  assert(E.classify({...merchant,name:'Unisex T-shirt (women and men)'}));
  assert(E.classify({...merchant,name:'Мужская футболка',image:'https://example.com/model.jpg'}));
  assert(html.includes('grid-template-rows:auto minmax(0,1fr) auto'));
+ assert(html.includes('.capsule-current-product .current-thumb{position:relative;isolation:isolate;overflow:hidden'));
  assert(html.includes("'capsule-product item look-piece capsule-piece'"));
  const candidateContext=vm.createContext({JSON,Array});
  vm.runInContext(html.slice(html.indexOf('let autoPreparedResult=null;'),html.indexOf('async function enrichAutoRows')),candidateContext);
