@@ -13,6 +13,7 @@ const snapshots=Array.from({length:6},(_,i)=>({host:'store'+i+'.example',product
  const options={mode:'looks',season:'any',budget:25000,preferences:{}};
  const progress=[],expected=A.rank(snapshots,options);
  assert(expected.length>0);
+ assert.deepEqual(A.rank(snapshots,{...options,maxResults:3}),expected.slice(0,3));
  const actual=await A.rankAsync(snapshots,options,p=>progress.push(p));
  assert.deepEqual(actual,expected);
  assert(progress.length>10&&progress.at(-1).fraction===1);

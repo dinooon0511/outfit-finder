@@ -24,7 +24,7 @@ function* rankSteps(snapshots,options){
  for(let i=0;i<profiles.length;i++){score([profiles[i]]);for(let j=i+1;j<profiles.length;j++){score([profiles[i],profiles[j]]);for(let k=j+1;k<profiles.length;k++)score([profiles[i],profiles[j],profiles[k]])}yield {fraction:.55+.15*(i+1)/profiles.length,phase:'combinations'}}
  combos.sort((a,b)=>b.score-a.score);
  // Confirm a compatible foundation from each shortlisted combination; never mistake cheap incompatible items for a valid look.
- const out=[],shortlist=combos.slice(0,48),classificationCache=new WeakMap();let checked=0;for(const c of shortlist){const rows=categories.flatMap(k=>c.stores.flatMap(s=>s.groups[k]).sort((a,b)=>a.price-b.price));const min=E.minimumOutfitPrice(rows,season,prefs,classificationCache);if(min!==null&&min<=budget)out.push({hosts:c.hosts,score:c.score,minimum:min});yield {fraction:.7+.3*++checked/Math.max(1,shortlist.length),phase:'compatibility'}}
+ const out=[],shortlist=combos.slice(0,48),classificationCache=new WeakMap(),maxResults=Math.max(1,Number(options.maxResults)||48);let checked=0;for(const c of shortlist){const rows=categories.flatMap(k=>c.stores.flatMap(s=>s.groups[k]).sort((a,b)=>a.price-b.price));const min=E.minimumOutfitPrice(rows,season,prefs,classificationCache);if(min!==null&&min<=budget)out.push({hosts:c.hosts,score:c.score,minimum:min});yield {fraction:.7+.3*++checked/Math.max(1,shortlist.length),phase:'compatibility'};if(out.length>=maxResults)break}yield {fraction:1,phase:'compatibility'}
  return out
 }
 function rank(snapshots,options){const iterator=rankSteps(snapshots,options);let step;do{step=iterator.next()}while(!step.done);return step.value}

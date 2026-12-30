@@ -125,7 +125,9 @@ function generateCapsules(raw,opts={}){
  const g=group(all),cache=new Map(),best=[],seen=new Set(),random=()=>((o.seed=Math.imul(o.seed,1664525)+1013904223|0)>>>0)/4294967296;
  // Build category pools with cheap, preferred, and per-brand representatives; no single large store monopolizes them.
  const wantAccent=['accent','bold'].includes(o.prefs.expression);
- const pref=p=>(wantAccent&&E.guide(p).accent?E.guide(p).loud?19:10:0)+E.capsuleBase(p)+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs);
+ const prefCache=new WeakMap(),storeCache=new WeakMap();
+ const pref=p=>{if(!prefCache.has(p))prefCache.set(p,(wantAccent&&E.guide(p).accent?E.guide(p).loud?19:10:0)+E.capsuleBase(p)+E.preferenceWeight(p,o.prefs)+E.tasteAdjustment(p,o.weights,o.prefs));return prefCache.get(p)};
+ const store=p=>{if(!storeCache.has(p))storeCache.set(p,E.productStore(p));return storeCache.get(p)};
  const pools={};
  for(const c of CATS){
   let rows=g[c].slice();
@@ -134,11 +136,11 @@ function generateCapsules(raw,opts={}){
    const modern=rows.filter(p=>p.subtype!=='denim'||!E.facts26(p).narrow),modernUrls=new Set(modern.map(p=>p.url));
    if(new Set(modern.filter(p=>p.price<=o.budget/o.count*1.5).map(modelColor)).size>=Math.max(4,Math.ceil(o.count*.4)))rows=rows.filter(p=>modernUrls.has(p.url)||o.locked.includes(p.url));
   }
-  const hosts=[...new Set(rows.map(E.productStore))],sorted=rows.slice().sort((a,b)=>cents(a)-cents(b)),fav=rows.slice().sort((a,b)=>pref(b)-pref(a)||cents(a)-cents(b)),selected=new Map();
+  const hosts=[...new Set(rows.map(store))],sorted=rows.slice().sort((a,b)=>cents(a)-cents(b)),fav=rows.slice().sort((a,b)=>pref(b)-pref(a)||cents(a)-cents(b)),selected=new Map();
   const add=arr=>{for(const p of arr)selected.set(p.url,p)};
   add(sorted.slice(0,24));add(fav.slice(0,24));
-  for(const h of hosts){const part=rows.filter(p=>E.productStore(p)===h);add(part.slice().sort((a,b)=>cents(a)-cents(b)).slice(0,10));add(part.slice().sort((a,b)=>pref(b)-pref(a)).slice(0,8));}
-  const strata=new Map();for(const p of rows){const k=[E.productStore(p),p.subtype,p.color_family,p.fit_profile].join('|');if(!strata.has(k)||cents(p)<cents(strata.get(k)))strata.set(k,p)}
+  for(const h of hosts){const part=rows.filter(p=>store(p)===h);add(part.slice().sort((a,b)=>cents(a)-cents(b)).slice(0,10));add(part.slice().sort((a,b)=>pref(b)-pref(a)).slice(0,8));}
+  const strata=new Map();for(const p of rows){const k=[store(p),p.subtype,p.color_family,p.fit_profile].join('|');if(!strata.has(k)||cents(p)<cents(strata.get(k)))strata.set(k,p)}
   add([...strata.values()].sort((a,b)=>pref(b)-pref(a)||cents(a)-cents(b)).slice(0,48));add(locks.filter(p=>p.category===c));
   pools[c]=[...selected.values()];
  }

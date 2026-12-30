@@ -738,7 +738,7 @@ async function chooseAutomaticBrands(filters){
  const hosts=BRAND_DIRECTORY.map(x=>x[0]),snapshots=[];let cursor=0,done=0;
  async function lane(){while(cursor<hosts.length){const host=hosts[cursor++];try{let hit=autoCatalogCache.get(host);if(!hit||Date.now()-hit.at>(hit.data?300000:15000)){const data=await preparedCatalog(new URL('https://'+host+'/'));hit={at:Date.now(),data};autoCatalogCache.set(host,hit)}if(hit.data)snapshots.push({host,products:hit.data.products,data:hit.data})}catch{}done++;paintProgress(8+52*done/hosts.length,'Подбираем бренды','Сравниваем доступные каталоги')}}
  await Promise.all(Array.from({length:window.matchMedia('(max-width: 680px)').matches?3:5},lane));await new Promise(r=>setTimeout(r,0));
- const options={...filters,taste:tasteSnapshot()};const candidates=snapshots.map(({host,products})=>({host,products}));
+ const options={...filters,taste:tasteSnapshot(),maxResults:filters.mode==='capsule'?5:6};const candidates=snapshots.map(({host,products})=>({host,products}));
  const rankProgress=({fraction,phase})=>paintProgress(60+10*Math.min(1,Math.max(0,fraction)),'Сравниваем бренды',phase==='compatibility'?'Проверяем совместимость вещей и бюджет':'Анализируем категории, силуэты и цены');
  paintProgress(61,'Сравниваем бренды','Анализируем категории, силуэты и цены');
  const ranks=await catalogCompute('rank',{snapshots:candidates,options},()=>AutoBrands.rankAsync(candidates,options,rankProgress),rankProgress);
