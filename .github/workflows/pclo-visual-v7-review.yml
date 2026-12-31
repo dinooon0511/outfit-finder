@@ -1,0 +1,38 @@
+name: P:CLO V7 independent review preparation
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/prepare_visual_v7.py','scripts/train_visual_v7.py','scripts/test_visual_v7.py','.github/workflows/pclo-visual-v7-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/pclo-visual-pilot-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v6
+        with:
+          name: pclo-visual-v6-supplement-100
+          path: v6
+          run-id: 52946308785
+          github-token: ${{ github.token }}
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1 pillow==11.3.0 requests==2.32.4
+      - run: python -m py_compile scripts/prepare_visual_v7.py scripts/train_visual_v7.py scripts/test_visual_v7.py
+      - run: python scripts/test_visual_v7.py
+      - run: python scripts/prepare_visual_v7.py
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: pclo-visual-v7-blind-review
+          path: v7-review/
+          retention-days: 7
+          if-no-files-found: warn
