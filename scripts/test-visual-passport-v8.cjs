@@ -1,0 +1,9 @@
+'use strict';
+const a=require('node:assert/strict'),{passport,explicitShoe,createVisual,patchEngine,sidecar}=require('./visual-passport-v8.cjs');
+const p=(name,category,extra={})=>({name,category,url:'https://test/'+name,image:'https://test/'+name+'.jpg',...extra});
+const s=p('Брюки прямого силуэта','bottom'),w=p('Широкие брюки','bottom'),u=p('Джемпер оверсайз удлиненный','layer'),r=p('Джемпер regular fit','layer'),t=p('Рубашка','top'),q=p('Джемпер поло','layer'),card=p('Кардиган поло','layer');
+a.equal(passport(s).width.value,'unknown');a.equal(passport(s).shape.value,'straight');a.equal(passport(w).shape.value,'unknown');a.equal(passport(w).width.value,'roomy');a.equal(passport(s).rise.value,'unknown');a.equal(passport(s).hemWidth.value,'unknown');a.equal(passport(p('Брюки slim regular fit','bottom')).width.value,'unknown');a.equal(passport(p('Рубашка','top',{description:'носите с брюками oversize'})).width.value,'unknown');
+a.equal(explicitShoe(p('Мокасины на шнуровке Beverly Hills Polo Club','top')),true);a.equal(explicitShoe(p('Футболка Beverly Hills Polo Club','top')),false);
+const x=createVisual([],true),off=createVisual([],false);
+a.equal(x.review([w,u]).points,-3);a.equal(x.review([w,r]).points,2);a.equal(x.review([w,u],{direction:'classic'}).points,0);a.equal(x.review([w,u],{fit:'relaxed'}).points,0);a.equal(x.review([w,t,q]).points,-3);a.equal(x.review([w,t,card]).points,0);a.equal(off.review([w,u]).points,0);a.equal(off.pre(w,{}),0);a.equal(off.bonus({items:[w,u]},{}),0);
+const on=createVisual([{...w,scores:[99,99,99],risk:0}],true);a.ok(on.pre(w,{})>0&&on.pre(w,{})<=2);a.equal(on.pre({...w,personal:true},{}),0);a.equal(on.pre({...w,image:'changed'},{}),0);a.throws(()=>patchEngine('',x));a.equal(sidecar([]).releaseAllowed,false);console.log('V8_UNIT_OK 24 assertions');
