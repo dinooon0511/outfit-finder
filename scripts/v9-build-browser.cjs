@@ -8,4 +8,4 @@ fs.writeFileSync(out+'/visual-runtime-v9.js',bundle);
 const {patchSource}=require('./visual-release-v9.cjs');const engine=patchSource(fs.readFileSync('engine.js','utf8'));fs.writeFileSync(out+'/engine-v9.js',engine);
 const context=vm.createContext({URL,console});vm.runInContext(bundle,context);vm.runInContext(engine,context);
 const result=vm.runInContext('({version:PCLOVisualV9.VERSION,off:PCLOVisualV9.createRuntime([]).active,pilot:PCLOVisualV9.createRuntime([],{mode:"pilot"}).active,generate:typeof generate})',context);
-assert.equal(result.off,false);assert.equal(result.pilot,false);assert.equal(result.generate,'function');assert.equal(result.version,'v9-rc2');console.log('V9_BROWSER_BUNDLE_OK',JSON.stringify(result));
+assert.equal(result.off,false);assert.equal(result.pilot,false);assert.equal(result.generate,'function');assert.equal(result.version,'v9-rc3');console.log('V9_BROWSER_BUNDLE_OK',JSON.stringify(result));

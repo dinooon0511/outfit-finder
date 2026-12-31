@@ -1,0 +1,2 @@
+# V9 RC3
+Up to 12 alternative candidates per slot, from the original already-qualified pool; original rank within 16 of winner, no second search. Existing whole-batch checks retained. Per-look price increase at most 10% (when prices available). No change to production. Review gate requires human preference separately for outfits and capsules; do not infer independence from reviewer IDs. Full catalog and mobile gates remain closed.

@@ -58,7 +58,7 @@ for(const [si,group] of sets.entries())for(const [j,season] of ['summer','mid','
  pair('capsule',caseId,0,A,B);
  results.push({kind:'capsule',caseId,group,season,budget,count,includeShoes,baseMs:Math.round(baseMs),rerankMs:Math.round(rerankMs*100)/100,decision:pick.reason,baseline:A,visual:B});console.log('V9_CAPSULE',JSON.stringify({caseId,group,season,complete:[A.complete,B.complete],decision:pick.reason,combinations:[A.combinations,B.combinations],price:[A.total,B.total],distinct:[A.distinct,B.distinct]}));
 }
-const report={version:'v9-rc2',scope:'frozen cached cohorts; V71 training overlap; no independent quality claim',stores:order,matched:matches.length,mismatch:mismatch.length,offParity:parity,paidApiCalls:0,productionWrite:false,releaseAllowed:false,results};
+const report={version:'v9-rc3',scope:'frozen cached cohorts; V71 training overlap; no independent quality claim',stores:order,matched:matches.length,mismatch:mismatch.length,offParity:parity,paidApiCalls:0,productionWrite:false,releaseAllowed:false,reviewPairs:pairs.map(p=>({id:p.id,kind:p.kind})),results};
 fs.writeFileSync(out+'/report.json',JSON.stringify(report));fs.writeFileSync(out+'/blind-key.json',JSON.stringify(keys));fs.writeFileSync(out+'/pairs.json',JSON.stringify(pairs));fs.writeFileSync(out+'/matched-records.json',JSON.stringify(matches));
 const os=results.filter(r=>r.kind==='outfits'),cs=results.filter(r=>r.kind==='capsule');
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),unique=new Set(keys.filter(k=>!k.identical).map(k=>k.signature)).size;

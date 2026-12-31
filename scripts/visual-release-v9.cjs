@@ -3,7 +3,7 @@
 // No unvalidated visual width, length or collar predictions affect choices.
 const {createRank}=require('./visual-rank-v74.cjs');
 const {passport,explicitShoe,priceSafe,createVisual}=require('./visual-passport-v8.cjs');
-const VERSION='v9-rc2',CATS=['bottom','top','layer','outer'];
+const VERSION='v9-rc3',CATS=['bottom','top','layer','outer'];
 const bound=(n,m)=>Math.max(-m,Math.min(m,n));
 const modern=p=>['auto','minimal','casual'].includes(p.direction||'auto')&&(!p.fit||p.fit==='any');
 function createRuntime(records=[],options={}){
@@ -55,13 +55,18 @@ function createRuntime(records=[],options={}){
   const init={unique:unique(base),distinct:distinct(base),complete:complete(base),stats:rank.stats(flat(base))};
   let chosen=base.slice(),changes=0;
   for(let i=0;i<base.length&&changes<2;i++){
-   const old=base[i],alt=shortlist[i];
-   if(!alt||sig(old)===sig(alt)||alt.complete!==old.complete||alt.priority!==old.priority||alt.styleSeverity>old.styleSeverity||alt.editorialQuality<old.editorialQuality-1||bonus(alt,prefs)-bonus(old,prefs)<.25)continue;
-   const candidate=chosen.slice();candidate[i]=alt;
-   if(new Set(candidate.map(sig)).size!==candidate.length||unique(candidate)<init.unique||distinct(candidate)<init.distinct||complete(candidate)<init.complete)continue;
-   const q=rank.stats(flat(candidate)),a=init.stats;
-   if(!a.mean||!q.mean||a.coverage<.8||q.coverage<.8||q.scored!==a.scored||q.risk>a.risk||q.mean[1]<a.mean[1]-1||q.mean[2]<a.mean[2]-1||modern(prefs)&&q.mean[0]<a.mean[0]-.25)continue;
-   chosen=candidate;changes++;
+   const old=base[i],alternatives=Array.isArray(shortlist[i])?shortlist[i]:[shortlist[i]];
+   // Try several already-qualified candidates rather than discarding an entire slot
+   // because its first alternative conflicts with a later original selection.
+   for(const alt of alternatives){
+    if(!alt||sig(old)===sig(alt)||alt.complete!==old.complete||alt.priority!==old.priority||alt.styleSeverity>old.styleSeverity||alt.editorialQuality<old.editorialQuality-1||bonus(alt,prefs)-bonus(old,prefs)<.25)continue;
+    if(Number.isFinite(old.total)&&(!Number.isFinite(alt.total)||alt.total>old.total*1.10))continue;
+    const candidate=chosen.slice();candidate[i]=alt;
+    if(new Set(candidate.map(sig)).size!==candidate.length||unique(candidate)<init.unique||distinct(candidate)<init.distinct||complete(candidate)<init.complete)continue;
+    const q=rank.stats(flat(candidate)),a=init.stats;
+    if(!a.mean||!q.mean||a.coverage<.8||q.coverage<.8||q.scored!==a.scored||q.risk>a.risk||q.mean[1]<a.mean[1]-1||q.mean[2]<a.mean[2]-1||modern(prefs)&&q.mean[0]<a.mean[0]-.25)continue;
+    chosen=candidate;changes++;break;
+   }
   }
   return chosen;
  }
@@ -86,9 +91,9 @@ function patchSource(source){
  for(const x of [c,d,e,f])if(source.split(x).length!==2)throw Error('selection marker mismatch '+x);
  return source.replace(a,'preferences,taste,onProgress,visualRuntime){const prefs=normalizePreferences(preferences),learnedWeights=tasteWeights(taste);')
  .replace(c,'const visualShortlist=visualRuntime?.active?[]:null;'+c)
- .replace(d,d+'let visualBest=null,visualBestScore=-Infinity;')
- .replace(b,b+'if(visualShortlist){const v9rank=rank+visualRuntime.bonus(o,prefs);if(v9rank>visualBestScore){visualBest=o;visualBestScore=v9rank}}')
- .replace(e,'if(visualShortlist)visualShortlist.push(visualBest);'+e)
+ .replace(d,d+'const visualBest=[];')
+ .replace(b,b+'if(visualShortlist){const gain=visualRuntime.bonus(o,prefs);const v9rank=rank+gain*2;const last=visualBest[visualBest.length-1];if(visualBest.length<12||v9rank>last.score){visualBest.push({o,score:v9rank,rank});visualBest.sort((a,b)=>b.score-a.score);if(visualBest.length>12)visualBest.pop()}}')
+ .replace(e,'if(visualShortlist)visualShortlist.push(visualBest.filter(v=>v.rank>=bscore-16).map(v=>v.o));'+e)
  .replace(f,'return visualShortlist?visualRuntime.chooseBatch(selected,visualShortlist,prefs):selected}');
 }
 module.exports={VERSION,createRuntime,patchSource};

@@ -11,4 +11,6 @@ a.deepEqual(guarded.chooseBatch(original,[look([b2,t2]),null]),original);
 a.deepEqual(guarded.chooseBatch(original,[look([b3,t2]),null]),original); // fewer unique items
 a.equal(guarded.chooseBatch(original,[look([b3,t3]),null])[0].items[0].url,b3.url);
 a.deepEqual(guarded.chooseBatch(original,[{...look([b3,t3]),editorialQuality:80},null]),original);
-console.log('V9_UNIT_OK 21 assertions');
+a.equal(guarded.chooseBatch(original,[[look([b2,t2]),look([b3,t3])],[]])[0].items[0].url,b3.url);
+a.deepEqual(guarded.chooseBatch(original.map(x=>({...x,total:100})),[[{...look([b3,t3]),total:120}],[]]),original.map(x=>({...x,total:100})));
+console.log('V9_UNIT_OK 23 assertions');
