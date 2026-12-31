@@ -1,0 +1,104 @@
+name: P:CLO V7.1 fresh benchmark (500 products)
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/v71_benchmark.py','scripts/v71_prepare.py','scripts/v71_frozen.py','.github/workflows/pclo-visual-v71-500.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pclo-v71-500
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/pclo-visual-pilot-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v6
+        with:
+          name: pclo-visual-v6-supplement-100
+          path: training
+          run-id: 52946308785
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        with:
+          name: pclo-visual-pilot-v4
+          path: baseline
+          run-id: 52932671202
+          github-token: ${{ github.token }}
+      - run: pip install numpy==2.2.6 scikit-learn==1.8.0
+      - run: python -m py_compile scripts/v71_frozen.py scripts/v71_prepare.py scripts/v71_benchmark.py scripts/v71_aggregate.py
+      - run: python scripts/v71_prepare.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: v71-prepared
+          path: v71-prepared/
+          retention-days: 7
+  analyze:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0,1,2,3,4]
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v6
+        with:
+          name: v71-prepared
+          path: prepared
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.3 pillow==11.3.0 safetensors==0.5.3 sentencepiece==0.2.0 opencv-python-headless==4.11.0.86 numpy==2.2.6 requests==2.32.4
+      - run: python scripts/v71_benchmark.py --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v71-shard-${{ matrix.shard }}
+          path: v71-result/
+          retention-days: 7
+          if-no-files-found: warn
+  compare:
+    needs: [prepare,analyze]
+    if: always() && !cancelled() && needs.prepare.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v6
+        with:
+          name: v71-prepared
+          path: prepared
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: v71-shard-*
+          path: all-shards
+      - run: python scripts/v71_aggregate.py
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v71-comparison
+          path: comparison/
+          retention-days: 7
+          if-no-files-found: warn
