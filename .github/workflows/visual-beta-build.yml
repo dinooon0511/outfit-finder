@@ -2,7 +2,7 @@ name: Build and verify V9 opt-in beta
 on:
   push:
     branches: [pclo-v9-beta-integration]
-    paths: ['scripts/build_visual_beta.cjs','.github/workflows/visual-beta-build.yml']
+    paths: ['index.html','personal.js','visual-beta*.js','scripts/build_visual_beta.cjs','tests/visual-beta-workers.cjs','.github/workflows/visual-beta-build.yml']
 permissions:
   contents: write
   actions: read

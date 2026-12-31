@@ -323,12 +323,12 @@ const priceCatalogCache=new Map();
 function priceContext(){try{return JSON.stringify([shopUrls().map(u=>u.href).sort(),storeManufacturerFilters,$('season').value,prefsSnapshot()])}catch{return ''}}
 function catalogCompute(task,payload,fallback,onProgress=()=>{}){
   const slowError=()=>Error(task==='rank'?'Бренды: расчёт превысил лимит времени (PCL-RANK-TIMEOUT).':task==='minimum'?'Бюджет: расчёт превысил лимит времени (PCL-MIN-TIMEOUT).':'Образы: расчёт превысил лимит времени (PCL-GEN-TIMEOUT).');
-  const visualBeta=task==='generate'&&window.PCLOVisualBeta?.enabled()&&!demo;
-  if(typeof Worker!=='function'){if(visualBeta)window.PCLOVisualBeta.note({reason:'worker_unavailable'});return Promise.resolve().then(fallback);}
+  const visualBeta=task==='generate'&&globalThis.PCLOVisualBeta?.enabled()&&!demo;
+  if(typeof Worker!=='function'){if(visualBeta)globalThis.PCLOVisualBeta.note({reason:'worker_unavailable'});return Promise.resolve().then(fallback);}
   return new Promise((resolve,reject)=>{
    let w,idle,deadline,settled=false;
    const finish=()=>{if(settled)return false;settled=true;clearTimeout(idle);clearTimeout(deadline);w?.terminate();return true};
-   const recover=()=>{if(finish()){traceScan('compute-fallback',{task});if(visualBeta)window.PCLOVisualBeta.note({reason:'worker_fallback'});Promise.resolve().then(fallback).then(resolve,reject)}};
+   const recover=()=>{if(finish()){traceScan('compute-fallback',{task});if(visualBeta)globalThis.PCLOVisualBeta.note({reason:'worker_fallback'});Promise.resolve().then(fallback).then(resolve,reject)}};
    const timeout=()=>{if(finish()){traceScan('compute-timeout',{task});reject(slowError())}};
    const keepAlive=()=>{clearTimeout(idle);idle=setTimeout(timeout,120000)};
    try{w=new Worker(visualBeta?'./visual-beta-catalog-worker.js':'./catalog-worker.js?v=selection-20261230')}catch{recover();return}
@@ -336,7 +336,7 @@ function catalogCompute(task,payload,fallback,onProgress=()=>{}){
    w.onmessage=({data})=>{
     if(settled)return;
     if(data?.progress){keepAlive();onProgress(data.progress);return}
-    if(visualBeta&&data?.visualBeta)window.PCLOVisualBeta.note(data.visualBeta);
+    if(visualBeta&&data?.visualBeta)globalThis.PCLOVisualBeta.note(data.visualBeta);
     if(visualBeta&&data?.error){recover();return}
     if(!finish())return;
     if(data?.error){traceScan('compute-error',{task});reject(Error('Не удалось выполнить расчёт ('+({rank:'PCL-RANK',minimum:'PCL-MIN',generate:'PCL-GEN'}[task]||'PCL-CALC')+').'))}
@@ -783,7 +783,7 @@ function setupBrandPicker(){
 }
 function shopUrls(){if(autoBrandMode){if(!autoChosenHosts.length)throw Error('Сначала подбери бренды автоматически');return autoChosenHosts.map(h=>new URL('https://'+h+'/'))}const urls=combinedShopUrls($('url').value,selectedBrandHosts);if(!urls.size||urls.size>3)throw Error('Выбери от 1 до 3 магазинов суммарно');return [...urls.values()]}
 let autoPreparedResult=null;
-function sameAutoCriteria(filters){if(!autoPreparedResult||!!autoPreparedResult.visualBeta!==!!window.PCLOVisualBeta?.enabled())return false;const before=autoPreparedResult.filters;return JSON.stringify({...before,minBudget:filters.minBudget})===JSON.stringify(filters)&&filters.minBudget>=before.minBudget&&(!Array.isArray(autoPreparedResult.result)||autoPreparedResult.result.every(x=>x.total>=filters.minBudget&&x.total<=filters.budget));}
+function sameAutoCriteria(filters){if(!autoPreparedResult||!!autoPreparedResult.visualBeta!==!!globalThis.PCLOVisualBeta?.enabled())return false;const before=autoPreparedResult.filters;return JSON.stringify({...before,minBudget:filters.minBudget})===JSON.stringify(filters)&&filters.minBudget>=before.minBudget&&(!Array.isArray(autoPreparedResult.result)||autoPreparedResult.result.every(x=>x.total>=filters.minBudget&&x.total<=filters.budget));}
 async function enrichAutoRows(raw){const [photos,visual]=await Promise.all([withVerifiedImages(raw),withVisualProfiles(raw)]);return photos.map((p,i)=>{const profile=visual[i]?.visual_profile;return profile&&[p.image,...(p.imageAlternatives||[])].includes(profile.image)?{...p,visual_profile:profile}:p})}
 async function chooseAutomaticBrands(filters){
  autoPreparedResult=null;
@@ -809,7 +809,7 @@ async function chooseAutomaticBrands(filters){
  }
  if(!best)throw lastFailure||Error('Не найдено подходящих сочетаний');
  autoChosenHosts=best.choice.hosts.slice();syncAutoBrandUI();paintProgress(78,'Отбираем вещи','Подготавливаем выбранные бренды');
- const rows=best.rows;setCatalog(rows,false,'Автоматический подбор: '+autoChosenHosts.join(', '));autoPreparedResult={result:best.result,filters:{...filters},visualBeta:!!window.PCLOVisualBeta?.enabled()};return true
+ const rows=best.rows;setCatalog(rows,false,'Автоматический подбор: '+autoChosenHosts.join(', '));autoPreparedResult={result:best.result,filters:{...filters},visualBeta:!!globalThis.PCLOVisualBeta?.enabled()};return true
 }
 async function loadCatalog(force=false,scanBudget){scanTrace=[];traceScan('start',{ui:UI_VERSION,force});products=[];demo=false;resetResults();try{const urls=shopUrls(),merged=new Map(),reports=[],diagnostics=[];for(const u of urls){shopProgress(reports.length,urls.length,0,'Смотрим ассортимент','Изучаем каталог магазина');status('Загрузка '+u.hostname+' ('+(reports.length+1)+'/'+urls.length+')…');const officialGate=officialFeedHost(publishedHost(u.hostname));let result=(!force||officialGate)?await preparedCatalog(u):null;if(officialGate&&!result){reports.push(u.hostname+' — официальный фид недоступен или устарел, старый каталог не используется');continue}if(!result)result=await scanShop(u,force,scanBudget);if(!officialGate&&(result.interrupted||!hasOutfitBase(result.products))){
 const local=lastGoodCatalog(u.href),shared=await preparedCatalog(u,true);
@@ -1196,7 +1196,7 @@ function renderPublicResults(target,arr,allowSave){
 render($('saved'),saved,false);
 let activeAnchor=[];
 function resetResults(){activeAnchor=[];activeCapsule=null;capsuleResult=null;capsuleHistory=[];activeCapsuleId='';activeSavedId=null;activeLooks=[];shownLooks=[];activeFilters=null;activeCatalog=[];activeDemo=false;activeContext='';$('results').replaceChildren();$('more-wrap').hidden=true;$('more-status').textContent=''}
-function filterContext(){return (window.PCLOVisualBeta?.enabled()?'v9:':'')+JSON.stringify([creatorPhotoEnabled(),autoBrandMode,autoBrandMode?autoChosenHosts.slice().sort():$('url').value.trim(),autoBrandMode?[]:[...selectedBrandHosts].sort(),storeManufacturerFilters,selectionMode,selectionMode==='capsule'?capsuleCount:null,style,prefsSnapshot(),$('min-budget').value,$('budget').value,$('season').value])}
+function filterContext(){return (globalThis.PCLOVisualBeta?.enabled()?'v9:':'')+JSON.stringify([creatorPhotoEnabled(),autoBrandMode,autoBrandMode?autoChosenHosts.slice().sort():$('url').value.trim(),autoBrandMode?[]:[...selectedBrandHosts].sort(),storeManufacturerFilters,selectionMode,selectionMode==='capsule'?capsuleCount:null,style,prefsSnapshot(),$('min-budget').value,$('budget').value,$('season').value])}
 const CAPSULE_CATEGORY_LABELS={top:'Базовый верх',bottom:'Брюки и джинсы',layer:'Джемперы и кардиганы',outer:'Верхняя одежда',shoe:'Обувь'};
 function newCapsuleId(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
 function capsuleId(){if(!activeCapsuleId)activeCapsuleId=newCapsuleId();return activeCapsuleId}
@@ -1372,16 +1372,16 @@ async function showCapsule(filters){
  const reuse=autoBrandMode&&!creatorPhotoEnabled()&&sameAutoCriteria(filters)&&autoPreparedResult.result?.status==='ok';capsuleResult=reuse?autoPreparedResult.result:await runCapsuleSearch(activeCatalog,opts);autoPreparedResult=null;activeCapsule=capsuleResult.status==='ok'?capsuleResult:null;renderCapsule()
 }
 function runCapsuleSearch(rows,opts,task={operation:'generate'}){
- const visualBeta=task.operation==='generate'&&window.PCLOVisualBeta?.enabled()&&!demo;
+ const visualBeta=task.operation==='generate'&&globalThis.PCLOVisualBeta?.enabled()&&!demo;
  const execute=()=>task.operation==='replace'?CapsuleEngine.capsuleReplacements(rows,task.capsule,task.itemUrl,opts):task.operation==='rebuild'?CapsuleEngine.rebuildCapsule(rows,task.capsule,opts):CapsuleEngine.generateCapsules(rows,opts);
  // Keep the main thread responsive. Fall back to the same algorithm if worker startup is unavailable.
- if(typeof Worker==='undefined'){if(visualBeta)window.PCLOVisualBeta.note({reason:'worker_unavailable'});return Promise.resolve().then(execute);}
+ if(typeof Worker==='undefined'){if(visualBeta)globalThis.PCLOVisualBeta.note({reason:'worker_unavailable'});return Promise.resolve().then(execute);}
  return new Promise((resolve,reject)=>{
-  let worker;try{worker=new Worker(visualBeta?'./visual-beta-capsule-worker.js':'./capsule-worker.js?v=capsule-editorial-2')}catch{if(visualBeta)window.PCLOVisualBeta.note({reason:'worker_fallback'});try{resolve(execute())}catch(err){reject(err)}return}
+  let worker;try{worker=new Worker(visualBeta?'./visual-beta-capsule-worker.js':'./capsule-worker.js?v=capsule-editorial-2')}catch{if(visualBeta)globalThis.PCLOVisualBeta.note({reason:'worker_fallback'});try{resolve(execute())}catch(err){reject(err)}return}
   const timeout=setTimeout(()=>{worker.terminate();reject(Error('Подбор капсулы занял слишком много времени.'))},25000);
   const cleanup=()=>{clearTimeout(timeout);worker.terminate()};
-  worker.onmessage=ev=>{cleanup();if(visualBeta&&ev.data?.visualBeta)window.PCLOVisualBeta.note(ev.data.visualBeta);if(ev.data?.error){if(visualBeta){window.PCLOVisualBeta.note({reason:'worker_fallback'});try{resolve(execute())}catch(err){reject(err)}}else reject(Error(ev.data.error))}else resolve(ev.data.result)};
-  worker.onerror=worker.onmessageerror=()=>{cleanup();if(visualBeta)window.PCLOVisualBeta.note({reason:'worker_fallback'});try{resolve(execute())}catch(err){reject(err)}};
+  worker.onmessage=ev=>{cleanup();if(visualBeta&&ev.data?.visualBeta)globalThis.PCLOVisualBeta.note(ev.data.visualBeta);if(ev.data?.error){if(visualBeta){globalThis.PCLOVisualBeta.note({reason:'worker_fallback'});try{resolve(execute())}catch(err){reject(err)}}else reject(Error(ev.data.error))}else resolve(ev.data.result)};
+  worker.onerror=worker.onmessageerror=()=>{cleanup();if(visualBeta)globalThis.PCLOVisualBeta.note({reason:'worker_fallback'});try{resolve(execute())}catch(err){reject(err)}};
   try{worker.postMessage({rows,opts,...task,fitProfile:window.PC?.fit?.()})}catch(err){cleanup();try{resolve(execute())}catch(error){reject(error)}}
  })
 }
