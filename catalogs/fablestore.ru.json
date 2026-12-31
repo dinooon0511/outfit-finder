@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "host": "fablestore.ru",
-  "generatedAt": "2026-12-24T06:00:21.146Z",
+  "generatedAt": "2026-12-31T19:50:53.827Z",
   "blocked": false,
   "source": "scheduled-worker",
   "discovered": 134,
@@ -10,8 +10,8 @@
   "partial": false,
   "coverage": {
     "top": 34,
-    "bottom": 25,
-    "layer": 16,
+    "bottom": 24,
+    "layer": 17,
     "outer": 18,
     "shoe": 0
   },
@@ -283,19 +283,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Брюки FABLE UNIFORM (Black)",
-      "price": 8792,
-      "currency": "RUB",
-      "color": "черный",
-      "image": "https://fablestore.ru/upload/iblock/38f/ggdpcf92yk9cc2rtjuxhhz6tf9lwed0l/8-_1_.jpg",
-      "url": "https://fablestore.ru/catalog/man/pants/bryuki_fable_uniform_black/",
-      "audience": "male",
-      "available": null,
-      "description": "Брюки FABLE UNIFORM (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Брюки FABLE UNIFORM NEW (Navi)",
       "price": 9900,
       "currency": "RUB",
@@ -452,19 +439,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Брюки FABLE IMMORTAL (Grey)",
-      "price": 7630,
-      "currency": "RUB",
-      "color": "серый",
-      "image": "https://fablestore.ru/upload/iblock/0dc/0umfpeep6tf5vbcp49r2qk6t50fg512n.jpg",
-      "url": "https://fablestore.ru/catalog/man/pants/bryuki_immortal_grey/",
-      "audience": "male",
-      "available": null,
-      "description": "Брюки FABLE IMMORTAL (Grey) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Брюки FABLE UNIFORM (Grey Melange)",
       "price": 8792,
       "currency": "RUB",
@@ -487,6 +461,32 @@
       "audience": "male",
       "available": null,
       "description": "Брюки FABLE KLASSIK 3.0 (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Брюки FABLE FW2425 (Brown)",
+      "price": 5995,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://fablestore.ru/upload/iblock/4a0/fam3o2yd517y8o2nfgcno3htdt2tvapo.jpg",
+      "url": "https://fablestore.ru/catalog/man/drop-001/bryuki_o-project_1_brown/",
+      "audience": "male",
+      "available": null,
+      "description": "Брюки FABLE FW2425 (Brown) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Брюки FABLE CANVAS (Black)",
+      "price": 6993,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://fablestore.ru/upload/iblock/fc5/ipgab9s0wy9477nzu6gi4w7i3v4hz2yb.jpg",
+      "url": "https://fablestore.ru/catalog/man/pants/bryuki_fable_canvas_black/",
+      "audience": "male",
+      "available": null,
+      "description": "Брюки FABLE CANVAS (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
       "audienceStatus": "store-confirmed"
     },
@@ -600,20 +600,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Худи zip FABLE UNIFORM (Black)",
-      "price": 13990,
-      "currency": "RUB",
-      "color": "черный",
-      "image": "https://fablestore.ru/upload/iblock/38f/ggdpcf92yk9cc2rtjuxhhz6tf9lwed0l/8-_1_.jpg",
-      "url": "https://fablestore.ru/catalog/man/khudi/khudi_zip_fable_uniform_black/",
-      "audience": "male",
-      "available": null,
-      "description": "Худи zip FABLE UNIFORM (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "attributes": "Длина рукава: 53",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Худи zip FABLE UNIFORM NEW (Navi)",
       "price": 12900,
       "currency": "RUB",
@@ -720,16 +706,45 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Лонгслив FABLE FS32 (Grey)",
-      "price": 6320,
+      "name": "Худи zip FABLE UNIFORM (Grey Melange)",
+      "price": 11192,
       "currency": "RUB",
       "color": "серый",
-      "image": "https://fablestore.ru/upload/iblock/8d8/0dp1vtwxv0xfi1o42txcamogus1j0oob.jpg",
-      "url": "https://fablestore.ru/catalog/man/longsleeves/longsliv_fs32_grey/",
+      "image": "https://fablestore.ru/upload/iblock/722/20i06qaa2lql3ggr6hn10belqoyumnti.jpg",
+      "url": "https://fablestore.ru/catalog/man/khudi/khudi_zip_uniform_grey_melange/",
       "audience": "male",
       "available": null,
-      "description": "Лонгслив FABLE FS32 (Grey) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "description": "Худи zip FABLE UNIFORM (Grey Melange) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
+      "attributes": "Длина рукава: 53",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Футболка FABLE UNIFORM NEW (Navi)",
+      "price": 5500,
+      "currency": "RUB",
+      "color": "темно-синий",
+      "image": "https://fablestore.ru/upload/iblock/445/an94hcplqm8gwq1gz7kr24dlc4s000ol.jpg",
+      "url": "https://fablestore.ru/catalog/man/t-shirts/futbolka_fable_uniform_navi/",
+      "audience": "male",
+      "available": null,
+      "description": "Футболка FABLE UNIFORM NEW (Navi) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
+      "attributes": "Длина рукава: 19",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Пиджак FABLE KLASSIC (Black)",
+      "price": 12250,
+      "currency": "RUB",
+      "color": "черный",
+      "image": "https://fablestore.ru/upload/iblock/8e4/yc6761vs25kqzja467urchn2heiaef2w.jpg",
+      "url": "https://fablestore.ru/catalog/man/blazers/pidzhak_klassic_black/",
+      "audience": "male",
+      "available": null,
+      "description": "Пиджак FABLE KLASSIC (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
+      "attributes": "Длина рукава: 61",
       "audienceStatus": "store-confirmed"
     },
     {
@@ -783,6 +798,19 @@
       "description": "Лонгслив FABLE IMMORTAL (Grey) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
       "attributes": "Длина рукава: 53",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Лонгслив FABLE FS32 (Grey)",
+      "price": 6320,
+      "currency": "RUB",
+      "color": "серый",
+      "image": "https://fablestore.ru/upload/iblock/8d8/0dp1vtwxv0xfi1o42txcamogus1j0oob.jpg",
+      "url": "https://fablestore.ru/catalog/man/longsleeves/longsliv_fs32_grey/",
+      "audience": "male",
+      "available": null,
+      "description": "Лонгслив FABLE FS32 (Grey) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
       "audienceStatus": "store-confirmed"
     },
     {
@@ -1015,19 +1043,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Брюки FABLE FW2425 (Brown)",
-      "price": 5995,
-      "currency": "RUB",
-      "color": "коричневый",
-      "image": "https://fablestore.ru/upload/iblock/4a0/fam3o2yd517y8o2nfgcno3htdt2tvapo.jpg",
-      "url": "https://fablestore.ru/catalog/man/drop-001/bryuki_o-project_1_brown/",
-      "audience": "male",
-      "available": null,
-      "description": "Брюки FABLE FW2425 (Brown) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Брюки FABLE TRACK (Black)",
       "price": 11990,
       "currency": "RUB",
@@ -1038,20 +1053,6 @@
       "available": null,
       "description": "Брюки FABLE TRACK (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
-      "audienceStatus": "store-confirmed"
-    },
-    {
-      "name": "Футболка FABLE UNIFORM NEW (Navi)",
-      "price": 5500,
-      "currency": "RUB",
-      "color": "темно-синий",
-      "image": "https://fablestore.ru/upload/iblock/445/an94hcplqm8gwq1gz7kr24dlc4s000ol.jpg",
-      "url": "https://fablestore.ru/catalog/man/t-shirts/futbolka_fable_uniform_navi/",
-      "audience": "male",
-      "available": null,
-      "description": "Футболка FABLE UNIFORM NEW (Navi) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "attributes": "Длина рукава: 19",
       "audienceStatus": "store-confirmed"
     },
     {
@@ -1233,20 +1234,6 @@
       "audienceStatus": "store-confirmed"
     },
     {
-      "name": "Пиджак FABLE KLASSIC (Black)",
-      "price": 12250,
-      "currency": "RUB",
-      "color": "черный",
-      "image": "https://fablestore.ru/upload/iblock/8e4/yc6761vs25kqzja467urchn2heiaef2w.jpg",
-      "url": "https://fablestore.ru/catalog/man/blazers/pidzhak_klassic_black/",
-      "audience": "male",
-      "available": null,
-      "description": "Пиджак FABLE KLASSIC (Black) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
-      "source": "FABLE matched catalog and card",
-      "attributes": "Длина рукава: 61",
-      "audienceStatus": "store-confirmed"
-    },
-    {
       "name": "Пиджак FABLE KLASSIC (Beige)",
       "price": 12250,
       "currency": "RUB",
@@ -1256,6 +1243,20 @@
       "audience": "male",
       "available": null,
       "description": "Пиджак FABLE KLASSIC (Beige) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
+      "source": "FABLE matched catalog and card",
+      "attributes": "Длина рукава: 61",
+      "audienceStatus": "store-confirmed"
+    },
+    {
+      "name": "Пиджак FABLE KLASSIC (Brown)",
+      "price": 12250,
+      "currency": "RUB",
+      "color": "коричневый",
+      "image": "https://fablestore.ru/upload/iblock/171/ws1m1l608hpd2qzzy7sh6bcta3e3u2n9/8-_2_.jpg",
+      "url": "https://fablestore.ru/catalog/man/blazers/pidzhak_fable_klassic_brown/",
+      "audience": "male",
+      "available": null,
+      "description": "Пиджак FABLE KLASSIC (Brown) в широком ассортименте. FABLE — дерзкий крой, продуманные детали, акцент на текстуре и функциональности. Стиль для свободных и смелых.",
       "source": "FABLE matched catalog and card",
       "attributes": "Длина рукава: 61",
       "audienceStatus": "store-confirmed"
