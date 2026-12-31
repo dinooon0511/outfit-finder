@@ -578,7 +578,7 @@ function profile(){
  }
  stats.append(iconButton('edit','Изменить параметры',()=>editData('none'),'data-edit'));
  data.append(e('h2','Мои данные'),age,brandLogo(),stats);personal.append(choice,data);
- main.append(top,pair,personal);plan.replaceChildren(main)
+ main.append(top,pair,personal);const beta=window.PCLOVisualBeta?.control(identity?.id||'');if(beta)main.append(beta);plan.replaceChildren(main)
 }
 function renderPlans(){
  const page=box('subscription-layout'),hero=box('plan-art'),title=e('h1','P:CLO PRO');
@@ -2008,7 +2008,7 @@ function page(p){
 }
 $('about-app').onclick=()=>modal('О P:CLO',label('Бесплатно подбирай образы из магазинов, собирай капсулы и делись ими. Избранное остаётся в этом браузере.'),label('В PRO можно добавить свои вещи и выбирать образы дня. Первые 7 дней после регистрации — бесплатно, без карты.'),label(notice),btn('Открыть профиль',()=>{dlg.close();navigatePage('account')},'pcbtn dark'));
 
-window.PC={displayPhoto,photoRef:value=>photoRef.test(value||''),fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount,favoriteItemCard,favoriteFeedback:flash};
+window.PC={visualBetaOwner:()=>identity?.id||'',displayPhoto,photoRef:value=>photoRef.test(value||''),fit:localFit,direction:profileDirection,page,offer,total,completePublic,sharedReplace,personalFavorites,personalFavoriteCount,favoriteItemCard,favoriteFeedback:flash};
 $('nav-closet').onclick=()=>navigatePage('closet');$('nav-looks').onclick=()=>navigatePage('looks');
 for(const [id,m] of [['own','mine'],['mixed','mix']]){const button=$(id);if(button)button.onclick=()=>gate(()=>{mode=m;found=[];requestedKind='looks';navigatePage('looks')})}
 renderFavorites();
