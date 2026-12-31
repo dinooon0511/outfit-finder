@@ -19,10 +19,10 @@ jobs:
       TOKENIZERS_PARALLELISM: 'false'
       HF_HUB_DISABLE_XET: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
@@ -31,7 +31,7 @@ jobs:
       - run: python scripts/test_visual_pilot.py
       - run: python scripts/visual_pilot.py --manifest-only
       - run: python scripts/visual_pilot.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always() && !cancelled()
         with:
           name: pclo-visual-pilot-v4
