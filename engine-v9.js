@@ -1334,17 +1334,119 @@ function foundationPrice(products,season,preferences,classificationCache){
  for(const top of tops){if(!bottoms.length||top.price+bottoms[0].price>=best)break;for(const bottom of bottoms){const price=(Math.round(top.price*100)+Math.round(bottom.price*100))/100;if(price>=best)break;if(evaluate([top,bottom],'auto',season,price,prefs)){best=price;break}}}
  return Number.isFinite(best)?best:null
 }
+// V9.1: conservative evidence-based editorial ranking. Only the opted-in V9 worker invokes this.
+function createEditorial91(prefs,season,rt){
+ const cache=new WeakMap(),clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+ const direction=prefs.direction||'auto',modern=['auto','minimal','casual'].includes(direction)&&prefs.fit!=='regular';
+ const quiet=['auto','minimal','smart','classic','casual'].includes(direction)&&!['accent','bold'].includes(prefs.expression);
+ function traits(p){
+  if(!p)return {};if(cache.has(p))return cache.get(p);
+  const title=ownDescription(p.name),text=ownDescription([p.name,p.attributes&&typeof p.attributes==='object'?JSON.stringify(p.attributes):p.attributes,p.description].filter(Boolean).join(' '));
+  const f=facts26(p),ed=editorialFacts25(p),g=garment27(p),cut=garmentCut31(p),pass=passport29(p),q=rt.rank.get(p);
+  const knownShoe=/^(?:мокасин|лофер|кроссов|кед[ыа]|ботин|туфл|дерби|челси|сандал|сапог|sneakers?|loafers?|boots?|moccasins?)/i.test(title);
+  const role=knownShoe?'shoe':titleRole26(title);
+  const roleOK=validRole26(p)&&(!role||role===p.category||p.category==='layer'&&g.overshirt||['top','layer'].includes(role)&&['top','layer'].includes(p.category));
+  const big=pass.boldPrint||p.print_scale==='bold'||/крупн[а-я]* (?:контрастн[а-я]* )?(?:логотип|надпис|принт|рисунок)|(?:логотип|надпись|принт) (?:на всю грудь|по всему воротнику)|large.logo|bold.graphic|all.over.print/.test(text);
+  // A brand name by itself is not evidence of a logo; small embroidery is not a large print.
+  const small=/небольш[а-я]* логотип|маленьк[а-я]* логотип|small.logo|subtle.logo|тональн[а-я]* логотип/.test(text);
+  const graphic=big||!small&&(f.graphic||/с (?:принтом|надписью|графическим рисунком)|graphic.tee|logo.print/.test(text));
+  const logo=big||!small&&/логотип[а-я]* (?:на груди|на воротнике|по воротнику)|с логотипом|брендированн[а-я]* (?:воротник|надпись)|logo.print/.test(text);
+  const sportBottom=p.category==='bottom'&&(f.sport||p.subtype==='jogger'||/спортивн[а-я]* (?:брюк|штан)|джоггер|sweatpants|track.?pants/.test(text)||f.cuff&&/футер|флис|спортивн|трикотаж/.test(text));
+  const sportOuter=p.category==='outer'&&(f.training||/тренировочн[а-я]*|олимпийк|track.jacket|running.jacket|спортивн[а-я]* ветровк/.test(text)||/adidas|адидас/.test(title)&&/три полос|3.stripes|спортивн|олимпийк/.test(text));
+  const sportMid=p.category==='layer'&&['hoodie','sweatshirt'].includes(p.subtype);
+  const classicMid=p.category==='layer'&&['jumper','sweater','cardigan','turtleneck','polo'].includes(p.subtype)&&!graphic;
+  const tailored=p.category==='bottom'&&(f.formal||p.subtype==='tailored')||p.subtype==='blazer';
+  const narrow=p.category==='bottom'&&(cut.skinny||cut.close||cut.taper||f.narrow);
+  const roomy=!!(cut.roomy||p.category==='bottom'&&f.wide||/\bbaggy\b|багги/.test(title));
+  const straight=!narrow&&(cut.straight||f.straight);
+  const warm=!!f.warm,light=!!f.thin||p.category==='outer'&&/без утеплител|без утепления|неутеплен|uninsulated|lightweight insulation/.test(String([p.name,p.description,p.attributes].join(' ')).toLowerCase().split(/сочетайте|носите с|на модели также|wear with/)[0]);
+  const heavyWinter=p.category==='outer'&&!light&&(/зимн[а-я]* (?:куртк|пуховик|парка|пальто)|пуховик|down.filled|winter.jacket/.test(title)||/температур[а-я]*.{0,18}-(?:1[5-9]|[2-5]\d)/.test(text));
+  const shoeMass=pass.shoeMass,shoeSport=p.category==='shoe'&&(p.subtype==='sneaker'&&/бегов|running|training|трениров/.test(text));
+  const result={roleOK,big,graphic,logo,sportBottom,sportOuter,sportMid,classicMid,tailored,narrow,roomy,straight,cut,pass,warm,light,heavyWinter,shoeMass,shoeSport,q,hood:g.hood,overshirt:g.overshirt};
+  cache.set(p,result);return result;
+ }
+ function visual(p,capsule=false){
+  const q=traits(p).q;if(!q||!['auto','minimal','casual','smart','classic','street','utility'].includes(direction))return 0;
+  const [m,b,v]=q.scores,classic=['smart','classic'].includes(direction);
+  return capsule?clamp(.17*(b-75)+.12*(v-75)+(classic?0:.08*(m-75)),-9,9):
+   clamp((classic?.08*(b-75):.20*(m-75))+.06*(v-75)+(quiet?.06*(b-75):0)-(modern&&q.risk>=.65?2:0),-10,10);
+ }
+ function pre(p,capsule=false){
+  const a=traits(p);let n=visual(p,capsule);
+  if(modern&&p.category==='bottom')n+=a.narrow?-10:a.roomy?6:a.straight?5:0;
+  if(quiet||capsule)n-=a.big?10:a.graphic?6:a.logo?3:0;
+  if(quiet&&direction!=='casual'&&(a.sportBottom||a.sportOuter))n-=5;
+  if(p.category==='outer'){
+   if(season==='winter')n+=a.light?-12:a.warm?4:0;
+   if(season==='mid'&&prefs.temperature!=null&&prefs.temperature>=10&&a.heavyWinter)n-=10;
+   else if(season==='mid'&&prefs.temperature==null&&a.heavyWinter)n-=3;
+  }
+  return clamp(n,-22,18);
+ }
+ function review(items){
+  const t=items.find(p=>p.category==='top'),l=items.find(p=>p.category==='layer'),b=items.find(p=>p.category==='bottom'),o=items.find(p=>p.category==='outer'),s=items.find(p=>p.category==='shoe');
+  const T=traits(t),L=traits(l),B=traits(b),O=traits(o),S=traits(s),U=l?L:T;
+  // Deltas supplement the existing validated editorial quality, rather than replacing it.
+  let cohesion=0,silhouette=0,proportion=0,details=0,thermal=0;const rules=[];
+  const add=(axis,n,rule)=>{if(axis==='cohesion')cohesion+=n;else if(axis==='silhouette')silhouette+=n;else if(axis==='proportion')proportion+=n;else if(axis==='details')details+=n;else thermal+=n;rules.push('V91-'+rule)};
+  if(l&&b&&L.classicMid&&B.sportBottom)add('cohesion',-18,'sport-bottom-knit');
+  if(l&&o&&L.classicMid&&O.sportOuter)add('cohesion',-16,'training-shell-knit');
+  if(B.tailored&&O.sportOuter)add('cohesion',-18,'training-shell-tailoring');
+  if(B.sportBottom&&o&&O.tailored)add('cohesion',-12,'sport-tailoring');
+  if(B.sportBottom&&L.sportMid&&!O.sportOuter&&o&&O.pass?.role==='shell'&&O.tailored)add('cohesion',-8,'sport-formal-shell');
+  if(l&&B.sportBottom&&L.sportMid&&(!o||O.sportOuter))add('cohesion',5,'coherent-sport');
+  if(B.tailored&&S.shoeSport)add('cohesion',-8,'running-tailoring');
+  if(modern&&b){
+   if(B.narrow)add('silhouette',-12,'narrow-default');
+   else if(B.straight||B.roomy)add('silhouette',8,'modern-foundation');
+   if(B.narrow&&U.cut?.close)add('proportion',-12,'close-indoor');
+   if(B.roomy&&U.roomy&&U.pass?.length==='long')add('proportion',-10,'excess-indoor-volume');
+   if(B.roomy&&(U.cut?.short||U.cut?.regular||U.cut?.straight))add('proportion',6,'balanced-indoor');
+   if(B.narrow&&o&&O.roomy)add('proportion',-8,'top-heavy-outdoor');
+   if(B.narrow&&S.shoeMass==='chunky')add('proportion',-5,'narrow-chunky-shoe');
+   if(B.roomy&&o&&O.cut?.short)add('proportion',5,'balanced-outdoor');
+  }
+  if(t&&l&&T.roomy&&L.cut?.close)add('proportion',-12,'tight-over-roomy');
+  if(l&&o&&L.roomy&&O.cut?.close)add('proportion',-12,'tight-shell-over-roomy');
+  if(l&&o&&L.hood&&O.hood)add('proportion',-8,'double-hood');
+  if(l&&o&&L.overshirt&&O.cut?.close)add('proportion',-8,'overshirt-tight-shell');
+  const visible=[l||t,b,o,s].filter(Boolean).map(traits);
+  if(quiet){
+   for(const a of visible){if(a.big)add('details',-10,'bold-visible-print');else if(a.graphic)add('details',-6,'visible-print');else if(a.logo)add('details',-3,'visible-logo')}
+   // A hidden base is a smaller penalty, but should also work when the midlayer is removed.
+   if(t&&l&&(T.big||T.graphic))add('details',-5,'printed-base');
+  }
+  if(visible.filter(a=>a.big||a.graphic||a.logo).length>1)add('details',-9,'competing-details');
+  if(o&&season==='winter'){if(O.light)add('thermal',-18,'light-shell-winter');else if(O.warm)add('thermal',6,'warm-shell')}
+  if(o&&season==='mid'&&O.heavyWinter){if(prefs.temperature!=null&&prefs.temperature>=10)add('thermal',-14,'winter-shell-mild');else if(prefs.temperature==null)add('thermal',-4,'winter-shell-mid')}
+  // No invented fit or logo predictions: only exact catalog/visual score matches participate.
+  const garments=[l||t,b,o].filter(Boolean),rated=garments.filter(p=>traits(p).q);
+  const imageScore=rated.length?garments.reduce((n,p)=>n+visual(p),0)/garments.length:0;
+  const delta=clamp(.34*cohesion+.25*silhouette+.20*proportion+.14*details+.07*thermal+imageScore*.65,-22,14);
+  return {delta,rules,cohesion,silhouette,proportion,details,thermal,rated:rated.length};
+ }
+ return {traits,pre,review,valid:p=>traits(p).roleOK};
+}
+function visualCapsuleGuard91(base,pick,opts,rt){
+ if(!rt.active||!pick.changed)return pick;
+ const ed=createEditorial91(normalizePreferences(opts.preferences),opts.season==='any'?'mid':opts.season,rt);
+ const mean=c=>c.looks?.length?c.looks.reduce((n,o)=>n+ed.review(o.items).delta,0)/c.looks.length:0;
+ // Retain every existing capsule safety/price/coverage constraint and require coherent looks.
+ return mean(pick.chosen)+.25<mean(base)?{chosen:base,changed:false,reason:'v91_cohesion_guard'}:pick;
+}
 function generate(products,style,budget,season='any',previous=[],locked=[],minBudget=0,preferences,taste,onProgress,visualRuntime){const prefs=normalizePreferences(preferences),learnedWeights=tasteWeights(taste);
 if(!Number.isFinite(budget)||budget<=0)throw Error('Укажите положительный бюджет');
 if(!Number.isFinite(minBudget)||minBudget<0||minBudget>budget)throw Error('Некорректный диапазон бюджета');
 const effective=effectiveSeason(style,season),groups=catalogGroups(products.slice(0,20000).filter(p=>!Number.isFinite(p?.price)||p.price<=budget),prefs),seasonal=p=>seasonAllows(p,effective,prefs);
+const editorial91=visualRuntime?.active?createEditorial91(prefs,effective,visualRuntime):null;
 const lockedUrls=new Set(locked.map(p=>typeof p==='string'?p:p.url)),lockedByCategory=new Map();
-for(const url of lockedUrls){const p=Object.values(groups).flat().find(x=>x.url===url);if(!p||!seasonal(p)||lockedByCategory.has(p.category))return [];lockedByCategory.set(p.category,p)}
+for(const url of lockedUrls){const p=Object.values(groups).flat().find(x=>x.url===url);if(!p||!seasonal(p)||lockedByCategory.has(p.category)||editorial91&&!editorial91.valid(p))return [];lockedByCategory.set(p.category,p)}
 if([...lockedByCategory.values()].reduce((sum,p)=>sum+p.price,0)>budget)return [];
 const weights=new Map(),tasteScores=new Map();
 function cachedScore(cache,p,fn){if(!cache.has(p))cache.set(p,fn(p));return cache.get(p)}
 const weight=p=>cachedScore(weights,p,q=>preferenceWeight(q,prefs)),tasteScore=p=>cachedScore(tasteScores,p,q=>tasteAdjustment(q,learnedWeights,prefs));
-const lists=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.filter(p=>p.price<=budget&&seasonal(p)).sort((a,b)=>weight(b)-weight(a)||tasteScore(b)-tasteScore(a)||Number(b.style_tags.includes(style))-Number(a.style_tags.includes(style))||a.price-b.price)]));
+const lists=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.filter(p=>p.price<=budget&&seasonal(p)&&(!editorial91||editorial91.valid(p))).sort((a,b)=>weight(b)-weight(a)||tasteScore(b)-tasteScore(a)||Number(b.style_tags.includes(style))-Number(a.style_tags.includes(style))||a.price-b.price)]));
+const visualWeights91=new WeakMap();const visualWeight91=p=>{if(!visualWeights91.has(p))visualWeights91.set(p,weight(p)+editorial91.pre(p)*1.5);return visualWeights91.get(p)};
 // Generate clothing foundations first, then all permitted additions. Outerwear never replaces the foundation.
 const patterns=[];
 for(const base of [['top','bottom'],['layer','bottom']]){
@@ -1354,7 +1456,7 @@ for(const base of [['top','bottom'],['layer','bottom']]){
 if(effective!=='summer'){const extras=prefs.includeShoes?['outer','shoe']:['outer'];for(let mask=0;mask<(1<<extras.length);mask++)patterns.push(['top','layer','bottom',...extras.filter((_,i)=>mask&(1<<i))]);}
 const minimums=seasonalMinimums(groups,effective,prefs);
 const candidates=[],keys=new Set(previous.map(o=>outfitKey(o.items))),patternSeen=new Set();let seed=71+previous.length*7919;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
-function visit(items){if(preferences?.requirePersonal&&!items.some(p=>p.personal))return;if(items.reduce((v,p)=>v+p.price,0)>budget+.001)return;const key=outfitKey(items);if(keys.has(key))return;keys.add(key);const o=evaluate(items,style,effective,budget,prefs,learnedWeights);if(!o||o.total<minBudget)return;const detail=outfitDetails(o,minimums,effective,budget,prefs.includeShoes);detail.storeCount=outfitStoreCount(items);candidates.push(detail)}
+function visit(items){if(preferences?.requirePersonal&&!items.some(p=>p.personal))return;if(items.reduce((v,p)=>v+p.price,0)>budget+.001)return;const key=outfitKey(items);if(keys.has(key))return;keys.add(key);const o=evaluate(items,style,effective,budget,prefs,learnedWeights);if(!o||o.total<minBudget)return;if(editorial91){const e=editorial91.review(items);o.editorialQuality=Math.max(0,Math.min(100,o.editorialQuality+e.delta*.40));o.score=o.editorialQuality;o.styleScore+=e.delta;o.rules.push(...e.rules);o.visualEditorial={version:'9.1',delta:Math.round(e.delta*10)/10,rated:e.rated};}const detail=outfitDetails(o,minimums,effective,budget,prefs.includeShoes);detail.storeCount=outfitStoreCount(items);candidates.push(detail)}
 for(const [patternIndex,pattern] of patterns.entries()){onProgress?.({phase:'patterns',fraction:patternIndex/Math.max(1,patterns.length)*.7});if([...lockedByCategory.keys()].some(k=>!pattern.includes(k)))continue;const pk=pattern.slice().sort().join('|');if(patternSeen.has(pk))continue;patternSeen.add(pk);const pools=pattern.map(k=>lockedByCategory.has(k)?[lockedByCategory.get(k)]:lists[k]);if(pools.some(p=>!p.length))continue;const combinations=pools.reduce((n,p)=>n*p.length,1);if(combinations<=3500){const walk=(i,arr,total)=>{if(total>budget)return;if(i===pools.length){visit(arr);return}for(const p of pools[i])walk(i+1,[...arr,p],total+p.price)};walk(0,[],0)}else{
  // Sample owned anchors before the global top five are selected, even in a large store.
  if(preferences?.requirePersonal){
@@ -1369,8 +1471,9 @@ for(const [patternIndex,pattern] of patterns.entries()){onProgress?.({phase:'pat
  }
  // Explore both the affordable end and high-scoring garments before uniform sampling.
  const cheap=pools.map(a=>a.slice().sort((a,b)=>a.price-b.price).slice(0,6));
+ const visualPools=editorial91?pools.map(a=>a.slice().sort((x,y)=>visualWeight91(y)-visualWeight91(x)||x.price-y.price).slice(0,28)):null;
  for(let i=0;i<2800;i++){
-  const items=i<120?cheap.map(a=>a[Math.floor(rand()*a.length)]):pools.map(a=>a[Math.floor(rand()*(i<460?Math.min(14,a.length):a.length))]);
+  const items=i<120?cheap.map(a=>a[Math.floor(rand()*a.length)]):visualPools&&i<460&&i%2===0?visualPools.map(a=>a[Math.floor(rand()*a.length)]):pools.map(a=>a[Math.floor(rand()*(i<460?Math.min(14,a.length):a.length))]);
   visit(items)
  }
  // Shape-stratified sampling avoids only looking at the cheapest or dominant fit.
@@ -1426,8 +1529,8 @@ const history=previous.slice(-40),batchCounts=new Map(),modelHistory=new Map(),r
 for(const o of history)for(const p of o.items){const k=modelKey(p);modelHistory.set(k,(modelHistory.get(k)||0)+1)}
 const signature=o=>o.items.map(p=>modelKey(p)+'|'+p.color_family).sort().join('||');
 const oldSigs=new Set(history.map(signature)),selectedSigs=new Set();
-const visualShortlist=visualRuntime?.active?[]:null;while(selected.length<5&&candidates.length){
- let best=-1,bscore=-Infinity;const visualBest=[];
+while(selected.length<5&&candidates.length){
+ let best=-1,bscore=-Infinity;
  const priority=candidates.reduce((n,o)=>Math.max(n,o.priority),-Infinity);
  const same=candidates.filter(o=>o.priority===priority),bestQuality=same.reduce((n,o)=>Math.max(n,o.styleScore??o.score),-Infinity);
  // Never replace a strong combination with a severe mismatch just to obtain variety.
@@ -1438,10 +1541,13 @@ const visualShortlist=visualRuntime?.active?[]:null;while(selected.length<5&&can
  const minSeverity=good.reduce((n,o)=>Math.min(n,o.styleSeverity||0),Infinity);
  const coherent=good.filter(o=>(o.styleSeverity||0)===minSeverity);
  const novel=coherent.filter(o=>!oldSigs.has(signature(o))&&!selectedSigs.has(signature(o)));
- const comparable=novel.length?novel:coherent;
+ let comparable=novel.length?novel:coherent;
+ if(editorial91&&selected.length){const fresh=comparable.filter(o=>o.items.filter(p=>['bottom','outer'].includes(p.category)&&!lockedUrls.has(p.url)).every(p=>!batchCounts.has(modelKey(p))));const peak=comparable.reduce((n,o)=>Math.max(n,o.editorialQuality),0);const qualityFresh=fresh.filter(o=>o.editorialQuality>=peak-4);if(qualityFresh.length)comparable=qualityFresh;}
  // A mixed-store outfit wins only inside the already style-qualified, same-severity pool.
- const maxStores=comparable.reduce((n,o)=>Math.max(n,o.storeCount||1),1);
- const pool=new Set(comparable.filter(o=>(o.storeCount||1)===maxStores));
+ const bestComparable=comparable.reduce((n,o)=>Math.max(n,o.editorialQuality??0),0);
+ const qualified=editorial91?comparable.filter(o=>(o.editorialQuality??0)>=bestComparable-3):comparable;
+ const maxStores=qualified.reduce((n,o)=>Math.max(n,o.storeCount||1),1);
+ const pool=new Set(qualified.filter(o=>(o.storeCount||1)===maxStores));
  for(let i=0;i<candidates.length;i++){
   const o=candidates[i];if(!pool.has(o))continue;
   const unlocked=o.items.filter(p=>!lockedUrls.has(p.url));
@@ -1450,12 +1556,12 @@ const visualShortlist=visualRuntime?.active?[]:null;while(selected.length<5&&can
   for(const p of unlocked){const k=modelKey(p),used=batchCounts.get(k)||0;penalty+=used*used*(p.category==='outer'||p.category==='bottom'?62:p.category==='shoe'?18:35)+Math.min(4,modelHistory.get(k)||0)*(p.category==='outer'||p.category==='bottom'?18:10)+Math.min(4,counts.get(p.url)||0)*6}
   const valueBonus=8*(1-Math.min(1,o.total/budget));
   const rank=(o.styleScore??o.score)+valueBonus+o.shoeBonus+Math.min(2,o.storeCount-1)*2-penalty-70*overlap-12*Math.min(3,palettes.get(palette(o))||0)-9*Math.min(3,shapes.get(shape(o))||0)+(prefs.expression==='mix'&&o.mood===['base','detail','base','accent','detail'][selected.length]?6:0);
-  if(rank>bscore){best=i;bscore=rank}if(visualShortlist){const gain=visualRuntime.bonus(o,prefs);const v9rank=rank+gain*2;const last=visualBest[visualBest.length-1];if(visualBest.length<12||v9rank>last.score){visualBest.push({o,score:v9rank,rank});visualBest.sort((a,b)=>b.score-a.score);if(visualBest.length>12)visualBest.pop()}}
+  if(rank>bscore){best=i;bscore=rank}
  }
  if(best<0)break;
- if(visualShortlist)visualShortlist.push(visualBest.filter(v=>v.rank>=bscore-16).map(v=>v.o));const o=candidates.splice(best,1)[0];selected.push(o);history.push(o);selectedSigs.add(signature(o));for(const p of o.items){counts.set(p.url,(counts.get(p.url)||0)+1);const k=modelKey(p);batchCounts.set(k,(batchCounts.get(k)||0)+1)}palettes.set(palette(o),(palettes.get(palette(o))||0)+1);shapes.set(shape(o),(shapes.get(shape(o))||0)+1)
+ const o=candidates.splice(best,1)[0];selected.push(o);history.push(o);selectedSigs.add(signature(o));for(const p of o.items){counts.set(p.url,(counts.get(p.url)||0)+1);const k=modelKey(p);batchCounts.set(k,(batchCounts.get(k)||0)+1)}palettes.set(palette(o),(palettes.get(palette(o))||0)+1);shapes.set(shape(o),(shapes.get(shape(o))||0)+1)
 }
-return visualShortlist?visualRuntime.chooseBatch(selected,visualShortlist,prefs):selected}
+return selected}
 function replacementGroup(p){return ['top','layer'].includes(p.category)?'upper':p.category}
 function replacements(products,outfit,index,style,budget,season='any',minBudget=0,preferences,taste){const prefs=normalizePreferences(preferences),learnedWeights=tasteWeights(taste);
 if(!Number.isFinite(budget)||budget<=0||!Number.isFinite(minBudget)||minBudget<0||minBudget>budget||!outfit?.items?.[index])return [];
@@ -1479,5 +1585,5 @@ const ids=new Set(locked.map(p=>typeof p==='string'?p:p.url));
 if([...ids].some(url=>!outfit.items.some(p=>p.url===url)))return [];
 return generate(products,style,budget,season,[...previous,outfit],[...ids],minBudget,preferences,taste);
 }
-if(typeof module!=='undefined')module.exports={excludedAudience,passport29,subtype29,stylist29Review,stylist28Review,garment27,insulatingLayer27,layering27,titleRole26,validRole26,facts26,stylist26Review,editorialWeight26,editorialFacts25,stylist25Review,editorialStoreWeight25,layeringAllowed,nonClothingProduct,catalogSummary,STYLIST_ENGINE_VERSION,productIntelligence24,stylist24Review,prepareValue24,historyLook24,modelIdentity24,productIntelligence23,stylist23Review,prepareValue23,styleDNA22,stylist22Review,productCharacteristics,stylist21Review,guide,styleDirections,expressions,capsuleBase,fitEvidence,setStylistProfile,styleReview,classify,evaluate,generate,inspectProduct,replacements,outfitKey,rebuildWithLocks,normalizePreferences,normalizeTaste,updateTaste,tasteWeights,tasteAdjustment,seasonAllows,outfitDetails,seasonalMinimums,preferenceAllowed,preferenceWeight,productStore,minimumOutfitPrice};
+if(typeof module!=='undefined')module.exports={createEditorial91,visualCapsuleGuard91,excludedAudience,passport29,subtype29,stylist29Review,stylist28Review,garment27,insulatingLayer27,layering27,titleRole26,validRole26,facts26,stylist26Review,editorialWeight26,editorialFacts25,stylist25Review,editorialStoreWeight25,layeringAllowed,nonClothingProduct,catalogSummary,STYLIST_ENGINE_VERSION,productIntelligence24,stylist24Review,prepareValue24,historyLook24,modelIdentity24,productIntelligence23,stylist23Review,prepareValue23,styleDNA22,stylist22Review,productCharacteristics,stylist21Review,guide,styleDirections,expressions,capsuleBase,fitEvidence,setStylistProfile,styleReview,classify,evaluate,generate,inspectProduct,replacements,outfitKey,rebuildWithLocks,normalizePreferences,normalizeTaste,updateTaste,tasteWeights,tasteAdjustment,seasonAllows,outfitDetails,seasonalMinimums,preferenceAllowed,preferenceWeight,productStore,minimumOutfitPrice};
 

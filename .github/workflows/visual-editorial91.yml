@@ -1,0 +1,28 @@
+name: P:CLO V9.1 editorial release validation
+on:
+  push:
+    branches: [pclo-v91-editorial]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: node --check engine-v9.js && node --check visual-beta.js && node --check visual-beta-catalog-worker.js && node --check visual-beta-capsule-worker.js
+      - run: node tests/visual-editorial91.cjs
+      - run: node tests/visual-mass-workers.cjs
+      - run: node tests/mobile-selection.cjs
+      - run: node test-capsule.js
+      - run: python3 scripts/build_pages.py
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v91-editorial-report
+          path: v9-mass-integration-report.json
+          retention-days: 7
+          if-no-files-found: warn
