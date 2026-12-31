@@ -1,0 +1,106 @@
+name: P:CLO V7.5 Stockmann 500 + KANZLER all and one-pass A/B
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/v75-*','scripts/v75_*.py','scripts/visual-cohesion-v75.cjs','scripts/test-visual-cohesion-v75.cjs','.github/workflows/pclo-visual-v75.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pclo-v75-brand-analysis
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/pclo-visual-pilot-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v6
+        with:
+          name: v71-recovery
+          path: previous
+          run-id: 52958094072
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        with:
+          name: pclo-visual-pilot-v4
+          path: baseline
+          run-id: 52932671202
+          github-token: ${{ github.token }}
+      - run: pip install numpy==2.2.6 scikit-learn==1.8.0
+      - run: python -m py_compile scripts/v75_model.py scripts/v75_analyze.py
+      - run: node scripts/test-visual-cohesion-v75.cjs
+      - run: python scripts/v75_model.py
+      - run: node scripts/v75-prepare.cjs
+      - uses: actions/upload-artifact@v6
+        with:
+          name: v75-prepared
+          path: v75-prepared/
+          retention-days: 7
+  analyze:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0,1,2,3,4]
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v6
+        with:
+          name: v75-prepared
+          path: prepared
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.3 pillow==11.3.0 safetensors==0.5.3 sentencepiece==0.2.0 opencv-python-headless==4.11.0.86 numpy==2.2.6 requests==2.32.4 scikit-learn==1.8.0
+      - run: python scripts/v75_analyze.py --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v75-shard-${{ matrix.shard }}
+          path: v75-shard-output/
+          retention-days: 7
+          if-no-files-found: warn
+  compare:
+    needs: [prepare,analyze]
+    if: always() && !cancelled() && needs.prepare.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v6
+        with:
+          name: v75-prepared
+          path: prepared
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: v75-shard-*
+          path: all-shards
+      - run: node scripts/v75-compare.cjs
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v75-comparison
+          path: v75-output/
+          retention-days: 7
+          if-no-files-found: warn
