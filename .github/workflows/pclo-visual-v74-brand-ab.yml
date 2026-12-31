@@ -1,0 +1,27 @@
+name: P:CLO V7.4 Stockmann and KANZLER ranking A/B
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/visual-rank-v74.cjs','scripts/test-visual-rank-v74.cjs','scripts/v74-brand-ab.cjs','scripts/v74-brand-fixture.txt','.github/workflows/pclo-visual-v74-brand-ab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/pclo-visual-pilot-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: node scripts/test-visual-rank-v74.cjs
+      - run: node scripts/v74-brand-ab.cjs
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v74-brand-ab
+          path: v74-output/
+          retention-days: 7
+          if-no-files-found: warn
