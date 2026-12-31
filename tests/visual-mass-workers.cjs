@@ -18,7 +18,8 @@ function valid(a,b,budget){
  assert(b.filter(x=>x.complete).length>=a.filter(x=>x.complete).length);
  assert(b.every(x=>x.total<=budget&&new Set(x.items.map(p=>p.category)).size===x.items.length));
  const unique=x=>new Set(x.flatMap(l=>l.items.map(p=>p.url))).size;
- assert(unique(b)>=unique(a)); 
+ assert(unique(b)>=unique(a));
+ const bases=x=>new Set(x.map(o=>o.items.filter(p=>['bottom','top','layer'].includes(p.category)).map(p=>p.url).sort().join('|'))).size;assert(bases(b)>=bases(a)); 
 }
 (async()=>{
  // Loader-only exact coverage and failure tests over the actual full inventory.
@@ -46,8 +47,9 @@ function valid(a,b,budget){
  ]){
   const rows=stores.flatMap(s=>byStore[s]),args=['auto',budget,season,[],[],0,{includeShoes:false,direction:'minimal'},undefined];
   const t=performance.now(),a=E.generate(rows,...args),baseMs=performance.now()-t,b=await worker('visual-beta-catalog-worker.js').run({rows,args});
-  valid(a,b.result,budget);assert.equal(b.visualBeta.matched,stores.reduce((n,s)=>n+manifest.stores[s].count,0));
-  report.push({stores,season,baseline:a.filter(x=>x.complete).length,visual:b.result.filter(x=>x.complete).length,baseMs:Math.round(baseMs),visualMs:Math.round(b.ms),...b.visualBeta});
+  console.log('V91_CASE',JSON.stringify({stores,season,before:a.map(o=>o.items.map(p=>p.url)),after:b.result.map(o=>o.items.map(p=>p.url)),meta:b.visualBeta}));valid(a,b.result,budget);assert.equal(b.visualBeta.matched,stores.reduce((n,s)=>n+manifest.stores[s].count,0));
+  const assess=ls=>({meanQuality:ls.reduce((n,o)=>n+o.editorialQuality,0)/Math.max(1,ls.length),distinctItems:new Set(ls.flatMap(o=>o.items.map(p=>p.url))).size,bottoms:new Set(ls.flatMap(o=>o.items.filter(p=>p.category==='bottom').map(p=>p.url))).size,outers:new Set(ls.flatMap(o=>o.items.filter(p=>p.category==='outer').map(p=>p.url))).size,items:ls.map(o=>({price:o.total,items:o.items.map(p=>({name:p.name,category:p.category,url:p.url,image:p.image})),rules:o.rules.filter(r=>r.startsWith('V91-'))}))});
+  report.push({stores,season,baseline:a.filter(x=>x.complete).length,visual:b.result.filter(x=>x.complete).length,baseMs:Math.round(baseMs),visualMs:Math.round(b.ms),...b.visualBeta,before:assess(a),after:assess(b.result)});
  }
  const args=['auto',50000,'mid',[],[],0,{includeShoes:false,direction:'minimal'},undefined],base=E.generate(raw,...args),fallback=await worker('visual-beta-catalog-worker.js',{broken:true}).run({rows:raw,args});assert.deepEqual(fallback.result,JSON.parse(JSON.stringify(base)));
  const opts={season:'mid',budget:140000,count:10,limit:5,seed:901,maxMs:4000,preferences:{includeShoes:false,direction:'minimal'}},rows=[...byStore['stockmann.ru'],...raw],a=C.generateCapsules(rows,opts),b=await worker('visual-beta-capsule-worker.js').run({rows,opts});

@@ -17,7 +17,7 @@
  function visible(id){return invited||!!id&&selected?.owner===id}
  function message(){if(!last)return 'V9 · бета. Визуальные данные 28 магазинов. Начни новую подборку для проверки.';
   if(last.reason)return 'V9 · использован стабильный алгоритм: визуальные данные недоступны.';
-  return 'V9 · визуальные оценки: '+last.matched+' из '+last.total+' карточек (включая обувь) · '+(last.changed?'изменений: '+last.changed:'сохранён исходный результат')+'.';
+  return 'V9 · визуальные оценки: '+last.matched+' из '+last.total+' карточек (включая обувь) · '+(last.strategy==='v9.1'?'стилистический отбор V9.1, изменений '+last.changed:last.changed?'изменений: '+last.changed:'сохранён исходный результат')+'.';
  }
  function updateBanner(){
   const old=document.getElementById('pclo-visual-beta-banner');
