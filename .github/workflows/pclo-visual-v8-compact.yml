@@ -1,0 +1,37 @@
+name: P:CLO V8 price protection and compact passport validation
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/visual-compact-v8.cjs','scripts/test-visual-compact-v8.cjs','scripts/v8-price-replay.cjs','.github/workflows/pclo-visual-v8-compact.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v6
+        with:
+          name: v8-shadow
+          path: v8-input
+          run-id: 52973766089
+          github-token: ${{ github.token }}
+      - run: node scripts/test-visual-passport-v8.cjs
+      - run: node scripts/test-visual-compact-v8.cjs
+      - run: node scripts/visual-compact-v8.cjs v8-input/passport-sidecar.json v8-input/passport-compact.json
+      - run: node scripts/v8-price-replay.cjs
+      - uses: actions/upload-artifact@v6
+        with:
+          name: v8-compact
+          path: |
+            v8-input/passport-compact.json
+            v8-input/price-replay.json
+            scripts/visual-passport-v8.cjs
+            scripts/visual-compact-v8.cjs
+            scripts/test-visual-passport-v8.cjs
+            scripts/test-visual-compact-v8.cjs
+          retention-days: 7

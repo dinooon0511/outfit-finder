@@ -7,7 +7,7 @@ const choose=(t,patterns)=>{const a=Object.entries(patterns).filter(([k,re])=>re
 const explicitShoe=p=>/^\s*(?:мокасин|лофер|кроссов|кед[ыа]|ботин|туфл|дерби|челси|сандал|сапог|sneakers?|loafers?|boots?|moccasins?)/i.test(p.name||'');
 const attr=(value,source)=>({value,source:value===UNKNOWN?'unknown':source});
 function passport(p){
- const title=clean(p.name),a=clean(typeof p.attributes==='object'?JSON.stringify(p.attributes):p.attributes);
+ const title=clean(p.name).replace(/beverly hills polo club|polo ralph lauren|polo club/g,' '),a=clean(typeof p.attributes==='object'?JSON.stringify(p.attributes):p.attributes);
  // Descriptions frequently describe proposed styling, not the pictured garment.
  const t=title+' '+a;
  const bottom=p.category==='bottom';
@@ -24,6 +24,13 @@ function passport(p){
  const sleeveVolume=bottom?UNKNOWN:choose(t,{roomy:/объемн[а-я]* рукав|широк[а-я]* рукав|balloon.sleeve/,close:/узк[а-я]* рукав|slim.sleeve/});
  const values={width,shape,length,rise,shoulder,sleeve,collar,opening,pleats,structure,sleeveVolume,thighWidth:UNKNOWN,kneeWidth:UNKNOWN,hemWidth:UNKNOWN};
  return Object.fromEntries(Object.entries(values).map(([k,v])=>[k,attr(v,'explicit_catalog_text')]));
+}
+function priceSafe(base,c){
+ if(!base?.complete||!c?.complete||!Number.isFinite(base.total)||!Number.isFinite(c.total)||base.total<=0)return false;
+ if(c.total<=base.total*1.10)return true;
+ // Expensive replacements need genuinely more independent foundations, not permutations.
+ if(!Number.isFinite(base.distinctBaseCount)||!Number.isFinite(c.distinctBaseCount)||base.distinctBaseCount<=0||c.distinctBaseCount<=base.distinctBaseCount)return false;
+ return c.total/c.distinctBaseCount<=base.total/base.distinctBaseCount&&c.quality>=base.quality;
 }
 function createVisual(records=[],enabled=false){
  const rank=createRank(records.filter(r=>!explicitShoe(r)),enabled),profiles=new WeakMap(),memo=new WeakMap(),prior=new WeakMap();
@@ -58,7 +65,8 @@ function createVisual(records=[],enabled=false){
   return (.25*compatibility+.20*s.mean[1]+.20*s.mean[2]+.15*s.mean[0]+.10*roles)/.90;
  }
  function capsule(base,ranked,opts){
-  const a=chooseCapsule(base,ranked,rank,opts);if(!a.changed)return a;
+  const eligible=(ranked||[]).filter(c=>priceSafe(base,c));
+  const a=chooseCapsule(base,eligible,rank,opts);if(!a.changed)return a;
   const av=value(base),bv=value(a.chosen);if(av===null||bv===null||bv<av)return {chosen:base,changed:false,reason:'capsule_value_not_improved'};
   const mean=c=>c.looks?.length?c.looks.reduce((n,o)=>n+review(o.items,opts.preferences).points,0)/c.looks.length:0;
   if(mean(a.chosen)<mean(base)-.25)return {chosen:base,changed:false,reason:'cohesion_regression'};
@@ -78,4 +86,4 @@ function sidecar(records){
   const q=r.v75;out.items[r.id]={image:r.image,sha256:r.sha256,category:r.category,passport:passport(r),experimental:{scores:q.scores,risk:q.risk,width:q.width,shape:q.shape},source:'v75_frozen_photo_analysis'};
  }return out;
 }
-module.exports={VERSION,passport,explicitShoe,createVisual,patchEngine,sidecar};
+module.exports={VERSION,passport,explicitShoe,priceSafe,createVisual,patchEngine,sidecar};
