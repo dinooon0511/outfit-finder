@@ -1,0 +1,40 @@
+name: P:CLO visual pilot 500 (research only)
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/visual_pilot.py', 'scripts/test_visual_pilot.py', '.github/workflows/pclo-visual-pilot-v4.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pclo-visual-pilot-v4
+  cancel-in-progress: false
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.53.3 pillow==11.3.0 safetensors==0.5.3 sentencepiece==0.2.0 opencv-python-headless==4.11.0.86 numpy==2.2.6 requests==2.32.4
+      - run: python -m py_compile scripts/visual_pilot.py scripts/test_visual_pilot.py
+      - run: python scripts/test_visual_pilot.py
+      - run: python scripts/visual_pilot.py --manifest-only
+      - run: python scripts/visual_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: pclo-visual-pilot-v4
+          path: visual-pilot-output/
+          retention-days: 7
+          if-no-files-found: warn
