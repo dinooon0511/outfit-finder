@@ -1,0 +1,2 @@
+# V9.1 footwear and photo-role probe
+250 sampled public catalog photos: 120 footwear, 60 bottoms, 70 tops/layers/outerwear. Zero-shot relative scores for footwear type/mass, focal garment category and conspicuous logos. No reliable category correction or logo detector is asserted. Photos with complete styled outfits can be ambiguous. No production changes; validation with blind labels required before enabling any new characteristic. Existing TLS/access protections retained, no retries or paid APIs.

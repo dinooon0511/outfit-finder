@@ -1,0 +1,42 @@
+name: P:CLO V9.1 footwear and photo-role research
+on:
+  push:
+    branches: [pclo-v91-shoe-research]
+    paths: ['scripts/v91_photo_plan.cjs','scripts/v91_photo_probe.py','.github/workflows/v91-photo-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 14a48eb9834e537fb9f430b0e45ab8180d64183a
+          path: live
+          persist-credentials: false
+          sparse-checkout: |
+            catalogs
+            catalog-counts.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: node scripts/v91_photo_plan.cjs
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.3 pillow==11.3.0 safetensors==0.5.3 sentencepiece==0.2.0 opencv-python-headless==4.11.0.86 numpy==2.2.6 requests==2.32.4 scikit-learn==1.8.0
+      - run: python scripts/v91_photo_probe.py
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v91-photo-research
+          path: v91-pilot/
+          retention-days: 7
+          if-no-files-found: warn
