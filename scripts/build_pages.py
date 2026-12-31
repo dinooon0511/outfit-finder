@@ -12,7 +12,7 @@ if dist.exists():
 dist.mkdir()
 required = ('index.html', 'marketing.html', 'engine.js', 'capsule-engine.js', 'capsule-worker.js',
             'auto-brands.js', 'catalog-worker.js', 'worker-config.js', 'account-sync.js', 'templates.js', 'personal.js',
-            'personal-worker.js', 'security-config.js', 'personal.css', 'mobile.css', 'pclo.css', 'supabase.min.js',
+            'personal-worker.js', 'visual-beta.js', 'visual-beta-catalog-worker.js', 'visual-beta-capsule-worker.js', 'visual-beta-data.js', 'engine-v9.js', 'visual-runtime-v9.js', 'visual-beta-records.json', 'security-config.js', 'personal.css', 'mobile.css', 'pclo.css', 'supabase.min.js',
             'supabase-LICENSE.txt', 'catalog-counts.json', 'image-engine.js', 'affiliate-links.js', 'multibrand-config.js', 'gdeslon-stores.js', 'multibrand.js', '_headers')
 for name in required:
     source = root / name
@@ -40,7 +40,7 @@ for name in ('demo.json', 'favicon.ico'):
 import hashlib
 import re
 runtime_names = ('engine.js', 'capsule-engine.js', 'auto-brands.js', 'catalog-worker.js', 'capsule-worker.js',
-                 'personal.js', 'personal-worker.js')
+                 'personal.js', 'personal-worker.js', 'visual-beta.js', 'visual-beta-catalog-worker.js', 'visual-beta-capsule-worker.js', 'visual-beta-data.js', 'engine-v9.js', 'visual-runtime-v9.js')
 revision = hashlib.sha256(b''.join((root / name).read_bytes() for name in runtime_names)).hexdigest()[:12]
 runtime_alias = {name: name[:-3] + '.' + revision + '.js' for name in runtime_names}
 def version_runtime(source):

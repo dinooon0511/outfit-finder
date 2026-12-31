@@ -21,3 +21,6 @@
   Cache-Control: no-store, max-age=0, must-revalidate
 /catalogs/superstep.ru.json
   Cache-Control: no-store, max-age=0, must-revalidate
+
+/visual-beta-records.json
+  Cache-Control: no-store, max-age=0, must-revalidate
