@@ -1,0 +1,84 @@
+name: P:CLO V9 catalog inventory and bounded visual wave
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/catalog-v9-plan.cjs','scripts/catalog_v9_wave.py','.github/workflows/pclo-v9-catalog.yml']
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Max new or expired records to verify (1–600)
+        type: number
+        default: 300
+      previous_run:
+        description: Prior V9 catalog run ID for resume; blank for first run
+        type: string
+        default: ''
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pclo-v9-catalog
+  cancel-in-progress: false
+jobs:
+  wave:
+    if: github.ref == 'refs/heads/pclo-visual-pilot-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CATALOG_COMMIT: 9b97ba4763df4cc08e016100b6fa9e739d811e6a
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_XET: '1'
+      WAVE_LIMIT: ${{ inputs.limit || 300 }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 9b97ba4763df4cc08e016100b6fa9e739d811e6a
+          path: live
+          persist-credentials: false
+          sparse-checkout: |
+            catalogs
+            catalog-counts.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: node scripts/catalog-v9-plan.cjs
+      - uses: actions/download-artifact@v6
+        with:
+          name: v75-prepared
+          path: prepared
+          run-id: 52968697308
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        with:
+          name: v8-shadow
+          path: fresh
+          run-id: 52974379828
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        with:
+          name: v71-recovery
+          path: previous
+          run-id: 52958094072
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        if: inputs.previous_run != ''
+        with:
+          name: v9-catalog-wave
+          path: resume
+          run-id: ${{ inputs.previous_run }}
+          github-token: ${{ github.token }}
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.3 pillow==11.3.0 safetensors==0.5.3 sentencepiece==0.2.0 opencv-python-headless==4.11.0.86 numpy==2.2.6 requests==2.32.4 scikit-learn==1.8.0
+      - run: python scripts/catalog_v9_wave.py --limit "$WAVE_LIMIT"
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v9-catalog-wave
+          path: v9-catalog/
+          retention-days: 7
+          if-no-files-found: warn
