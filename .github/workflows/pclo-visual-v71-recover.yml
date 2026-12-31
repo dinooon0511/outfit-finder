@@ -1,0 +1,63 @@
+name: P:CLO V7.1 recover transient photos
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/v71_recover.py','scripts/test_v71_recover.py','.github/workflows/pclo-visual-v71-recover.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pclo-v71-recover
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/pclo-visual-pilot-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v6
+        with:
+          name: v71-prepared
+          path: prepared
+          run-id: 52953320175
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        with:
+          name: v71-comparison
+          path: previous
+          run-id: 52953320175
+          github-token: ${{ github.token }}
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.3 pillow==11.3.0 safetensors==0.5.3 sentencepiece==0.2.0 opencv-python-headless==4.11.0.86 numpy==2.2.6 requests==2.32.4
+      - run: python -m py_compile scripts/v71_recover.py scripts/test_v71_recover.py
+      - run: python scripts/test_v71_recover.py
+      - run: python scripts/v71_recover.py
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v71-recovery
+          path: v71-recovery/
+          retention-days: 7
+          if-no-files-found: warn
+  coverage:
+    needs: recover
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: v71-recovery
+          path: recovery
+      - run: python -c 'import json; d=json.load(open("recovery/summary.json")); print("Coverage",d["unique_processed"],"/500"); assert d["coverage_gate"], "Coverage below 450/500; benchmark recovery succeeded technically, coverage gate not met"'
