@@ -1,0 +1,55 @@
+name: V9 mass shard worker
+on:
+  workflow_call:
+    inputs:
+      shard:
+        required: true
+        type: string
+      previous:
+        required: false
+        default: ''
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_XET: '1'
+      SHARD: ${{ inputs.shard }}
+      PREVIOUS: ${{ inputs.previous }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v6
+        with:
+          name: v9-mass-plan
+          path: mass-plan
+      - uses: actions/download-artifact@v6
+        with:
+          name: v9-mass-model
+          path: prepared
+      - uses: actions/download-artifact@v6
+        if: inputs.previous != ''
+        with:
+          name: v9-mass-shard-${{ inputs.previous }}
+          path: prior
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.3 pillow==11.3.0 safetensors==0.5.3 sentencepiece==0.2.0 opencv-python-headless==4.11.0.86 numpy==2.2.6 requests==2.32.4 scikit-learn==1.8.0
+      - run: python scripts/catalog_v9_mass_shard.py --shard "$SHARD" --previous "$PREVIOUS"
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v9-mass-shard-${{ inputs.shard }}
+          path: mass-shard/
+          retention-days: 7
+          if-no-files-found: warn
