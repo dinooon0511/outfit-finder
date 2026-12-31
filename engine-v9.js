@@ -1355,7 +1355,7 @@ function createEditorial91(prefs,season,rt){
   const sportOuter=p.category==='outer'&&(f.training||/тренировочн[а-я]*|олимпийк|track.jacket|running.jacket|спортивн[а-я]* ветровк/.test(text)||/adidas|адидас/.test(title)&&/три полос|3.stripes|спортивн|олимпийк/.test(text));
   const sportMid=p.category==='layer'&&['hoodie','sweatshirt'].includes(p.subtype);
   const classicMid=p.category==='layer'&&['jumper','sweater','cardigan','turtleneck','polo'].includes(p.subtype)&&!graphic;
-  const tailored=p.category==='bottom'&&(f.formal||p.subtype==='tailored')||p.subtype==='blazer';
+  const tailored=(p.category==='bottom'||p.category==='outer')&&f.formal||p.subtype==='tailored'||p.subtype==='blazer';
   const narrow=p.category==='bottom'&&(cut.skinny||cut.close||cut.taper||f.narrow);
   const roomy=!!(cut.roomy||p.category==='bottom'&&f.wide||/\bbaggy\b|багги/.test(title));
   const straight=!narrow&&(cut.straight||f.straight);
@@ -1445,7 +1445,7 @@ if([...lockedByCategory.values()].reduce((sum,p)=>sum+p.price,0)>budget)return [
 const weights=new Map(),tasteScores=new Map();
 function cachedScore(cache,p,fn){if(!cache.has(p))cache.set(p,fn(p));return cache.get(p)}
 const weight=p=>cachedScore(weights,p,q=>preferenceWeight(q,prefs)),tasteScore=p=>cachedScore(tasteScores,p,q=>tasteAdjustment(q,learnedWeights,prefs));
-const lists=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.filter(p=>p.price<=budget&&seasonal(p)&&(!editorial91||editorial91.valid(p))).sort((a,b)=>weight(b)-weight(a)||tasteScore(b)-tasteScore(a)||Number(b.style_tags.includes(style))-Number(a.style_tags.includes(style))||a.price-b.price)]));
+const lists=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.filter(p=>p.price<=budget&&seasonal(p)).sort((a,b)=>weight(b)-weight(a)||tasteScore(b)-tasteScore(a)||Number(b.style_tags.includes(style))-Number(a.style_tags.includes(style))||a.price-b.price)]));
 const visualWeights91=new WeakMap();const visualWeight91=p=>{if(!visualWeights91.has(p))visualWeights91.set(p,weight(p)+editorial91.pre(p)*1.5);return visualWeights91.get(p)};
 // Generate clothing foundations first, then all permitted additions. Outerwear never replaces the foundation.
 const patterns=[];
@@ -1455,8 +1455,8 @@ for(const base of [['top','bottom'],['layer','bottom']]){
 }
 if(effective!=='summer'){const extras=prefs.includeShoes?['outer','shoe']:['outer'];for(let mask=0;mask<(1<<extras.length);mask++)patterns.push(['top','layer','bottom',...extras.filter((_,i)=>mask&(1<<i))]);}
 const minimums=seasonalMinimums(groups,effective,prefs);
-const candidates=[],keys=new Set(previous.map(o=>outfitKey(o.items))),patternSeen=new Set();let seed=71+previous.length*7919;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
-function visit(items){if(preferences?.requirePersonal&&!items.some(p=>p.personal))return;if(items.reduce((v,p)=>v+p.price,0)>budget+.001)return;const key=outfitKey(items);if(keys.has(key))return;keys.add(key);const o=evaluate(items,style,effective,budget,prefs,learnedWeights);if(!o||o.total<minBudget)return;if(editorial91){const e=editorial91.review(items);o.editorialQuality=Math.max(0,Math.min(100,o.editorialQuality+e.delta*.40));o.score=o.editorialQuality;o.styleScore+=e.delta;o.rules.push(...e.rules);o.visualEditorial={version:'9.1',delta:Math.round(e.delta*10)/10,rated:e.rated};}const detail=outfitDetails(o,minimums,effective,budget,prefs.includeShoes);detail.storeCount=outfitStoreCount(items);candidates.push(detail)}
+const candidates=[],visualPlans91=[],keys=new Set(previous.map(o=>outfitKey(o.items))),patternSeen=new Set();let seed=71+previous.length*7919;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+function visit(items){if(editorial91&&items.some(p=>!editorial91.valid(p)))return;if(preferences?.requirePersonal&&!items.some(p=>p.personal))return;if(items.reduce((v,p)=>v+p.price,0)>budget+.001)return;const key=outfitKey(items);if(keys.has(key))return;keys.add(key);const o=evaluate(items,style,effective,budget,prefs,learnedWeights);if(!o||o.total<minBudget)return;const detail=outfitDetails(o,minimums,effective,budget,prefs.includeShoes);detail.storeCount=outfitStoreCount(items);candidates.push(detail)}
 for(const [patternIndex,pattern] of patterns.entries()){onProgress?.({phase:'patterns',fraction:patternIndex/Math.max(1,patterns.length)*.7});if([...lockedByCategory.keys()].some(k=>!pattern.includes(k)))continue;const pk=pattern.slice().sort().join('|');if(patternSeen.has(pk))continue;patternSeen.add(pk);const pools=pattern.map(k=>lockedByCategory.has(k)?[lockedByCategory.get(k)]:lists[k]);if(pools.some(p=>!p.length))continue;const combinations=pools.reduce((n,p)=>n*p.length,1);if(combinations<=3500){const walk=(i,arr,total)=>{if(total>budget)return;if(i===pools.length){visit(arr);return}for(const p of pools[i])walk(i+1,[...arr,p],total+p.price)};walk(0,[],0)}else{
  // Sample owned anchors before the global top five are selected, even in a large store.
  if(preferences?.requirePersonal){
@@ -1471,9 +1471,9 @@ for(const [patternIndex,pattern] of patterns.entries()){onProgress?.({phase:'pat
  }
  // Explore both the affordable end and high-scoring garments before uniform sampling.
  const cheap=pools.map(a=>a.slice().sort((a,b)=>a.price-b.price).slice(0,6));
- const visualPools=editorial91?pools.map(a=>a.slice().sort((x,y)=>visualWeight91(y)-visualWeight91(x)||x.price-y.price).slice(0,28)):null;
+ if(editorial91)visualPlans91.push(pools);
  for(let i=0;i<2800;i++){
-  const items=i<120?cheap.map(a=>a[Math.floor(rand()*a.length)]):visualPools&&i<460&&i%2===0?visualPools.map(a=>a[Math.floor(rand()*a.length)]):pools.map(a=>a[Math.floor(rand()*(i<460?Math.min(14,a.length):a.length))]);
+  const items=i<120?cheap.map(a=>a[Math.floor(rand()*a.length)]):pools.map(a=>a[Math.floor(rand()*(i<460?Math.min(14,a.length):a.length))]);
   visit(items)
  }
  // Shape-stratified sampling avoids only looking at the cheapest or dominant fit.
@@ -1520,7 +1520,22 @@ if(new Set(Object.values(lists).flat().map(hostOf)).size>1){
   }
  }
 }
-const selected=[],counts=new Map(),palettes=new Map(),shapes=new Map();
+// Preserve the original search and select a reference batch from exactly its candidates.
+const originalCandidates91=editorial91?candidates.slice():null;
+if(editorial91){
+ let extraSeed=191+previous.length*7919;const extraRand=()=>((extraSeed=Math.imul(extraSeed,1664525)+1013904223|0)>>>0)/4294967296;
+ const sorted91=new WeakMap();
+ const preferred91=a=>{if(!sorted91.has(a))sorted91.set(a,a.filter(p=>editorial91.valid(p)).slice().sort((x,y)=>visualWeight91(y)-visualWeight91(x)||x.price-y.price).slice(0,40));return sorted91.get(a)};
+ for(const pools of visualPlans91){const top=pools.map(preferred91);if(top.some(a=>!a.length))continue;for(let i=0;i<180;i++)visit(top.map(a=>a[Math.floor(extraRand()*a.length)]))}
+}
+const adjusted91=new WeakMap(),original91=new WeakMap();
+function adjusted(o){
+ if(!editorial91)return o;
+ if(!adjusted91.has(o)){const e=editorial91.review(o.items),q=Math.max(0,Math.min(100,o.editorialQuality+e.delta*.4));const x={...o,editorialQuality:q,score:q,styleScore:o.styleScore+e.delta,rules:[...o.rules,...e.rules],visualEditorial:{version:'9.1',delta:Math.round(e.delta*10)/10,rated:e.rated}};adjusted91.set(o,x);original91.set(x,o)}
+ return adjusted91.get(o)
+}
+function select91(candidates,enhanced){
+ const selected=[],counts=new Map(),palettes=new Map(),shapes=new Map();
 const palette=o=>[...new Set(o.items.flatMap(p=>p.colors||[p.color_family]))].sort().join('|');
 const shape=o=>o.items.map(p=>p.subtype+' '+p.fit+' '+(p.leg_shape||'')+' '+(p.length||'')).sort().join('|');
 for(const o of previous){for(const p of o.items)counts.set(p.url,(counts.get(p.url)||0)+1);palettes.set(palette(o),(palettes.get(palette(o))||0)+1);shapes.set(shape(o),(shapes.get(shape(o))||0)+1)}
@@ -1542,10 +1557,10 @@ while(selected.length<5&&candidates.length){
  const coherent=good.filter(o=>(o.styleSeverity||0)===minSeverity);
  const novel=coherent.filter(o=>!oldSigs.has(signature(o))&&!selectedSigs.has(signature(o)));
  let comparable=novel.length?novel:coherent;
- if(editorial91&&selected.length){const fresh=comparable.filter(o=>o.items.filter(p=>['bottom','outer'].includes(p.category)&&!lockedUrls.has(p.url)).every(p=>!batchCounts.has(modelKey(p))));const peak=comparable.reduce((n,o)=>Math.max(n,o.editorialQuality),0);const qualityFresh=fresh.filter(o=>o.editorialQuality>=peak-4);if(qualityFresh.length)comparable=qualityFresh;}
+ if(enhanced&&selected.length){const fresh=comparable.filter(o=>o.items.filter(p=>['bottom','outer'].includes(p.category)&&!lockedUrls.has(p.url)).every(p=>!batchCounts.has(modelKey(p))));const peak=comparable.reduce((n,o)=>Math.max(n,o.editorialQuality),0);const qualityFresh=fresh.filter(o=>o.editorialQuality>=peak-4);if(qualityFresh.length)comparable=qualityFresh;}
  // A mixed-store outfit wins only inside the already style-qualified, same-severity pool.
  const bestComparable=comparable.reduce((n,o)=>Math.max(n,o.editorialQuality??0),0);
- const qualified=editorial91?comparable.filter(o=>(o.editorialQuality??0)>=bestComparable-3):comparable;
+ const qualified=enhanced?comparable.filter(o=>(o.editorialQuality??0)>=bestComparable-4):comparable;
  const maxStores=qualified.reduce((n,o)=>Math.max(n,o.storeCount||1),1);
  const pool=new Set(qualified.filter(o=>(o.storeCount||1)===maxStores));
  for(let i=0;i<candidates.length;i++){
@@ -1562,6 +1577,38 @@ while(selected.length<5&&candidates.length){
  const o=candidates.splice(best,1)[0];selected.push(o);history.push(o);selectedSigs.add(signature(o));for(const p of o.items){counts.set(p.url,(counts.get(p.url)||0)+1);const k=modelKey(p);batchCounts.set(k,(batchCounts.get(k)||0)+1)}palettes.set(palette(o),(palettes.get(palette(o))||0)+1);shapes.set(shape(o),(shapes.get(shape(o))||0)+1)
 }
 return selected}
+if(!editorial91)return select91(candidates,false);
+const reference=select91(originalCandidates91,false),visualCandidates=candidates.map(adjusted),baseline=reference.map(adjusted);
+const modernBatch=select91(visualCandidates.slice(),true);
+const shapeKey=p=>modelIdentity24(p),signature91=o=>outfitKey(o.items);
+const foundation91=o=>o.items.filter(p=>['top','layer','bottom'].includes(p.category)).map(p=>p.url).sort().join('|');
+const cardinal=(ls,c,model=false)=>new Set(ls.flatMap(o=>o.items.filter(p=>!c||p.category===c).map(p=>model?shapeKey(p):p.url))).size;
+const countComplete=ls=>ls.filter(o=>o.complete).length;
+const metrics=ls=>({n:ls.length,complete:countComplete(ls),unique:cardinal(ls),models:cardinal(ls,null,true),bottom:cardinal(ls,'bottom',true),outer:cardinal(ls,'outer',true),bases:new Set(ls.map(foundation91)).size,quality:ls.reduce((n,o)=>n+o.editorialQuality,0),raw:ls.reduce((n,o)=>n+(original91.get(o)||o).editorialQuality,0)});
+const a=metrics(baseline);
+function safe(ls){
+ if(new Set(ls.map(signature91)).size!==ls.length)return false;
+ const b=metrics(ls);
+ return b.n>=a.n&&b.complete>=a.complete&&b.unique>=a.unique&&b.models>=a.models&&b.bottom>=a.bottom&&b.outer>=a.outer&&b.bases>=a.bases&&b.raw>=a.raw-2*ls.length&&b.quality>=a.quality-.01
+}
+let final=baseline,mode='reference';
+if(safe(modernBatch)){final=modernBatch;mode='editorial'}
+else{
+ // Reuse already evaluated candidates; no second combinatorial search.
+ // Improve a slot only when the entire batch preserves its coverage and diversity.
+ const ordered=visualCandidates.slice().sort((a,b)=>b.editorialQuality-a.editorialQuality||b.styleScore-a.styleScore);
+ final=baseline.slice();
+ for(let i=0;i<final.length;i++){
+  const old=final[i],oldRaw=original91.get(old)||old;let tried=0;
+  for(const alt of ordered){
+   if(alt.priority!==old.priority||alt.complete!==old.complete||alt.styleSeverity>old.styleSeverity||(original91.get(alt)||alt).editorialQuality<oldRaw.editorialQuality-3||alt.editorialQuality<old.editorialQuality+.35||alt.total>old.total*1.10||signature91(alt)===signature91(old))continue;
+   if(++tried>96)break;
+   const proposal=final.slice();proposal[i]=alt;if(!safe(proposal))continue;final=proposal;mode='guarded_editorial';break
+  }
+ }
+}
+visualRuntime.editorialReport={strategy:mode,changed:final.filter(o=>!reference.some(p=>signature91(p)===signature91(o))).length,reference:metrics(baseline),result:metrics(final)};
+return final}
 function replacementGroup(p){return ['top','layer'].includes(p.category)?'upper':p.category}
 function replacements(products,outfit,index,style,budget,season='any',minBudget=0,preferences,taste){const prefs=normalizePreferences(preferences),learnedWeights=tasteWeights(taste);
 if(!Number.isFinite(budget)||budget<=0||!Number.isFinite(minBudget)||minBudget<0||minBudget>budget||!outfit?.items?.[index])return [];
