@@ -1,0 +1,30 @@
+name: P:CLO V9 isolated worker integration
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/staging-v9/**','scripts/test-staging-v9.cjs','.github/workflows/pclo-v9-staging.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v6
+        with:
+          name: v9-release-candidate
+          path: rc3
+          run-id: 52979473146
+          github-token: ${{ github.token }}
+      - run: node scripts/test-staging-v9.cjs
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v9-staging-workers
+          path: staging-v9/
+          retention-days: 7
+          if-no-files-found: warn
