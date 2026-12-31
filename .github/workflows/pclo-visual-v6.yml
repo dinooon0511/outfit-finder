@@ -1,0 +1,53 @@
+name: P:CLO V6 hybrid benchmark (100 products)
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/visual_v6.py','scripts/test_visual_v6.py','.github/workflows/pclo-visual-v6.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pclo-visual-v6
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/pclo-visual-pilot-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v6
+        with:
+          name: pclo-visual-pilot-v4
+          path: baseline
+          run-id: 52932671202
+          github-token: ${{ github.token }}
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.3 pillow==11.3.0 safetensors==0.5.3 sentencepiece==0.2.0 opencv-python-headless==4.11.0.86 numpy==2.2.6 requests==2.32.4
+      - run: python -m py_compile scripts/visual_v6.py scripts/test_visual_v6.py
+      - run: python scripts/test_visual_v6.py
+      - uses: actions/cache@v4
+        with:
+          path: v6-cache.sqlite
+          key: pclo-v6-features-${{ github.run_id }}
+          restore-keys: |
+            pclo-v6-features-
+      - run: python scripts/visual_v6.py
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: pclo-visual-v6-100
+          path: v6-output/
+          retention-days: 7
+          if-no-files-found: warn
