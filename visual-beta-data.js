@@ -37,8 +37,8 @@
   const groups=new Map(),seen=new Set(),now=Date.now();
   for(const p of rows){
    if(!p||p.personal||typeof p.url!=='string'||seen.has(p.url))continue;seen.add(p.url);
-   const c=g.classify(p);if(!c||!cats.has(c.category))continue;meta.total++;
-   const h=host(p.url);if(!h)continue;if(!groups.has(h))groups.set(h,[]);groups.get(h).push({p,category:c.category});
+   if(typeof p.image!=='string'||!p.image.startsWith('https://')||p.available===false)continue;
+   const h=host(p.url);if(!h)continue;meta.total++;if(!groups.has(h))groups.set(h,[]);groups.get(h).push(p);
   }
   if(!groups.size)return off('no_matches');
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),6500),picked=[];
@@ -51,8 +51,9 @@
     const h=hosts[cursor++],map=await store(h,m,ctl.signal);
     if(!map){meta.storesUnavailable++;continue}
     meta.storesLoaded++;
-    for(const {p,category} of groups.get(h)){
-     const r=map.get(p.url);if(r&&r.image===p.image&&r.category===category&&validTime(r.verifiedAt,now))picked.push(r);
+    for(const p of groups.get(h)){
+     // Exact catalog identity here; the existing rank.get also requires the final classified category.
+     const r=map.get(p.url);if(r&&r.image===p.image&&validTime(r.verifiedAt,now))picked.push(r);
     }
    }}
    await Promise.all(Array.from({length:Math.min(4,hosts.length)},pull));meta.storesUnavailable+=hosts.length-cursor;

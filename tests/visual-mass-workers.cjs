@@ -33,6 +33,8 @@ function valid(a,b,budget){
  const raw=byStore['kanzler-style.ru'],w=worker('visual-beta-catalog-worker.js');
  assert.equal((await w.ctx.PCLOVisualBetaData.runtime(raw.map(p=>({...p,image:p.image+'?changed'})))).meta.matched,0);
  assert.equal((await w.ctx.PCLOVisualBetaData.runtime(raw.map(p=>({...p,personal:true})))).meta.matched,0);
+ const match=raw.find(p=>E.classify(p)&&manifest.stores['kanzler-style.ru']&&p.image&&p.available!==false&&E.classify(p).category!=='shoe');
+ const r=await w.ctx.PCLOVisualBetaData.runtime([match]);assert.equal(r.meta.matched,1);const c=E.classify(match);assert(r.rt.rank.get(c));assert.equal(r.rt.rank.get({...c,category:c.category==='bottom'?'top':'bottom'}),null);assert.equal(r.rt.rank.get({...c,personal:true}),null);
  const old=worker('visual-beta-catalog-worker.js',{alter:(u,d)=>{if(d.records)d.records.forEach(r=>r[6]-=8*86400);return d}});
  assert.equal((await old.ctx.PCLOVisualBetaData.runtime(raw)).meta.matched,0);
  const partial=worker('visual-beta-catalog-worker.js',{alter:(u,d)=>u.endsWith('/kanzler-style.ru.json')?{...d,model:'other'}:d});

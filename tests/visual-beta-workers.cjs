@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+if(fs.existsSync('visual-v9-mass/manifest.json')&&JSON.parse(fs.readFileSync('visual-v9-mass/manifest.json','utf8')).beta){require('./visual-mass-workers.cjs');return;}
 const E=require('../engine.js'),C=require('../capsule-engine.js'),read=f=>JSON.parse(fs.readFileSync(f,'utf8')),d=read('visual-beta-records.json');
 const root=process.cwd(),all=[],ids=new Set(d.records.map(r=>r.url)),seen=new Set();
 for(const store of ['stockmann.ru','kanzler-style.ru']){
