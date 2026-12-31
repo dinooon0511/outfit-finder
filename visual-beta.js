@@ -15,7 +15,7 @@
  function choose(id,mode){if(!id)return;selected={owner:id,mode};last=null;invited=false;try{localStorage.setItem(KEY,JSON.stringify(selected));sessionStorage.removeItem(INVITE)}catch{}updateBanner()}
  function enabled(){const id=owner();return !!id&&selected?.owner===id&&selected.mode==='v9'}
  function visible(id){return invited||!!id&&selected?.owner===id}
- function message(){if(!last)return 'V9 · бета. Новый подбор из магазинов. Начни новую подборку для проверки.';
+ function message(){if(!last)return 'V9 · бета. Визуальные данные 28 магазинов. Начни новую подборку для проверки.';
   if(last.reason)return 'V9 · использован стабильный алгоритм: визуальные данные недоступны.';
   return 'V9 · совпавших товаров: '+last.matched+' из '+last.total+' · '+(last.changed?'изменений: '+last.changed:'сохранён исходный результат')+'.';
  }
@@ -29,7 +29,7 @@
   if(!visible(id))return null;
   const box=document.createElement('section');box.className='personal-card';box.style.padding='14px';box.style.display='grid';box.style.gap='10px';
   const title=document.createElement('h2');title.textContent='Версия алгоритма · бета';title.style.fontSize='16px';
-  const desc=document.createElement('p');desc.className='small';desc.textContent=id?'V9 использует проверенные визуальные рейтинги части каталога. Подбор из личного гардероба и замены остаются на стабильной версии.':'Войди в аккаунт, чтобы включить V9 на этом устройстве.';
+  const desc=document.createElement('p');desc.className='small';desc.textContent=id?'V9 использует визуальные рейтинги одежды 28 магазинов. Подбор из личного гардероба и замены остаются на стабильной версии.':'Войди в аккаунт, чтобы включить V9 на этом устройстве.';
   box.append(title,desc);
   if(id){
    const select=document.createElement('select');select.setAttribute('aria-label','Версия алгоритма подбора');
