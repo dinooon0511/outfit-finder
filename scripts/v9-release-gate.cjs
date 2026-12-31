@@ -16,5 +16,5 @@ function evaluate(report,keys,reviews=[],evidence={}){
  const checks={constraints,human,device,attributes,coverage};
  return {checks,reviewed,wins,losses,ties,reviewers:reviewers.size,releaseAllowed:Object.values(checks).every(Boolean),requiresOwnerApproval:true};
 }
-if(require.main===module){const dir=process.argv[2]||'v9-output',report=JSON.parse(fs.readFileSync(path.join(dir,'report.json'))),keys=JSON.parse(fs.readFileSync(path.join(dir,'blind-key.json')));const gate=evaluate(report,keys);fs.writeFileSync(path.join(dir,'release-gate.json'),JSON.stringify(gate,null,2));console.log('V9_GATE',JSON.stringify(gate))}
+if(require.main===module){const dir=process.argv[2]||'v9-output',report=JSON.parse(fs.readFileSync(path.join(dir,'report.json'))),keys=JSON.parse(fs.readFileSync(path.join(dir,'blind-key.json')));const reviewDir=process.argv[3],evidencePath=process.argv[4],reviews=reviewDir?fs.readdirSync(reviewDir).filter(x=>x.endsWith('.json')).map(x=>JSON.parse(fs.readFileSync(path.join(reviewDir,x)))):[],evidence=evidencePath?JSON.parse(fs.readFileSync(evidencePath)):{};const gate=evaluate(report,keys,reviews,evidence);fs.writeFileSync(path.join(dir,'release-gate.json'),JSON.stringify(gate,null,2));console.log('V9_GATE',JSON.stringify(gate))}
 module.exports={evaluate};
