@@ -1,0 +1,83 @@
+name: P:CLO V5 full comparison (500 products)
+on:
+  push:
+    branches: [pclo-visual-pilot-v4]
+    paths: ['scripts/visual_v5_full.trigger']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pclo-visual-v5-full
+  cancel-in-progress: false
+jobs:
+  shard:
+    if: github.ref == 'refs/heads/pclo-visual-pilot-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0,1,2,3,4]
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v6
+        with:
+          name: pclo-visual-pilot-v4
+          path: baseline
+          run-id: 52932671202
+          github-token: ${{ github.token }}
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.3 pillow==11.3.0 safetensors==0.5.3 sentencepiece==0.2.0 opencv-python-headless==4.11.0.86 numpy==2.2.6 requests==2.32.4
+      - run: python -m py_compile scripts/visual_v5.py scripts/compare_visual_v5.py scripts/test_visual_v5.py
+      - run: python scripts/test_visual_v5.py
+      - uses: actions/cache@v4
+        with:
+          path: v5-cache.sqlite
+          key: pclo-v5-features-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            pclo-v5-features-${{ matrix.shard }}-
+      - run: python scripts/visual_v5.py --shards 5 --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: pclo-visual-v5-shard-${{ matrix.shard }}
+          path: v5-output/
+          retention-days: 7
+  compare:
+    needs: shard
+    if: always() && !cancelled() && github.ref == 'refs/heads/pclo-visual-pilot-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v6
+        with:
+          name: pclo-visual-pilot-v4
+          path: baseline
+          run-id: 52932671202
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: pclo-visual-v5-shard-*
+          path: v5-shards
+      - run: python scripts/compare_visual_v5.py
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: pclo-visual-v5-comparison
+          path: v5-comparison.json
+          retention-days: 7
