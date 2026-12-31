@@ -1,0 +1,41 @@
+name: Materialize and verify V9 mass data
+on:
+  push:
+    branches: [pclo-v9-mass-integration]
+    paths: ['scripts/build_visual_mass.cjs','visual-beta-data.js','tests/visual-mass-workers.cjs','.github/workflows/visual-mass-build.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          name: v9-mass-result
+          path: mass
+          run-id: 52986881199
+          github-token: ${{ github.token }}
+      - run: node scripts/build_visual_mass.cjs
+      - run: node --check visual-beta-data.js && node --check visual-beta.js
+      - run: node tests/visual-mass-workers.cjs
+      - run: node tests/mobile-selection.cjs
+      - run: node test-capsule.js
+      - run: python3 scripts/build_pages.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visual-v9-mass
+          if ! git diff --cached --quiet; then
+            git commit -m "Materialize all verified V9 mass store data"
+            git push origin HEAD:refs/heads/pclo-v9-mass-integration
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        with:
+          name: v9-mass-integration-report
+          path: v9-mass-integration-report.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -19,7 +19,7 @@ for name in required:
     if not source.is_file() or source.is_symlink():
         raise FileNotFoundError(name)
     shutil.copy2(source, dist / name)
-folders = {'catalogs': {'.json'}, 'catalog-images': {'.json'}, 'catalog-visual': {'.json'},
+folders = {'catalogs': {'.json'}, 'visual-v9-mass': {'.json'}, 'catalog-images': {'.json'}, 'catalog-visual': {'.json'},
            'catalog-articles': {'.json'}, 'catalog-photo-preferences': {'.json'},
            'basics': {'.webp'}, 'brand': {'.svg', '.png', '.webp', '.woff', '.woff2', '.txt'}}
 for folder, suffixes in folders.items():
