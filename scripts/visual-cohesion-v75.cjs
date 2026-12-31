@@ -18,9 +18,9 @@ function createVisual(records=[],enabled=false){
   const width=w!=='unknown'&&v!=='unknown'&&w!==v?'unknown':w!=='unknown'?w:v;
   const shape=explicit({straight:/\bstraight\b|прям[а-я]* (?:силуэт|кро[йя]|брюки|джинсы)/,tapered:/\btapered\b|зауженн/,flared:/\bflared\b|расклеш|кл[её]ш/});
   const length=explicit({short:/\bcropped\b|укороченн/,long:/\belongated\b|\blongline\b|удлин[её]нн/,regular:/стандартн[а-я]* длин|обычн[а-я]* длин/});
-  const polo=p.subtype==='polo'||/\bполо\b|\bpolo\b/.test(n),shirt=p.subtype==='shirt'||/рубашк|\bshirt\b/.test(n)&&!/футболк|t-shirt|свитшот/.test(n);
+  const polo=p.subtype==='polo'||/(?:^|[^\p{L}])поло(?:$|[^\p{L}])|\bpolo\b/u.test(n),shirt=p.subtype==='shirt'||/рубашк|\bshirt\b/.test(n)&&!/футболк|t-shirt|свитшот/.test(n);
   const collar=polo?'polo':shirt?'shirt':p.subtype==='turtleneck'||/высок[а-я]* воротник|стойк[а-я]* воротник/.test(n)?'high':'unknown';
-  const open=p.subtype==='cardigan'||p.subtype==='overshirt'||/\bна пуговицах\b|на молнии|на кнопках/.test(n);
+  const open=p.subtype==='cardigan'||p.subtype==='overshirt'||/на пуговицах|на молнии|на кнопках/.test(n);
   const out={width,shape:shape!=='unknown'?shape:(q?.shape||'unknown'),length,collar,open,visual:!!q};
   profiles.set(p,out);return out;
  }
