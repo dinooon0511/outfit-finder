@@ -50,10 +50,11 @@ jobs:
         with:
           pattern: v71-shard-*
           path: old-shards
-          run-id: 52958094072
+          run-id: 52953320175
           github-token: ${{ github.token }}
-      - run: pip install numpy==2.2.6 scikit-learn==1.8.0
+      - run: pip install numpy==2.2.6 scikit-learn==1.8.0 pillow==11.3.0 requests==2.32.4
       - run: node scripts/test-visual-release-v9.cjs
+      - run: node scripts/v9-build-browser.cjs
       - run: python scripts/v9_prepare.py
       - run: node scripts/v9-benchmark.cjs
       - run: python scripts/v9_review.py

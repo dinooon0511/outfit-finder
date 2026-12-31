@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const out='v9-output';fs.mkdirSync(out,{recursive:true});
+const files=['visual-rank-v74.cjs','visual-passport-v8.cjs','visual-release-v9.cjs'];
+const modules=files.map(f=>JSON.stringify('./'+f)+':function(module,exports,require){\n'+fs.readFileSync(path.join(__dirname,f),'utf8')+'\n}').join(',\n');
+const bundle='(function(g){"use strict";const modules={'+modules+'},cache={};function load(k){if(cache[k])return cache[k].exports;if(!modules[k])throw Error("missing module");const m={exports:{}};cache[k]=m;modules[k](m,m.exports,load);return m.exports}g.PCLOVisualV9=load("./visual-release-v9.cjs")})(globalThis);\n';
+fs.writeFileSync(out+'/visual-runtime-v9.js',bundle);
+const {patchSource}=require('./visual-release-v9.cjs');const engine=patchSource(fs.readFileSync('engine.js','utf8'));fs.writeFileSync(out+'/engine-v9.js',engine);
+const context=vm.createContext({URL,console});vm.runInContext(bundle,context);vm.runInContext(engine,context);
+const result=vm.runInContext('({version:PCLOVisualV9.VERSION,off:PCLOVisualV9.createRuntime([]).active,pilot:PCLOVisualV9.createRuntime([],{mode:"pilot"}).active,generate:typeof generate})',context);
+assert.equal(result.off,false);assert.equal(result.pilot,false);assert.equal(result.generate,'function');assert.equal(result.version,'v9-rc2');console.log('V9_BROWSER_BUNDLE_OK',JSON.stringify(result));

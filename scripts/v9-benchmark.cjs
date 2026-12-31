@@ -32,16 +32,21 @@ function pair(kind,caseId,j,a,b){
  keys.push({id:pid,visual:flip?'A':'B',identical:sa===sb,signature:hash([sa,sb].sort().join('||'))});
 }
 let parity=true;
-for(const [si,group] of sets.entries())for(const [j,season] of ['summer','mid','winter'].entries()){
- const caseId='O'+String(si*3+j+1).padStart(2,'0'),direction=['minimal','casual','smart','classic'][(si+j)%4],includeShoes=si!==1&&((si+j)%3===0),prefs={includeShoes,direction},budget=[45000,80000,130000][j];
+const outfitPlans=sets.flatMap((group,si)=>['summer','mid','winter'].map((season,j)=>({group,si,j,season,extra:false,round:0})));
+for(let round=1;round<=3;round++)for(const [si,group] of sets.entries())for(const [j,season] of ['summer','mid','winter'].entries())outfitPlans.push({group,si,j,season,extra:true,round});
+for(const [pi,plan] of outfitPlans.entries()){
+ const {group,si,j,season,extra,round}=plan;
+ // More varied scenarios only when needed to collect genuinely changed pairs.
+ if(extra&&new Set(keys.filter(k=>!k.identical&&pairs.find(p=>p.id===k.id)?.kind==='outfit').map(k=>k.signature)).size>=150)break;
+ const caseId='O'+String(pi+1).padStart(3,'0'),direction=['minimal','casual','smart','classic'][(si+j+round)%4],includeShoes=si!==1&&((si+j+round)%3===0),prefs={includeShoes,direction},budget=Math.round([45000,80000,130000][j]*[1,.72,1.3,1.65][round]);
  const input=group.flatMap(s=>byStore[s]).concat(includeShoes?shoes:[]),locked=[];
  // Original engine is responsible for validation; no forced invalid anchor.
- if(si===7&&j===1){const candidate=input.map(E.classify).find(p=>p?.category==='bottom'&&E.seasonAllows(p,season,E.normalizePreferences(prefs))&&p.price<budget*.3);if(candidate)locked.push(candidate.url)}
+ if(si===7&&j===1||extra&&round===2){const candidate=input.map(E.classify).find(p=>p?.category==='bottom'&&E.seasonAllows(p,season,E.normalizePreferences(prefs))&&p.price<budget*.3);if(candidate)locked.push(candidate.url)}
  const args=['auto',budget,season,[],locked,0,prefs],start=now(),a=E.generate(input,...args),baseMs=now()-start,t=now(),b=V.generate(input,...args,undefined,undefined,rt),visualMs=now()-t;
- if(si===0&&j===0||si===7&&j===1)parity&&=JSON.stringify(a)===JSON.stringify(V.generate(input,...args,undefined,undefined,off));
+ if(!extra&&(si===0&&j===0||si===7&&j===1))parity&&=JSON.stringify(a)===JSON.stringify(V.generate(input,...args,undefined,undefined,off));
  const A=summary(a,budget,locked,prefs),B=summary(b,budget,locked,prefs);assert.equal(A.overBudget+B.overBudget+A.duplicate+B.duplicate+A.lockViolation+B.lockViolation,0);
  for(let k=0;k<Math.min(A.looks.length,B.looks.length);k++)pair('outfit',caseId,k,A.looks[k],B.looks[k]);
- const x={kind:'outfits',caseId,group,season,direction,includeShoes,budget,locked,nProducts:input.length,baseMs:Math.round(baseMs),visualMs:Math.round(visualMs),baseline:A,visual:B};results.push(x);console.log('V9_OUTFIT',JSON.stringify({caseId,group,season,complete:[A.complete,B.complete],distinct:[A.distinct,B.distinct],unique:[A.uniqueItems,B.uniqueItems],ms:[x.baseMs,x.visualMs],ratings:[A.ratings,B.ratings]}));
+ const x={kind:'outfits',caseId,group,season,extra,direction,includeShoes,budget,locked,nProducts:input.length,baseMs:Math.round(baseMs),visualMs:Math.round(visualMs),baseline:A,visual:B};results.push(x);console.log('V9_OUTFIT',JSON.stringify({caseId,group,season,complete:[A.complete,B.complete],distinct:[A.distinct,B.distinct],unique:[A.uniqueItems,B.uniqueItems],ms:[x.baseMs,x.visualMs],ratings:[A.ratings,B.ratings]}));
 }
 assert(parity,'disabled mode must reproduce original engine');
 for(const [si,group] of sets.entries())for(const [j,season] of ['summer','mid','winter'].entries()){
@@ -49,11 +54,11 @@ for(const [si,group] of sets.entries())for(const [j,season] of ['summer','mid','
  const opts={season,budget,count,limit:5,seed:901+si*3+j,maxMs:2200,preferences:prefs},start=now(),a=C.generateCapsules(input,opts),baseMs=now()-start,t=now(),pick=rt.capsule(a,opts),b=pick.chosen,rerankMs=now()-t;
  const q=c=>({complete:c?.complete===true,items:(c?.items||[]).map(clean),total:c?.total||0,combinations:c?.lookCount||0,distinct:c?.distinctBaseCount||0,reach:c?.reach||0,minUsage:c?.minUsage||0,quality:c?.quality||0,validLooks:(c?.looks||[]).every(l=>l.complete&&new Set(l.items.map(p=>p.category)).size===l.items.length&&l.total<=budget)});
  const A=q(a),B=q(b);assert(A.total<=budget&&B.total<=budget&&A.validLooks&&B.validLooks);
- if(A.complete)assert(B.complete&&B.distinct>=A.distinct&&B.reach+1e-8>=A.reach&&B.minUsage>=A.minUsage);
+ if(A.complete)assert(B.complete&&B.distinct>=A.distinct&&B.reach+1e-8>=A.reach&&B.minUsage>=A.minUsage&&B.combinations>=A.combinations);
  pair('capsule',caseId,0,A,B);
  results.push({kind:'capsule',caseId,group,season,budget,count,includeShoes,baseMs:Math.round(baseMs),rerankMs:Math.round(rerankMs*100)/100,decision:pick.reason,baseline:A,visual:B});console.log('V9_CAPSULE',JSON.stringify({caseId,group,season,complete:[A.complete,B.complete],decision:pick.reason,combinations:[A.combinations,B.combinations],price:[A.total,B.total],distinct:[A.distinct,B.distinct]}));
 }
-const report={version:'v9-rc1',scope:'frozen cached cohorts; V71 training overlap; no independent quality claim',stores:order,matched:matches.length,mismatch:mismatch.length,offParity:parity,paidApiCalls:0,productionWrite:false,releaseAllowed:false,results};
+const report={version:'v9-rc2',scope:'frozen cached cohorts; V71 training overlap; no independent quality claim',stores:order,matched:matches.length,mismatch:mismatch.length,offParity:parity,paidApiCalls:0,productionWrite:false,releaseAllowed:false,results};
 fs.writeFileSync(out+'/report.json',JSON.stringify(report));fs.writeFileSync(out+'/blind-key.json',JSON.stringify(keys));fs.writeFileSync(out+'/pairs.json',JSON.stringify(pairs));fs.writeFileSync(out+'/matched-records.json',JSON.stringify(matches));
 const os=results.filter(r=>r.kind==='outfits'),cs=results.filter(r=>r.kind==='capsule');
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),unique=new Set(keys.filter(k=>!k.identical).map(k=>k.signature)).size;

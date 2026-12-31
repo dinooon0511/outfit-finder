@@ -4,6 +4,32 @@ from pathlib import Path
 import html
 out=Path('v9-output');dest=out/'review';dest.mkdir(exist_ok=True);photos=dest/'photos';photos.mkdir(exist_ok=True)
 pairs=json.loads((out/'pairs.json').read_text());source=Path('v9-input/photos')
+keys={k['id']:k for k in json.loads((out/'blind-key.json').read_text())}
+seen=set();chosen=[]
+for x in pairs:
+ k=keys[x['id']]
+ if k['identical'] or k['signature'] in seen:continue
+ seen.add(k['signature']);chosen.append(x)
+pairs=chosen
+# Download only missing footwear pictures from the existing approved catalog URLs.
+# One bounded request; no retry on blocked access. No inference and no credentials.
+from urllib.parse import urlsplit
+from visual_pilot import fetch_image
+blocked=set();attempted=set();errors=[]
+for x in pairs:
+ for s in ['A','B']:
+  for p in x[s]['items']:
+   file=source/(p['id']+'.jpg')
+   if file.exists() or p['category']!='shoe' or p['id'] in attempted:continue
+   attempted.add(p['id'])
+   url=p.get('image','');host=urlsplit(url).hostname
+   if host in blocked or not url.startswith('https://'):continue
+   try:
+    im,_=fetch_image(url);im.thumbnail((320,400));im.save(file,quality=85)
+   except Exception as e:
+    err=str(e);errors.append({'id':p['id'],'type':type(e).__name__,'status':err[:80]})
+    if type(e).__name__=='SSLError' or err in ('HTTP 401','HTTP 403','HTTP 429'):blocked.add(host)
+print('V9_FOOTWEAR_PHOTOS',json.dumps({'attempted':len(attempted),'errors':errors,'stopped_hosts':sorted(blocked)}),flush=True)
 # Only authorized existing photo artifacts. Missing footwear explicitly flagged.
 for x in pairs:
  for side in ['A','B']:
