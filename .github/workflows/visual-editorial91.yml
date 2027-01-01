@@ -1,7 +1,10 @@
 name: P:CLO V9.1 editorial release validation
 on:
   push:
-    branches: [pclo-v91-editorial]
+    branches: [pclo-v91-editorial, fix/profile-v91-production-20270101]
+  pull_request:
+    branches: [pclo-cloudflare-release]
+    paths: ['visual-beta.js', 'visual-beta-*.js', 'engine-v9.js', 'index.html', 'pclo.css', 'tests/visual-*.cjs', '.github/workflows/visual-editorial91.yml']
   workflow_dispatch:
 permissions:
   contents: read

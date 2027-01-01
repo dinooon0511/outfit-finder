@@ -1,5 +1,13 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path'),E=require('../engine.js'),C=require('../capsule-engine.js');
+// Production routing is independent of beta preference, login and local storage.
+for(const owner of ['', 'test-account']){
+ const ctx=vm.createContext({window:{PC:{visualBetaOwner:()=>owner}},location:{href:'https://pclo.pages.dev/?visual=stable'},URL,history:{state:null,replaceState(){}}});
+ vm.runInContext(fs.readFileSync('visual-beta.js','utf8'),ctx);
+ assert.equal(ctx.window.PCLOVisualBeta.enabled(),true);
+ assert.equal(ctx.window.PCLOVisualBeta.control(owner),null);
+ ctx.window.PCLOVisualBeta.note({reason:'worker_fallback'});
+}
 const root=process.cwd(),read=f=>JSON.parse(fs.readFileSync(f,'utf8')),manifest=read('visual-v9-mass/manifest.json'),byStore={};
 for(const store of Object.keys(read('catalog-counts.json').counts)){
  const m=read('catalogs/'+store+'.json');
